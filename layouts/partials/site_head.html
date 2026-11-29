@@ -155,11 +155,12 @@
     {{ end }}
 
     {{/* Leaflet was render-blocking on all ~5,400 pages because `map.engine` is
-         a site-wide setting. The only maps on the site come from the `ga_map`
-         shortcodes; the Contact widget's map needs `coordinates`, which is not
-         set, and the community map and contributor network render inside
-         iframes that load their own copies. So load it per page instead. */}}
-    {{ $needs_map := or (.HasShortcode "ga_map") (.HasShortcode "ga_map_yearly") (.Params.needs_map | default false) }}
+         a site-wide setting. No page uses it now: the Visitors map is drawn
+         without it (`ga_visitors`), the Contact widget's map needs `coordinates`,
+         which is not set, and the community map and contributor network render
+         inside iframes that load their own copies. A page that needs it sets
+         `needs_map` in its front matter. */}}
+    {{ $needs_map := .Params.needs_map | default false }}
     {{ if and $needs_map (or (eq site.Params.map.engine 2) (eq site.Params.map.engine 3)) }}
     {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.leaflet.url $css.leaflet.version) $css.leaflet.sri | safeHTML }}
     {{ end }}

@@ -21,7 +21,7 @@
   <script src="/vendor/assets/highlight.js/{{ $v }}/languages/{{ . }}.min.js" defer></script>
   {{ end }}
 {{ end }}
-{{ if or (.HasShortcode "ga_map") (.HasShortcode "ga_map_yearly") (.Params.needs_map | default false) }}
+{{ if .Params.needs_map | default false }}
   {{ printf "<script src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\"></script>" (printf $js.leaflet.url $js.leaflet.version) $js.leaflet.sri | safeHTML }}
 {{ end }}
 {{ if $themed }}

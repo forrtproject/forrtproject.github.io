@@ -27,6 +27,7 @@
 {{ if in (slice "/neurodiversity" "/syllabus" "/adopting" "/impact") .Path }}{{ $screen = slice "sections" "nexus-pages" }}{{ end }}
 {{ if in (slice "clusters" "disciplines") .Section }}{{ $screen = slice "clusters" }}{{ end }}
 {{ if eq .Path "/community-map" }}{{ $screen = slice "map" }}{{ end }}
+{{ if eq .Path "/about/visitors" }}{{ $screen = slice "visitors" }}{{ end }}
 {{ if eq .Type "welcome" }}{{ $screen = slice "home" "welcome" }}{{ end }}
 {{ if eq .Type "games_portal" }}{{ $screen = slice "page" "resources" "games" }}{{ end }}
 {{ with $screen }}

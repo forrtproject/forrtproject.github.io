@@ -687,3 +687,37 @@ class GlossaryHubLettersCheck(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def visitors_failures(links, existing=("tags",)):
+    """Check 32 on a Visitors page whose most-read list holds the given (href, text) links."""
+    with tempfile.TemporaryDirectory() as public:
+        for name in existing:
+            (Path(public) / name).mkdir(parents=True)
+            (Path(public) / name / "index.html").write_text("<html></html>", encoding="utf-8")
+        if links is not None:
+            page = Path(public) / "about" / "visitors"
+            page.mkdir(parents=True)
+            items = "".join('<li><a href="%s">%s</a><span class="vis-num">9</span></li>' % link for link in links)
+            (page / "index.html").write_text('<ol class="vis-ranked vis-pages">%s</ol>' % items, encoding="utf-8")
+        return seo.check_visitors_page_titles(public)
+
+
+class VisitorsPageTitlesCheck(unittest.TestCase):
+    def test_titles_pass(self):
+        self.assertEqual(visitors_failures([("/tags/", "Tags"), ("/", "Home page")]), [])
+
+    def test_path_for_an_existing_page_fails(self):
+        self.assertEqual(len(visitors_failures([("/tags/", "forrt.org/tags/")])), 1)
+        self.assertEqual(len(visitors_failures([("/tags/", "/tags/")])), 1)
+
+    def test_path_for_a_missing_page_passes(self):
+        self.assertEqual(visitors_failures([("/gone/", "/gone/")]), [])
+
+    def test_missing_list_fails_and_missing_page_passes(self):
+        with tempfile.TemporaryDirectory() as public:
+            page = Path(public) / "about" / "visitors"
+            page.mkdir(parents=True)
+            (page / "index.html").write_text("<p>No list</p>", encoding="utf-8")
+            self.assertIn("no list", seo.check_visitors_page_titles(public)[0])
+        self.assertEqual(visitors_failures(None), [])
