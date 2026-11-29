@@ -61,6 +61,7 @@ Features:
 
 Features:
 - Uses the same data and announcement artifacts as `deploy.yaml`, with noindex and no analytics
+- Regenerates the Contributors page with the branch's `tenzing.py` from the artifact's contributor cache, since the artifact's copy comes from `main`'s generator. The PR base build does the same; the main reference keeps the artifact's page. If the published Sheets the generator reads cannot be reached, the build keeps the artifact's page and warns.
 - Pushes, manual runs and the launch PR compare URLs, structured data and SEO tags with the merge base with `main`. The launch PR uses the Doors head as the candidate, so changes unique to `main` stay out of that comparison. Both builds use the same pinned production artifacts.
 - The source rules, internal links and built HTML checks run from the branch build alongside the browser checks. Only pushes update the preview, even if a check fails.
 - Eligible PRs into `rebrand-doors` build their PR base (or reuse the last push build when its inputs match) and limit browser checks to the pages that differ.
