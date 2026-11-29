@@ -478,20 +478,20 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 .gi-area-block[data-area=com]{--gi-tone:var(--com);--gi-bg:var(--com-bg)}
 .gi-area-block[data-area=other]{--gi-tone:var(--ink);--gi-bg:var(--surface)}
 /* Plate, coloured heading and tinted cards mark a group, so the heading has no rule under it. */
-.gi-area-head{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:end;margin:0 0 16px}
+.gi-area-head{display:grid;grid-template-columns:66px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 16px}
 .gi-area-head:not(:has(.gi-area-plate)){grid-template-columns:minmax(0,1fr)}
-.gi-area-plate{display:flex;align-items:flex-end;justify-content:center;width:72px;height:68px;padding:10px 8px 4px;box-sizing:border-box;background:var(--gi-bg);border-radius:999px 999px 6px 6px}
+.gi-area-plate{display:flex;align-items:flex-end;justify-content:center;width:66px;height:62px;padding:11px 10px 5px;box-sizing:border-box;background:var(--gi-bg);border-radius:36px 36px 8px 8px}
 .gi-area-plate img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;margin:0}
-.article-layout .article-style .gi-area-head h3{margin:0 0 4px;font-size:28px;line-height:1.15;color:var(--gi-tone)}
+.article-layout .article-style .gi-area-head h3{margin:0;font-size:24px;line-height:1.2;color:var(--gi-tone)}
 @media(max-width:760px){
-  .gi-area-head{grid-template-columns:60px minmax(0,1fr);gap:12px}
-  .gi-area-plate{width:60px;height:56px;padding:8px 6px 3px}
-  .article-layout .article-style .gi-area-head h3{font-size:24px}
+  .gi-area-head{grid-template-columns:56px minmax(0,1fr);gap:12px}
+  .gi-area-plate{width:56px;height:52px;padding:9px 8px 4px;border-radius:30px 30px 6px 6px}
+  .article-layout .article-style .gi-area-head h3{font-size:21px}
 }
 .gi-group--teams{margin-top:38px;padding-top:26px;border-top:1.5px solid var(--line)}
 .gi-group-head{margin:0 0 16px}
-.article-layout .article-style .gi-group-head h3{margin:0 0 4px;font-size:26px;line-height:1.2}
-.article-layout .article-style .gi-group-head p{margin:0;max-width:34em;font-size:17px;color:var(--soft)}
+.article-layout .article-style .gi-group-head h3{margin:0 0 4px;font-size:24px;line-height:1.2}
+.article-layout .article-style .gi-group-head p{margin:0;max-width:32em;font-size:17px;color:var(--soft)}
 .gi-group-head p a{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .get-involved-card .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px!important;border:1.5px solid var(--link)!important;border-radius:999px!important;background:#fff!important;color:var(--link)!important;font:600 15px/1.2 var(--text)!important}
 .get-involved-card .btn:hover{background:var(--link)!important;color:#fff!important}
@@ -731,6 +731,12 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
    the panel's one button. */
 .doc-section:has(.get-involved-projects)>aside.callout{background:#fff;border:1px solid var(--line)}
 .article-layout .article-style .doc-section:has(.get-involved-projects)>aside.callout>.gi-guide{margin:14px 0 0}
+@media(max-width:760px){
+  .article-layout .article-style .doc-section:has(.get-involved-projects)>aside.callout{padding:14px 16px;margin:14px 0 18px}
+  .article-layout .article-style .doc-section:has(.get-involved-projects)>aside.callout>ol{margin:8px 0 0}
+  .article-layout .article-style .doc-section:has(.get-involved-projects)>aside.callout>ol li{margin-bottom:4px;font-size:16px;line-height:1.45}
+  .article-layout .article-style .doc-section:has(.get-involved-projects)>aside.callout>.gi-guide{margin-top:10px}
+}
 
 
 /* The booklet: the introduction; "Read full screen", which opens the flipbook full screen, and "Download the PDF"
