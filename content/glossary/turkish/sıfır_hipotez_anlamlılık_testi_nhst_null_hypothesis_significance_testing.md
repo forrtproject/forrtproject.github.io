@@ -34,5 +34,8 @@
     "translation_reviewed_by": [
         "Merve Öztürk"
     ],
+    "aliases": [
+        "/glossary/turkish/sıfır_hipotez_anlamlılık_testi_nhst_null_hypothesis_significance_testing_"
+    ],
     "lastmod": "2026-11-29"
 }

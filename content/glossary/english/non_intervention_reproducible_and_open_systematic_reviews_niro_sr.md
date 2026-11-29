@@ -27,7 +27,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/non_intervention_reproducible_and_open_systematic_reviews_niro_sr"
+        "/glossary/non_intervention_reproducible_and_open_systematic_reviews_niro_sr",
+        "/glossary/english/non_intervention_reproducible_and_open_systematic_reviews_niro_sr_",
+        "/glossary/non_intervention_reproducible_and_open_systematic_reviews_niro_sr_"
     ],
     "lastmod": "2026-11-29"
 }

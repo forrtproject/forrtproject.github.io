@@ -23,7 +23,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/committee_on_best_practices_in_data_analysis_and_sharing_cobidas"
+        "/glossary/committee_on_best_practices_in_data_analysis_and_sharing_cobidas",
+        "/glossary/english/committee_on_best_practices_in_data_analysis_and_sharing_cobidas_",
+        "/glossary/committee_on_best_practices_in_data_analysis_and_sharing_cobidas_"
     ],
     "lastmod": "2026-11-29"
 }

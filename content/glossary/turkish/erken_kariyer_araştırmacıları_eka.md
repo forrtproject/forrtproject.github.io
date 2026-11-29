@@ -32,5 +32,8 @@
     "translation_reviewed_by": [
         "Ege Emek"
     ],
+    "aliases": [
+        "/glossary/turkish/erken_kariyer_arastırmacıları_eka_"
+    ],
     "lastmod": "2026-11-29"
 }

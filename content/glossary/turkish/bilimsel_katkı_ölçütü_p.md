@@ -31,5 +31,8 @@
     "translation_reviewed_by": [
         "Neslihan Özhan"
     ],
+    "aliases": [
+        "/glossary/turkish/bilimsel_katkı_olcutu_p_"
+    ],
     "lastmod": "2026-11-29"
 }

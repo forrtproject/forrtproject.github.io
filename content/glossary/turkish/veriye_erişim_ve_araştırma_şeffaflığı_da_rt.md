@@ -32,5 +32,8 @@
     "translation_reviewed_by": [
         "Ege Emek"
     ],
+    "aliases": [
+        "/glossary/turkish/veriye_erisim_ve_arastırma_seffaflıgı_da_rt_"
+    ],
     "lastmod": "2026-11-29"
 }

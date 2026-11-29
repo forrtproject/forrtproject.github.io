@@ -30,7 +30,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/pci_peer_community_in"
+        "/glossary/pci_peer_community_in",
+        "/glossary/english/pci_peer_community_in_",
+        "/glossary/pci_peer_community_in_"
     ],
     "lastmod": "2026-11-29"
 }

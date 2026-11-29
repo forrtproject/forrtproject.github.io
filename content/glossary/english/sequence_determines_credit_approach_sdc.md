@@ -24,7 +24,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/sequence_determines_credit_approach_sdc"
+        "/glossary/sequence_determines_credit_approach_sdc",
+        "/glossary/english/sequence_determines_credit_approach_sdc_",
+        "/glossary/sequence_determines_credit_approach_sdc_"
     ],
     "lastmod": "2026-11-29"
 }

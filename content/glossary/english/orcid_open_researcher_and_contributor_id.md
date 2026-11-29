@@ -29,7 +29,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/orcid_open_researcher_and_contributor_id"
+        "/glossary/orcid_open_researcher_and_contributor_id",
+        "/glossary/english/orcid_open_researcher_and_contributor_id_",
+        "/glossary/orcid_open_researcher_and_contributor_id_"
     ],
     "lastmod": "2026-11-29"
 }

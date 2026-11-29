@@ -39,5 +39,8 @@
     "translation_reviewed_by": [
         "Ege Emek"
     ],
+    "aliases": [
+        "/glossary/turkish/doi_dijital_nesne_tanımlayıcısı_"
+    ],
     "lastmod": "2026-11-29"
 }

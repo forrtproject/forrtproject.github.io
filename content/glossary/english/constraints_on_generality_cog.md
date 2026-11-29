@@ -36,7 +36,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/constraints_on_generality_cog"
+        "/glossary/constraints_on_generality_cog",
+        "/glossary/english/constraints_on_generality_cog_",
+        "/glossary/constraints_on_generality_cog_"
     ],
     "lastmod": "2026-11-29"
 }

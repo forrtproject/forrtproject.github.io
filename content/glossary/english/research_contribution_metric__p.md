@@ -26,7 +26,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/research_contribution_metric__p"
+        "/glossary/research_contribution_metric__p",
+        "/glossary/english/research_contribution_metric__p_",
+        "/glossary/research_contribution_metric__p_"
     ],
     "lastmod": "2026-11-29"
 }

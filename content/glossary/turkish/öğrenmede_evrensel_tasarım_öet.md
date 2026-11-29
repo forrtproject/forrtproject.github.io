@@ -36,5 +36,8 @@
     "translation_reviewed_by": [
         "Neslihan Özhan"
     ],
+    "aliases": [
+        "/glossary/turkish/ogrenmede_evrensel_tasarım_oet_"
+    ],
     "lastmod": "2026-11-29"
 }

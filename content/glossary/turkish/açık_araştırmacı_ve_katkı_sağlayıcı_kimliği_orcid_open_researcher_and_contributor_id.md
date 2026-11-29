@@ -34,5 +34,8 @@
     "translation_reviewed_by": [
         "Nihan Selin Soylu-Konak"
     ],
+    "aliases": [
+        "/glossary/turkish/acık_arastırmacı_ve_katkı_saglayıcı_kimligi_orcid_open_researcher_and_contributor_id_"
+    ],
     "lastmod": "2026-11-29"
 }

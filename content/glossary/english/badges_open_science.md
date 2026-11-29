@@ -32,7 +32,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/badges_open_science"
+        "/glossary/badges_open_science",
+        "/glossary/english/badges_open_science_",
+        "/glossary/badges_open_science_"
     ],
     "lastmod": "2026-11-29"
 }

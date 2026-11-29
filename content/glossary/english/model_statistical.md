@@ -28,7 +28,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/model_statistical"
+        "/glossary/model_statistical",
+        "/glossary/english/model_statistical_",
+        "/glossary/model_statistical_"
     ],
     "lastmod": "2026-11-29"
 }

@@ -27,7 +27,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/journal_impact_factor"
+        "/glossary/journal_impact_factor",
+        "/glossary/english/journal_impact_factor_",
+        "/glossary/journal_impact_factor_"
     ],
     "lastmod": "2026-11-29"
 }

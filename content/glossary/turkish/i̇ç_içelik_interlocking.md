@@ -36,5 +36,8 @@
     "translation_reviewed_by": [
         "Merve Öztürk"
     ],
+    "aliases": [
+        "/glossary/turkish/ic_icelik_interlocking_"
+    ],
     "lastmod": "2026-11-29"
 }

@@ -46,5 +46,8 @@
     "translation_reviewed_by": [
         "Nihan Selin Soylu-Konak"
     ],
+    "aliases": [
+        "/glossary/turkish/yayın_yanlılıgı_dosya_cekmecesi_problemi_"
+    ],
     "lastmod": "2026-11-29"
 }

@@ -47,7 +47,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/questionable_research_practices_or_questionable_reporting_practices_qrps"
+        "/glossary/questionable_research_practices_or_questionable_reporting_practices_qrps",
+        "/glossary/english/questionable_research_practices_or_questionable_reporting_practices_qrps_",
+        "/glossary/questionable_research_practices_or_questionable_reporting_practices_qrps_"
     ],
     "lastmod": "2026-11-29"
 }

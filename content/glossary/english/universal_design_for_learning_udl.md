@@ -31,7 +31,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/universal_design_for_learning_udl"
+        "/glossary/universal_design_for_learning_udl",
+        "/glossary/english/universal_design_for_learning_udl_",
+        "/glossary/universal_design_for_learning_udl_"
     ],
     "lastmod": "2026-11-29"
 }

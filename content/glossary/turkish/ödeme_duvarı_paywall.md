@@ -31,5 +31,8 @@
     "translation_reviewed_by": [
         "Nihan Selin Soylu-Konak"
     ],
+    "aliases": [
+        "/glossary/turkish/odeme_duvarı_paywall_"
+    ],
     "lastmod": "2026-11-29"
 }

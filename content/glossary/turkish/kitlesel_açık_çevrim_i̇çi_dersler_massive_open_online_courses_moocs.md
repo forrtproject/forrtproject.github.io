@@ -34,5 +34,8 @@
     "translation_reviewed_by": [
         "Merve Öztürk"
     ],
+    "aliases": [
+        "/glossary/turkish/kitlesel_acık_cevrim_ici_dersler_massive_open_online_courses_moocs_"
+    ],
     "lastmod": "2026-11-29"
 }

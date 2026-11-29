@@ -34,7 +34,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/doi_digital_object_identifier"
+        "/glossary/doi_digital_object_identifier",
+        "/glossary/english/doi_digital_object_identifier_",
+        "/glossary/doi_digital_object_identifier_"
     ],
     "lastmod": "2026-11-29"
 }

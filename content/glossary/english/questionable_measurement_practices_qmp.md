@@ -30,7 +30,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/questionable_measurement_practices_qmp"
+        "/glossary/questionable_measurement_practices_qmp",
+        "/glossary/english/questionable_measurement_practices_qmp_",
+        "/glossary/questionable_measurement_practices_qmp_"
     ],
     "lastmod": "2026-11-29"
 }

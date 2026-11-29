@@ -29,7 +29,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/null_hypothesis_significance_testing_nhst"
+        "/glossary/null_hypothesis_significance_testing_nhst",
+        "/glossary/english/null_hypothesis_significance_testing_nhst_",
+        "/glossary/null_hypothesis_significance_testing_nhst_"
     ],
     "lastmod": "2026-11-29"
 }

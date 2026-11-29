@@ -24,7 +24,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/ontology_artificial_intelligence"
+        "/glossary/ontology_artificial_intelligence",
+        "/glossary/english/ontology_artificial_intelligence_",
+        "/glossary/ontology_artificial_intelligence_"
     ],
     "lastmod": "2026-11-29"
 }

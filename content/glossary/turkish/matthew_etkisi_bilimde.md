@@ -34,5 +34,8 @@
     "translation_reviewed_by": [
         "Merve Öztürk"
     ],
+    "aliases": [
+        "/glossary/turkish/matthew_etkisi_bilimde_"
+    ],
     "lastmod": "2026-11-29"
 }

@@ -29,5 +29,8 @@
     "translation_reviewed_by": [
         "Merve Öztürk"
     ],
+    "aliases": [
+        "/glossary/turkish/ontoloji_yapay_zeka_"
+    ],
     "lastmod": "2026-11-29"
 }

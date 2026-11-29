@@ -23,7 +23,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/first_last_author_emphasis_norm_flae"
+        "/glossary/first_last_author_emphasis_norm_flae",
+        "/glossary/english/first_last_author_emphasis_norm_flae_",
+        "/glossary/first_last_author_emphasis_norm_flae_"
     ],
     "lastmod": "2026-11-29"
 }

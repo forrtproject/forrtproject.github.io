@@ -29,7 +29,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/open_educational_resources_oers"
+        "/glossary/open_educational_resources_oers",
+        "/glossary/english/open_educational_resources_oers_",
+        "/glossary/open_educational_resources_oers_"
     ],
     "lastmod": "2026-11-29"
 }

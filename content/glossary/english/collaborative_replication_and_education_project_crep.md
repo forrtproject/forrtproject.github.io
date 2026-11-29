@@ -25,7 +25,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/collaborative_replication_and_education_project_crep"
+        "/glossary/collaborative_replication_and_education_project_crep",
+        "/glossary/english/collaborative_replication_and_education_project_crep_",
+        "/glossary/collaborative_replication_and_education_project_crep_"
     ],
     "lastmod": "2026-11-29"
 }

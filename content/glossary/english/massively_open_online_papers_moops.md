@@ -24,7 +24,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/massively_open_online_papers_moops"
+        "/glossary/massively_open_online_papers_moops",
+        "/glossary/english/massively_open_online_papers_moops_",
+        "/glossary/massively_open_online_papers_moops_"
     ],
     "lastmod": "2026-11-29"
 }

@@ -27,7 +27,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/named_entity_based_text_anonymization_for_open_science_netanos"
+        "/glossary/named_entity_based_text_anonymization_for_open_science_netanos",
+        "/glossary/english/named_entity_based_text_anonymization_for_open_science_netanos_",
+        "/glossary/named_entity_based_text_anonymization_for_open_science_netanos_"
     ],
     "lastmod": "2026-11-29"
 }

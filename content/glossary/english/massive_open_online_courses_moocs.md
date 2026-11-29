@@ -29,7 +29,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/massive_open_online_courses_moocs"
+        "/glossary/massive_open_online_courses_moocs",
+        "/glossary/english/massive_open_online_courses_moocs_",
+        "/glossary/massive_open_online_courses_moocs_"
     ],
     "lastmod": "2026-11-29"
 }

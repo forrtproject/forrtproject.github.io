@@ -83,6 +83,9 @@
                     "Hala Alghamdi",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/الت_اثير_الاكاديمي_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -600,6 +603,9 @@
                     "Hala Alghamdi",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/apc_رسوم_الن_شر"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -736,7 +742,8 @@
                     "Mohammed Mohsen"
                 ],
                 "aliases": [
-                    "/glossary/arabic/open_science_الش_ارات_العلم_المفتوح"
+                    "/glossary/arabic/open_science_الش_ارات_العلم_المفتوح",
+                    "/glossary/arabic/الش_ارات_العلم_المفتوح"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -997,6 +1004,7 @@
                     "Mohammed Mohsen"
                 ],
                 "aliases": [
+                    "/glossary/arabic/الن_هج_الت_صاعدي_",
                     "/glossary/arabic/to_open_scholarship_الن_هج_الت_صاعدي_"
                 ],
                 "lastmod": "2026-11-29"
@@ -1170,6 +1178,9 @@
                     "Hala Alghamdi",
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/cos_مركز_العلم_المفتوح"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -1488,6 +1499,9 @@
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/crep_مشروع_الت_كرار_والت_عليم_الت_عاوني"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -1523,6 +1537,9 @@
                     "Ahlam Ahmed",
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/cobidas_لجنة_افضل_الممارسات_في_تحليل_البيانات_ومشاركتها"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -1783,6 +1800,9 @@
                     "Hala Alghamdi",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/الانحياز_الت_وكيدي_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -1955,6 +1975,9 @@
                     "Awatif Alruwaili",
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/cog_قيود_الت_عميم"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -2209,6 +2232,10 @@
                     "Awatif Alruwaili",
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/رخصة_المشاع_الابداعي_",
+                    "/glossary/arabic/cc_license_رخصة_المشاع_الابداعي_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -2553,6 +2580,9 @@
                     "Ahlam Ahmed",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/da_rt_الوصول_للبيانات_وشفافي_ة_البحث"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -2594,6 +2624,9 @@
                     "Ahlam Ahmed",
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/dmp_خطة_ادارة_البيانات"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -3045,6 +3078,9 @@
                     "Ahlam Ahmed",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/ecrs_الباحثون_المبتديون"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -3420,6 +3456,9 @@
                     "Asma Alzahrani",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/تحليل_البيانات_الاستكشافي_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -3624,6 +3663,9 @@
                     "Hiba Alomary",
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/flae_مبدا_الت_اكيد_على_المولف_ين_الاول_والاخير"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -3870,6 +3912,9 @@
                     "Mai Helmy",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/gdpr_لايحة_حماية_البيانات_العام_ة"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -4001,6 +4046,9 @@
                     "Hiba Alomary",
                     "Ahlam Ahmed",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/المتتبع_الد_ولي_العالمي_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -5156,6 +5204,9 @@
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/moocs_مقر_رات_الت_عل_م_الض_خمة_المفتوحة_عن_بعد"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -5192,6 +5243,9 @@
                     "Hiba Alomary",
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/moops_الاوراق_الضخمة_والمفتوحة_على_الانترنت"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -5398,6 +5452,7 @@
                     "Mohammed Mohsen"
                 ],
                 "aliases": [
+                    "/glossary/arabic/الن_موذج_الحاسوبي_",
                     "/glossary/arabic/computational_الن_موذج_الحاسوبي_"
                 ],
                 "lastmod": "2026-11-29"
@@ -5442,6 +5497,7 @@
                     "Mohammed Mohsen"
                 ],
                 "aliases": [
+                    "/glossary/arabic/الن_موذج_الاحصايي_",
                     "/glossary/arabic/statistical_الن_موذج_الاحصايي_"
                 ],
                 "lastmod": "2026-11-29"
@@ -5483,6 +5539,7 @@
                     "Mohammed Mohsen"
                 ],
                 "aliases": [
+                    "/glossary/arabic/الن_موذج_الفلسفي_",
                     "/glossary/arabic/philosophy_الن_موذج_الفلسفي_"
                 ],
                 "lastmod": "2026-11-29"
@@ -5688,6 +5745,9 @@
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/netanos_اخفاء_ه_وي_ة_الن_ص_المعتمد_على_الكيان_للعلم_المفتوح"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -5725,6 +5785,9 @@
                     "Alaa M. Saleh",
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/niro_sr_المراجعات_المنهجي_ة_غير_الت_دخلي_ة_المفتوحة_والقابلة_للت_كرار"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -5764,6 +5827,9 @@
                 "translation_reviewed_by": [
                     "Alaa M. Saleh",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/nhst_اختبار_دلالة_الفرضي_ة_الص_فري_ة"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -5843,7 +5909,9 @@
                     "Mohammed Mohsen"
                 ],
                 "aliases": [
-                    "/glossary/arabic/artificial_intelligence_علم_الوجود_الذ_كاء_الاصطناعي"
+                    "/glossary/arabic/علم_الوجود_الذكاء_الاصطناعي_",
+                    "/glossary/arabic/artificial_intelligence_علم_الوجود_الذ_كاء_الاصطناعي",
+                    "/glossary/arabic/علم_الوجود_الذ_كاء_الاصطناعي"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -6020,6 +6088,9 @@
                     "Asma Alzahrani",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/oers_المصادر_الت_عليمي_ة_المفتوحة"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -6056,6 +6127,9 @@
                     "Alaa M. Saleh",
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/oer_commons_مصادر_التع_ل_م_المفتوحة_العام_ة"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -6934,6 +7008,9 @@
                     "Asma Alzahrani",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/ppi_عي_نة_ومجتمع_الد_راسة_المساهمين"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -7334,6 +7411,9 @@
                     "Asma Alzahrani",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/الن_شر_المفترس_الاستغلالي_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -7707,6 +7787,9 @@
                     "Asma Alzahrani",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/الت_حليل_البعدي_للمقاييس_الن_فسي_ة"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -7761,7 +7844,9 @@
                     "Mohammed Mohsen"
                 ],
                 "aliases": [
-                    "/glossary/arabic/file_drawer_problem_تحي_ز_الن_شر_مشكلة_درج_الملف_ات"
+                    "/glossary/arabic/تحيز_النشر_مشكلة_درج_الملفات_",
+                    "/glossary/arabic/file_drawer_problem_تحي_ز_الن_شر_مشكلة_درج_الملف_ات",
+                    "/glossary/arabic/تحي_ز_الن_شر_مشكلة_درج_الملف_ات"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -8016,6 +8101,9 @@
                     "Asma Alzahrani",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/البحث_الكمي_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -8075,6 +8163,9 @@
                     "Asma Alzahrani",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/qrps_ممارسات_البحث_المشكوك_فيها_او_ممارسات_اعداد_الت_قارير_المشكوك_فيها"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -8116,6 +8207,9 @@
                     "Hiba Alomary",
                     "Asma Alzahrani",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/qmp_ممارسات_القياس_المشكوك_فيها"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -8785,7 +8879,8 @@
                     "Mohammed Mohsen"
                 ],
                 "aliases": [
-                    "/glossary/arabic/p_مقياس_المساهمة_البحثي_ة_نشر"
+                    "/glossary/arabic/p_مقياس_المساهمة_البحثي_ة_نشر",
+                    "/glossary/arabic/مقياس_المساهمة_البحثي_ة_نشر"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -8993,6 +9088,9 @@
                     "Asma Alzahrani",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/مسار_البحث_العلمي_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -9190,6 +9288,9 @@
                     "Ahlam Ahmed",
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/منتدى_العلوم_المتعد_د_القابلة_للت_كرار_والقابلة_للت_فسير_والمفتوحة_والش_فافة_نادي_رايوت_للعلوم"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -9427,6 +9528,9 @@
                     "Hala Alghamdi",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/sdc_نهج_الت_سلسل_الذي_يحد_د_المساهمة"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -9586,6 +9690,9 @@
                     "Ali H. Al-Hoorie",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/sortee_جمعي_ة_علم_البيية_والبيولوجيا_الت_طوري_ة_المنفتحة_والموثوقة_والش_فافة"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -9621,6 +9728,9 @@
                     "Ali H. Al-Hoorie",
                     "Hala Alghamdi",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/sips_جمعية_تطويرالعلوم_الن_فسي_ة"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -9701,6 +9811,9 @@
                     "Alaa M. Saleh",
                     "Asma Alzahrani",
                     "Mohammed Mohsen"
+                ],
+                "aliases": [
+                    "/glossary/arabic/الاندماج_الاجتماعي_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -10679,6 +10792,9 @@
                     "Hiba Alomary",
                     "Mohammed Mohsen"
                 ],
+                "aliases": [
+                    "/glossary/arabic/udl_الت_صميم_الش_امل_للت_عل_م"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -11321,7 +11437,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/такса_за_обработка_на_статия_тос_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -11397,7 +11516,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/значки_отворена_наука_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -11430,7 +11552,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/ксир_критикуването_след_известност_на_резултатите_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -11462,7 +11587,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/център_за_отворена_наука_цон_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -11598,7 +11726,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/изчерпателната_мрежа_за_архивиране_на_знания_имаз_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -11630,7 +11761,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/обществена_рамка_за_добри_практики_в_хранилищата_на_конход_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -11727,6 +11861,9 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
+                "aliases": [
+                    "/glossary/bulgarian/проект_за_съвместна_репликация_и_образование_просро_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -11758,6 +11895,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
+                ],
+                "aliases": [
+                    "/glossary/bulgarian/комитет_за_наи_добри_практики_при_анализа_и_обмена_на_данни_конаипаод_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -12119,6 +12259,9 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
+                "aliases": [
+                    "/glossary/bulgarian/ограничения_за_общовалидност_озо_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -12404,7 +12547,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/таксономия_на_ролите_на_сътрудниците_тарос_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -12588,7 +12734,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/изследователска_прозрачност_и_достъп_до_данни_ипдда_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -12623,7 +12772,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/план_за_управление_на_данни_пуд_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -12789,7 +12941,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/идентификатор_на_дигитален_обект_идо_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -12998,7 +13153,10 @@
                 "translation_reviewed_by": [
                     "Мария Доковова"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/изследователи_в_ранната_кариера_ирк_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -13308,7 +13466,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/експлораторен_анализ_на_данни_еад_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -13712,7 +13873,10 @@
                 "translation_reviewed_by": [
                     "Антония Кръстева"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/масови_отворени_онлаин_курсове_моок_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -13748,7 +13912,10 @@
                 "translation_reviewed_by": [
                     "Антония Кръстева"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/ефектът_на_матеи_в_науката_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -14013,6 +14180,9 @@
                 "translation_reviewed_by": [
                     "Антония Кръстева"
                 ],
+                "aliases": [
+                    "/glossary/bulgarian/възпроизведими_и_отворени_систематични_прегледи_незасягащи_интервенции_воспни_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -14184,7 +14354,10 @@
                 "translation_reviewed_by": [
                     "Мария Доковова"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/отворени_образователни_ресурси_оор_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -14282,7 +14455,10 @@
                 "translation_reviewed_by": [
                     "Мария Доковова"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/_оупъннюро_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -14554,7 +14730,10 @@
                 "translation_reviewed_by": [
                     "Мария Доковова"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/отворен_изследователски_и_сътруднически_идентификатор_оиси_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -14862,7 +15041,10 @@
                 "translation_reviewed_by": [
                     "Антония Кръстева"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/участие_на_пациенти_и_обществеността_упо_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -15035,7 +15217,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/_шерпа_ромео_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -15137,7 +15322,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/общество_за_отворена_надеждна_и_прозрачна_екология_и_еволюционна_биология_обнапееб_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -15169,7 +15357,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/общество_за_подобряване_на_психологичната_наука_оппн_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -15356,7 +15547,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/посаего_примамливост_и_самоселекция_отглеждане_животинският_социален_произход_аклиматизиране_и_привикване_естествени_промени_в_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -15389,7 +15583,10 @@
                 "translation_reviewed_by": [
                     "Златомира Илчовска"
                 ],
-                "lastmod": "2026-11-28"
+                "aliases": [
+                    "/glossary/bulgarian/_стъди_суоп__обмен_на_наука_"
+                ],
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -16477,6 +16674,9 @@
                     "Ruoting Liu",
                     "Shuxian Jin"
                 ],
+                "aliases": [
+                    "/glossary/chinese/徽章_开放科学_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -16730,6 +16930,9 @@
                     "Liangjie Chen",
                     "Ruoting Liu",
                     "Shuxian Jin"
+                ],
+                "aliases": [
+                    "/glossary/chinese/自下而上的方法_用于开放学术_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -18632,6 +18835,9 @@
                     "Liangjie Chen",
                     "Ruoting Liu",
                     "Shuxian Jin"
+                ],
+                "aliases": [
+                    "/glossary/chinese/_旧金山科研评估宣言_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -20902,6 +21108,9 @@
                     "Ruoting Liu",
                     "Shuxian Jin"
                 ],
+                "aliases": [
+                    "/glossary/chinese/马太效应_科学领域_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -21500,6 +21709,9 @@
                     "Liangjie Chen",
                     "Ruoting Liu",
                     "Shuxian Jin"
+                ],
+                "aliases": [
+                    "/glossary/chinese/本体论_人工智能_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -24351,6 +24563,9 @@
                     "Ruoting Liu",
                     "Shuxian Jin"
                 ],
+                "aliases": [
+                    "/glossary/chinese/可重复性危机_又称可复现性或复现危机_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -24425,6 +24640,9 @@
                     "Liangjie Chen",
                     "Ruoting Liu",
                     "Shuxian Jin"
+                ],
+                "aliases": [
+                    "/glossary/chinese/研究贡献指标_p_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -24874,6 +25092,9 @@
                     "Liangjie Chen",
                     "Ruoting Liu",
                     "Shuxian Jin"
+                ],
+                "aliases": [
+                    "/glossary/chinese/稳健性_分析_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -31655,6 +31876,9 @@
                     "Helena Hartmann",
                     "Jennifer Mattschey"
                 ],
+                "aliases": [
+                    "/glossary/german/computational_rechenmodell"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -31692,6 +31916,9 @@
                 "translation_reviewed_by": [
                     "Helena Hartmann",
                     "Jennifer Mattschey"
+                ],
+                "aliases": [
+                    "/glossary/german/statistical_statistisches_modell"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -37403,7 +37630,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/article_processing_charge_apc"
+                    "/glossary/article_processing_charge_apc",
+                    "/glossary/english/article_processing_charge_apc_",
+                    "/glossary/article_processing_charge_apc_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -37519,7 +37748,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/badges_open_science"
+                    "/glossary/badges_open_science",
+                    "/glossary/english/badges_open_science_",
+                    "/glossary/badges_open_science_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -37737,7 +37968,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/bottom_up_approach_to_open_scholarship"
+                    "/glossary/bottom_up_approach_to_open_scholarship",
+                    "/glossary/english/bottom_up_approach_to_open_scholarship_",
+                    "/glossary/bottom_up_approach_to_open_scholarship_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -37883,7 +38116,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/center_for_open_science_cos"
+                    "/glossary/center_for_open_science_cos",
+                    "/glossary/english/center_for_open_science_cos_",
+                    "/glossary/center_for_open_science_cos_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -38145,7 +38380,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/collaborative_replication_and_education_project_crep"
+                    "/glossary/collaborative_replication_and_education_project_crep",
+                    "/glossary/english/collaborative_replication_and_education_project_crep_",
+                    "/glossary/collaborative_replication_and_education_project_crep_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -38174,7 +38411,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/committee_on_best_practices_in_data_analysis_and_sharing_cobidas"
+                    "/glossary/committee_on_best_practices_in_data_analysis_and_sharing_cobidas",
+                    "/glossary/english/committee_on_best_practices_in_data_analysis_and_sharing_cobidas_",
+                    "/glossary/committee_on_best_practices_in_data_analysis_and_sharing_cobidas_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -38540,7 +38779,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/constraints_on_generality_cog"
+                    "/glossary/constraints_on_generality_cog",
+                    "/glossary/english/constraints_on_generality_cog_",
+                    "/glossary/constraints_on_generality_cog_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -39053,7 +39294,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/data_access_and_research_transparency_da_rt"
+                    "/glossary/data_access_and_research_transparency_da_rt",
+                    "/glossary/english/data_access_and_research_transparency_da_rt_",
+                    "/glossary/data_access_and_research_transparency_da_rt_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -39090,7 +39333,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/data_management_plan_dmp"
+                    "/glossary/data_management_plan_dmp",
+                    "/glossary/english/data_management_plan_dmp_",
+                    "/glossary/data_management_plan_dmp_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -39258,7 +39503,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/doi_digital_object_identifier"
+                    "/glossary/doi_digital_object_identifier",
+                    "/glossary/english/doi_digital_object_identifier_",
+                    "/glossary/doi_digital_object_identifier_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -39478,7 +39725,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/early_career_researchers_ecrs"
+                    "/glossary/early_career_researchers_ecrs",
+                    "/glossary/english/early_career_researchers_ecrs_",
+                    "/glossary/early_career_researchers_ecrs_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -39966,7 +40215,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/first_last_author_emphasis_norm_flae"
+                    "/glossary/first_last_author_emphasis_norm_flae",
+                    "/glossary/english/first_last_author_emphasis_norm_flae_",
+                    "/glossary/first_last_author_emphasis_norm_flae_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -40093,7 +40344,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/gaming_the_system"
+                    "/glossary/gaming_the_system",
+                    "/glossary/english/gaming_the_system_",
+                    "/glossary/gaming_the_system_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -40165,7 +40418,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/general_data_protection_regulation_gdpr"
+                    "/glossary/general_data_protection_regulation_gdpr",
+                    "/glossary/english/general_data_protection_regulation_gdpr_",
+                    "/glossary/general_data_protection_regulation_gdpr_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -40914,7 +41169,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/journal_impact_factor"
+                    "/glossary/journal_impact_factor",
+                    "/glossary/english/journal_impact_factor_",
+                    "/glossary/journal_impact_factor_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -41231,7 +41488,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/massive_open_online_courses_moocs"
+                    "/glossary/massive_open_online_courses_moocs",
+                    "/glossary/english/massive_open_online_courses_moocs_",
+                    "/glossary/massive_open_online_courses_moocs_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -41261,7 +41520,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/massively_open_online_papers_moops"
+                    "/glossary/massively_open_online_papers_moops",
+                    "/glossary/english/massively_open_online_papers_moops_",
+                    "/glossary/massively_open_online_papers_moops_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -41296,7 +41557,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/matthew_effect_in_science"
+                    "/glossary/matthew_effect_in_science",
+                    "/glossary/english/matthew_effect_in_science_",
+                    "/glossary/matthew_effect_in_science_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -41431,7 +41694,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/model_computational"
+                    "/glossary/model_computational",
+                    "/glossary/english/model_computational_",
+                    "/glossary/model_computational_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -41465,7 +41730,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/model_statistical"
+                    "/glossary/model_statistical",
+                    "/glossary/english/model_statistical_",
+                    "/glossary/model_statistical_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -41497,7 +41764,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/model_philosophy"
+                    "/glossary/model_philosophy",
+                    "/glossary/english/model_philosophy_",
+                    "/glossary/model_philosophy_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -41673,7 +41942,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/named_entity_based_text_anonymization_for_open_science_netanos"
+                    "/glossary/named_entity_based_text_anonymization_for_open_science_netanos",
+                    "/glossary/english/named_entity_based_text_anonymization_for_open_science_netanos_",
+                    "/glossary/named_entity_based_text_anonymization_for_open_science_netanos_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -41706,7 +41977,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/non_intervention_reproducible_and_open_systematic_reviews_niro_sr"
+                    "/glossary/non_intervention_reproducible_and_open_systematic_reviews_niro_sr",
+                    "/glossary/english/non_intervention_reproducible_and_open_systematic_reviews_niro_sr_",
+                    "/glossary/non_intervention_reproducible_and_open_systematic_reviews_niro_sr_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -41741,7 +42014,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/null_hypothesis_significance_testing_nhst"
+                    "/glossary/null_hypothesis_significance_testing_nhst",
+                    "/glossary/english/null_hypothesis_significance_testing_nhst_",
+                    "/glossary/null_hypothesis_significance_testing_nhst_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -41805,7 +42080,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/ontology_artificial_intelligence"
+                    "/glossary/ontology_artificial_intelligence",
+                    "/glossary/english/ontology_artificial_intelligence_",
+                    "/glossary/ontology_artificial_intelligence_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -41956,7 +42233,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/open_educational_resources_oers"
+                    "/glossary/open_educational_resources_oers",
+                    "/glossary/english/open_educational_resources_oers_",
+                    "/glossary/open_educational_resources_oers_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -42416,7 +42695,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/orcid_open_researcher_and_contributor_id"
+                    "/glossary/orcid_open_researcher_and_contributor_id",
+                    "/glossary/english/orcid_open_researcher_and_contributor_id_",
+                    "/glossary/orcid_open_researcher_and_contributor_id_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -42735,7 +43016,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/patient_and_public_involvement_ppi"
+                    "/glossary/patient_and_public_involvement_ppi",
+                    "/glossary/english/patient_and_public_involvement_ppi_",
+                    "/glossary/patient_and_public_involvement_ppi_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -42803,7 +43086,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/pci_peer_community_in"
+                    "/glossary/pci_peer_community_in",
+                    "/glossary/english/pci_peer_community_in_",
+                    "/glossary/pci_peer_community_in_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -43435,7 +43720,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/publication_bias_file_drawer_problem"
+                    "/glossary/publication_bias_file_drawer_problem",
+                    "/glossary/english/publication_bias_file_drawer_problem_",
+                    "/glossary/publication_bias_file_drawer_problem_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -43705,7 +43992,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/questionable_research_practices_or_questionable_reporting_practices_qrps"
+                    "/glossary/questionable_research_practices_or_questionable_reporting_practices_qrps",
+                    "/glossary/english/questionable_research_practices_or_questionable_reporting_practices_qrps_",
+                    "/glossary/questionable_research_practices_or_questionable_reporting_practices_qrps_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -43741,7 +44030,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/questionable_measurement_practices_qmp"
+                    "/glossary/questionable_measurement_practices_qmp",
+                    "/glossary/english/questionable_measurement_practices_qmp_",
+                    "/glossary/questionable_measurement_practices_qmp_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -44247,7 +44538,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/reproducibility_crisis_aka_replicability_or_replication_crisis"
+                    "/glossary/reproducibility_crisis_aka_replicability_or_replication_crisis",
+                    "/glossary/english/reproducibility_crisis_aka_replicability_or_replication_crisis_",
+                    "/glossary/reproducibility_crisis_aka_replicability_or_replication_crisis_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -44310,7 +44603,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/research_contribution_metric__p"
+                    "/glossary/research_contribution_metric__p",
+                    "/glossary/english/research_contribution_metric__p_",
+                    "/glossary/research_contribution_metric__p_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -44693,7 +44988,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/robustness_analyses"
+                    "/glossary/robustness_analyses",
+                    "/glossary/english/robustness_analyses_",
+                    "/glossary/robustness_analyses_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -44859,7 +45156,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/sequence_determines_credit_approach_sdc"
+                    "/glossary/sequence_determines_credit_approach_sdc",
+                    "/glossary/english/sequence_determines_credit_approach_sdc_",
+                    "/glossary/sequence_determines_credit_approach_sdc_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -44995,7 +45294,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/society_for_open_reliable_and_transparent_ecology_and_evolutionary_biology_sortee"
+                    "/glossary/society_for_open_reliable_and_transparent_ecology_and_evolutionary_biology_sortee",
+                    "/glossary/english/society_for_open_reliable_and_transparent_ecology_and_evolutionary_biology_sortee_",
+                    "/glossary/society_for_open_reliable_and_transparent_ecology_and_evolutionary_biology_sortee_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -45025,7 +45326,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/society_for_the_improvement_of_psychological_science_sips"
+                    "/glossary/society_for_the_improvement_of_psychological_science_sips",
+                    "/glossary/english/society_for_the_improvement_of_psychological_science_sips_",
+                    "/glossary/society_for_the_improvement_of_psychological_science_sips_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -45926,7 +46229,9 @@
                 ],
                 "language": "english",
                 "aliases": [
-                    "/glossary/universal_design_for_learning_udl"
+                    "/glossary/universal_design_for_learning_udl",
+                    "/glossary/english/universal_design_for_learning_udl_",
+                    "/glossary/universal_design_for_learning_udl_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -46686,6 +46991,9 @@
                 "translation_reviewed_by": [
                     "Elif Baştan"
                 ],
+                "aliases": [
+                    "/glossary/turkish/makale_islem_ucreti_apc_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -46810,6 +47118,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Elif Baştan"
+                ],
+                "aliases": [
+                    "/glossary/turkish/rozetler_acık_bilim_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -47046,6 +47357,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Elif Baştan"
+                ],
+                "aliases": [
+                    "/glossary/turkish/asagıdan_yukarıya_yaklasım_acık_akademiye_yonelik_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -47490,6 +47804,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Elif Baştan"
+                ],
+                "aliases": [
+                    "/glossary/turkish/is_birligine_dayalı_replikasyon_ve_egitim_projesi_crep_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -48236,6 +48553,9 @@
                 "translation_reviewed_by": [
                     "Ege Emek"
                 ],
+                "aliases": [
+                    "/glossary/turkish/credit_katkı_rolleri_taksonomisi_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -48434,6 +48754,9 @@
                 "translation_reviewed_by": [
                     "Ege Emek"
                 ],
+                "aliases": [
+                    "/glossary/turkish/veriye_erisim_ve_arastırma_seffaflıgı_da_rt_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -48473,6 +48796,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Ege Emek"
+                ],
+                "aliases": [
+                    "/glossary/turkish/veri_yonetim_planı_dmp_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -48656,6 +48982,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Ege Emek"
+                ],
+                "aliases": [
+                    "/glossary/turkish/doi_dijital_nesne_tanımlayıcısı_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -48894,6 +49223,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Ege Emek"
+                ],
+                "aliases": [
+                    "/glossary/turkish/erken_kariyer_arastırmacıları_eka_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -49642,6 +49974,9 @@
                 "translation_reviewed_by": [
                     "Ege Emek"
                 ],
+                "aliases": [
+                    "/glossary/turkish/genel_veri_koruma_tuzugu_gdpr_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -50242,6 +50577,9 @@
                 "translation_reviewed_by": [
                     "Merve Öztürk"
                 ],
+                "aliases": [
+                    "/glossary/turkish/ic_icelik_interlocking_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -50801,6 +51139,9 @@
                 "translation_reviewed_by": [
                     "Merve Öztürk"
                 ],
+                "aliases": [
+                    "/glossary/turkish/kitlesel_acık_cevrim_ici_dersler_massive_open_online_courses_moocs_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -50833,6 +51174,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Merve Öztürk"
+                ],
+                "aliases": [
+                    "/glossary/turkish/kitlesel_acık_cevrim_ici_makaleler_moops_massively_open_online_papers_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -50871,6 +51215,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Merve Öztürk"
+                ],
+                "aliases": [
+                    "/glossary/turkish/matthew_etkisi_bilimde_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -51014,6 +51361,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Merve Öztürk"
+                ],
+                "aliases": [
+                    "/glossary/turkish/model_felsefe_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -51206,6 +51556,9 @@
                 "translation_reviewed_by": [
                     "Merve Öztürk"
                 ],
+                "aliases": [
+                    "/glossary/turkish/acık_bilim_icin_adlandırılmıs_varlık_tabanlı_metin_anonimlestirme_netanos_named_entity_based_text_anonymization_for_open_science_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -51241,6 +51594,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Merve Öztürk"
+                ],
+                "aliases": [
+                    "/glossary/turkish/mudahalesiz_yeniden_uretilebilir_ve_acık_sistematik_derlemeler_niro_sr_non_intervention_reproducible_and_open_systematic_reviews_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -51279,6 +51635,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Merve Öztürk"
+                ],
+                "aliases": [
+                    "/glossary/turkish/sıfır_hipotez_anlamlılık_testi_nhst_null_hypothesis_significance_testing_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -51349,6 +51708,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Merve Öztürk"
+                ],
+                "aliases": [
+                    "/glossary/turkish/ontoloji_yapay_zeka_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -51733,6 +52095,9 @@
                 "translation_reviewed_by": [
                     "Nihan Selin Soylu-Konak"
                 ],
+                "aliases": [
+                    "/glossary/turkish/acık_akademi_bilgi_tabanı_oskb_open_scholarship_knowledge_base_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -51817,6 +52182,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Nihan Selin Soylu-Konak"
+                ],
+                "aliases": [
+                    "/glossary/turkish/acık_bilim_platformu_osf_open_science_framework_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -51973,6 +52341,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Nihan Selin Soylu-Konak"
+                ],
+                "aliases": [
+                    "/glossary/turkish/acık_arastırmacı_ve_katkı_saglayıcı_kimligi_orcid_open_researcher_and_contributor_id_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -52320,6 +52691,9 @@
                 "translation_reviewed_by": [
                     "Nihan Selin Soylu-Konak"
                 ],
+                "aliases": [
+                    "/glossary/turkish/hasta_ve_topluluk_katılımı_ppi_patient_and_public_involvement_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -52354,6 +52728,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Nihan Selin Soylu-Konak"
+                ],
+                "aliases": [
+                    "/glossary/turkish/odeme_duvarı_paywall_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -52393,6 +52770,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Nihan Selin Soylu-Konak"
+                ],
+                "aliases": [
+                    "/glossary/turkish/akran_toplulugu_icinde_degerlendirme_sistemi_pci_peer_community_in_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -52878,6 +53258,9 @@
                 "translation_reviewed_by": [
                     "Nihan Selin Soylu-Konak"
                 ],
+                "aliases": [
+                    "/glossary/turkish/hakem_degerlendirmesi_seffaflıgı_girisimi_pro_girisimi_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -53079,6 +53462,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Nihan Selin Soylu-Konak"
+                ],
+                "aliases": [
+                    "/glossary/turkish/yayın_yanlılıgı_dosya_cekmecesi_problemi_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -53920,6 +54306,9 @@
                 "translation_reviewed_by": [
                     "Neslihan Özhan"
                 ],
+                "aliases": [
+                    "/glossary/turkish/yeniden_uretilebilirlik_krizi_diger_adıyla_tekrarlanabilirlik_veya_tekrarlama_krizi_"
+                ],
                 "lastmod": "2026-11-29"
             },
             {
@@ -53988,6 +54377,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Neslihan Özhan"
+                ],
+                "aliases": [
+                    "/glossary/turkish/bilimsel_katkı_olcutu_p_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -54061,6 +54453,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Neslihan Özhan"
+                ],
+                "aliases": [
+                    "/glossary/turkish/arastırma_verisi_yonetimi_avy_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -54368,6 +54763,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Neslihan Özhan"
+                ],
+                "aliases": [
+                    "/glossary/turkish/saglamlık_analizleri_"
                 ],
                 "lastmod": "2026-11-29"
             },
@@ -55634,6 +56032,9 @@
                 ],
                 "translation_reviewed_by": [
                     "Neslihan Özhan"
+                ],
+                "aliases": [
+                    "/glossary/turkish/ogrenmede_evrensel_tasarım_oet_"
                 ],
                 "lastmod": "2026-11-29"
             },

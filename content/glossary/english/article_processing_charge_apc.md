@@ -27,7 +27,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/article_processing_charge_apc"
+        "/glossary/article_processing_charge_apc",
+        "/glossary/english/article_processing_charge_apc_",
+        "/glossary/article_processing_charge_apc_"
     ],
     "lastmod": "2026-11-29"
 }

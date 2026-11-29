@@ -30,5 +30,8 @@
     "translation_reviewed_by": [
         "Nihan Selin Soylu-Konak"
     ],
+    "aliases": [
+        "/glossary/turkish/hasta_ve_topluluk_katılımı_ppi_patient_and_public_involvement_"
+    ],
     "lastmod": "2026-11-29"
 }

@@ -32,7 +32,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/center_for_open_science_cos"
+        "/glossary/center_for_open_science_cos",
+        "/glossary/english/center_for_open_science_cos_",
+        "/glossary/center_for_open_science_cos_"
     ],
     "lastmod": "2026-11-29"
 }

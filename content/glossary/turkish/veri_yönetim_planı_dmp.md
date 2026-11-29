@@ -36,5 +36,8 @@
     "translation_reviewed_by": [
         "Ege Emek"
     ],
+    "aliases": [
+        "/glossary/turkish/veri_yonetim_planı_dmp_"
+    ],
     "lastmod": "2026-11-29"
 }

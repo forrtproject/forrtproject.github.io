@@ -28,7 +28,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/robustness_analyses"
+        "/glossary/robustness_analyses",
+        "/glossary/english/robustness_analyses_",
+        "/glossary/robustness_analyses_"
     ],
     "lastmod": "2026-11-29"
 }

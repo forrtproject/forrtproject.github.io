@@ -25,7 +25,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/patient_and_public_involvement_ppi"
+        "/glossary/patient_and_public_involvement_ppi",
+        "/glossary/english/patient_and_public_involvement_ppi_",
+        "/glossary/patient_and_public_involvement_ppi_"
     ],
     "lastmod": "2026-11-29"
 }

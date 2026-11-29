@@ -27,7 +27,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/gaming_the_system"
+        "/glossary/gaming_the_system",
+        "/glossary/english/gaming_the_system_",
+        "/glossary/gaming_the_system_"
     ],
     "lastmod": "2026-11-29"
 }

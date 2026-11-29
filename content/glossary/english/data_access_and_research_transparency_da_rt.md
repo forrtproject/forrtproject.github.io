@@ -27,7 +27,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/data_access_and_research_transparency_da_rt"
+        "/glossary/data_access_and_research_transparency_da_rt",
+        "/glossary/english/data_access_and_research_transparency_da_rt_",
+        "/glossary/data_access_and_research_transparency_da_rt_"
     ],
     "lastmod": "2026-11-29"
 }

@@ -35,5 +35,8 @@
     "translation_reviewed_by": [
         "Nihan Selin Soylu-Konak"
     ],
+    "aliases": [
+        "/glossary/turkish/akran_toplulugu_icinde_degerlendirme_sistemi_pci_peer_community_in_"
+    ],
     "lastmod": "2026-11-29"
 }

@@ -35,5 +35,8 @@
     "translation_reviewed_by": [
         "Neslihan Özhan"
     ],
+    "aliases": [
+        "/glossary/turkish/arastırma_verisi_yonetimi_avy_"
+    ],
     "lastmod": "2026-11-29"
 }

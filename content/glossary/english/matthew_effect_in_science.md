@@ -29,7 +29,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/matthew_effect_in_science"
+        "/glossary/matthew_effect_in_science",
+        "/glossary/english/matthew_effect_in_science_",
+        "/glossary/matthew_effect_in_science_"
     ],
     "lastmod": "2026-11-29"
 }

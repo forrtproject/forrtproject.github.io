@@ -30,5 +30,8 @@
     "translation_reviewed_by": [
         "Elif Baştan"
     ],
+    "aliases": [
+        "/glossary/turkish/is_birligine_dayalı_replikasyon_ve_egitim_projesi_crep_"
+    ],
     "lastmod": "2026-11-29"
 }

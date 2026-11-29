@@ -31,5 +31,8 @@
     "translation_reviewed_by": [
         "Merve Öztürk"
     ],
+    "aliases": [
+        "/glossary/turkish/model_felsefe_"
+    ],
     "lastmod": "2026-11-29"
 }

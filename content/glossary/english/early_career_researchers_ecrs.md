@@ -27,7 +27,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/early_career_researchers_ecrs"
+        "/glossary/early_career_researchers_ecrs",
+        "/glossary/english/early_career_researchers_ecrs_",
+        "/glossary/early_career_researchers_ecrs_"
     ],
     "lastmod": "2026-11-29"
 }

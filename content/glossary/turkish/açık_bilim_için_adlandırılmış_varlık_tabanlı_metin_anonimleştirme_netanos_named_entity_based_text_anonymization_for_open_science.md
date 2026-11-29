@@ -32,5 +32,8 @@
     "translation_reviewed_by": [
         "Merve Öztürk"
     ],
+    "aliases": [
+        "/glossary/turkish/acık_bilim_icin_adlandırılmıs_varlık_tabanlı_metin_anonimlestirme_netanos_named_entity_based_text_anonymization_for_open_science_"
+    ],
     "lastmod": "2026-11-29"
 }

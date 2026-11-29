@@ -35,5 +35,8 @@
     "translation_reviewed_by": [
         "Neslihan Özhan"
     ],
+    "aliases": [
+        "/glossary/turkish/yeniden_uretilebilirlik_krizi_diger_adıyla_tekrarlanabilirlik_veya_tekrarlama_krizi_"
+    ],
     "lastmod": "2026-11-29"
 }

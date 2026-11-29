@@ -37,5 +37,8 @@
     "translation_reviewed_by": [
         "Elif Baştan"
     ],
+    "aliases": [
+        "/glossary/turkish/rozetler_acık_bilim_"
+    ],
     "lastmod": "2026-11-29"
 }

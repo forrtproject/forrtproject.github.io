@@ -32,5 +32,8 @@
     "translation_reviewed_by": [
         "Merve Öztürk"
     ],
+    "aliases": [
+        "/glossary/turkish/mudahalesiz_yeniden_uretilebilir_ve_acık_sistematik_derlemeler_niro_sr_non_intervention_reproducible_and_open_systematic_reviews_"
+    ],
     "lastmod": "2026-11-29"
 }

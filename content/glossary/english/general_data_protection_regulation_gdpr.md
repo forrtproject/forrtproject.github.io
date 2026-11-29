@@ -31,7 +31,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/general_data_protection_regulation_gdpr"
+        "/glossary/general_data_protection_regulation_gdpr",
+        "/glossary/english/general_data_protection_regulation_gdpr_",
+        "/glossary/general_data_protection_regulation_gdpr_"
     ],
     "lastmod": "2026-11-29"
 }

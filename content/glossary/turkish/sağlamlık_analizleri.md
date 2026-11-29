@@ -33,5 +33,8 @@
     "translation_reviewed_by": [
         "Neslihan Özhan"
     ],
+    "aliases": [
+        "/glossary/turkish/saglamlık_analizleri_"
+    ],
     "lastmod": "2026-11-29"
 }

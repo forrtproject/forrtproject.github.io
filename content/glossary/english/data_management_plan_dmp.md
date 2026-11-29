@@ -31,7 +31,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/data_management_plan_dmp"
+        "/glossary/data_management_plan_dmp",
+        "/glossary/english/data_management_plan_dmp_",
+        "/glossary/data_management_plan_dmp_"
     ],
     "lastmod": "2026-11-29"
 }

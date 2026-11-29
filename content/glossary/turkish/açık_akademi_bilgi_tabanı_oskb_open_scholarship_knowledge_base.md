@@ -31,5 +31,8 @@
     "translation_reviewed_by": [
         "Nihan Selin Soylu-Konak"
     ],
+    "aliases": [
+        "/glossary/turkish/acık_akademi_bilgi_tabanı_oskb_open_scholarship_knowledge_base_"
+    ],
     "lastmod": "2026-11-29"
 }

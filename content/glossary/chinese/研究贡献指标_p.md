@@ -34,5 +34,8 @@
         "Ruoting Liu",
         "Shuxian Jin"
     ],
+    "aliases": [
+        "/glossary/chinese/研究贡献指标_p_"
+    ],
     "lastmod": "2026-11-29"
 }

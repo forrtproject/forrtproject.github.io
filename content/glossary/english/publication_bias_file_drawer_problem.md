@@ -41,7 +41,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/publication_bias_file_drawer_problem"
+        "/glossary/publication_bias_file_drawer_problem",
+        "/glossary/english/publication_bias_file_drawer_problem_",
+        "/glossary/publication_bias_file_drawer_problem_"
     ],
     "lastmod": "2026-11-29"
 }

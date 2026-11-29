@@ -24,7 +24,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/society_for_the_improvement_of_psychological_science_sips"
+        "/glossary/society_for_the_improvement_of_psychological_science_sips",
+        "/glossary/english/society_for_the_improvement_of_psychological_science_sips_",
+        "/glossary/society_for_the_improvement_of_psychological_science_sips_"
     ],
     "lastmod": "2026-11-29"
 }

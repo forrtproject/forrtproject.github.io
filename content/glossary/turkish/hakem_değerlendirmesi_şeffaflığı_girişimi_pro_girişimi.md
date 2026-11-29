@@ -32,5 +32,8 @@
     "translation_reviewed_by": [
         "Nihan Selin Soylu-Konak"
     ],
+    "aliases": [
+        "/glossary/turkish/hakem_degerlendirmesi_seffaflıgı_girisimi_pro_girisimi_"
+    ],
     "lastmod": "2026-11-29"
 }

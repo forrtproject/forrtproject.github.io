@@ -30,7 +30,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/model_computational"
+        "/glossary/model_computational",
+        "/glossary/english/model_computational_",
+        "/glossary/model_computational_"
     ],
     "lastmod": "2026-11-29"
 }

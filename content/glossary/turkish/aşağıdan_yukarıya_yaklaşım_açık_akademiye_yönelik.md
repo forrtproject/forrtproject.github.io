@@ -38,5 +38,8 @@
     "translation_reviewed_by": [
         "Elif Baştan"
     ],
+    "aliases": [
+        "/glossary/turkish/asagıdan_yukarıya_yaklasım_acık_akademiye_yonelik_"
+    ],
     "lastmod": "2026-11-29"
 }

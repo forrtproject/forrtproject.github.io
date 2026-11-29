@@ -32,5 +32,8 @@
     "translation_reviewed_by": [
         "Elif Baştan"
     ],
+    "aliases": [
+        "/glossary/turkish/makale_islem_ucreti_apc_"
+    ],
     "lastmod": "2026-11-29"
 }

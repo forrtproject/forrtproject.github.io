@@ -34,5 +34,8 @@
     "translation_reviewed_by": [
         "Ege Emek"
     ],
+    "aliases": [
+        "/glossary/turkish/credit_katkı_rolleri_taksonomisi_"
+    ],
     "lastmod": "2026-11-29"
 }

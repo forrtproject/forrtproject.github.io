@@ -34,5 +34,8 @@
     "translation_reviewed_by": [
         "Nihan Selin Soylu-Konak"
     ],
+    "aliases": [
+        "/glossary/turkish/acık_bilim_platformu_osf_open_science_framework_"
+    ],
     "lastmod": "2026-11-29"
 }

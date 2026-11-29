@@ -36,5 +36,8 @@
     "translation_reviewed_by": [
         "Ege Emek"
     ],
+    "aliases": [
+        "/glossary/turkish/genel_veri_koruma_tuzugu_gdpr_"
+    ],
     "lastmod": "2026-11-29"
 }

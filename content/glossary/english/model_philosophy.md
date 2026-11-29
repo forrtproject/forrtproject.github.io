@@ -26,7 +26,9 @@
     ],
     "language": "english",
     "aliases": [
-        "/glossary/model_philosophy"
+        "/glossary/model_philosophy",
+        "/glossary/english/model_philosophy_",
+        "/glossary/model_philosophy_"
     ],
     "lastmod": "2026-11-29"
 }
