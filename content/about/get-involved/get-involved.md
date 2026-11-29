@@ -22,13 +22,15 @@ Most of these initiatives coordinate on FORRT's Slack: [join&nbsp;it](https://jo
   <a href="#calendar">Community calendar</a>
 </nav>
 
-{{% callout title="Getting Started with FORRT" %}}
+{{% callout title="Getting started with FORRT" %}}
 
-Before you join, read [**the guide**](https://docs.google.com/document/d/e/2PACX-1vR_OKOxDlrbPcXn6SZLYlq19139ofcYDInBu9E392jWG5yzbp2VjF7E1_fwtzTz4Wxo9i4ddHZTbHfT/pub) (a Google Doc). It is organised by how involved you want to be:
+Before you join, read the guide (a Google Doc). It is organised by how involved you want to be:
 
 1. General information about FORRT, its Slack channels and community, with links to resources.
 2. The current initiatives that would benefit from your help, with authorship opportunities and no required involvement in the organisation.
 3. How FORRT is organised, and how to take part in running it.
+
+<p class="gi-guide"><a class="btn btn-outline-primary" href="https://docs.google.com/document/d/e/2PACX-1vR_OKOxDlrbPcXn6SZLYlq19139ofcYDInBu9E392jWG5yzbp2VjF7E1_fwtzTz4Wxo9i4ddHZTbHfT/pub">Read the getting-started guide</a></p>
 
 {{% /callout %}}
 

@@ -872,7 +872,9 @@ def check_phone_reading(browser, base, failures, selected=None):
         page.locator("#just-os-btn").click()
         page.wait_for_function("document.getElementById('just-os-window')?.style.display === 'flex'", timeout=15000)
         page.wait_for_function("document.activeElement?.classList.contains('just-os-input')", timeout=5000)
-        page.evaluate("scrollTo(0, 600); dispatchEvent(new Event('scroll'))")
+        # Scroll a project card under the launcher; a fixed offset can land in the gap between groups.
+        page.evaluate("scrollTo(0, document.querySelector('.get-involved-card').getBoundingClientRect().top + scrollY"
+                      " - innerHeight + 160); dispatchEvent(new Event('scroll'))")
         page.keyboard.press("Escape")
         page.wait_for_timeout(400)
         focus_after = page.evaluate("({covered: document.getElementById('just-os-widget').classList.contains('is-covered'),"

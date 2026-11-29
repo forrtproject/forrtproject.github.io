@@ -20,9 +20,9 @@
   "Storytelling"    "com"
 }}
 {{ $areaGroups := slice
-  (dict "key" "res" "title" "Meta-Science & Research" "img" "images/doors/area-research.webp")
-  (dict "key" "edu" "title" "Education & Pedagogy" "img" "images/doors/area-education.webp")
-  (dict "key" "com" "title" "Community & Sustainability" "img" "images/doors/area-community.webp")
+  (dict "key" "res" "title" "Meta-Science & Research" "img" "images/doors/area-research-bricks.webp")
+  (dict "key" "edu" "title" "Education & Pedagogy" "img" "images/doors/area-education-bricks.webp")
+  (dict "key" "com" "title" "Community & Sustainability" "img" "images/doors/area-community-bricks.webp")
   (dict "key" "other" "title" "Other initiatives" "img" "")
 }}
 {{ $buckets := newScratch }}
@@ -52,7 +52,7 @@
     {{ $plate := "" }}{{ with .img }}{{ $plate = resources.Get . }}{{ end }}
     <div class="gi-area-block" data-area="{{ $area }}">
       <div class="gi-area-head">
-        {{ with $plate }}{{ $w := .Resize "140x webp q80" }}<span class="gi-area-plate" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></span>{{ end }}
+        {{ with $plate }}{{ $w := .Resize "200x webp q82" }}<span class="gi-area-plate" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></span>{{ end }}
         <h3>{{ .title }}</h3>
       </div>
       <div class="get-involved-projects get-involved-projects--count-{{ len $items }}">
