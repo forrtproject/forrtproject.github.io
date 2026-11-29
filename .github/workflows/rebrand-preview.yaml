@@ -127,6 +127,25 @@ jobs:
           scripts/rebrand/apply_artifacts.sh . \
             "$RUNNER_TEMP/artifacts/data" "$RUNNER_TEMP/artifacts/announcements"
 
+      # The data artifact's Contributors page comes from main's generator, which writes the old
+      # markup until the redesign launches. Regenerate it with this branch's generator, from the
+      # contributor cache the same artifact carries (no credentials needed). The PR base build
+      # repeats this step so the two builds match; the main reference keeps main's page. The
+      # generator also reads two published Sheets (column names and extra roles); if they cannot
+      # be reached, the build goes ahead with the artifact's page and a warning.
+      - name: Rebuild the Contributors page with this branch's generator
+        id: contributors
+        run: |
+          # numpy and pandas pinned as in requirements.txt; tenzing.py needs nothing else here.
+          if pip install --quiet --disable-pip-version-check numpy==1.24.4 pandas==2.0.3 &&
+              python3 scripts/forrt_contribs/tenzing.py &&
+              mv scripts/forrt_contribs/tenzing.md content/contributors/tenzing.md; then
+            echo "source=branch" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Could not regenerate the Contributors page; the preview shows the data artifact's copy."
+            echo "source=artifact" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@75d2e84710de30f6ff7268e08f310b60ef14033f
         with:
@@ -158,10 +177,12 @@ jobs:
         env:
           DATA_INPUT: ${{ needs.inputs.outputs.data }}
           ANNOUNCEMENTS_INPUT: ${{ needs.inputs.outputs.announcements }}
+          CONTRIBUTORS_SOURCE: ${{ steps.contributors.outputs.source }}
         run: |
           tar -cf site.tar -C public .
           jq -n --argjson data "$DATA_INPUT" --argjson announcements "$ANNOUNCEMENTS_INPUT" \
-            '{data: $data, announcements: $announcements, contributors: "artifact"}' > site-inputs.json
+            --arg contributors "$CONTRIBUTORS_SOURCE" \
+            '{data: $data, announcements: $announcements, contributors: $contributors}' > site-inputs.json
 
       - name: Upload site artifact
         uses: actions/upload-artifact@v7
@@ -230,7 +251,8 @@ jobs:
           DATA_INPUT: ${{ needs.inputs.outputs.data }}
           ANNOUNCEMENTS_INPUT: ${{ needs.inputs.outputs.announcements }}
         run: |
-          # Require the exact base commit and the same immutable input artifacts.
+          # Require the exact base commit, the same immutable input artifacts and a Contributors
+          # page from the base's own generator, as the PR base build below would produce.
           if ! run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow rebrand-preview.yaml \
             --branch "$BASE_BRANCH" --event push --status success --commit "$BASE_SHA" \
             --limit 1 --json databaseId,number --jq '.[0] | select(. != null) | [.databaseId, .number] | @tsv'); then
@@ -248,7 +270,7 @@ jobs:
             exit 0
           fi
           if ! jq -e --argjson data "$DATA_INPUT" --argjson announcements "$ANNOUNCEMENTS_INPUT" \
-            '.data == $data and .announcements == $announcements and .contributors == "artifact"' \
+            '.data == $data and .announcements == $announcements and .contributors == "branch"' \
             "$RUNNER_TEMP/base-build/site-inputs.json" >/dev/null; then
             echo "Base push artifact has different or unrecorded inputs"
             exit 0
@@ -291,6 +313,20 @@ jobs:
         run: |
           scripts/rebrand/apply_artifacts.sh . \
             "$RUNNER_TEMP/artifacts/data" "$RUNNER_TEMP/artifacts/announcements"
+
+      # As in the branch build, so /contributors/ differs only when the PR changes it. The two
+      # published Sheets are live, so an edit to them after a reused push build also marks
+      # /contributors/ as changed; that adds one page to the checks.
+      - name: Rebuild the Contributors page with the PR base's generator
+        if: steps.scope.outputs.scoped == 'true' && steps.reuse.outputs.reused != 'true'
+        run: |
+          if pip install --quiet --disable-pip-version-check numpy==1.24.4 pandas==2.0.3 &&
+              python3 scripts/forrt_contribs/tenzing.py &&
+              mv scripts/forrt_contribs/tenzing.md content/contributors/tenzing.md; then
+            :
+          else
+            echo "::warning::Could not regenerate the PR base's Contributors page; /contributors/ may be checked as changed."
+          fi
 
       - name: Setup Hugo
         if: steps.scope.outputs.scoped == 'true' && steps.reuse.outputs.reused != 'true'

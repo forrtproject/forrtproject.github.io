@@ -6,7 +6,7 @@ Only `check_preview.py --production` runs against production, after launch; ever
 
 ## Preview checks
 
-`.github/workflows/rebrand-preview.yaml` uses the same data and announcement artifacts as `deploy.yaml`, with Hugo 0.158.0 and `HUGO_ENV=staging`. Pushes, manual runs and the launch PR also build the merge base with `main` for the comparison. Ordinary same-repository PRs into `rebrand-doors` run the other checks, and use their PR base to scope browser checks when eligible.
+`.github/workflows/rebrand-preview.yaml` uses the same data and announcement artifacts as `deploy.yaml`, with Hugo 0.158.0 and `HUGO_ENV=staging`. It regenerates the Contributors page with the branch's `scripts/forrt_contribs/tenzing.py`, because the artifact's copy has `main`'s markup; the merge base with `main` keeps the artifact's copy. Pushes, manual runs and the launch PR also build the merge base with `main` for the comparison. Ordinary same-repository PRs into `rebrand-doors` run the other checks, and use their PR base to scope browser checks when eligible.
 
 | Check | Script | Fails when |
 |---|---|---|
