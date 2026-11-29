@@ -65,6 +65,8 @@ Hard checks (exit 1 if any fails):
      with robots noindex. A missing sitemap, or one that lists no URLs, fails.
   32. Bulgarian glossary pages have Bulgarian DefinedTerm metadata, mark the
      English part of the heading lang="en", and link only to existing internal glossary routes.
+  33. Each glossary hub lists every letter once, so terms in quotation marks file under
+     their first letter.
 
 Report-only sections (never fail): pages with no <h1>, the
 site-wide share of images that carry both width and height, pages whose
@@ -770,6 +772,37 @@ def check_glossary_aka_filter(public_dir):
     return glossary_aka_failures(hub_html, term_pages)
 
 
+GLOSSARY_LETTERS = re.compile(r"""<nav class=["']?glossary-letters["']?[^>]*>(.*?)</nav>""", re.S)
+
+
+def glossary_letter_failures(path, hub_html):
+    """Letters a glossary hub lists more than once, or [] when it lists none (not a hub)."""
+    match = GLOSSARY_LETTERS.search(hub_html)
+    if not match:
+        return []
+    letters = [unescape(re.sub(r"<[^>]+>", "", text)).strip()
+               for text in re.findall(r"<a\b[^>]*>(.*?)</a>", match.group(1), re.S)]
+    repeated = sorted({letter for letter in letters if letters.count(letter) > 1})
+    return [f"{path} (letter {letter} listed more than once)" for letter in repeated]
+
+
+def check_glossary_hub_letters(public_dir):
+    """Each glossary hub files its terms under each letter once. Bulgarian titles in quotation marks
+    once sorted ahead of A and opened a second О, С and Ш."""
+    failures = []
+    glossary = os.path.join(public_dir, "glossary")
+    hubs = 0
+    for language in sorted(os.listdir(glossary)) if os.path.isdir(glossary) else []:
+        path = os.path.join(glossary, language, "index.html")
+        if language == "references" or not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8") as handle:
+            html_text = handle.read()
+        hubs += bool(GLOSSARY_LETTERS.search(html_text))
+        failures += glossary_letter_failures(f"glossary/{language}/index.html", html_text)
+    return failures if hubs else ["glossary/*/index.html (no glossary hub with letters found)"]
+
+
 ALT_TEXT_CARD_IMAGE = "/educators-corner/025-active-learning-open-research-phd/featured"
 ALT_TEXT_CARD_START = "Bronfenbrenner"
 
@@ -1144,6 +1177,7 @@ def main(public_dir, summaries=None):
         "30. list cards use image.alt_text": check_card_alt_text(pages),
         "31. no noindexed page is listed in the sitemap": check_sitemap_noindex(public_dir, pages),
         "32. Bulgarian glossary language metadata, headings and links": check_bulgarian_glossary(pages),
+        "33. each glossary hub lists every letter once": check_glossary_hub_letters(public_dir),
     }
     conditional = check_conditional_assets(pages)
     results["3. conditional highlight.js / mermaid loading"] = [

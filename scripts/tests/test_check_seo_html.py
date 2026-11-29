@@ -77,7 +77,8 @@ class DescriptionURLReport(unittest.TestCase):
             flora.write_text("<meta name='description' content='FLoRA'><h1>FLoRA</h1><p>FORRT Library of Reproduction and Replication Attempts (FLoRA) [Data set]. <a href=https://doi.org/10.17605/OSF.IO/9R62X>https://doi.org/10.17605/OSF.IO/9R62X</a></p>", encoding="utf-8")
             hub = Path(public) / seo.GLOSSARY_HUB
             hub.parent.mkdir(parents=True)
-            hub.write_text("<meta name='description' content='Glossary'><h1>Glossary</h1>", encoding="utf-8")
+            hub.write_text("<meta name='description' content='Glossary'><h1>Glossary</h1>"
+                           "<nav class='glossary-letters'><a href='#letter-a'>A</a></nav>", encoding="utf-8")
             for name in ("", "open-reproducible", "diversity-equity-inclusion"):
                 summary_page = Path(public) / "summaries" / name / "index.html"
                 summary_page.parent.mkdir(parents=True, exist_ok=True)
@@ -665,6 +666,23 @@ class BulgarianGlossaryCheck(unittest.TestCase):
         landing = self.page("glossary/bulgarian/index.html", '<h1>Речник</h1>')
         redirect = self.page("glossary/bulgarian/old/index.html", '<meta http-equiv=refresh content="0">')
         self.assertEqual(seo.check_bulgarian_glossary([landing,redirect]), [])
+
+
+class GlossaryHubLettersCheck(unittest.TestCase):
+    def test_repeated_cyrillic_letter_fails(self):
+        hub = '<nav class=glossary-letters aria-label=x><a href=#letter-n0>О</a><a href=#letter-n1>А</a><a href=#letter-n2>О</a></nav>'
+        self.assertEqual(seo.glossary_letter_failures("glossary/bulgarian/index.html", hub),
+                         ["glossary/bulgarian/index.html (letter О listed more than once)"])
+
+    def test_unique_letters_and_non_hubs_pass(self):
+        hub = '<nav class="glossary-letters"><a href="#letter-a">A</a><a href="#letter-b">B</a></nav>'
+        self.assertEqual(seo.glossary_letter_failures("glossary/english/index.html", hub), [])
+        self.assertEqual(seo.glossary_letter_failures("glossary/english/x/index.html", "<p>A A</p>"), [])
+
+    def test_build_without_hubs_fails(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.assertEqual(seo.check_glossary_hub_letters(root),
+                             ["glossary/*/index.html (no glossary hub with letters found)"])
 
 
 if __name__ == "__main__":

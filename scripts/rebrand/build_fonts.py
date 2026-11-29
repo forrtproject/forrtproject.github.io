@@ -120,6 +120,10 @@ def build(source, limits, output, unicodes=UNICODES):
     # fontTools' default set, as before.
     if unicodes == ARABIC:
         options.layout_features = ["*"]
+    # Source Sans 3 has Bulgarian localised forms (в, д, т, и drawn as in Bulgarian handwriting), which lang="bg" would
+    # switch on. The Bulgarian glossary was reviewed in Inter's standard Cyrillic, so the Cyrillic face keeps those.
+    if unicodes == CYRILLIC:
+        options.layout_features = [feature for feature in options.layout_features if feature != "locl"]
     subsetter = subset.Subsetter(options)
     subsetter.populate(unicodes=subset.parse_unicodes(unicodes))
     subsetter.subset(font)
