@@ -1,10 +1,13 @@
-{{/* One person on a wall: portrait or initials, name, role. Input: dict with `person`. */}}
+{{/* One person on the wall: portrait or initials, name, role, all one link to their profile. Input: dict with
+     `person`, `initials` (shown without a portrait) and `eager` (true for the portraits in the first screen). */}}
 {{ $person := .person }}
 {{ $avatar := ($person.Resources.ByType "image").GetMatch "*avatar*" }}
 <li>
-  <a href="{{ $person.RelPermalink }}">
-    {{ with $avatar }}{{ $img := .Fill "120x120 Center webp" }}<img src="{{ $img.RelPermalink }}" width="60" height="60" alt="" loading="lazy">{{ else }}<span class="people-initials" aria-hidden="true">{{ range first 2 (split $person.Params.name " ") }}{{ substr . 0 1 | upper }}{{ end }}</span>{{ end }}
-    <span class="people-name">{{ $person.Params.name }}</span>
+  <a class="people-link" href="{{ $person.RelPermalink }}">
+    {{ with $avatar }}{{ $img := .Fill "128x128 Center webp" }}<img src="{{ $img.RelPermalink }}" width="64" height="64" alt=""{{ if not $.eager }} loading="lazy"{{ end }}>{{ else }}<span class="people-initials" aria-hidden="true">{{ $.initials }}</span>{{ end }}
+    <span class="people-text">
+      <span class="people-name">{{ $person.Params.name }}</span>
+      {{ with $person.Params.role | strings.TrimSpace }}<span class="people-role">{{ . | markdownify | plainify | htmlUnescape }}</span>{{ end }}
+    </span>
   </a>
-  {{ with $person.Params.role }}<span class="people-role">{{ . | markdownify | emojify }}</span>{{ end }}
 </li>
