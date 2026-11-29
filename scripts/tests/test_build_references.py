@@ -60,6 +60,18 @@ class Collect(unittest.TestCase):
         cited_by = self.collect([("english", "a", [self.STALE])], [self.FIXED, other])
         self.assertEqual(list(cited_by), [self.STALE])
 
+    def test_identical_renderings_from_two_keys_count_once(self):
+        cited_by = self.collect([("english", "a", [self.STALE])], [self.FIXED, self.FIXED])
+        self.assertEqual(list(cited_by), [self.FIXED])
+
+    def test_different_work_with_same_title_opening_is_not_used(self):
+        # Same first author, year and first 40 title characters, different paper.
+        cited = "Smith, J. (2024). Effects of open science policies on research transparency. <i>J</i>."
+        other = "Smith, J., & Lee, K. (2024). Effects of open science policies on research reproducibility. <i>J</i>."
+        self.assertEqual(refs.work_key(cited), refs.work_key(other))
+        cited_by = self.collect([("english", "a", [cited])], [other])
+        self.assertEqual(list(cited_by), [cited])
+
 
 if __name__ == "__main__":
     unittest.main()

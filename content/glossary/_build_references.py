@@ -73,6 +73,7 @@ def render(citation):
 
 
 AUTHOR_YEAR_TITLE_RE = re.compile(r"\s*([^,(.]+).*?\((\d{4}|n\.d\.)[a-z]?\)\.\s*(.{8,40})")
+AUTHOR_YEAR_RE = re.compile(r"\((?:\d{4}|n\.d\.)[a-z]?\)\.\s*")
 
 
 def work_key(citation):
@@ -84,11 +85,26 @@ def work_key(citation):
     identify the work. DOIs are not used: the central bibliography has entries for
     different works that share one DOI. References without that pattern stay apart.
     """
-    text = re.sub(r"https?://\S+", "", re.sub(r"<[^>]+>", "", MD_LINK_RE.sub(r"\1", citation)))
-    match = AUTHOR_YEAR_TITLE_RE.match(text)
+    match = AUTHOR_YEAR_TITLE_RE.match(plain_text(citation))
     if not match:
         return "text:" + citation
     return "work:" + "|".join(part.strip().casefold() for part in match.groups())
+
+
+def plain_text(citation):
+    return re.sub(r"https?://\S+", "", re.sub(r"<[^>]+>", "", MD_LINK_RE.sub(r"\1", citation)))
+
+
+def full_title(citation):
+    """The whole title (text from the year to the next full stop, less a closing bracket),
+    ignoring case and punctuation.
+
+    The work key reads only the title's opening, so two works can share it. Comparing
+    whole titles keeps a fix to one work from replacing a different one.
+    """
+    rest = AUTHOR_YEAR_RE.split(plain_text(citation), maxsplit=1)[-1]
+    title = re.sub(r"\s*\([^()]*\)$", "", rest.split(". ", 1)[0].rstrip(" ."))  # e.g. an edition, "(3rd ed.)"
+    return re.sub(r"\W+", "", title).casefold()
 
 
 def collect(current=()):
@@ -114,7 +130,9 @@ def collect(current=()):
     current = set(current)
     # A fix in the BibTeX Doc reaches apa_lookup.json on the next run, but the term
     # files keep the old rendering until the glossary is regenerated. Show the current
-    # rendering of the same work, unless two current entries share its work key.
+    # rendering of the same work: the only current rendering with its work key, and
+    # with the same full title as a rendering the term files carry. Lookup keys whose
+    # renderings are identical count once, since they print the same reference.
     current_by_work = defaultdict(list)
     for citation in current:
         current_by_work[work_key(citation)].append(citation)
@@ -124,7 +142,8 @@ def collect(current=()):
     cited_by = defaultdict(lambda: defaultdict(list))
     for key, renderings in groups.items():
         latest = current_by_work.get(key, [])
-        if key.startswith("work:") and len(latest) == 1 and not current.intersection(renderings):
+        if (key.startswith("work:") and len(latest) == 1 and not current.intersection(renderings)
+                and full_title(latest[0]) in {full_title(c) for c in renderings}):
             chosen = latest[0]
         else:
             chosen = max(renderings, key=lambda c: (c in current, sum(map(len, by_string[c].values())), c))
