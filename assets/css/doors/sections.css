@@ -619,10 +619,10 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 .lesson-plan-group:not(.lesson-plan-external) ul>li::after{content:"";position:absolute;right:16px;bottom:14px;width:34px;height:34px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 3.5 13.5 8 9 12.5' fill='none' stroke='%232d5750' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat;pointer-events:none}
 .article-layout .article-style .lesson-plan-group:not(.lesson-plan-external) ul>li>a:first-child{font:var(--display-weight) 21px/1.25 var(--display);color:var(--edu);text-decoration:none}
 .lesson-plan-group:not(.lesson-plan-external) ul>li>a:first-child::before{content:"";position:absolute;inset:0;border-radius:inherit}
-.article-layout .article-style .lesson-plan-group:not(.lesson-plan-external) ul>li:hover>a:first-child,.article-layout .article-style .lesson-plan-group ul>li>a:first-child:focus-visible{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.article-layout .article-style .lesson-plan-group:not(.lesson-plan-external) ul>li:hover>a:first-child,.article-layout .article-style .lesson-plan-group:not(.lesson-plan-external) ul>li>a:first-child:focus-visible{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 .lesson-plan-group:not(.lesson-plan-external) ul>li:hover{background:color-mix(in srgb,var(--edu) 13%,#fff)}
-.article-layout .article-style .lesson-plan-group ul>li>a:first-child:focus-visible{outline:none}
-.lesson-plan-group ul>li:has(>a:first-child:focus-visible){outline:3px solid var(--hot);outline-offset:3px}
+.article-layout .article-style .lesson-plan-group:not(.lesson-plan-external) ul>li>a:first-child:focus-visible{outline:none}
+.lesson-plan-group:not(.lesson-plan-external) ul>li:has(>a:first-child:focus-visible){outline:3px solid var(--hot);outline-offset:3px}
 .lesson-plan-kind{margin-top:4px;font-size:15px;color:var(--soft)}
 .lesson-plan-texts{position:relative;z-index:1;max-width:29em;padding-top:8px;font-size:15px;color:var(--soft)}
 .article-layout .article-style .lesson-plan-texts a{color:var(--edu);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
