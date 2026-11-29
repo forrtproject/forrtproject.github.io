@@ -714,12 +714,14 @@ class VisitorsPageTitlesCheck(unittest.TestCase):
     def test_path_for_a_missing_page_passes(self):
         self.assertEqual(visitors_failures([("/gone/", "/gone/")]), [])
 
-    def test_missing_list_fails_and_missing_page_passes(self):
+    def test_missing_list_fails_and_empty_fallback_passes(self):
         with tempfile.TemporaryDirectory() as public:
             page = Path(public) / "about" / "visitors"
             page.mkdir(parents=True)
             (page / "index.html").write_text("<p>No list</p>", encoding="utf-8")
             self.assertIn("no list", seo.check_visitors_page_titles(public)[0])
+            (page / "index.html").write_text('<p class="vis-note">No page views reported for this period yet.</p>', encoding="utf-8")
+            self.assertEqual(seo.check_visitors_page_titles(public), [])
         self.assertEqual(visitors_failures(None), [])
 
 

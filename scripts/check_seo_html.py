@@ -1153,8 +1153,11 @@ def check_visitors_page_titles(public_dir, base_prefix=""):
     if not os.path.exists(path):
         return []
     with open(path, encoding="utf-8", errors="replace") as handle:
-        lists = re.findall(r'(?s)<ol class="?vis-ranked vis-pages"?>(.*?)</ol>', handle.read())
+        html = handle.read()
+    lists = re.findall(r'(?s)<ol class="?vis-ranked vis-pages"?>(.*?)</ol>', html)
     if not lists:
+        if "No page views reported for this period yet." in html:
+            return []
         return ["about/visitors/index.html: no list of most-read pages (ol.vis-pages)"]
     prefix = base_prefix.rstrip("/")
     failures = []

@@ -198,7 +198,7 @@ function drawChart(root, container) {
           displayColors: false,
           callbacks: {
             title: (items) => dayLong(labels[items[0].dataIndex]),
-            label: (item) => `${number.format(item.raw)} visitors`,
+            label: (item) => `${number.format(item.raw)} ${item.raw === 1 ? 'visitor' : 'visitors'}`,
           },
         },
       },
