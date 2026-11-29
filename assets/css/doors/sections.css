@@ -858,69 +858,113 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
   .article-layout .article-style .governance-actions{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 14px}
 }
 
-/* Awards & Impact (wide page): intro paired with jump links, full-width horizontal featured bands (zero
-   stretched void), year-grouped 2-col award cards, and a plain hairline-ruled Impact & achievements list. */
-.awards-head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+/* Awards & Impact (wide page). The Leo Waaijers award leads as a photo beside its title, quote and text;
+   FORWARD follows as one band with its SDGs; earlier years are rows beside a sticky year numeral, each
+   year in one of the brick colours (DESIGN.md §6: variety, no meaning); Impact & achievements closes as a
+   two-column list. The year pips and bars are decoration only, with no counts. */
+.awards-b1{--award-year:var(--brick1)}
+.awards-b2{--award-year:var(--brick2)}
+.awards-b3{--award-year:var(--brick3)}
+.awards-b4{--award-year:var(--brick4)}
+.awards-head{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 32px}
 @media(min-width:1001px){
   .awards-head{grid-template-columns:minmax(0,29em) minmax(0,1fr);gap:40px;align-items:end}
 }
 .article-layout-wide .article-style .awards-intro{max-width:29em;margin:0;font-size:19px;line-height:1.55}
-.awards-jump{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0}
+.awards-jump{display:flex;flex-wrap:wrap;gap:0 20px}
 @media(min-width:1001px){.awards-jump{justify-content:flex-end}}
-.article-layout .article-style .awards-jump a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:var(--link);text-decoration:none}
+.article-layout .article-style .awards-jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:600;color:var(--link);text-decoration:none}
 .article-layout .article-style .awards-jump a:is(:hover,:focus-visible){color:var(--ink);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
-.article-layout .article-style .awards-section-heading{margin:32px 0 16px;font-size:clamp(26px,2.4vw,32px)}
-.awards-featured-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:0 0 36px}
-.award-featured{display:flex;flex-direction:column;min-width:0;padding:26px 28px;background:var(--surface);border-radius:var(--r-large);border-top:4px solid var(--link)}
-.article-layout .article-style .award-kicker{margin:0 0 4px;max-width:none;font-size:15px;font-weight:700;color:var(--soft)}
-.article-layout .article-style .award-featured h3{margin:0 0 16px;font-size:clamp(24px,2.2vw,28px);line-height:1.15}
-.article-layout .article-style .award-featured h3 a{color:var(--ink);text-decoration-line:underline;text-decoration-color:color-mix(in srgb,var(--link) var(--u-mix),transparent);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
-.article-layout .article-style .award-featured h3 a:is(:hover,:focus-visible){color:var(--link);text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
-.award-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 18px}
-.award-gallery img{display:block;width:100%;height:auto;border-radius:var(--r-small);background:#fff}
-.award-featured-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px}
-.article-layout-wide .article-style .award-featured p:not([class]){max-width:29em;margin:0;font-size:17px;line-height:1.55}
-.article-layout-wide .article-style .award-featured-actions{margin:0;max-width:none}
-.award-featured-unesco{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center}
-@media(min-width:1040px){
-  .award-featured-unesco{grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);gap:32px}
-}
-.award-unesco-body{display:grid;grid-template-columns:136px minmax(0,1fr);gap:20px;align-items:start}
-.award-unesco-body .award-featured-actions{margin-top:14px}
-.award-unesco-badge{display:block;width:136px;height:auto;border-radius:var(--r-small);background:#fff}
-.award-unesco-sdgs .forward-card-container{padding-top:0}
-.award-unesco-sdgs .forward-sdg-card{max-width:none}
-.article-layout .article-style .awards-year-heading{margin:36px 0 16px;padding:0 0 6px;font-size:clamp(28px,2.6vw,34px);line-height:1.1;border-bottom:2px solid var(--ink)}
-.awards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 12px}
-.awards-grid-single{grid-template-columns:minmax(0,620px)}
-.award-card{display:flex;flex-direction:column;min-width:0;padding:20px 22px;background:var(--surface);border-radius:var(--r-large)}
-.award-card-head{display:flex;align-items:center;gap:14px;margin:0 0 12px}
-.award-card-head-plain{min-height:44px}
-.award-logo-plate{flex:none;display:flex;align-items:center;justify-content:center;width:116px;height:52px;padding:6px 10px;background:#fff;border-radius:var(--r-small);box-sizing:border-box}
-.award-logo-plate img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.article-layout-wide .article-style .award-org{margin:0;max-width:none;font-size:15px;font-weight:600;line-height:1.3;color:var(--soft)}
-.article-layout .article-style .award-card h3{margin:0 0 8px;font-size:21px;line-height:1.22}
-.article-layout-wide .article-style .award-card>p:not([class]){max-width:29em;margin:0 0 10px;font-size:17px;line-height:1.5}
-.article-layout-wide .article-style .award-card>p:not([class]):last-child{margin-bottom:0}
-.article-layout-wide .article-style .award-card-links{display:flex;flex-wrap:wrap;gap:4px 18px;max-width:none;margin:auto 0 0;padding-top:6px}
-.article-layout-wide .article-style .award-card-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;font-weight:600}
-.article-layout-wide .article-style .award-card-links .fa-external-link-alt,.article-layout-wide .article-style .award-featured-actions .fa-external-link-alt{font-size:.78em}
-.article-layout-wide .article-style .award-featured-actions .fa-external-link-alt{margin-inline-start:6px}
-/* Impact & achievements: plain hairline-ruled list (DESIGN.md §4: running points stay text, not boxes). */
-.article-layout-wide .article-style ul.impact-list{max-width:none;margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.article-layout-wide .article-style ul.impact-list li{max-width:29em;margin:0;padding:12px 0;font-size:18px;line-height:1.5;border-bottom:1px solid var(--line)}
+.awards-pip{flex:none;width:14px;height:9px;border-radius:2px;background:var(--award-year)}
+.article-layout .article-style .awards-kicker{margin:0 0 6px;max-width:none;font-size:16px;font-weight:700;line-height:1.3;color:var(--soft)}
+.article-layout .article-style .awards-feature-title{margin:0 0 18px;font-size:clamp(28px,2.8vw,38px);line-height:1.12}
+.article-layout .article-style .awards-feature-title a{color:var(--ink);text-decoration-line:underline;text-decoration-color:color-mix(in srgb,var(--link) var(--u-mix),transparent);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.article-layout .article-style .awards-feature-title a:is(:hover,:focus-visible){color:var(--link);text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
+.article-layout .article-style .awards-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:none;margin:0}
+.article-layout .article-style .awards-actions .btn:not([hidden]){display:inline-block;min-height:44px;padding:10px 22px!important;border-radius:999px!important;font-size:17px!important;line-height:1.3!important}
+.article-layout .article-style .awards-actions .fa-external-link-alt{margin-inline-start:6px;font-size:.75em}
+
+/* The 2026 award: on phones title, photo, quote, text and actions in that order; on a wide screen the photo
+   takes the first column and the rest sits beside it, centred on the photo's height. */
+.awards-hero{display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 48px}
+.awards-hero>*{min-width:0}
+.awards-hero-photo{margin:0 0 22px;max-width:460px}
+.awards-hero-photo img{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid var(--line);border-radius:var(--r-large);background:var(--surface)}
+.article-layout .article-style .awards-quote{margin:0 0 18px;padding:2px 0 2px 20px;border-inline-start:4px solid var(--brick1);max-width:30em}
+.article-layout .article-style .awards-quote blockquote{margin:0;padding:0;background:none;border:0;max-width:none}
+.article-layout .article-style .awards-quote blockquote p{margin:0;max-width:none;font:var(--display-weight) clamp(21px,1.9vw,25px)/1.3 var(--display);font-style:normal;color:var(--ink)}
+.article-layout .article-style .awards-quote figcaption{margin:8px 0 0;text-align:start;font-size:16px;font-style:normal;font-weight:600;color:var(--soft)}
+.article-layout .article-style .awards-hero-text{margin:0 0 20px;font-size:18px;line-height:1.55}
 @media(min-width:1001px){
-  .article-layout-wide .article-style ul.impact-list{columns:2;column-gap:48px;border-top:0}
-  .article-layout-wide .article-style ul.impact-list li{break-inside:avoid;border-top:1px solid var(--line);border-bottom:0}
+  .awards-hero{grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-rows:1fr repeat(5,auto) 1fr;column-gap:56px}
+  .awards-hero-photo{grid-column:1;grid-row:1/8;margin:0}
+  .awards-hero>:not(.awards-hero-photo){grid-column:2}
+  .awards-hero>.awards-kicker{grid-row:2}
+  .awards-hero>.awards-feature-title{grid-row:3}
+  .awards-hero>.awards-quote{grid-row:4}
+  .awards-hero>.awards-hero-text{grid-row:5}
+  .awards-hero>.awards-actions{grid-row:6}
 }
+
+/* FORWARD: one band, the endorsement beside its SDGs; the shared SDG card loses its own frame here. */
+.awards-forward{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:0 0 48px;padding:28px;background:var(--surface);border-radius:var(--r-large);border-top:4px solid var(--link)}
+.awards-forward-main{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:start}
+.article-layout .article-style .awards-forward-badge{display:block;width:120px;height:auto;margin:0;border-radius:var(--r-small);background:#fff}
+.article-layout-wide .article-style .awards-forward-main p:not([class]){margin:0 0 18px;font-size:17px;line-height:1.55}
+.awards-forward .forward-card-container{padding:0}
+.awards-forward .forward-sdg-card{max-width:none;margin:0;padding:0;border:0;background:none;text-align:start}
+.awards-forward .sdg-icons-wrapper{justify-content:flex-start;gap:10px}
+@media(min-width:1101px){
+  .awards-forward{grid-template-columns:minmax(0,1fr) 480px;gap:36px;align-items:center;padding:32px 36px}
+  .awards-forward-sdgs{padding-inline-start:32px;border-inline-start:1px solid var(--line)}
+}
+
+/* The archive: per year, a sticky numeral beside rows with a hairline between them (DESIGN.md §4). */
+.awards-year,.awards-impact{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 48px;padding:28px 0;border-top:1px solid var(--line)}
+@media(min-width:1001px){
+  .awards-year,.awards-impact{grid-template-columns:180px minmax(0,1fr)}
+  .awards-year-label>*{position:sticky;top:24px}
+}
+.article-layout .article-style .awards-year-num{display:flex;align-items:center;gap:14px;margin:0;font-size:clamp(40px,4vw,56px);line-height:1;font-weight:var(--display-weight);color:var(--award-year)}
+.awards-year-num::after{content:"";flex:none;width:40px;height:12px;border-radius:3px;background:var(--award-year)}
+@media(min-width:1001px){
+  .article-layout .article-style .awards-year-num{flex-direction:column;align-items:flex-start}
+}
+.award-row,.award-group{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 28px;padding:22px 0}
+.awards-rows>:first-child{padding-top:4px}
+.awards-rows>*+*{border-top:1px solid var(--line)}
+.award-logo{display:flex;align-items:center;justify-content:center;width:120px;height:48px;margin-top:2px}
+.article-layout .article-style .award-logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;margin:0;object-fit:contain}
+.award-entry{min-width:0}
+/* On a wide screen each award's name sits beside its description, so the rows use the width. */
+@media(min-width:1241px){
+  .award-entry{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 36px}
+}
+.article-layout-wide .article-style .award-org{margin:0 0 4px;max-width:none;font-size:15px;font-weight:600;line-height:1.35;color:var(--soft)}
+.article-layout .article-style .award-entry h3{margin:0 0 8px;font-size:22px;line-height:1.22}
+.article-layout-wide .article-style .award-text>p:not([class]){max-width:32em;margin:0 0 6px;font-size:17px;line-height:1.55}
+.article-layout-wide .article-style .award-links{display:flex;flex-wrap:wrap;gap:0 20px;max-width:none;margin:0}
+.article-layout-wide .article-style .award-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;font-weight:600}
+.article-layout-wide .article-style .award-links .fa-external-link-alt{font-size:.75em}
+/* SIPS 2025: one logo and name lead the Mission Award, with the commendations listed beneath it. */
+.award-group-body .award-org{margin-bottom:8px}
+.award-group-body .award-entry+.award-entry{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+.article-layout-wide .article-style .award-group-label{margin:18px 0 12px;padding-top:18px;max-width:none;border-top:1px solid var(--line);font-size:17px;font-weight:700;color:var(--ink)}
+
+/* Impact & achievements: the heading in the year column, the points in two aligned columns of a grid. */
+.article-layout .article-style .awards-impact-title{margin:0;font-size:26px;line-height:1.15}
+.article-layout-wide .article-style .awards-impact-intro{margin:0 0 14px;font-size:18px}
+.article-layout-wide .article-style ul.awards-impact-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px;max-width:none;margin:0;padding:0;list-style:none}
+@media(min-width:1001px){.article-layout-wide .article-style ul.awards-impact-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.article-layout-wide .article-style ul.awards-impact-list li{max-width:30em;margin:0;padding:14px 0;font-size:17px;line-height:1.5;border-top:1px solid var(--line)}
+
 @media(max-width:760px){
-  .award-featured{padding:16px}
-  .award-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .award-unesco-body{grid-template-columns:minmax(0,1fr);gap:14px}
-  .award-unesco-badge{width:136px}
-  .awards-grid,.awards-grid-single{grid-template-columns:minmax(0,1fr);gap:14px}
-  .award-card{padding:16px}
-  .award-logo-plate{width:96px;height:46px}
+  .awards-hero{margin-bottom:36px}
+  .awards-forward{padding:20px 16px}
+  .awards-forward-main{grid-template-columns:minmax(0,1fr);gap:14px}
+  .article-layout .article-style .awards-forward-badge{width:96px}
+  .award-row,.award-group{grid-template-columns:minmax(0,1fr);gap:10px}
+  .award-logo{justify-content:flex-start;width:110px;height:44px}
 }
 
 /* Community stories & testimonials (wide page): intro paired with invitation, portrait jump directory
