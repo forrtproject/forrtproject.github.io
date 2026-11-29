@@ -83,10 +83,4 @@ subtitle = ""
 <li><a href="/files/FORRT_cv.pdf#page=5"><img src="/cv/cv-page-5.webp" width="720" height="932" alt="Page 5 of the example CV"><span class="cv-sheet-label" aria-hidden="true">Page 5</span><span class="cv-sheet-sections">Professional affiliations</span></a></li>
 </ol>
 </div>
-<details class="spoiler cv-viewer">
-<summary>Read the example CV on this page</summary>
-<div class="spoiler-body">
-{{< embed name="FORRT_cv.pdf" height=1000 button=false title="The example CV" >}}
-</div>
-</details>
 </section>

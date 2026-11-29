@@ -257,7 +257,6 @@
   .cv-sheets img{transition:transform .15s,box-shadow .15s}
   .cv-sheets a:hover img{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgb(38 45 53/.6)}
 }
-.article-layout .article-style .cv-viewer{margin:32px 0 0}
 /* Below 1001 px the pages are a row that scrolls sideways, out to the screen's edges, fading at the right (DESIGN.md §9). */
 @media(max-width:1000px){
   .cv-sheets-scroll{position:relative;margin-inline:-32px}
