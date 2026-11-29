@@ -63,6 +63,8 @@ Hard checks (exit 1 if any fails):
      sets it.
   31. No URL in sitemap.xml (or the sitemaps a sitemap index lists) is a page
      with robots noindex. A missing sitemap, or one that lists no URLs, fails.
+  32. Bulgarian glossary pages have Bulgarian DefinedTerm metadata, mark the
+     English part of the heading lang="en", and link only to existing internal glossary routes.
 
 Report-only sections (never fail): pages with no <h1>, the
 site-wide share of images that carry both width and height, pages whose
@@ -130,6 +132,9 @@ class PageParser(HTMLParser):
         self._related_tag = None  # the element holding a term page's related terms (section.term-related)
         self.takeaway_links = []
         self._in_takeaways = False
+        self.anchors = []
+        self.h1_english_texts = []  # text of the elements marked lang="en" inside an <h1>
+        self._h1_english_tag = None
 
     def _finish_ref_source(self):
         if self._ref_source is not None:
@@ -182,6 +187,12 @@ class PageParser(HTMLParser):
             self._in_resource_heading = True
         if tag == "a" and self._in_resource_heading and attrs.get("href"):
             self.resource_links.append(attrs["href"])
+        # The English part of a translated term's heading: <bdi lang="en"> in Doors, <span lang="en"> on main.
+        if self._h1_depth and self._h1_english_tag is None and attrs.get("lang") == "en":
+            self._h1_english_tag = tag
+            self.h1_english_texts.append("")
+        if tag == "a" and attrs.get("href"):
+            self.anchors.append(attrs["href"])
         if tag == "h1":
             self._h1_depth += 1
         elif tag in ("script", "link"):
@@ -206,6 +217,9 @@ class PageParser(HTMLParser):
             self.code_classes.append(attrs.get("class") or "")
 
     def handle_endtag(self, tag):
+        if tag == self._h1_english_tag:
+            self.h1_english_texts[-1] = self.h1_english_texts[-1].strip()
+            self._h1_english_tag = None
         if tag in ("li", "ul"):
             self._finish_ref_source()
         if tag == "div":
@@ -253,6 +267,8 @@ class PageParser(HTMLParser):
             self._jsonld_buffer.append(data)
         if self._h1_depth > 0:
             self._h1_buffer.append(data)
+            if self._h1_english_tag is not None:
+                self.h1_english_texts[-1] += data
 
 
 class Page:
@@ -292,6 +308,8 @@ class Page:
         self.alternates = parser.alternates
         self.related_links = parser.related_links
         self.takeaway_links = parser.takeaway_links
+        self.anchors = parser.anchors
+        self.h1_english_texts = parser.h1_english_texts
 
     def loads(self, needle):
         return any(needle in url for url in self.urls)
@@ -786,6 +804,58 @@ def check_sitemap_noindex(public_dir, pages):
     return [p for p in listed if p in noindexed]
 
 
+def _bare_english(text):
+    """An English term name without brackets, Markdown emphasis or spacing, e.g. "[*p*-value]" -> "p-value"."""
+    return re.sub(r"[\[\]*\s]", "", text).casefold()
+
+
+def check_bulgarian_glossary(pages):
+    """Check the rendered release, including minified/unquoted HTML attributes."""
+    known_routes = {"/" + p.path.removesuffix("index.html") for p in pages}
+    failures = []
+    for p in pages:
+        if not p.path.startswith("glossary/bulgarian/") or not p.indexable:
+            continue
+        found_term = False
+        for block in p.jsonld:
+            try:
+                term = json.loads(block)
+            except ValueError:
+                continue  # A term route must still have a valid block below.
+            if not isinstance(term, dict) or term.get("@type") != "DefinedTerm":
+                continue
+            found_term = True
+            if term.get("inLanguage") != "bg":
+                failures.append(f"{p.path} (DefinedTerm language is not bg)")
+            term_set = term.get("inDefinedTermSet")
+            if not isinstance(term_set, dict):
+                failures.append(f"{p.path} (inDefinedTermSet is not an object)")
+            elif term_set.get("inLanguage") != "bg":
+                failures.append(f"{p.path} (DefinedTermSet language is not bg)")
+            # The English name: the bracketed end of the term's name, which Doors shows as a second line
+            # without brackets, or of the heading where it keeps them (main).
+            name = term.get("name") if isinstance(term.get("name"), str) else ""
+            titles = [name] if name.endswith("]") and " [" in name else p.h1_texts
+            english = {_bare_english(text) for text in p.h1_english_texts}
+            for title in titles:
+                if " [" in title and title.endswith("]"):
+                    if _bare_english(title.rsplit(" [", 1)[1]) not in english:
+                        failures.append(f"{p.path} (English heading suffix lacks lang=en)")
+        if not found_term and p.path != "glossary/bulgarian/index.html":
+            failures.append(f"{p.path} (missing valid DefinedTerm block)")
+        for href in p.anchors:
+            url = urlparse(href)
+            if url.hostname not in (None, "forrt.org", "staging.forrt.org"):
+                continue
+            path = unquote(url.path)
+            if not path.startswith("/glossary/"):
+                continue
+            route = path.removesuffix("index.html").rstrip("/") + "/"
+            if route not in known_routes:
+                failures.append(f"{p.path} (missing glossary link: {href})")
+    return failures
+
+
 def description_report(pages, home):
     """Report-only: generic, duplicated and markup-containing descriptions on indexable pages."""
     described = [(p, p.descriptions[0].strip()) for p in pages
@@ -1073,6 +1143,7 @@ def main(public_dir, summaries=None):
         "29. cluster links carry no trailing sentence punctuation": check_cluster_link_punctuation(public_dir),
         "30. list cards use image.alt_text": check_card_alt_text(pages),
         "31. no noindexed page is listed in the sitemap": check_sitemap_noindex(public_dir, pages),
+        "32. Bulgarian glossary language metadata, headings and links": check_bulgarian_glossary(pages),
     }
     conditional = check_conditional_assets(pages)
     results["3. conditional highlight.js / mermaid loading"] = [

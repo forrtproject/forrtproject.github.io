@@ -8,7 +8,10 @@ Run: python3 scripts/rebrand/check_source_rules.py [--base origin/main]
    in menus. Links to sister sites are fine, as is FORRT's address in structured data.
 2. Generated paths (CONTRIBUTING.md) must not change on the branch, as a hand edit is
    lost when the generator next runs. Compared with the merge base, so main's own updates
-   arriving through a merge do not count. The first output of a generator the branch adds
+   arriving through a merge do not count. A PR into the redesign branch that merges main
+   (--base is then the redesign branch) may bring main's generated files with it: a path
+   that matches, byte for byte, the newest main commit the branch contains (--main) is
+   not an edit. Any other difference still is. The first output of a generator the branch adds
    (NEW_OUTPUTS) may be added, and retired outputs listed in REMOVED_OUTPUTS may be deleted
    (temporary until main drops them), but neither may be edited by hand afterwards.
 """
@@ -85,23 +88,33 @@ def is_allowed_generated_change(status, paths):
     return False
 
 
-def generated_edits(base):
-    merge_base = subprocess.check_output(["git", "merge-base", base, "HEAD"], text=True).strip()
-    changed = subprocess.check_output(
-        ["git", "-c", "core.quotepath=false", "diff", "--name-status", merge_base, "HEAD"], text=True
-    ).splitlines()
+def git(*args, cwd=None):
+    return subprocess.check_output(["git", "-c", "core.quotepath=false", *args], text=True, cwd=cwd)
+
+
+def generated_edits(base, main="origin/main", cwd=None):
+    merge_base = git("merge-base", base, "HEAD", cwd=cwd).strip()
+    changed = git("diff", "--name-status", merge_base, "HEAD", cwd=cwd).splitlines()
+    # The newest main commit merged into HEAD: its generated files arrive verbatim, so a path the branch
+    # leaves identical to it is main's update, not a hand edit. Fails (non-zero exit) if main is unknown.
+    merged_main = git("merge-base", main, "HEAD", cwd=cwd).strip()
+    differs_from_main = set(git("diff", "--name-only", "--no-renames", merged_main, "HEAD", cwd=cwd).splitlines())
     edits = []
     for line in changed:
         status, *paths = line.split("\t")
         # A rename lists both paths; moving a generated file away is an edit too.
-        if any(GENERATED.match(path) for path in paths) and not is_allowed_generated_change(status, paths):
-            edits.append(paths[-1])
+        if not any(GENERATED.match(path) for path in paths) or is_allowed_generated_change(status, paths):
+            continue
+        if not any(path in differs_from_main for path in paths):
+            continue
+        edits.append(paths[-1])
     return edits
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default="origin/main")
+    parser.add_argument("--main", default="origin/main", help="main, whose generated files may arrive through a merge")
     args = parser.parse_args()
 
     absolute = absolute_url_findings()
@@ -109,7 +122,7 @@ def main():
     for finding in absolute:
         print(f"  {finding[:200]}")
 
-    edits = generated_edits(args.base)
+    edits = generated_edits(args.base, args.main)
     print(f"Generated paths changed on this branch: {len(edits)}")
     for path in edits:
         print(f"  {path}")
