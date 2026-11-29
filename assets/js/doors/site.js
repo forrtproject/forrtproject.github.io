@@ -900,6 +900,7 @@ if (termFilter && termGrid) {
       ar: 'اكتب مصطلحًا',
       tr: 'Bir terim yazın',
       zh: '输入术语',
+      bg: 'Въведете термин',
     };
     termFilter.placeholder = placeholders[lang] || placeholders.en;
   }

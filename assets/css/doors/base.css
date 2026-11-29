@@ -15,6 +15,9 @@ html{scroll-padding-block-end:calc(var(--banner,0px) + min(var(--banner,0px),12p
    megabytes (decision D18, revised for Arabic). */
 main:lang(ar),main:lang(zh){font-family:var(--text)}
 main:lang(ar){--display:'Newsreader','Noto Naskh Arabic','Geeza Pro','Traditional Arabic','Times New Roman',serif;--text:'Noto Sans Arabic','Source Sans 3','Segoe UI','Geeza Pro',Tahoma,sans-serif}
+/* Newsreader has no Cyrillic, so Bulgarian headings would switch between a fallback serif and Newsreader for Latin
+   names; Bulgarian pages set headings, like text, in Source Sans 3, which has both (fonts.css). */
+main:lang(bg){--display:'Source Sans 3','Source Sans Pro','Segoe UI',system-ui,sans-serif;--display-weight:600}
 main:lang(zh){--display:'Newsreader','Noto Serif CJK SC','Songti SC','STSong',SimSun,serif;--text:'Source Sans 3','Noto Sans CJK SC','PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif}
 
 /* Upright everywhere, with emphasis as semi-bold. Real italics only inside reference lists

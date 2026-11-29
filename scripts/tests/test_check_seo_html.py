@@ -77,7 +77,8 @@ class DescriptionURLReport(unittest.TestCase):
             flora.write_text("<meta name='description' content='FLoRA'><h1>FLoRA</h1><p>FORRT Library of Reproduction and Replication Attempts (FLoRA) [Data set]. <a href=https://doi.org/10.17605/OSF.IO/9R62X>https://doi.org/10.17605/OSF.IO/9R62X</a></p>", encoding="utf-8")
             hub = Path(public) / seo.GLOSSARY_HUB
             hub.parent.mkdir(parents=True)
-            hub.write_text("<meta name='description' content='Glossary'><h1>Glossary</h1>", encoding="utf-8")
+            hub.write_text("<meta name='description' content='Glossary'><h1>Glossary</h1>"
+                           "<nav class='glossary-letters'><a href='#letter-a'>A</a></nav>", encoding="utf-8")
             for name in ("", "open-reproducible", "diversity-equity-inclusion"):
                 summary_page = Path(public) / "summaries" / name / "index.html"
                 summary_page.parent.mkdir(parents=True, exist_ok=True)
@@ -578,6 +579,110 @@ class SitemapNoindexCheck(unittest.TestCase):
     def test_missing_child_sitemap_fails(self):
         self.assertEqual(sitemap_failures([], index=True, write_sitemap=False),
                          ["en/sitemap.xml (not found)"])
+
+
+class BulgarianGlossaryCheck(unittest.TestCase):
+    def page(self, path, body):
+        parser = seo.PageParser()
+        parser.feed(body)
+        return seo.Page(path, parser)
+
+    def term(self, language="bg", heading='<h1>Термин <span lang=en>[Term]</span></h1>', links=""):
+        metadata = {"@type":"DefinedTerm", "inLanguage":language,
+                    "inDefinedTermSet":{"inLanguage":language}}
+        return self.page("glossary/bulgarian/термин/index.html",
+                         heading + '<script type="application/ld+json">' + json.dumps(metadata) + '</script>' + links)
+
+    def test_correct_language_and_unquoted_span_pass(self):
+        self.assertEqual(seo.check_bulgarian_glossary([self.term()]), [])
+
+    def test_emphasized_statistic_in_english_suffix_passes(self):
+        term = self.term(heading='<h1><em>p</em>-стойност <span lang=en>[<em>p</em>-value]</span></h1>')
+        self.assertEqual(seo.check_bulgarian_glossary([term]), [])
+
+    def test_english_structured_data_fails(self):
+        self.assertIn("language is not bg", seo.check_bulgarian_glossary([self.term(language="en")])[0])
+
+    def test_unmarked_english_heading_fails(self):
+        self.assertIn("suffix lacks lang=en", seo.check_bulgarian_glossary([self.term(heading='<h1>Термин [Term]</h1>')])[0])
+
+    def test_minified_missing_link_is_detected(self):
+        term = self.term(links='<a href=https://forrt.org/glossary/english/missing/>Term</a>')
+        self.assertIn("missing glossary link", seo.check_bulgarian_glossary([term])[0])
+
+    def test_encoded_existing_route_and_alias_pass(self):
+        target = self.term()
+        target.path = "glossary/bulgarian/друг/index.html"
+        alias = self.page("glossary/old_term/index.html", '<meta http-equiv=refresh content="0">')
+        term = self.term(links='<a href=/glossary/bulgarian/%D0%B4%D1%80%D1%83%D0%B3/>Друг</a><a href=/glossary/old_term/>Old</a>')
+        self.assertEqual(seo.check_bulgarian_glossary([term,target,alias]), [])
+
+    def test_missing_defined_term_fails(self):
+        page = self.page("glossary/bulgarian/термин/index.html", '<h1>Термин</h1>')
+        self.assertIn("missing valid DefinedTerm", seo.check_bulgarian_glossary([page])[0])
+
+    def test_invalid_or_unrelated_jsonld_does_not_replace_defined_term(self):
+        for block in ('{broken', 'null', '[]', '{"@type":"WebPage"}'):
+            with self.subTest(block=block):
+                page = self.page("glossary/bulgarian/термин/index.html",
+                                 '<script type="application/ld+json">'+block+'</script>')
+                self.assertIn("missing valid DefinedTerm", seo.check_bulgarian_glossary([page])[0])
+
+    def test_non_object_term_set_reports_failure_without_crashing(self):
+        for value in (None, [], "bg", 42, True):
+            with self.subTest(value=value):
+                page = self.term()
+                metadata = json.loads(page.jsonld[0])
+                metadata["inDefinedTermSet"] = value
+                page.jsonld = [json.dumps(metadata)]
+                self.assertIn("inDefinedTermSet is not an object", seo.check_bulgarian_glossary([page])[0])
+
+    def doors_term(self, heading):
+        metadata = {"@type": "DefinedTerm", "inLanguage": "bg", "name": "*p*-стойност [p-value]",
+                    "inDefinedTermSet": {"inLanguage": "bg"}}
+        return self.page("glossary/bulgarian/p_стойност/index.html",
+                         heading + '<script type="application/ld+json">' + json.dumps(metadata) + '</script>')
+
+    def test_doors_heading_marks_english_line_without_brackets(self):
+        term = self.doors_term('<h1><em>p</em>-стойност <bdi class="term-en" dir="ltr" lang="en"><em>p</em>-value</bdi></h1>')
+        self.assertEqual(seo.check_bulgarian_glossary([term]), [])
+
+    def test_doors_heading_without_lang_en_fails(self):
+        term = self.doors_term('<h1><em>p</em>-стойност <bdi class="term-en" dir="ltr">p-value</bdi></h1>')
+        self.assertIn("suffix lacks lang=en", seo.check_bulgarian_glossary([term])[0])
+
+    def test_doors_heading_with_another_english_name_fails(self):
+        term = self.doors_term('<h1><em>p</em>-стойност <bdi lang="en">p-hacking</bdi></h1>')
+        self.assertIn("suffix lacks lang=en", seo.check_bulgarian_glossary([term])[0])
+
+    def test_english_links_still_count_as_gloss_terms(self):
+        parser = seo.PageParser()
+        parser.feed('<h1>Термин <bdi lang="en">Term</bdi></h1><a class="gloss-term" href="/glossary/english/x/">x</a>')
+        self.assertEqual(parser.gloss_terms, ["/glossary/english/x/"])
+        self.assertEqual(parser.anchors, ["/glossary/english/x/"])
+        self.assertEqual(parser.h1_english_texts, ["Term"])
+
+    def test_landing_and_redirect_pages_do_not_need_defined_term(self):
+        landing = self.page("glossary/bulgarian/index.html", '<h1>Речник</h1>')
+        redirect = self.page("glossary/bulgarian/old/index.html", '<meta http-equiv=refresh content="0">')
+        self.assertEqual(seo.check_bulgarian_glossary([landing,redirect]), [])
+
+
+class GlossaryHubLettersCheck(unittest.TestCase):
+    def test_repeated_cyrillic_letter_fails(self):
+        hub = '<nav class=glossary-letters aria-label=x><a href=#letter-n0>О</a><a href=#letter-n1>А</a><a href=#letter-n2>О</a></nav>'
+        self.assertEqual(seo.glossary_letter_failures("glossary/bulgarian/index.html", hub),
+                         ["glossary/bulgarian/index.html (letter О listed more than once)"])
+
+    def test_unique_letters_and_non_hubs_pass(self):
+        hub = '<nav class="glossary-letters"><a href="#letter-a">A</a><a href="#letter-b">B</a></nav>'
+        self.assertEqual(seo.glossary_letter_failures("glossary/english/index.html", hub), [])
+        self.assertEqual(seo.glossary_letter_failures("glossary/english/x/index.html", "<p>A A</p>"), [])
+
+    def test_build_without_hubs_fails(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.assertEqual(seo.check_glossary_hub_letters(root),
+                             ["glossary/*/index.html (no glossary hub with letters found)"])
 
 
 if __name__ == "__main__":
