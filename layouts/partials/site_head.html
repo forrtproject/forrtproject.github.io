@@ -154,16 +154,9 @@
       {{ end }}
     {{ end }}
 
-    {{/* Leaflet was render-blocking on all ~5,400 pages because `map.engine` is
-         a site-wide setting. No page uses it now: the Visitors map is drawn
-         without it (`ga_visitors`), the Contact widget's map needs `coordinates`,
-         which is not set, and the community map and contributor network render
-         inside iframes that load their own copies. A page that needs it sets
-         `needs_map` in its front matter. */}}
-    {{ $needs_map := .Params.needs_map | default false }}
-    {{ if and $needs_map (or (eq site.Params.map.engine 2) (eq site.Params.map.engine 3)) }}
-    {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.leaflet.url $css.leaflet.version) $css.leaflet.sri | safeHTML }}
-    {{ end }}
+    {{/* Leaflet is retired: the Visitors map is drawn as SVG without it (`ga_visitors`),
+         the Contact widget is unused, and the standalone community map iframe
+         (`static/apps/community_map.html`) bundles its own copy. */}}
 
     {{ if eq site.Params.search.engine 2 }}
       {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.instantsearch.url $css.instantsearch.version) $css.instantsearch.sri | safeHTML }}
