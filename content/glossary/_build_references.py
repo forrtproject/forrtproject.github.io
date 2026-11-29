@@ -95,7 +95,8 @@ def collect(current=()):
     """Map each cited work's reference string to the terms citing it, per language.
 
     Renderings of the same work are merged under one string: the one in the current
-    apa_lookup.json (`current`) if any, otherwise the one cited by most terms.
+    apa_lookup.json (`current`) if any, including one no term file carries yet;
+    otherwise the one cited by most terms.
     """
     by_string = defaultdict(lambda: defaultdict(list))
     for language in LANGUAGES:
@@ -111,12 +112,22 @@ def collect(current=()):
                 if ref and ref.strip():
                     by_string[ref.strip()][language].append((term["title"], f"/glossary/{language}/{slug}/"))
     current = set(current)
+    # A fix in the BibTeX Doc reaches apa_lookup.json on the next run, but the term
+    # files keep the old rendering until the glossary is regenerated. Show the current
+    # rendering of the same work, unless two current entries share its work key.
+    current_by_work = defaultdict(list)
+    for citation in current:
+        current_by_work[work_key(citation)].append(citation)
     groups = defaultdict(list)
     for citation in by_string:
         groups[work_key(citation)].append(citation)
     cited_by = defaultdict(lambda: defaultdict(list))
-    for renderings in groups.values():
-        chosen = max(renderings, key=lambda c: (c in current, sum(map(len, by_string[c].values())), c))
+    for key, renderings in groups.items():
+        latest = current_by_work.get(key, [])
+        if key.startswith("work:") and len(latest) == 1 and not current.intersection(renderings):
+            chosen = latest[0]
+        else:
+            chosen = max(renderings, key=lambda c: (c in current, sum(map(len, by_string[c].values())), c))
         for citation in renderings:
             for language, terms in by_string[citation].items():
                 cited_by[chosen][language].extend(t for t in terms if t not in cited_by[chosen][language])
