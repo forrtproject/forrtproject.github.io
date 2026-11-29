@@ -54,7 +54,7 @@ subtitle = ""
 
 <div class="cv-top">
 <div class="cv-intro">
-<p>What we have accomplished at FORRT is only possible because of the work of so many scholars who dedicate their time and effort on a voluntary basis. We would like to help our members take credit for their work at FORRT. Team-science collaborations represent a new way to do science and often it is not clear (especially to ECRs) how to take credit for their contributions. With the CV provided below, we hope to give an example to FORRT’s members of how their contributions could be showcased in their personal CVs. The <a href="https://github.com/forrtproject/cv">LaTeX code</a> is also open so that everyone can use it as a template for their own CVs as well.</p>
+<p>What we have accomplished at FORRT is only possible because of the work of so many scholars who dedicate their time and effort on a voluntary basis. We would like to help our members take credit for their work at FORRT. Team-science collaborations represent a new way to do science and often it is not clear (especially to ECRs) how to take credit for their contributions. With the CV provided below, we hope to give an example to FORRT’s members of how their contributions could be showcased in their personal CVs. The <a href="https://github.com/forrtproject/cv">LaTeX code <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a> is also open so that everyone can use it as a template for their own CVs as well.</p>
 </div>
 <aside class="cv-use" aria-labelledby="use-the-template">
 <h2 id="use-the-template">Use the template</h2>
