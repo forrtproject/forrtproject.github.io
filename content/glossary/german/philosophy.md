@@ -3,7 +3,7 @@
     "en_title": "Model (philosophy)",
     "title": "philosophy [Model (philosophy)]",
     "sort_key": "philosophy [model (philosophy)]",
-    "definition": "Der Prozess, bei dem eine verbale Beschreibung formalisiert wird, um Mehrdeutigkeiten zu beseitigen und gleichzeitig die Dimensionen einzuschränken, die eine Theorie umfassen kann. Das Modell wird also aus Daten abgeleitet. “Many scientific models are representational models: they represent a selected part or aspect of the world, which is the model’s target system” (übersetzt \"Viele wissenschaftliche Modelle sind Repräsentationsmodelle: Sie stellen einen ausgewählten Teil oder Aspekt der Welt dar, der das Zielsystem des Modells ist\"; Frigg & Hartman, 2020).",
+    "definition": "Der Prozess, bei dem eine verbale Beschreibung formalisiert wird, um Mehrdeutigkeiten zu beseitigen und gleichzeitig die Dimensionen einzuschränken, die eine Theorie umfassen kann. Das Modell wird also aus Daten abgeleitet. “Many scientific models are representational models: they represent a selected part or aspect of the world, which is the model’s target system” (übersetzt \"Viele wissenschaftliche Modelle sind Repräsentationsmodelle: Sie stellen einen ausgewählten Teil oder Aspekt der Welt dar, der das Zielsystem des Modells ist\"; Frigg & Hartmann, 2020).",
     "related_terms": [
         "Hypothesis",
         "Theory",
@@ -32,5 +32,5 @@
         "Susanne Vogel",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-08-05"
+    "lastmod": "2026-11-29"
 }

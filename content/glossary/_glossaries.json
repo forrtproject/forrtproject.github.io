@@ -1052,7 +1052,7 @@
                 "en_title": "Bropenscience",
                 "title": "بروبنساينس [Bropenscience]",
                 "sort_key": "بروبنساينس [bropenscience]",
-                "definition": "تعبير ساخر يهدف إلى زيادة الوعي بنقص الأصوات المتنوِّعة في العلوم المفتوحة (Bahlai, Bartlett, Burgio et al., 2019; Onie, 2020)، بالإضافة إلى وجود أنماط سلوكيَّة، وتواصليَّة يمكن أن تكون سامّة، أو إقصائيَّة.  الأهم من ذلك، ليس بالضَّرورة أن يكون كل هؤلاء الأفراد ذكورًا، بل هم أفراد يظهرون تفكيرًا جامدًا، ويفتقرون إلى الوعي الذَّاتي، ويميلون إلى العداء، والقسوة، والإقصاء (Pownall et al., 2021; Whitaker & Guest, 2020). و ينتمون عمومًا إلى مجموعات مهيمنة تستفيد من الامتيازات الهيكليَّة. لمعالجة هذه الظاهرة يجب على الباحثين دراسة وفحص ومعالجة التباينات واللامساواة الهيكليَّة داخل الأنظمة، والمؤسسات الأكاديميَّة.",
+                "definition": "تعبير ساخر يهدف إلى زيادة الوعي بنقص الأصوات المتنوِّعة في العلوم المفتوحة (Bahlai et al., 2019; Onie, 2020)، بالإضافة إلى وجود أنماط سلوكيَّة، وتواصليَّة يمكن أن تكون سامّة، أو إقصائيَّة.  الأهم من ذلك، ليس بالضَّرورة أن يكون كل هؤلاء الأفراد ذكورًا، بل هم أفراد يظهرون تفكيرًا جامدًا، ويفتقرون إلى الوعي الذَّاتي، ويميلون إلى العداء، والقسوة، والإقصاء (Pownall et al., 2021; Whitaker & Guest, 2020). و ينتمون عمومًا إلى مجموعات مهيمنة تستفيد من الامتيازات الهيكليَّة. لمعالجة هذه الظاهرة يجب على الباحثين دراسة وفحص ومعالجة التباينات واللامساواة الهيكليَّة داخل الأنظمة، والمؤسسات الأكاديميَّة.",
                 "related_terms": [
                     "Diversity",
                     "Inclusion",
@@ -1589,7 +1589,7 @@
                 "en_title": "Community Projects",
                 "title": "المشاريع المجتمعيَّة [Community Projects]",
                 "sort_key": "المشاريع المجتمعيَّة [community projects]",
-                "definition": "هي المشاريع التَّعاونية التي يتشارك فيها باحثون من مختلف المستويات المهنيَّة، أو التَّخصُّصات، أو المؤسسات، أو البلدان.  وتختلف هذه المشاريع باختلاف الأهداف التي تُقام من أجلها، مثل: مشاريع مساعدة الأقران على التَّعلم، إجراء البحوث ووالتعليم والتَّربية.  وتختلف مدَّة هذه المشاريع بين مشاريع قصيرة المدى (كالمؤتمرات، أو فعاليات الهاكاثون)، أو طويلة المدى كأنشطة نوادي المجلات، أو المشاريع البحثيَّة التي تنظمها التَّحالفات. وتعتمد هذه المشاريع المجتمعيَّة على الثَّقافة التَّعاونيَّة، والسَّعي لبناء المجتمع كأساس لتحقيق أهدافها.",
+                "definition": "هي المشاريع التَّعاونية التي يتشارك فيها باحثون من مختلف المستويات المهنيَّة، أو التَّخصُّصات، أو المؤسسات، أو البلدان.  وتختلف هذه المشاريع باختلاف الأهداف التي تُقام من أجلها، مثل: مشاريع مساعدة الأقران على التَّعلم، إجراء البحوث والتعليم والتَّربية.  وتختلف مدَّة هذه المشاريع بين مشاريع قصيرة المدى (كالمؤتمرات، أو فعاليات الهاكاثون)، أو طويلة المدى كأنشطة نوادي المجلات، أو المشاريع البحثيَّة التي تنظمها التَّحالفات. وتعتمد هذه المشاريع المجتمعيَّة على الثَّقافة التَّعاونيَّة، والسَّعي لبناء المجتمع كأساس لتحقيق أهدافها.",
                 "related_terms": [
                     "Bottom-up approach (to Open Scholarship)",
                     "Crowdsourced research",
@@ -2115,7 +2115,7 @@
                 "en_title": "Corrigendum",
                 "title": "البيان التصحيحي [Corrigendum]",
                 "sort_key": "البيان التصحيحي [corrigendum]",
-                "definition": "تُوثِّق التصحيحات خطأ ما أو أكثر في البحث المنشور والتي لا تغير جوهر البحث وفكرته الأساسية ولا استنتاجاته وبالتالي لا يرقى إلى مستوى سحب العمل. غالبًا ما تكون التصحيحات بجانب العمل الأصلي لغرض الشفافية. كما يطلق بعض الناشرين على هذا المستند مصلح \"خطأ\"، بينما يميز آخرون بين الاثنين بحيث تتعلق \"التصحيحات\" بأخطاء المؤلف  بينما تتعلق \"الأخطاء\" بأخطاء الناشر.",
+                "definition": "تُوثِّق التصحيحات خطأ ما أو أكثر في البحث المنشور والتي لا تغير جوهر البحث وفكرته الأساسية ولا استنتاجاته وبالتالي لا يرقى إلى مستوى سحب العمل. غالبًا ما تكون التصحيحات بجانب العمل الأصلي لغرض الشفافية. كما يطلق بعض الناشرين على هذا المستند مصطلح \"خطأ\"، بينما يميز آخرون بين الاثنين بحيث تتعلق \"التصحيحات\" بأخطاء المؤلف  بينما تتعلق \"الأخطاء\" بأخطاء الناشر.",
                 "related_terms": [
                     "Correction",
                     "Errata",
@@ -2712,7 +2712,7 @@
                 "en_title": "Decolonisation",
                 "title": "إنهاء الاستعمار [Decolonisation]",
                 "sort_key": "إنهاء الاستعمار [decolonisation]",
-                "definition": "يمكن وصف الاستعمارية بأنها تطبيع لمفاهيم مثل الإمبريالية والرأسمالية والقومية. ويمكن اعتبار هذه المفاهيم مجتمعةً بمثابة مصفوفة من القوة (وعلاقات سلطوية) يمكن إرجاعها إلى الفترة الاستعمارية. تسعى عملية إنهاء الاستعمار إلى تفكيك هذه العلاقات السلطوية وإضعاف مركزيتها، بهدف فهم استمرارها وإعادة بناء معايير وقيم مجال معين. وفي البيئة الأكاديمية، يشير مفهوم إنهاء الاستعمار إلى إعادة التفكير في العدسة التي ندرس من خلالها ونبحث ونتعايش، بحيث تتجاوز العدسة المنظورات الغربية والاستعمارية. تتضمن عملية إنهاء الاستعمار في الأوساط الأكاديمية إعادة بناء الأطر التاريخية والثقافية، وإعادة توزيع الشعور بالانتماء داخلفي الجامعات، وتمكين وإشراك الأصوات وأنواع المعرفة التي تم استبعادها تاريخيًا من قبل الأوساط الأكاديمية. يتم ذلك عندما يتفاعل الأفرادالناس مع ماضيهم وحاضرهم ومستقبلهم من منظور مستقل عن المنظور المهيمن اجتماعيًا. ويتم ذلك أيضًا من خلال استيعاب، وليس رفض، القيم والعادات الداخلية للأفراد من مستعمرة معينة.",
+                "definition": "يمكن وصف الاستعمارية بأنها تطبيع لمفاهيم مثل الإمبريالية والرأسمالية والقومية. ويمكن اعتبار هذه المفاهيم مجتمعةً بمثابة مصفوفة من القوة (وعلاقات سلطوية) يمكن إرجاعها إلى الفترة الاستعمارية. تسعى عملية إنهاء الاستعمار إلى تفكيك هذه العلاقات السلطوية وإضعاف مركزيتها، بهدف فهم استمرارها وإعادة بناء معايير وقيم مجال معين. وفي البيئة الأكاديمية، يشير مفهوم إنهاء الاستعمار إلى إعادة التفكير في العدسة التي ندرس من خلالها ونبحث ونتعايش، بحيث تتجاوز العدسة المنظورات الغربية والاستعمارية. تتضمن عملية إنهاء الاستعمار في الأوساط الأكاديمية إعادة بناء الأطر التاريخية والثقافية، وإعادة توزيع الشعور بالانتماء داخل الجامعات، وتمكين وإشراك الأصوات وأنواع المعرفة التي تم استبعادها تاريخيًا من قبل الأوساط الأكاديمية. يتم ذلك عندما يتفاعل الناس مع ماضيهم وحاضرهم ومستقبلهم من منظور مستقل عن المنظور المهيمن اجتماعيًا. ويتم ذلك أيضًا من خلال استيعاب، وليس رفض، القيم والعادات الداخلية للأفراد من مستعمرة معينة.",
                 "related_terms": [
                     "Diversity",
                     "Equity",
@@ -3466,7 +3466,7 @@
                 "en_title": "External Validity",
                 "title": "الصّدق الخارجي [External Validity]",
                 "sort_key": "الصّدق الخارجي [external validity]",
-                "definition": "يشير إلى إمكانية تعميم نتائج دراسة علمية ما على سياقات أخرى خارج سياق الدراسة (مثلا مقاييس مختلفة، بيئات مختلفة، أشخاص مختلفين، بيئات مختلفة، أوقات مختلفة). من الناحية الإحصائية، قد يكون ما يهدد الصدق الخارجي تفاعلات معينة مثل أن يكون تأثير عامل معين (المتغير المستقل) معتمدا على عامل آخر (المتغير الدخيل). قد يكون الصدق الخارجي محدوداً بسبب تصميم الدراسة (ككونها في بيئة معملية، كون عينة الدراسة لا تمثل المجتمع). **التعريف البديل:** في سياق علم القياس النفسي، فإن الصدق الخارجي هو درجة الأدلة التي تؤكد العلاقات بين بنية نفسية تم اختبارها والمتغيرات الخارجية.",
+                "definition": "يشير إلى إمكانية تعميم نتائج دراسة علمية ما على سياقات أخرى خارج سياق الدراسة (مثلا مقاييس مختلفة، بيئات مختلفة، أشخاص مختلفين، أماكن مختلفة، أوقات مختلفة). من الناحية الإحصائية، قد يكون ما يهدد الصدق الخارجي تفاعلات معينة مثل أن يكون تأثير عامل معين (المتغير المستقل) معتمدا على عامل آخر (المتغير الدخيل). قد يكون الصدق الخارجي محدوداً بسبب تصميم الدراسة (ككونها في بيئة معملية، كون عينة الدراسة لا تمثل المجتمع). **التعريف البديل:** في سياق علم القياس النفسي، فإن الصدق الخارجي هو درجة الأدلة التي تؤكد العلاقات بين بنية نفسية تم اختبارها والمتغيرات الخارجية. **المصطلحات المرتبطة بالتعريف البديل:** صدق المحك؛ الصلاحية التقاربية؛ الصلاحية الانفصالية",
                 "related_terms": [
                     "Constraints on Generality (COG)",
                     "Internal validity",
@@ -3843,7 +3843,7 @@
                     "Specification Curve Analysis"
                 ],
                 "references": [
-                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf"
+                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. Unpublished manuscript, Department of Statistics, Columbia University. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf"
                 ],
                 "drafted_by": [
                     "Flávio Azevedo; Mahmoud Elsherif"
@@ -4176,7 +4176,7 @@
                 "en_title": "HARKing",
                 "title": "الافتراض بعد معرفة النَّتائج [HARKing]",
                 "sort_key": "الافتراض بعد معرفة النَّتائج [harking]",
-                "definition": "ممارسة بحثيَّة مشبوهة \"تعرّف بتقديم فرضيَّة لاحقة (أي فرضيَّة مبنيَّة على النَّتائج، أو مستنيرة بها) في تقرير بحثي كما لو كانت في الواقع بديهية\" (Kerr, 1998, p. 196). مثال ذلك إجراء تحليلات لمجموعات فرعيَّة، وإيجاد تأثير في مجموعة فرعيَّة واحدة، وكتابة المقدمة مع \"فرضيّة\" تطابق هذه النَّتائج. **المصطلح البديل:** الافتراض التكيفي **Alternative terms**: accommodational hypothesizing",
+                "definition": "ممارسة بحثيَّة مشبوهة \"تعرّف بتقديم فرضيَّة لاحقة (أي فرضيَّة مبنيَّة على النَّتائج، أو مستنيرة بها) في تقرير بحثي كما لو كانت في الواقع بديهية\" (Kerr, 1998, p. 196). مثال ذلك إجراء تحليلات لمجموعات فرعيَّة، وإيجاد تأثير في مجموعة فرعيَّة واحدة، وكتابة المقدمة مع \"فرضيّة\" تطابق هذه النَّتائج. **المصطلح البديل:** الافتراض التكيفي. **Alternative terms**: accommodational hypothesizing",
                 "related_terms": [
                     "Analytic Flexibility",
                     "Confirmatory analyses",
@@ -5299,7 +5299,7 @@
                 "en_title": "Meta-analysis",
                 "title": "التحليل التلوي [Meta-analysis]",
                 "sort_key": "التحليل التلوي [meta-analysis]",
-                "definition": "التَّحليل التَّلوي هو تجميع إحصائي لنتائج عدد من الدِّراسات التي تبحث في نفس الظَّاهرة.  توجد طرق متنوعة من أساليب التَّحليل التَّلوي، بما في ذلك نماذج التَّأثيرات العشوائيَّة، أو الثَّابتة، أو الانحدارات التَّلويَّة، والتي تسمح بفحص التَّأثيرات الوسيطة. ومن خلال تجميع  البيانات من دراسات متعدِّدة، يمكن أن يوفِّر التَّحليل التَّلوي تقديرًا أكثر دِقّة لظاهرة ما، مثل: معاملة معيّنة من الدِّراسات الفرديَّة. عادة ما يتم تصوير النَّتائج في مخطط غابي. ويمكن أن تساعد التَّحليلات التَّلويَّة أيضًا في فحص غياب التَّجانس في نتائج الدِّراسات. وغالبًا ما يتم إجراء التَّحليلات التَّلويَّة بالاقتران مع المراجعات المنهجيَّة التي تتطلَّب كذلك بحثًا، وفحصًا منهجيًا للدِّراسات. ومن الشَّائع أيضًا فحص تحيُّز النَّشر في سياق التَّحليل التَّلوي، وعادة ما يتم تقديمه بشكل مرئي عبر مخطط قمعي.",
+                "definition": "التَّحليل التَّلوي هو تجميع إحصائي لنتائج عدد من الدِّراسات التي تبحث في نفس الظَّاهرة.  توجد طرق متنوعة من أساليب التَّحليل التَّلوي، بما في ذلك نماذج التَّأثيرات العشوائيَّة، أو الثَّابتة، أو الانحدارات التَّلويَّة، والتي تسمح بفحص التَّأثيرات المُعدِّلة. ومن خلال تجميع  البيانات من دراسات متعدِّدة، يمكن أن يوفِّر التَّحليل التَّلوي تقديرًا أكثر دِقّة لظاهرة ما (مثل: نوع علاج معيّن) مقارنةً بالدِّراسات الفرديَّة. عادة ما يتم تصوير النَّتائج في مخطط غابي. ويمكن أن تساعد التَّحليلات التَّلويَّة أيضًا في فحص غياب التَّجانس في نتائج الدِّراسات. وغالبًا ما يتم إجراء التَّحليلات التَّلويَّة بالاقتران مع المراجعات المنهجيَّة التي تتطلَّب كذلك بحثًا، وفحصًا منهجيًا للدِّراسات. ومن الشَّائع أيضًا فحص تحيُّز النَّشر في سياق التَّحليل التَّلوي، وعادة ما يتم تقديمه بشكل مرئي عبر مخطط قمعي.",
                 "related_terms": [
                     "CONSORT",
                     "Correlational Meta-Analysis",
@@ -5507,7 +5507,7 @@
                 "en_title": "Model (philosophy)",
                 "title": "النَّموذج الفلسفيّ [Model (philosophy)]",
                 "sort_key": "النَّموذج الفلسفيّ [model (philosophy)]",
-                "definition": "هو العمليَّة التي يتم من خلالها إضفاء الطَّابع الرَّسمي على الوصف اللَّفظي؛ لإزالة الغموض، مع تقييد الأبعاد التي يمكن أنْ تمتدَّ إليها النَّظريَّة؛ مما ينتج عنه اشتقاق النَّموذج من البيانات.  \"إنَّ العديد من النَّماذج العلميَّة هي نماذج تمثيليَّة: فهي تمثل جزءًا أو جانبًا مختارًا من العالم، وهو النِّظام المستهدف للنَّموذج\" (Frigg & Hartman, 2020).",
+                "definition": "هو العمليَّة التي يتم من خلالها إضفاء الطَّابع الرَّسمي على الوصف اللَّفظي؛ لإزالة الغموض، مع تقييد الأبعاد التي يمكن أنْ تمتدَّ إليها النَّظريَّة؛ مما ينتج عنه اشتقاق النَّموذج من البيانات.  \"إنَّ العديد من النَّماذج العلميَّة هي نماذج تمثيليَّة: فهي تمثل جزءًا أو جانبًا مختارًا من العالم، وهو النِّظام المستهدف للنَّموذج\" (Frigg & Hartmann, 2020).",
                 "related_terms": [
                     "Hypothesis",
                     "Theory",
@@ -7336,7 +7336,7 @@
                 "en_title": "Posterior distribution",
                 "title": "التَّوزيع اللَّاحق [Posterior distribution]",
                 "sort_key": "التَّوزيع اللَّاحق [posterior distribution]",
-                "definition": "طريقة لتلخيص المعرفة المحدَّثة في الاستدلال البايزي، تحقِّق التَّوازن بين المعرفة السَّابقة والبيانات المرصودة من النَّاحية الإحصائيَّة، توازن التَّوزيعات اللَّاحقة بين ناتج دالة الاحتمال، والافتراضات السَّابقة. يوضِّح التَّوزيع الاحتمالي اللَّاحق وجود اليقين (أو عدمه) حول قيمة مؤشِّر معيَّن.",
+                "definition": "طريقة لتلخيص المعرفة المحدَّثة في الاستدلال البايزي، تحقِّق التَّوازن بين المعرفة السَّابقة والبيانات المرصودة. ومن النَّاحية الإحصائيَّة، تتناسب التَّوزيعات اللَّاحقة مع حاصل ضرب دالة الاحتمال والتَّوزيع المسبق. يوضِّح التَّوزيع الاحتمالي اللَّاحق وجود اليقين (أو عدمه) حول قيمة مؤشِّر معيَّن.",
                 "related_terms": [
                     "Bayes Factor",
                     "Bayesian inference",
@@ -9109,7 +9109,7 @@
                     "Specification curve analysis"
                 ],
                 "references": [
-                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf",
+                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. Unpublished manuscript, Department of Statistics, Columbia University. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf",
                     "Simmons, J. P., Nelson, L. D., & Simonsohn, U. (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. <i>Psychological Science</i>, <i>22</i>(11), 1359–1366. https://doi.org/10.1177/0956797611417632",
                     "Wicherts, J. M., Veldkamp, C. L., Augusteijn, H. E., Bakker, M., Van Aert, R., & Van Assen, M. A. (2016). Degrees of freedom in planning, running, analyzing, and reporting psychological studies: A checklist to avoid p-hacking. <i>Frontiers in Psychology</i>, <i>7</i>, 1832. https://doi.org/10.3389/fpsyg.2016.01832"
                 ],
@@ -9547,7 +9547,7 @@
                     "Repository"
                 ],
                 "references": [
-                    "Anon. (n.d.). <i>Welcome to Sherpa Romeo - v2.sherpa</i>. Retrieved from https://openpolicyfinder.jisc.ac.uk/"
+                    "Jisc. (n.d.). <i>Open policy finder</i>. https://openpolicyfinder.jisc.ac.uk/"
                 ],
                 "drafted_by": [
                     "Aleksandra Lazić"
@@ -15195,7 +15195,7 @@
                 "definition": "Онлайн ресурс, който събира и представя полици за отворен достъп на издатели от цял свят, обобщавайки правилата на отделните журнали за авторско право и архивиране с отворен достъп.",
                 "related_terms": [],
                 "references": [
-                    "Anon. (n.d.). <i>Welcome to Sherpa Romeo - v2.sherpa</i>. Retrieved from https://openpolicyfinder.jisc.ac.uk/"
+                    "Jisc. (n.d.). <i>Open policy finder</i>. https://openpolicyfinder.jisc.ac.uk/"
                 ],
                 "drafted_by": [
                     "Aleksandra Lazić"
@@ -16980,7 +16980,7 @@
                 "en_title": "Bropenscience",
                 "title": "“兄弟”式开放科学 [Bropenscience]",
                 "sort_key": "xiongdi”shikaifangkexue",
-                "definition": "这个具有讽刺意味的表达，意在引发人们对开放科学中多元声音缺失问题的关注（Bahlai, Bartlett, Burgio et al., 2019; Onie, 2020），以及对其存在的有害或排他性行为和沟通方式的反思。值得强调的是，“兄弟”不仅仅限于男性，而是泛指那些表现出狭隘思维、缺乏自省、敌意满满且排斥他人的个体（Pownall et al., 2021; Whitaker & Guest, 2020）。 这类人通常属于优势群体，是结构性特权的受益者。 面对“兄弟”式开放科学的挑战，研究人员需要反思并解决学术体系和机构中存在的结构性不平等。",
+                "definition": "这个具有讽刺意味的表达，意在引发人们对开放科学中多元声音缺失问题的关注（Bahlai et al., 2019; Onie, 2020），以及对其存在的有害或排他性行为和沟通方式的反思。值得强调的是，“兄弟”不仅仅限于男性，而是泛指那些表现出狭隘思维、缺乏自省、敌意满满且排斥他人的个体（Pownall et al., 2021; Whitaker & Guest, 2020）。 这类人通常属于优势群体，是结构性特权的受益者。 面对“兄弟”式开放科学的挑战，研究人员需要反思并解决学术体系和机构中存在的结构性不平等。",
                 "related_terms": [
                     "Diversity",
                     "Inclusion",
@@ -19712,7 +19712,7 @@
                     "Specification Curve Analysis"
                 ],
                 "references": [
-                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf"
+                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. Unpublished manuscript, Department of Statistics, Columbia University. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf"
                 ],
                 "drafted_by": [
                     "Flávio Azevedo; Mahmoud Elsherif"
@@ -21317,7 +21317,7 @@
                 "en_title": "Model (philosophy)",
                 "title": "理论模型 [Model (philosophy)]",
                 "sort_key": "lilunmoxing",
-                "definition": "理论模型旨在将口头描述转化为形式化语言，以消除歧义并限制理论的适用范围。因此，理论模型是基于数据推导的。“许多科学模型都是表征模型，它们代表了世界的某一被选定方面或部分，即模型的目标系统”（Frigg & Hartman, 2020）。",
+                "definition": "理论模型旨在将口头描述转化为形式化语言，以消除歧义并限制理论的适用范围。因此，理论模型是基于数据推导的。“许多科学模型都是表征模型，它们代表了世界的某一被选定方面或部分，即模型的目标系统”（Frigg & Hartmann, 2020）。",
                 "related_terms": [
                     "Hypothesis",
                     "Theory",
@@ -21348,7 +21348,7 @@
                     "Ruoting Liu",
                     "Shuxian Jin"
                 ],
-                "lastmod": "2026-08-05"
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -24868,7 +24868,7 @@
                     "Specification curve analysis"
                 ],
                 "references": [
-                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf",
+                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. Unpublished manuscript, Department of Statistics, Columbia University. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf",
                     "Simmons, J. P., Nelson, L. D., & Simonsohn, U. (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. <i>Psychological Science</i>, <i>22</i>(11), 1359–1366. https://doi.org/10.1177/0956797611417632",
                     "Wicherts, J. M., Veldkamp, C. L., Augusteijn, H. E., Bakker, M., Van Aert, R., & Van Assen, M. A. (2016). Degrees of freedom in planning, running, analyzing, and reporting psychological studies: A checklist to avoid p-hacking. <i>Frontiers in Psychology</i>, <i>7</i>, 1832. https://doi.org/10.3389/fpsyg.2016.01832"
                 ],
@@ -25313,7 +25313,7 @@
                     "Repository"
                 ],
                 "references": [
-                    "Anon. (n.d.). <i>Welcome to Sherpa Romeo - v2.sherpa</i>. Retrieved from https://openpolicyfinder.jisc.ac.uk/"
+                    "Jisc. (n.d.). <i>Open policy finder</i>. https://openpolicyfinder.jisc.ac.uk/"
                 ],
                 "drafted_by": [
                     "Aleksandra Lazić"
@@ -27802,7 +27802,7 @@
                 "en_title": "Bropenscience",
                 "title": "Bropenscience",
                 "sort_key": "bropenscience",
-                "definition": "Ein ironisch gemeinter Ausdruck, der für den Mangel an diversen Stimmen in der Open Science Bewegung sensibilisieren soll (Bahlai, Bartlett, Burgio et al. 2019; Onie, 2020), sowie für das Vorhandensein von Verhaltensweisen und Kommunikationsarten, die toxisch oder ausgrenzend sein können. Wichtig ist, dass nicht alle “Bros” Männer sind; vielmehr handelt es sich um Personen, die ein starres Denken an den Tag legen, denen es an Selbsterkenntnis fehlt und die zu Feindseligkeit, Unfreundlichkeit und Ausgrenzung neigen (Pownall et al., 2021; Whitaker & Guest, 2020). Sie gehören im Allgemeinen zu dominanten Gruppen, die von strukturellen Privilegien profitieren. Um \\#bropenscience anzugehen, sollten Forschende strukturelle Ungleichheiten innerhalb akademischer Systeme und Institutionen untersuchen und angehen.",
+                "definition": "Ein ironisch gemeinter Ausdruck, der für den Mangel an diversen Stimmen in der Open Science Bewegung sensibilisieren soll (Bahlai et al., 2019; Onie, 2020), sowie für das Vorhandensein von Verhaltensweisen und Kommunikationsarten, die toxisch oder ausgrenzend sein können. Wichtig ist, dass nicht alle “Bros” Männer sind; vielmehr handelt es sich um Personen, die ein starres Denken an den Tag legen, denen es an Selbsterkenntnis fehlt und die zu Feindseligkeit, Unfreundlichkeit und Ausgrenzung neigen (Pownall et al., 2021; Whitaker & Guest, 2020). Sie gehören im Allgemeinen zu dominanten Gruppen, die von strukturellen Privilegien profitieren. Um \\#bropenscience anzugehen, sollten Forschende strukturelle Ungleichheiten innerhalb akademischer Systeme und Institutionen untersuchen und angehen.",
                 "related_terms": [
                     "Diversity",
                     "Inclusion",
@@ -30399,7 +30399,7 @@
                     "Specification Curve Analysis"
                 ],
                 "references": [
-                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf"
+                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. Unpublished manuscript, Department of Statistics, Columbia University. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf"
                 ],
                 "drafted_by": [
                     "Flávio Azevedo; Mahmoud Elsherif"
@@ -31927,7 +31927,7 @@
                 "en_title": "Model (philosophy)",
                 "title": "philosophy [Model (philosophy)]",
                 "sort_key": "philosophy [model (philosophy)]",
-                "definition": "Der Prozess, bei dem eine verbale Beschreibung formalisiert wird, um Mehrdeutigkeiten zu beseitigen und gleichzeitig die Dimensionen einzuschränken, die eine Theorie umfassen kann. Das Modell wird also aus Daten abgeleitet. “Many scientific models are representational models: they represent a selected part or aspect of the world, which is the model’s target system” (übersetzt \"Viele wissenschaftliche Modelle sind Repräsentationsmodelle: Sie stellen einen ausgewählten Teil oder Aspekt der Welt dar, der das Zielsystem des Modells ist\"; Frigg & Hartman, 2020).",
+                "definition": "Der Prozess, bei dem eine verbale Beschreibung formalisiert wird, um Mehrdeutigkeiten zu beseitigen und gleichzeitig die Dimensionen einzuschränken, die eine Theorie umfassen kann. Das Modell wird also aus Daten abgeleitet. “Many scientific models are representational models: they represent a selected part or aspect of the world, which is the model’s target system” (übersetzt \"Viele wissenschaftliche Modelle sind Repräsentationsmodelle: Sie stellen einen ausgewählten Teil oder Aspekt der Welt dar, der das Zielsystem des Modells ist\"; Frigg & Hartmann, 2020).",
                 "related_terms": [
                     "Hypothesis",
                     "Theory",
@@ -31956,7 +31956,7 @@
                     "Susanne Vogel",
                     "Jennifer Mattschey"
                 ],
-                "lastmod": "2026-08-05"
+                "lastmod": "2026-11-29"
             },
             {
                 "type": "glossary",
@@ -35297,7 +35297,7 @@
                     "Specification curve analysis"
                 ],
                 "references": [
-                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf",
+                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. Unpublished manuscript, Department of Statistics, Columbia University. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf",
                     "Simmons, J. P., Nelson, L. D., & Simonsohn, U. (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. <i>Psychological Science</i>, <i>22</i>(11), 1359–1366. https://doi.org/10.1177/0956797611417632",
                     "Wicherts, J. M., Veldkamp, C. L., Augusteijn, H. E., Bakker, M., Van Aert, R., & Van Assen, M. A. (2016). Degrees of freedom in planning, running, analyzing, and reporting psychological studies: A checklist to avoid p-hacking. <i>Frontiers in Psychology</i>, <i>7</i>, 1832. https://doi.org/10.3389/fpsyg.2016.01832"
                 ],
@@ -35713,7 +35713,7 @@
                     "Repository"
                 ],
                 "references": [
-                    "Anon. (n.d.). <i>Welcome to Sherpa Romeo - v2.sherpa</i>. Retrieved from https://openpolicyfinder.jisc.ac.uk/"
+                    "Jisc. (n.d.). <i>Open policy finder</i>. https://openpolicyfinder.jisc.ac.uk/"
                 ],
                 "drafted_by": [
                     "Aleksandra Lazić"
@@ -38012,7 +38012,7 @@
                 "en_title": "Bropenscience",
                 "title": "Bropenscience",
                 "sort_key": "bropenscience",
-                "definition": "A tongue-in-cheek expression intended to raise awareness of the lack of diverse voices in open science (Bahlai, Bartlett, Burgio et al. 2019; Onie, 2020), in addition to the presence of behavior and communication styles that can be toxic or exclusionary. Importantly, not all bros are men; rather, they are individuals who demonstrate rigid thinking, lack self-awareness, and tend towards hostility, unkindness, and exclusion (Pownall et al., 2021; Whitaker & Guest, 2020). They generally belong to dominant groups who benefit from structural privileges. To address \\#bropenscience, researchers should examine and address structural inequalities within academic systems and institutions.",
+                "definition": "A tongue-in-cheek expression intended to raise awareness of the lack of diverse voices in open science (Bahlai et al., 2019; Onie, 2020), in addition to the presence of behavior and communication styles that can be toxic or exclusionary. Importantly, not all bros are men; rather, they are individuals who demonstrate rigid thinking, lack self-awareness, and tend towards hostility, unkindness, and exclusion (Pownall et al., 2021; Whitaker & Guest, 2020). They generally belong to dominant groups who benefit from structural privileges. To address \\#bropenscience, researchers should examine and address structural inequalities within academic systems and institutions.",
                 "related_terms": [
                     "Diversity",
                     "Inclusion",
@@ -40365,7 +40365,7 @@
                     "Specification Curve Analysis"
                 ],
                 "references": [
-                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf"
+                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. Unpublished manuscript, Department of Statistics, Columbia University. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf"
                 ],
                 "drafted_by": [
                     "Flávio Azevedo; Mahmoud Elsherif"
@@ -41741,7 +41741,7 @@
                 "en_title": "Model (philosophy)",
                 "title": "Model (philosophy)",
                 "sort_key": "model (philosophy)",
-                "definition": "The process by which a verbal description is formalised to remove ambiguity, while also constraining the dimensions a theory can span. The model is thus data derived. “Many scientific models are representational models: they represent a selected part or aspect of the world, which is the model’s target system” (Frigg & Hartman, 2020).",
+                "definition": "The process by which a verbal description is formalised to remove ambiguity, while also constraining the dimensions a theory can span. The model is thus data derived. “Many scientific models are representational models: they represent a selected part or aspect of the world, which is the model’s target system” (Frigg & Hartmann, 2020).",
                 "related_terms": [
                     "Hypothesis",
                     "Theory",
@@ -44801,7 +44801,7 @@
                     "Specification curve analysis"
                 ],
                 "references": [
-                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf",
+                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. Unpublished manuscript, Department of Statistics, Columbia University. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf",
                     "Simmons, J. P., Nelson, L. D., & Simonsohn, U. (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. <i>Psychological Science</i>, <i>22</i>(11), 1359–1366. https://doi.org/10.1177/0956797611417632",
                     "Wicherts, J. M., Veldkamp, C. L., Augusteijn, H. E., Bakker, M., Van Aert, R., & Van Assen, M. A. (2016). Degrees of freedom in planning, running, analyzing, and reporting psychological studies: A checklist to avoid p-hacking. <i>Frontiers in Psychology</i>, <i>7</i>, 1832. https://doi.org/10.3389/fpsyg.2016.01832"
                 ],
@@ -45176,7 +45176,7 @@
                     "Repository"
                 ],
                 "references": [
-                    "Anon. (n.d.). <i>Welcome to Sherpa Romeo - v2.sherpa</i>. Retrieved from https://openpolicyfinder.jisc.ac.uk/"
+                    "Jisc. (n.d.). <i>Open policy finder</i>. https://openpolicyfinder.jisc.ac.uk/"
                 ],
                 "drafted_by": [
                     "Aleksandra Lazić"
@@ -47404,7 +47404,7 @@
                 "en_title": "Bropenscience",
                 "title": "Agaçık Bilim [Bropenscience]",
                 "sort_key": "agaczizk bilim [bropenscience]",
-                "definition": "Açık bilimde çeşitli seslerin eksikliğine (Bahlai, Bartlett, Burgio vd., 2019; Onie, 2020) ve toksik veya dışlayıcı olabilen davranış ve iletişim tarzlarına dikkat çekmeyi amaçlayan esprili bir ifade. Önemli olan, tüm agaların (“bro”ların) erkek olmamasıdır; aksine, bunlar katı düşünce tarzı sergileyen, öz farkındalıktan yoksun, düşmanlık, kaba davranış ve dışlayıcı eğilimleri olan bireylerdir (Pownall vd., 2021; Whitaker & Guest, 2020). Genellikle yapısal ayrıcalıklardan yararlanan egemen gruplara mensupturlar. #agaçıkbilim (#bropenscience) sorununu ele almak için, araştırmacıların akademik sistemler ve kurumlar içerisindeki yapısal eşitsizlikleri sorgulaması ve çözmeye çalışması gerekmektedir.",
+                "definition": "Açık bilimde çeşitli seslerin eksikliğine (Bahlai vd., 2019; Onie, 2020) ve toksik veya dışlayıcı olabilen davranış ve iletişim tarzlarına dikkat çekmeyi amaçlayan esprili bir ifade. Önemli olan, tüm agaların (“bro”ların) erkek olmamasıdır; aksine, bunlar katı düşünce tarzı sergileyen, öz farkındalıktan yoksun, düşmanlık, kaba davranış ve dışlayıcı eğilimleri olan bireylerdir (Pownall vd., 2021; Whitaker & Guest, 2020). Genellikle yapısal ayrıcalıklardan yararlanan egemen gruplara mensupturlar. #agaçıkbilim (#bropenscience) sorununu ele almak için, araştırmacıların akademik sistemler ve kurumlar içerisindeki yapısal eşitsizlikleri sorgulaması ve çözmeye çalışması gerekmektedir.",
                 "related_terms": [
                     "Diversity",
                     "Inclusion",
@@ -49913,7 +49913,7 @@
                     "Specification Curve Analysis"
                 ],
                 "references": [
-                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf"
+                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. Unpublished manuscript, Department of Statistics, Columbia University. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf"
                 ],
                 "drafted_by": [
                     "Flávio Azevedo; Mahmoud Elsherif"
@@ -51334,7 +51334,7 @@
                 "en_title": "Model (philosophy)",
                 "title": "Model (Felsefe) [Model (philosophy)]",
                 "sort_key": "model (felsefe) [model (philosophy)]",
-                "definition": "Sözlü bir açıklamanın belirsizliği ortadan kaldırmak için resmileştirilmesi ve aynı zamanda bir teorinin kapsayabileceği boyutların kısıtlandırılması sürecidir. Bu nedenle model veriye dayalıdır. “Birçok bilimsel model temsili modellerdir: Bunlar, modelin hedef sistemi olan dünyanın seçilmiş bir parçasını veya yönünü temsil eder” (Frigg ve Hartman, 2020).",
+                "definition": "Sözlü bir açıklamanın belirsizliği ortadan kaldırmak için resmileştirilmesi ve aynı zamanda bir teorinin kapsayabileceği boyutların kısıtlandırılması sürecidir. Bu nedenle model veriye dayalıdır. “Birçok bilimsel model temsili modellerdir: Bunlar, modelin hedef sistemi olan dünyanın seçilmiş bir parçasını veya yönünü temsil eder” (Frigg ve Hartmann, 2020).",
                 "related_terms": [
                     "Hypothesis",
                     "Theory",
@@ -54593,7 +54593,7 @@
                     "Specification curve analysis"
                 ],
                 "references": [
-                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf",
+                    "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. Unpublished manuscript, Department of Statistics, Columbia University. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf",
                     "Simmons, J. P., Nelson, L. D., & Simonsohn, U. (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. <i>Psychological Science</i>, <i>22</i>(11), 1359–1366. https://doi.org/10.1177/0956797611417632",
                     "Wicherts, J. M., Veldkamp, C. L., Augusteijn, H. E., Bakker, M., Van Aert, R., & Van Assen, M. A. (2016). Degrees of freedom in planning, running, analyzing, and reporting psychological studies: A checklist to avoid p-hacking. <i>Frontiers in Psychology</i>, <i>7</i>, 1832. https://doi.org/10.3389/fpsyg.2016.01832"
                 ],
