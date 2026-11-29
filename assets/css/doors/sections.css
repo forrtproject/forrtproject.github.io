@@ -266,7 +266,7 @@
   .article-layout .article-style .cv-sheets li{flex:0 0 min(62vw,240px);scroll-snap-align:start}
 }
 @media(max-width:760px){
-  .cv-use{padding:18px 16px 14px}
+  .cv-use{order:-1;padding:18px 16px 14px}
   .cv-sheets-scroll{margin-inline:-20px}
   .cv-sheets-scroll::after{width:20px}
   .article-layout .article-style ol.cv-sheets{scroll-padding-inline:20px;padding-inline:20px}
