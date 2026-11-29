@@ -1,0 +1,5 @@
+{{/* An area's brick illustration (assets/images/doors/area-<area>-bricks.webp), decorative, for a panel that
+     belongs to that area: {{< area_plate "education" >}}. Used beside the ways into the lesson plans
+     (content/lesson-plans/nd-lessons-plans.md). Not lazy-loaded, as it stands in the first screen. */}}
+{{ $area := .Get 0 }}
+{{ with resources.Get (printf "images/doors/area-%s-bricks.webp" $area) }}{{ $img := .Resize "320x webp q80" }}<img class="area-plate" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">{{ else }}{{ errorf "area_plate: no brick illustration for %q in %s" $area $.Position }}{{ end }}
