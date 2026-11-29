@@ -23,6 +23,7 @@ import json
 import pandas as pd
 import os
 import sys
+import unicodedata
 from io import StringIO
 from pathlib import Path
 from pypinyin import lazy_pinyin, Style
@@ -206,8 +207,12 @@ def sort_key_for_language(title, language_code):
     return key
 
 
-def clean_filename(title, max_length=200):
-    """Clean title for use as filename"""
+def clean_filename(title, max_length=200, strip_trailing=True):
+    """Clean title for use as filename.
+
+    Trailing underscores (from a closing bracket) are stripped since #1093. Pages
+    generated before then kept them; strip_trailing=False gives that older name.
+    """
     # Extract main title (before English title in square brackets)
     file_name = title.split(" [")[0].strip()
     # Replace spaces and special characters
@@ -221,8 +226,12 @@ def clean_filename(title, max_length=200):
     # per character. Leave room for the .md suffix.
     while len(file_name.encode('utf-8')) > 240:
         file_name = file_name[:-1]
-    file_name = file_name.rstrip('_')
-    return file_name
+    return file_name.rstrip('_') if strip_trailing else file_name
+
+
+def url_slug(file_name):
+    """The address Hugo gives a page file: it drops combining marks (e.g. Arabic hamza)."""
+    return ''.join(c for c in unicodedata.normalize('NFD', file_name) if unicodedata.category(c) != 'Mn')
 
 # Process languages
 formatted_data = {}
@@ -343,14 +352,22 @@ for language_code in languages_to_process:
             if review_val:
                 entry["translation_reviewed_by"] = [name.strip() for name in re.split(r'[,;]', review_val) if name.strip()]
 
-        # Add aliases for English entries
+        # English pages also answer at the short address used before languages existed
+        aliases = []
         if language_code == "EN":
-            entry["aliases"] = ["/glossary/" + clean_filename(title)]
+            aliases.append("/glossary/" + clean_filename(title))
 
-        # Keep the old addresses of renamed terms working
-        old_slugs = renamed_terms.get(language_name, {}).get(en_title)
-        if old_slugs:
-            entry["aliases"] = [f"/glossary/{language_name}/{slug}" for slug in old_slugs]
+        # Keep the old addresses working: the name with a trailing underscore that
+        # pages had before #1093, and earlier slugs of renamed terms
+        legacy = clean_filename(title, strip_trailing=False)
+        if legacy != clean_filename(title):
+            aliases.append(f"/glossary/{language_name}/{url_slug(legacy)}")
+            if language_code == "EN":
+                aliases.append("/glossary/" + legacy)
+        old_slugs = renamed_terms.get(language_name, {}).get(en_title) or []
+        aliases += [f"/glossary/{language_name}/{slug}" for slug in old_slugs]
+        if aliases:
+            entry["aliases"] = aliases
 
         language_entries.append(entry)
     
@@ -386,7 +403,8 @@ for language_name, entries in formatted_data.items():
 
         entry["lastmod"] = resolve_lastmod(
             entry,
-            previous_entries.get(file_name + ".md"),
+            previous_entries.get(file_name + ".md")
+            or previous_entries.get(clean_filename(entry['title'], strip_trailing=False) + ".md"),
             lambda: commit_dates.get(file_name + ".md"),
         )
 
