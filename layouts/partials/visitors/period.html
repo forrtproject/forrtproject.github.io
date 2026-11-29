@@ -54,7 +54,7 @@
     <div>
       <dt>Visitors</dt>
       <dd class="vis-figure">{{ lang.FormatNumberCustom 0 $total }}</dd>
-      <dd class="vis-caption">Sum of regional counts</dd>
+      <dd class="vis-caption">Total across countries and regions</dd>
     </div>
     <div>
       <dt>Countries and regions</dt>
@@ -97,7 +97,7 @@
     </div>
 
     <div class="vis-panel vis-places">
-      <h3>Top countries and regions</h3>
+      <div class="vis-panel-head"><h3>Top countries and regions</h3><span class="vis-col-label" aria-hidden="true">Visitors</span></div>
       {{ if $places }}
       <ol class="vis-ranked vis-countries">
         {{ range $i, $p := first 10 $places }}
@@ -121,7 +121,7 @@
 
   <div class="vis-row vis-row-pages">
     <div class="vis-panel">
-      <h3>Most-read pages</h3>
+      <div class="vis-panel-head"><h3>Most-read pages</h3><span class="vis-col-label" aria-hidden="true">Views</span></div>
       {{ if $pages }}
       <ol class="vis-ranked vis-pages">
         {{ range first 10 $pages }}

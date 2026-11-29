@@ -1146,7 +1146,7 @@ def check_cluster_link_punctuation(public_dir):
 VISITORS_PAGE_LINK = re.compile(r'<a href="?([^" >]+)"?[^>]*>([^<]*)</a>')
 
 
-def check_visitors_page_titles(public_dir):
+def check_visitors_page_titles(public_dir, base_prefix=""):
     """The Visitors page names each most-read page by its title. Its lookup once failed for every page and showed
     "forrt.org/tags/" instead; a bare path is right only for a page this build does not have."""
     path = os.path.join(public_dir, "about", "visitors", "index.html")
@@ -1156,10 +1156,15 @@ def check_visitors_page_titles(public_dir):
         lists = re.findall(r'(?s)<ol class="?vis-ranked vis-pages"?>(.*?)</ol>', handle.read())
     if not lists:
         return ["about/visitors/index.html: no list of most-read pages (ol.vis-pages)"]
+    prefix = base_prefix.rstrip("/")
     failures = []
     for href, text in (link for block in lists for link in VISITORS_PAGE_LINK.findall(block)):
         text = text.strip()
-        target = os.path.join(public_dir, unquote(href).strip("/"), "index.html")
+        href_path = unquote(urlparse(href).path)
+        if prefix and (href_path == prefix or href_path.startswith(prefix + "/")):
+            href_path = href_path[len(prefix):]
+        rel = href_path.strip("/")
+        target = os.path.join(public_dir, rel, "index.html") if rel else os.path.join(public_dir, "index.html")
         if re.match(r"(?:https?://)?(?:www\.)?forrt\.org|/", text) and os.path.exists(target):
             failures.append("about/visitors/index.html: %s is shown as %r, not its title" % (href, text))
     return sorted(set(failures))
@@ -1168,6 +1173,7 @@ def check_visitors_page_titles(public_dir):
 def main(public_dir, summaries=None):
     pages = load_pages(public_dir)
     home = next((p for p in pages if p.path == "index.html"), None)
+    base_prefix = urlparse(home.canonical).path.rstrip("/") if home and home.canonical else ""
     print("Checked %d pages under %s" % (len(pages), public_dir))
 
     results = {
@@ -1202,7 +1208,7 @@ def main(public_dir, summaries=None):
         "31. no noindexed page is listed in the sitemap": check_sitemap_noindex(public_dir, pages),
         "32. Bulgarian glossary language metadata, headings and links": check_bulgarian_glossary(pages),
         "33. each glossary hub lists every letter once": check_glossary_hub_letters(public_dir),
-        "34. the Visitors page names its most-read pages by title": check_visitors_page_titles(public_dir),
+        "34. the Visitors page names its most-read pages by title": check_visitors_page_titles(public_dir, base_prefix),
     }
     conditional = check_conditional_assets(pages)
     results["3. conditional highlight.js / mermaid loading"] = [
