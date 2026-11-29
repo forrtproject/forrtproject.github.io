@@ -34,10 +34,10 @@ subtitle = ""
 </nav>
 </div>
 
-<div class="awards-hero">
+<div id="featured-recognitions" class="awards-hero">
 <p class="awards-kicker">2026 · Open Science NL</p>
 <h2 id="awards-2026" class="awards-feature-title">The Leo Waaijers Open Science Award 2026</h2>
-<div class="awards-hero-photo"><img src="Leo_Waaijers_Open_Science_Award_2026/stage.webp" width="683" height="683" alt="Seven FORRT team members celebrating on stage at the Leo Waaijers Open Science Award 2026 ceremony, one holding the trophy aloft with a bouquet of flowers"></div>
+<div class="awards-hero-photo"><img src="Leo_Waaijers_Open_Science_Award_2026/stage.webp" width="683" height="683" alt="Seven FORRT team members celebrating on stage at the Leo Waaijers Open Science Award 2026 ceremony, one holding the trophy aloft with a bouquet of flowers"><canvas class="awards-confetti" aria-hidden="true"></canvas></div>
 <figure class="awards-quote">
 <blockquote><p>“FORRT has made an excellent contribution to the Dutch and international open science community.”</p></blockquote>
 <figcaption>— Leo Waaijers Open Science Award jury</figcaption>
@@ -321,17 +321,18 @@ subtitle = ""
 
 <script src="/js/js-confetti.browser.js"></script>
 <script>
-  // Paper confetti in the Doors palette: a burst when the page has loaded, unless the visitor asked for
-  // reduced motion, and again whenever someone presses Celebrate. Without the script the button stays hidden.
+  // Paper confetti in the Doors palette confined to the stage photograph (DESIGN.md §11): a burst once the page
+  // loads unless the visitor asked for reduced motion, and again whenever someone presses Celebrate.
   (() => {
     const button = document.querySelector(".awards-celebrate");
-    if (!button || !window.JSConfetti) return;
-    const confetti = new JSConfetti();
+    const canvas = document.querySelector(".awards-confetti");
+    if (!button || !canvas || !window.JSConfetti) return;
+    const confetti = new JSConfetti({ canvas });
     const colours = ["#7a3b52", "#526033", "#495a6a", "#a66b17", "#2d5750", "#005a87", "#e06919"];
-    const burst = (count) => confetti.addConfetti({ confettiColors: colours, confettiRadius: 5, confettiNumber: count });
+    const burst = (count) => confetti.addConfetti({ confettiColors: colours, confettiRadius: 4, confettiNumber: count });
     const celebrate = () => {
-      burst(85);
-      setTimeout(() => burst(30), 900);
+      burst(55);
+      setTimeout(() => burst(25), 750);
     };
     button.hidden = false;
     button.addEventListener("click", celebrate);
