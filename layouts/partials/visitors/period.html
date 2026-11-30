@@ -1,0 +1,149 @@
+{{/* One period on /about/visitors/: its summary, the map with its ranked countries, then the most-read pages beside
+     visitors per day. Every figure is worked out here from data/ga_data.json, which data-processing.yml refreshes
+     daily. Input: dict with id, label, regions, pages, daily and bins (lower bounds of the map's colour steps). */}}
+{{ $id := .id }}
+{{ $label := .label }}
+
+{{/* Places. "(not set)", and the odd row with no name, are visitors with no reported location. */}}
+{{ $total := 0 }}{{ $unset := 0 }}{{ $places := slice }}
+{{ range .regions | default slice }}
+  {{ $users := int (.users | default 0) }}
+  {{ $name := .country | default "" }}
+  {{ $total = add $total $users }}
+  {{ if in (slice "" "(not set)") $name }}{{ $unset = add $unset $users }}
+  {{ else if ge $users 1 }}{{ $places = $places | append (dict "country" $name "users" $users) }}{{ end }}
+{{ end }}
+{{ $places = sort $places "users" "desc" }}
+{{ $placeMax := 1 }}{{ range first 1 $places }}{{ $placeMax = math.Max 1 .users }}{{ end }}
+
+{{/* Pages, by views. */}}
+{{ $pages := slice }}
+{{ range .pages | default slice }}{{ $pages = $pages | append (dict "page" (.page | default "/") "views" (int (.views | default 0))) }}{{ end }}
+{{ $pages = sort $pages "views" "desc" }}
+{{ $pageMax := 1 }}{{ range first 1 $pages }}{{ $pageMax = math.Max 1 .views }}{{ end }}
+
+{{/* Days. The workflow fetches just after midnight UTC, so the latest row is provisional (the day just ended, or part
+     of the current day) and is left out of the chart, the daily figures and the dates under the heading, as before the
+     redesign. The regional and page counts come with it from Google Analytics. Rows whose date is not YYYY-MM-DD are
+     skipped. */}}
+{{ $all := slice }}
+{{ range .daily | default slice }}
+  {{ $date := printf "%v" (.date | default "") }}
+  {{ if findRE `^\d{4}-\d{2}-\d{2}$` $date }}{{ $all = $all | append (dict "date" $date "users" (int (.users | default 0))) }}{{ end }}
+{{ end }}
+{{ $all = sort $all "date" }}
+{{ $days := slice }}
+{{ if gt (len $all) 1 }}{{ $days = first (sub (len $all) 1) $all }}{{ end }}
+{{ $median := 0 }}{{ $peak := dict }}
+{{ with $days }}
+  {{ $ranked := sort . "users" }}
+  {{ $n := len $ranked }}
+  {{ $mid := div $n 2 }}
+  {{ if modBool $n 2 }}{{ $median = div (add (index $ranked (sub $mid 1)).users (index $ranked $mid).users) 2.0 | math.Round | int }}
+  {{ else }}{{ $median = (index $ranked $mid).users }}{{ end }}
+  {{ range first 1 (sort . "users" "desc") }}{{ $peak = . }}{{ end }}
+{{ end }}
+{{ $long := "2 January 2006" }}
+
+<section class="vis-period" id="{{ $id }}" aria-labelledby="{{ $id }}-h">
+  <h2 id="{{ $id }}-h" class="vis-period-h">{{ $label }}
+    {{- with $days }} <span>{{ $from := time.AsTime (index . 0).date }}{{ $to := time.AsTime (index . (sub (len .) 1)).date }}
+      {{- $from.Format (cond (eq $from.Year $to.Year) "2 January" $long) }} to {{ $to.Format $long }}</span>{{ end }}</h2>
+
+  <dl class="vis-stats">
+    <div>
+      <dt>Visitors</dt>
+      <dd class="vis-figure">{{ lang.FormatNumberCustom 0 $total }}</dd>
+      <dd class="vis-caption">Total across countries and regions</dd>
+    </div>
+    <div>
+      <dt>Countries and regions</dt>
+      <dd class="vis-figure">{{ len $places }}</dd>
+      <dd class="vis-caption">With at least one visitor</dd>
+    </div>
+    <div>
+      <dt>Typical day (median)</dt>
+      <dd class="vis-figure">{{ if $days }}{{ lang.FormatNumberCustom 0 $median }}{{ else }}–{{ end }}</dd>
+      {{ with $peak }}<dd class="vis-caption">Busiest: {{ (time.AsTime .date).Format $long }}, {{ lang.FormatNumberCustom 0 .users }}</dd>{{ end }}
+    </div>
+    <div>
+      <dt>Most-read page</dt>
+      {{ range first 1 $pages }}
+        {{ $link := partial "visitors/page_link.html" .page }}
+        <dd class="vis-figure vis-figure-page"><a href="{{ $link.url }}">{{ $link.title }}</a></dd>
+        <dd class="vis-caption">{{ lang.FormatNumberCustom 0 .views }} views</dd>
+      {{ else }}
+        <dd class="vis-figure">–</dd>
+      {{ end }}
+    </div>
+  </dl>
+
+  <div class="vis-row vis-row-geo">
+    <div class="vis-panel vis-map-panel" data-needs-js>
+      <h3>Where visitors come from</h3>
+      {{/* The bins give both the map's fills (visitors.js) and the legend, so the two cannot disagree. */}}
+      <div class="vis-map" data-bins="{{ .bins | jsonify }}" role="img" aria-label="World map of visitors by country and region, {{ lower $label }}. The list of countries and regions gives the figures."></div>
+      <script type="application/json" class="vis-map-data">{{ $places | jsonify | safeJS }}</script>
+      <div class="vis-legend">
+        <p>Visitors</p>
+        <ul>
+          <li><span class="vis-swatch vis-step-0"></span>No data</li>
+          {{ range $i, $low := .bins }}
+            <li><span class="vis-swatch vis-step-{{ add $i 1 }}"></span>{{ lang.FormatNumberCustom 0 $low }}
+              {{- if lt (add $i 1) (len $.bins) }}–{{ lang.FormatNumberCustom 0 (sub (index $.bins (add $i 1)) 1) }}{{ else }}+{{ end }}</li>
+          {{ end }}
+        </ul>
+      </div>
+    </div>
+
+    <div class="vis-panel vis-places">
+      <div class="vis-panel-head"><h3>Top countries and regions</h3><span class="vis-col-label" aria-hidden="true">Visitors</span></div>
+      {{ if $places }}
+      <ol class="vis-ranked vis-countries">
+        {{ range $i, $p := first 10 $places }}
+        <li><span class="vis-rank">{{ add $i 1 }}</span><span class="vis-name">{{ $p.country }}</span><span class="vis-num">{{ lang.FormatNumberCustom 0 $p.users }}</span><span class="vis-bar" style="--w:{{ div (mul $p.users 100.0) $placeMax | math.Round }}%"></span></li>
+        {{ end }}
+      </ol>
+      {{ else }}
+      <p class="vis-note">No locations reported for this period yet.</p>
+      {{ end }}
+      {{ with $unset }}<p class="vis-note">{{ lang.FormatNumberCustom 0 . }} {{ cond (eq . 1) "visitor" "visitors" }} had no reported location.</p>{{ end }}
+      {{ if gt (len $places) 10 }}
+      <details class="vis-all">
+        <summary>Show all {{ len $places }} locations</summary>
+        <ol class="vis-all-list" tabindex="0" aria-label="All {{ len $places }} countries and regions, {{ lower $label }}">
+          {{ range $i, $p := $places }}<li><span class="vis-rank">{{ add $i 1 }}</span><span class="vis-name">{{ $p.country }}</span><span class="vis-num">{{ lang.FormatNumberCustom 0 $p.users }}</span></li>{{ end }}
+        </ol>
+      </details>
+      {{ end }}
+    </div>
+  </div>
+
+  <div class="vis-row vis-row-pages">
+    <div class="vis-panel">
+      <div class="vis-panel-head"><h3>Most-read pages</h3><span class="vis-col-label" aria-hidden="true">Views</span></div>
+      {{ if $pages }}
+      <ol class="vis-ranked vis-pages">
+        {{ range first 10 $pages }}
+        {{ $link := partial "visitors/page_link.html" .page }}
+        <li><a href="{{ $link.url }}">{{ $link.title }}</a><span class="vis-num">{{ lang.FormatNumberCustom 0 .views }}</span><span class="vis-bar" style="--w:{{ div (mul .views 100.0) $pageMax | math.Round }}%"></span></li>
+        {{ end }}
+      </ol>
+      {{ else }}
+      <p class="vis-note">No page views reported for this period yet.</p>
+      {{ end }}
+    </div>
+
+    <div class="vis-panel vis-chart-panel" data-needs-js>
+      <h3>Visitors by day</h3>
+      {{ if $days }}
+      <div class="vis-chart"><canvas role="img" aria-label="Visitors by day, {{ lower $label }}: a typical day has {{ lang.FormatNumberCustom 0 $median }}, the busiest was {{ (time.AsTime $peak.date).Format $long }} with {{ lang.FormatNumberCustom 0 $peak.users }}"></canvas></div>
+      <script type="application/json" class="vis-chart-data">{{ dict "days" $days "median" $median | jsonify | safeJS }}</script>
+      <p class="vis-key"><span class="vis-key-median" aria-hidden="true"></span>Median, {{ lang.FormatNumberCustom 0 $median }} a day <span class="vis-key-peak" aria-hidden="true"></span>Busiest day</p>
+      <p class="vis-note">The latest day is left out while its count is incomplete.</p>
+      {{ else }}
+      <p class="vis-note">Daily figures are not available yet.</p>
+      {{ end }}
+    </div>
+  </div>
+</section>
