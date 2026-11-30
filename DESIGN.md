@@ -69,6 +69,7 @@ Every repeated device has to earn its place. In practice:
 - Reading lines stay under 80 characters, measured on the rendered lines. The narrow reading column is for prose; tables, tools, programmes and directories may use the full width.
 - On a wide page, prose never stands alone in the narrow column with an empty band beside it. When a full-width list follows, the list starts beside the prose or flows around it (Community, Teams). Otherwise something useful sits beside the prose, such as a contents card, an image, the article's authors with their photos, the ways to take part (Nowhere Lab), or the search of a list long enough to need one (§4). A date alone is not enough: on news, Educators' Corner and Pedagogies articles the card also names the authors (`doors/reading_card.html`). Nothing beside or around the prose says the same thing twice: the card names the authors so the byline beside it does not, and the section is linked by the breadcrumb and the heading of the cards at the end, not again in the card. The 80-character limit is for the length of lines, not a reason to leave half the screen empty.
 - Use the FORRT logo as supplied. Century Schoolbook is not a web font here.
+- On desktop, an open header menu is a card under its button, with its first column beneath the button's label, staying inside the header row. It has at most three columns; four groups sit two by two so headings align. The overview link that heads it is semi-bold.
 
 ## 8. Shared parts to reuse
 
@@ -93,7 +94,6 @@ Images in the first screen are not lazy-loaded.
 - Tap targets are at least 44 px, including small close buttons. A small visible control can have a larger invisible tap area.
 - A toolbar may stay on screen while a long list scrolls. On a phone only one row of it stays, its search row or a letter index (Contributors), so the list keeps most of the screen. A row that scrolls sideways fades at its edge so that what lies past it is seen to be there.
 - Do not repeat navigation: hide a "Go to" menu where the side contents card already lists the same sections.
-- A desktop menu opens as a card under its button, with its first column beneath the button's label, and stays inside the header row. It has at most three columns; four groups sit two by two so headings align. The overview link that heads it is semi-bold.
 - The phone menu keeps the chosen section visible, opens its submenu directly below it, and has a visible way to close it.
 
 ## 10. Words

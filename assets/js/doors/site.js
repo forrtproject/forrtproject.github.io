@@ -56,14 +56,16 @@ buttons.forEach((button) => {
   });
 });
 
+const placeOpenMenu = () => {
+  const open = buttons.find((button) => button.getAttribute('aria-expanded') === 'true');
+  if (open) placeMenu(open);
+};
 let placeFrame;
 addEventListener('resize', () => {
   cancelAnimationFrame(placeFrame);
-  placeFrame = requestAnimationFrame(() => {
-    const open = buttons.find((button) => button.getAttribute('aria-expanded') === 'true');
-    if (open) placeMenu(open);
-  });
+  placeFrame = requestAnimationFrame(placeOpenMenu);
 }, { passive: true });
+document.fonts?.ready.then(placeOpenMenu);
 
 toggle.addEventListener('click', () => {
   const open = nav.dataset.open === 'true';
