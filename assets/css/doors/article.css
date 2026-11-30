@@ -247,7 +247,10 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 /* People send their own photos and some are already black and white, so all of them are shown that way,
    on the cards and in the profiles, to keep the grid even. */
 .sc-page :is(.sc-card-img,.sc-modal-img img){filter:grayscale(1)}
-.sc-page .sc-section-title{margin:0 0 4px}
+.sc-page .sc-section-header{margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sc-page .sc-section-title{margin:0 0 6px;font:var(--display-weight) clamp(26px,2.4vw,32px)/1.15 var(--display);color:var(--ink)}
+.sc-page .sc-section-title svg{width:22px;height:22px;color:var(--soft);flex:none}
+.sc-page .sc-section-desc{font-size:17px;line-height:1.5;color:var(--soft);max-width:60ch}
 /* 44 px targets (DESIGN.md §9). */
 .sc-page .sc-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0;text-decoration:none}
 .sc-page .sc-nav a:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
