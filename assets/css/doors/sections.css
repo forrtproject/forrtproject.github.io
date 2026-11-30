@@ -553,7 +553,7 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 .article-layout .article-style .callout-rail{max-width:none;margin:8px 0 28px;padding:0;background:none;border-radius:0}
 .article-layout .article-style .callout-rail .action-cards{margin:18px 0 0}
 @media(min-width:1240px){
-  .article-layout-callouts .article-style .doc-section:has(>.callout-rail){display:grid;grid-template-columns:minmax(0,1fr) 260px;column-gap:40px;align-items:start;margin-inline-end:-300px}
+  .article-layout-callouts .article-style .doc-section:has(>.callout-rail){display:grid;grid-template-columns:minmax(0,1fr) 276px;column-gap:44px;align-items:start;margin-inline-end:-320px}
   .article-layout-callouts .article-style .doc-section:has(>.callout-rail)>*{grid-column:1}
   .article-layout-callouts .article-style .doc-section>.callout-rail{grid-column:2;grid-row:2/6;float:none;width:auto;margin:0}
   .article-layout-callouts .article-style .callout-rail .action-cards{grid-template-columns:minmax(0,1fr);gap:22px;margin:8px 0 0}
@@ -564,7 +564,7 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
   .article-layout-callouts .article-style .doc-section>.callout-rail-video{grid-row:1/span 9;align-self:start;position:sticky;top:24px}
   .article-layout-callouts .article-style .callout-rail-video h3{margin:0 0 10px;font-size:21px}
   /* The tower stands in the same column, level with its heading. */
-  .article-layout-callouts .article-style .doc-section:has(>.tower-picture){display:grid;grid-template-columns:minmax(0,1fr) 260px;column-gap:40px;align-items:start;margin-inline-end:-300px}
+  .article-layout-callouts .article-style .doc-section:has(>.tower-picture){display:grid;grid-template-columns:minmax(0,1fr) 276px;column-gap:44px;align-items:start;margin-inline-end:-320px}
   .article-layout-callouts .article-style .doc-section:has(>.tower-picture)>*{grid-column:1}
   .article-layout-callouts .article-style .doc-section>.tower-picture{grid-column:2;grid-row:1/span 2;float:none;width:auto;margin:0}
 }

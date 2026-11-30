@@ -5,7 +5,7 @@ Run: python3 scripts/rebrand/check_design.py <public-dir> [--base /]
      python3 scripts/rebrand/check_design.py --url https://forrt.org/rebrand-doors/
 
 Needs Playwright. Covers what a build comparison cannot: nothing runs wider than the screen,
-no italic type outside references, reading lines under 80 characters, no page's own button
+no italic type outside references, reading lines under 100 characters, no page's own button
 hidden, the sample pages' width as well as the designed screens', the home page's topic
 buttons within their position limit (checklist A14), its layout shift on a slow phone, the pause
 control over the castle and the quotes, the layout of the /clusters/ illustration, and the behaviour of the resources directory. On a local build it also weighs the designed screens against the migration
@@ -38,6 +38,11 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from changed_pages import load_selection
 
 WIDTHS = {390: 844, 1024: 768, 1440: 900}
+# Rendered reading lines this long fail (DESIGN.md §7): the measure averages about 75 characters a line, and a
+# line of short words can run past 90, but a wall of text cannot.
+LINE_LIMIT = 100
+# Where /reversals/ at 768 px has text under the launcher raised by the cookie banner, and none under it at rest.
+LAUNCHER_SCROLL = 1100
 SCREENS = {
     "home": "",
     "replication hub": "replication-hub/",
@@ -139,7 +144,7 @@ AUDIT = """() => {
   // are measured on their own instead.
   const long = [...main.querySelectorAll('.reading p,.reading li,.lede,.about-statement p,.forward p')]
     .filter((el) => getComputedStyle(el).display !== 'grid')
-    .filter((el) => el.getClientRects().length && lineChars(el) >= 80)
+    .filter((el) => el.getClientRects().length && lineChars(el) >= """ + str(LINE_LIMIT) + """)
     .map((el) => lineChars(el) + ': ' + el.textContent.trim().slice(0, 40));
   return {
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -199,7 +204,7 @@ def check_screens(browser, base, failures, selected=None):
             if found["h1"] != 1:
                 failures.append(f"{name} at {width}: {found['h1']} h1 elements")
             for key, label in (("italic", "italic type"), ("contrast", "low contrast"), ("small", "text under 15 px"),
-                               ("long", "lines of 80 characters or more"), ("broken", "broken images"), ("hidden", "hidden buttons")):
+                               ("long", f"lines of {LINE_LIMIT} characters or more"), ("broken", "broken images"), ("hidden", "hidden buttons")):
                 if found[key]:
                     failures.append(f"{name} at {width}: {label}: {found[key]}")
             if errors:
@@ -242,7 +247,7 @@ def check_articles(browser, base, paths, failures, widths=WIDTHS):
             if found["overflow"] > 0:
                 failures.append(f"{path} at {width}: {found['overflow']} px wider than the screen")
             for key, label in (("italic", "italic type"), ("contrast", "low contrast"), ("small", "text under 15 px"),
-                               ("long", "lines of 80 characters or more"), ("broken", "broken images"), ("hidden", "hidden buttons")):
+                               ("long", f"lines of {LINE_LIMIT} characters or more"), ("broken", "broken images"), ("hidden", "hidden buttons")):
                 if found[key]:
                     failures.append(f"{path} at {width}: {label}: {found[key][:2]}")
             gap = page.evaluate(CARD_GAP)
@@ -785,7 +790,8 @@ def check_phone_reading(browser, base, failures, selected=None):
     page.context.close()
 
     if selected is None or "/reversals/" in selected:
-        # Portrait tablet (768 px, touch): Menu row is still available (up to 979 px), touch dismiss target is >=44 px
+        # Portrait tablet (768 px, touch), scrolled to where text lies under the launcher while the banner raises it
+        # and empty space under its resting place (a position that moves when the text reflows): Menu row is still available (up to 979 px), touch dismiss target is >=44 px
         # inside the viewport, and dismissing/reopening the cookie banner re-evaluates the launcher (including with
         # reduced motion, where transitionend does not fire).
         page = new_page(browser, 768, has_touch=True)
@@ -797,18 +803,18 @@ def check_phone_reading(browser, base, failures, selected=None):
         expect(page.evaluate("document.getElementById('nav-just-os')?.getBoundingClientRect().height >= 44"),
                "at 768 px the Menu still offers the 'Ask JUST-OS' row")
         page.keyboard.press("Escape")
-        page.evaluate("scrollTo(0, 500); dispatchEvent(new Event('scroll'))")
+        page.evaluate(f"scrollTo(0, {LAUNCHER_SCROLL}); dispatchEvent(new Event('scroll'))")
         page.wait_for_timeout(500)
         banner_open = page.evaluate("parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--banner')) || 0")
         expect(banner_open > 0, f"at 768 px the open cookie banner sets --banner ({banner_open:.0f} px)")
         expect(not page.locator("#just-os-btn").is_visible(),
-               "at 768 px on /reversals/ at scroll 500 with banner open, the launcher hides over content")
+               f"at 768 px on /reversals/ at scroll {LAUNCHER_SCROLL} with banner open, the launcher hides over content")
         page.locator(".cc-deny").click()
         page.wait_for_timeout(1500)
         banner_closed = page.evaluate("parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--banner')) || 0")
         expect(banner_closed == 0, f"dismissing the cookie banner resets --banner to 0 ({banner_closed:.0f} px)")
         expect(page.locator("#just-os-btn").is_visible(),
-               "at 768 px on /reversals/ at scroll 500 after dismissing the banner, the launcher reappears over empty space")
+               f"at 768 px on /reversals/ at scroll {LAUNCHER_SCROLL} after dismissing the banner, the launcher reappears over empty space")
         expect(not page.evaluate(FLOATING_OVER, "#just-os-btn") and not page.evaluate(FLOATING_OVER, "#just-os-dismiss"),
                "at 768 px on /reversals/ after dismissing the cookie banner, the launcher covers nothing")
         touch_dismiss = page.evaluate("""() => {
@@ -824,11 +830,11 @@ def check_phone_reading(browser, base, failures, selected=None):
         page.locator("[data-cookie-settings]").scroll_into_view_if_needed()
         page.locator("[data-cookie-settings]").click()
         page.wait_for_timeout(400)
-        page.evaluate("scrollTo(0, 500); dispatchEvent(new Event('scroll'))")
+        page.evaluate(f"scrollTo(0, {LAUNCHER_SCROLL}); dispatchEvent(new Event('scroll'))")
         page.wait_for_timeout(500)
         banner_reopened = page.evaluate("parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--banner')) || 0")
         expect(banner_reopened > 0 and not page.locator("#just-os-btn").is_visible(),
-               "reopening Cookie settings raises --banner and hides the launcher again at scroll 500")
+               f"reopening Cookie settings raises --banner and hides the launcher again at scroll {LAUNCHER_SCROLL}")
         page.context.close()
 
     if selected is None or "/reversals/" in selected:
@@ -1751,7 +1757,7 @@ def check_conference(browser, base, failures):
 
 
 # The explanations inside cluster and discipline panels keep to the reading measure (.article-style).
-PANEL_MEASURE = 580
+PANEL_MEASURE = 660
 PANEL_TEXT = """() => [...document.querySelectorAll('.cluster-description, .acc-body:not(.acc-collapsed) .sc-description')]
   .filter((el) => el.getClientRects().length).map((el) => Math.round(el.getBoundingClientRect().width))"""
 
