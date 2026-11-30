@@ -8,7 +8,7 @@ Needs Playwright. Covers what a build comparison cannot: nothing runs wider than
 no italic type outside references, reading lines under 80 characters, no page's own button
 hidden, the sample pages' width as well as the designed screens', the home page's topic
 buttons within their position limit (checklist A14), its layout shift on a slow phone, the pause
-control over the castle and the quotes, the layout of the /clusters/ illustration, and the behaviour of the resources directory. On a local build it also weighs the designed screens against the migration
+control over the castle and the quotes, the header's mega menus, the layout of the /clusters/ illustration, and the behaviour of the resources directory. On a local build it also weighs the designed screens against the migration
 plan's budgets. Those lines are a report and do not fail the check, because the theme's Bootstrap,
 jQuery and Font Awesome stay until Phase 3.
 """
@@ -673,6 +673,76 @@ def check_tower_game(browser, base, expect):
     page.goto(base, wait_until="load")
     page.hover(".castle-stage")
     expect(not page.locator(".tower-entry").is_visible(), "without WebGL the game is not offered")
+    page.context.close()
+
+
+MEGA_BOXES = """(button) => {
+  const panel = document.getElementById(button.getAttribute('aria-controls'));
+  const box = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top }; };
+  return {
+    label: button.getBoundingClientRect().left + parseFloat(getComputedStyle(button).paddingLeft),
+    panel: box(panel), row: box(document.querySelector('.head-inner')),
+    columns: [...panel.querySelector('.mega-inner').children].map(box),
+    over: document.documentElement.scrollWidth - innerWidth,
+    lead: [...panel.querySelectorAll('a.mega-lead')].map((a) => getComputedStyle(a).fontWeight),
+  };
+}"""
+
+
+def check_mega_menu(browser, base, failures):
+    """Desktop menus open as a card whose first column starts under the button's label, inside the
+    header row, with at most three columns (four groups two by two); Tab enters the card and Escape
+    returns to its button. On a phone the groups stay stacked in page order."""
+    expect = expectation(failures, "mega menu")
+    for width in (1440, 1240, 1024, 980):
+        page = new_page(browser, width)
+        page.goto(base, wait_until="domcontentloaded", timeout=120000)
+        page.evaluate("document.fonts.ready")
+        buttons = page.locator(".nav-button")
+        for i in range(buttons.count()):
+            button = buttons.nth(i)
+            name = button.inner_text().strip()
+            button.click()
+            found = button.evaluate(MEGA_BOXES)
+            first = found["columns"][0]
+            where = f"{name} at {width} px"
+            expect(first["left"] - 8 <= found["label"] <= first["right"],
+                   f"{where}: label starts at {found['label']:.0f}, column 1 spans {first['left']:.0f}-{first['right']:.0f}")
+            expect(found["panel"]["left"] >= found["row"]["left"] - 1 and found["panel"]["right"] <= found["row"]["right"] + 1,
+                   f"{where}: card {found['panel']['left']:.0f}-{found['panel']['right']:.0f} inside the header row "
+                   f"{found['row']['left']:.0f}-{found['row']['right']:.0f}")
+            expect(found["over"] <= 0, f"{where}: page {found['over']} px wider than the screen")
+            lefts = sorted({round(c["left"]) for c in found["columns"]})
+            expect(len(lefts) <= 3, f"{where}: {len(lefts)} columns, at most 3")
+            if len(found["columns"]) == 4:
+                tops = [round(c["top"]) for c in found["columns"]]
+                expect(tops[0] == tops[1] < tops[2] == tops[3] and lefts == sorted({round(c["left"]) for c in found["columns"][:2]}),
+                       f"{where}: four groups sit two by two (tops {tops})")
+            expect(all(int(weight) >= 600 for weight in found["lead"]) and len(found["lead"]) == 1,
+                   f"{where}: one semi-bold overview link ({found['lead']})")
+            button.focus()
+            press_tab(page)
+            entered = page.evaluate("(i) => document.activeElement === document.querySelectorAll('.mega')[i].querySelector('a')", i)
+            expect(entered, f"{where}: Tab moves to the menu's first link")
+            page.keyboard.press("Escape")
+            back = button.evaluate("(b) => document.activeElement === b && document.getElementById(b.getAttribute('aria-controls')).hidden")
+            expect(back, f"{where}: Escape closes the menu and returns to its button")
+        page.context.close()
+
+    page = new_page(browser, 390)
+    page.goto(base, wait_until="domcontentloaded", timeout=120000)
+    page.evaluate("document.fonts.ready")
+    page.click(".menu-toggle")
+    page.locator(".nav-button").first.click()
+    found = page.evaluate("""() => {
+      const panel = document.querySelector('.mega:not([hidden])');
+      const groups = [...panel.querySelector('.mega-inner').children].map((g) => g.getBoundingClientRect());
+      return { lefts: groups.map((g) => Math.round(g.left)), tops: groups.map((g) => Math.round(g.top)),
+               over: document.documentElement.scrollWidth - innerWidth, inline: panel.style.left };
+    }""")
+    stacked = len(set(found["lefts"])) == 1 and found["tops"] == sorted(found["tops"]) and len(set(found["tops"])) == len(found["tops"])
+    expect(stacked, f"phone menu at 390 px: groups stacked in page order (tops {found['tops']})")
+    expect(found["over"] <= 0 and not found["inline"], f"phone menu at 390 px: no overflow ({found['over']} px), no inline position")
     page.context.close()
 
 
@@ -2001,6 +2071,7 @@ def main():
     if public and (mode != "core" or pages):
         sections.append(("Call-outs", "check_callouts", (public,)))
     sections += [
+        ("Header mega menus", "check_mega_menu", ()),
         ("Sample pages", "check_samples", ()),
         ("Reading on a phone", "check_phone_reading", ()),
         ("Directory widths", "check_directory_widths", ()),
@@ -2033,10 +2104,11 @@ def main():
         "check_review_pages": ("publications/", "clusters/", "disciplines/", "booklet/", "community-map/"),
         "check_contributor_network": (NETWORK_PATH,),
         "check_directory": ("", "resources/"),
+        "check_mega_menu": ("",),
     }
     # Phone reading holds the JUST-OS launcher checks, which test CSS and JS rather than one page.
     core = {"check_floating_controls", "check_articles", "check_screens", "check_other_widths", "check_samples",
-            "check_phone_reading"}
+            "check_phone_reading", "check_mega_menu"}
     jobs = []
     for title, name, extra in sections:
         if mode == "core" and name in core:

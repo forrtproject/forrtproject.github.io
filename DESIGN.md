@@ -93,6 +93,7 @@ Images in the first screen are not lazy-loaded.
 - Tap targets are at least 44 px, including small close buttons. A small visible control can have a larger invisible tap area.
 - A toolbar may stay on screen while a long list scrolls. On a phone only one row of it stays, its search row or a letter index (Contributors), so the list keeps most of the screen. A row that scrolls sideways fades at its edge so that what lies past it is seen to be there.
 - Do not repeat navigation: hide a "Go to" menu where the side contents card already lists the same sections.
+- A desktop menu opens as a card under its button, with its first column beneath the button's label, and stays inside the header row. It has at most three columns; four groups sit two by two so headings align. The overview link that heads it is semi-bold.
 - The phone menu keeps the chosen section visible, opens its submenu directly below it, and has a visible way to close it.
 
 ## 10. Words
