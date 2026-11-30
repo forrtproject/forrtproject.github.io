@@ -19,6 +19,24 @@ function closeMenus(restoreFocus = false) {
   if (restoreFocus && open) open.focus();
 }
 
+// On desktop an open menu is a card: start its first column beneath the button's label, but keep the
+// card inside the header row. Measured on every opening, because fonts and breakpoints move the buttons.
+const headInner = head.querySelector('.head-inner');
+function placeMenu(button) {
+  const panel = document.getElementById(button.getAttribute('aria-controls'));
+  if (toggle.getClientRects().length) {
+    panel.style.left = '';
+    return;
+  }
+  const headLeft = head.getBoundingClientRect().left;
+  const row = headInner.getBoundingClientRect();
+  const label = button.getBoundingClientRect().left + parseFloat(getComputedStyle(button).paddingLeft);
+  const inset = panel.clientLeft + parseFloat(getComputedStyle(panel).paddingLeft);
+  const width = panel.getBoundingClientRect().width;
+  const left = Math.max(row.left - headLeft, Math.min(label - inset - headLeft, row.right - headLeft - width));
+  panel.style.left = `${Math.round(left)}px`;
+}
+
 function closePhoneMenu() {
   nav.dataset.open = 'false';
   toggle.setAttribute('aria-expanded', 'false');
@@ -31,11 +49,23 @@ buttons.forEach((button) => {
     if (!wasOpen) {
       button.setAttribute('aria-expanded', 'true');
       document.getElementById(button.getAttribute('aria-controls')).hidden = false;
+      placeMenu(button);
       // In the phone menu, keep the chosen parent in view above its opened list.
       if (toggle.getClientRects().length) button.scrollIntoView({ block: 'nearest' });
     }
   });
 });
+
+const placeOpenMenu = () => {
+  const open = buttons.find((button) => button.getAttribute('aria-expanded') === 'true');
+  if (open) placeMenu(open);
+};
+let placeFrame;
+addEventListener('resize', () => {
+  cancelAnimationFrame(placeFrame);
+  placeFrame = requestAnimationFrame(placeOpenMenu);
+}, { passive: true });
+document.fonts?.ready.then(placeOpenMenu);
 
 toggle.addEventListener('click', () => {
   const open = nav.dataset.open === 'true';
