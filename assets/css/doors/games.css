@@ -58,7 +58,8 @@
 .list-filter:not([hidden])~.games .game-details[open] .game-full{display:block}
 
 .game-details{margin-top:4px}
-.game-details>summary{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-weight:600;font-size:16px;color:var(--link);text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
+.game-details>summary{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-weight:600;font-size:16px;color:var(--link);text-decoration:none;cursor:pointer;list-style:none}
+.game-details>summary:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .game-details>summary::-webkit-details-marker{display:none}
 .game-details>summary::before{content:"";flex:none;width:7px;height:7px;margin-inline-start:2px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
 .game-details[open]>summary::before{transform:translateY(-2px) rotate(45deg)}
