@@ -379,8 +379,8 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout .article-style .lesson-card .lesson-num{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--soft);max-width:none}
 .article-layout .article-style .lesson-card-online .lesson-num{color:var(--jus)}
 .article-layout .article-style .lesson-card h3{margin:0 0 8px;font-size:22px;line-height:1.2}
-.article-layout .article-style .lesson-card-online h3 a{color:var(--jus);text-decoration-color:color-mix(in srgb,var(--jus) 55%,transparent)}
-.article-layout .article-style .lesson-card-online h3 a:hover{color:var(--ink);text-decoration-color:currentColor}
+.article-layout .article-style .lesson-card-online h3 a{color:var(--jus);text-decoration-color:color-mix(in srgb,var(--jus) var(--u-mix),transparent)}
+.article-layout .article-style .lesson-card-online h3 a:is(:hover,:focus-visible){color:var(--ink);text-decoration-thickness:var(--u-thick-hover);text-decoration-color:currentColor}
 .article-layout .article-style .lesson-card .lesson-summary{margin:0 0 14px;font-size:16px;line-height:1.45;color:var(--ink);max-width:none}
 .article-layout .article-style .lesson-card .lesson-materials{margin:auto 0 0;padding:12px 0 0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px}
 .article-layout .article-style .lesson-card .lesson-materials li{margin:0;font-size:15px;max-width:none}

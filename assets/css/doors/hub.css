@@ -39,7 +39,7 @@
 .tool h3 a::after{content:"";position:absolute;inset:0}
 .tool p:not(.tool-format){grid-column:2;margin:2px 0 0;font-size:16px;line-height:1.45}
 .tool:hover{background:var(--tint)}
-.tool:hover h3 a{text-decoration-thickness:2px}
+.tool:hover h3 a,.tool h3 a:focus-visible{text-decoration-thickness:var(--u-thick-hover);text-decoration-color:var(--tone)}
 .tool:focus-within{outline:3px solid var(--ink);outline-offset:2px;background:var(--tint)}
 .tool h3 a:focus-visible{outline:none}
 @media(max-width:600px){
@@ -138,8 +138,8 @@
 .rh-lsrp-item{display:flex;flex-direction:column;gap:3px;padding:13px 16px;background:var(--res-bg);border-radius:var(--r-small)}
 .rh-lsrp-item[hidden]{display:none}
 .lsrp-item-title{font-size:17px;line-height:1.3}
-.lsrp-name-link{display:inline-block;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--res);text-decoration-thickness:1.5px;text-underline-offset:3px}
-.lsrp-name-link:hover{color:var(--res);text-decoration-thickness:2px}
+.lsrp-name-link{display:inline-block;color:var(--ink);font-weight:600;text-decoration-line:underline;text-decoration-color:color-mix(in srgb,var(--res) var(--u-mix),transparent);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.lsrp-name-link:is(:hover,:focus-visible){color:var(--res);text-decoration-thickness:var(--u-thick-hover);text-decoration-color:currentColor}
 .lsrp-name-plain{font-weight:600;color:var(--ink)}
 .lsrp-item-meta{margin:0;font-size:15px;line-height:1.4;color:var(--soft)}
 .rh-lsrp-empty{margin:24px 0;font-size:18px;color:var(--soft)}

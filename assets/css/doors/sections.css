@@ -825,8 +825,8 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 .award-featured{display:flex;flex-direction:column;min-width:0;padding:26px 28px;background:var(--surface);border-radius:var(--r-large);border-top:4px solid var(--link)}
 .article-layout .article-style .award-kicker{margin:0 0 4px;max-width:none;font-size:15px;font-weight:700;color:var(--soft)}
 .article-layout .article-style .award-featured h3{margin:0 0 16px;font-size:clamp(24px,2.2vw,28px);line-height:1.15}
-.article-layout .article-style .award-featured h3 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--link);text-decoration-thickness:1.5px;text-underline-offset:4px}
-.article-layout .article-style .award-featured h3 a:hover{color:var(--link)}
+.article-layout .article-style .award-featured h3 a{color:var(--ink);text-decoration-line:underline;text-decoration-color:color-mix(in srgb,var(--link) var(--u-mix),transparent);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.article-layout .article-style .award-featured h3 a:is(:hover,:focus-visible){color:var(--link);text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .award-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 18px}
 .award-gallery img{display:block;width:100%;height:auto;border-radius:var(--r-small);background:#fff}
 .award-featured-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px}
