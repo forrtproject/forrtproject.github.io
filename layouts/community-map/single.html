@@ -1,44 +1,44 @@
 {{- define "main" -}}
-{{/* The community map: the title with the map's own figures (members and cities, read from the generated map at
-     static/apps/community_map.html), the map, its legend, then the page's text beside a panel for joining.
-     The figures and legend show only when the map's data has the expected form, so a map regenerated in another
-     format loses them quietly. Content: content/community-map/index.md. */}}
-{{ $raw := "" }}
-{{ with os.Stat "static/apps/community_map.html" }}{{ $raw = readFile "static/apps/community_map.html" }}{{ end }}
-{{ $members := 0 }}{{ $cities := 0 }}
-{{ range findRESubmatch `"[^"<>]+: (\d+) members?"` $raw }}{{ $members = add $members (int (index . 1)) }}{{ $cities = add $cities 1 }}{{ end }}
-{{ $legend := slice }}
-{{ with index (findRESubmatch `"colors":\[([^\]]*)\],"labels":\[([^\]]*)\]` $raw 1) 0 }}
-  {{ $colours := findRE `#[0-9A-Fa-f]{6}` (index . 1) }}
-  {{ $labels := findRE `[^",]+` (index . 2) }}
-  {{ if eq (len $colours) (len $labels) }}{{ range $i, $c := $colours }}{{ $legend = $legend | append (dict "colour" $c "label" (index $labels $i)) }}{{ end }}{{ end }}
-{{ end }}
+{{/* The community map: the title, the map's figures, the map beside the cities ranked by members
+     (doors/community_map.html), then the page's text beside a panel for joining. Content: content/community-map/index.md.
+
+     Data: assets/data/community_map.csv, the coords_data.csv that https://github.com/forrtproject/map-community's R
+     pipeline writes (Forrt-map/Forrt-Mapping/data/coords_data.csv: columns city, count, lat, lon). To update the map,
+     write the new table over it from R and set `snapshot` in content/community-map/index.md to the date of the data:
+       write.csv(coords, "assets/data/community_map.csv", row.names = FALSE)
+     The figures, map and lists are all worked out from that file when the site builds. It sits in assets/, not in
+     data/ or static/data/, because the data run (data-processing.yml) replaces those folders. */}}
+{{ $data := partialCached "doors/community_map_data.html" "community_map" }}
 <div class="wrap map-page">
   <header class="article-head map-head">
     {{ partial "doors/crumbs" (dict "page" .) }}
-    <div class="map-head-grid">
-      <div>
-        <h1>{{ .Title }}</h1>
-        <p class="standfirst">Where FORRT's members are, city by city. Zoom in, and select a circle to see its city and number of members.</p>
-      </div>
-      {{ if gt $members 0 }}
-      <div class="map-figures">
-        <p><strong>{{ lang.FormatNumberCustom 0 $members }}</strong> members</p>
-        <p><strong>{{ $cities }}</strong> cities</p>
-        {{ with .Params.snapshot }}<p class="map-date">{{ . }}</p>{{ end }}
-      </div>
-      {{ end }}
-    </div>
+    <h1>{{ .Title }}</h1>
+    <p class="standfirst">Where FORRT's members are, city by city. Select a circle on the map, or a city in the list, to see its members.</p>
   </header>
-  <div class="map-frame">
-    {{ partial "doors/community_map" (dict "height" 600 "ownLegend" (gt (len $legend) 0) "eager" true) }}
-  </div>
-  {{ with $legend }}
-  <div class="map-legend">
-    <p class="map-legend-title">Members per city</p>
-    <ul>{{ range . }}<li><span class="map-swatch" style="background:{{ .colour | safeCSS }}" aria-hidden="true"></span>{{ .label }}</li>{{ end }}</ul>
-  </div>
+  {{ with $data.cities }}
+  <dl class="cmap-stats">
+    <div>
+      <dt>Members</dt>
+      <dd class="cmap-figure">{{ lang.FormatNumberCustom 0 $data.members }}</dd>
+    </div>
+    <div>
+      <dt>Cities</dt>
+      <dd class="cmap-figure">{{ len . }}</dd>
+    </div>
+    <div>
+      <dt>Largest hub</dt>
+      <dd class="cmap-figure cmap-figure-text">{{ $data.largest.city }}</dd>
+      <dd class="cmap-caption">{{ lang.FormatNumberCustom 0 $data.largest.count }} {{ cond (eq $data.largest.count 1) "member" "members" }}</dd>
+    </div>
+    {{ with $.Params.snapshot }}
+    <div>
+      <dt>Snapshot</dt>
+      <dd class="cmap-figure cmap-figure-text">{{ . }}</dd>
+    </div>
+    {{ end }}
+  </dl>
   {{ end }}
+  {{ partial "doors/community_map" (dict "page" .) }}
   <div class="map-after">
     <div class="article-style map-text">
       {{ partial "doors/content" .Content }}

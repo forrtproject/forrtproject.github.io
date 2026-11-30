@@ -2,7 +2,10 @@
 title: FORRT Community Map
 summary: An interactive map illustrating the global reach and diversity of the FORRT community.
 # The date of the map's data, shown with its figures (layouts/community-map/single.html). The page draws the map
-# itself, above this text.
+# itself, above this text, from assets/data/community_map.csv: the coords_data.csv (city, count, lat, lon) of
+# https://github.com/forrtproject/map-community. To update it, write the new table from R with
+#   write.csv(coords, "assets/data/community_map.csv", row.names = FALSE)
+# and change this date to match.
 snapshot: September 2026
 ---
 The FORRT Community Map is a visualization tool that illustrates the global reach and

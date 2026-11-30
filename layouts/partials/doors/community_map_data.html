@@ -1,0 +1,29 @@
+{{/* The community map's figures, read from assets/data/community_map.csv: the coords_data.csv that
+     https://github.com/forrtproject/map-community writes (columns city, count, lat, lon, in any order, quoted or not).
+     Rows without a positive count or with an unreadable position are skipped. Returns a dict with `cities` (each a
+     dict of city, count, lat, lon, largest first), `members` and `largest`. Call with partialCached. */}}
+{{ $cities := slice }}
+{{ with resources.Get "data/community_map.csv" }}
+  {{ $rows := . | transform.Unmarshal }}
+  {{ $head := dict }}
+  {{ range $i, $name := index $rows 0 }}{{ $head = merge $head (dict (lower (trim $name " ﻿")) $i) }}{{ end }}
+  {{ if and (isset $head "city") (isset $head "count") (isset $head "lat") (isset $head "lon") }}
+    {{ range after 1 $rows }}
+      {{ $row := . }}
+      {{ if ge (len $row) (len $head) }}
+        {{ $city := trim (index $row $head.city) " " }}
+        {{ $count := index $row $head.count }}{{ $lat := index $row $head.lat }}{{ $lon := index $row $head.lon }}
+        {{ $number := `^-?\d+(\.\d+)?$` }}
+        {{ if and $city (findRE $number $count) (findRE $number $lat) (findRE $number $lon) }}
+          {{ $n := int (math.Round (float $count)) }}
+          {{ if gt $n 0 }}{{ $cities = $cities | append (dict "city" $city "count" $n "lat" (float $lat) "lon" (float $lon)) }}{{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{/* Largest first; cities with the same count in alphabetical order. */}}
+{{ $cities = sort (sort $cities "city") "count" "desc" }}
+{{ $members := 0 }}{{ range $cities }}{{ $members = add $members .count }}{{ end }}
+{{ $largest := dict }}{{ range first 1 $cities }}{{ $largest = . }}{{ end }}
+{{ return dict "cities" $cities "members" $members "largest" $largest }}

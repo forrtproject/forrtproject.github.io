@@ -17,6 +17,7 @@ import argparse
 import ast
 import concurrent.futures
 import contextlib
+import csv
 import functools
 import http.server
 import io
@@ -1835,7 +1836,7 @@ PANEL_TEXT = """() => [...document.querySelectorAll('.cluster-description, .acc-
 def check_review_pages(browser, base, failures, selected=None):
     """Fixes from the final design review: the abstract toggle says what it does, panel text keeps to
     the reading measure on a wide screen, the booklet turns one page at a time on a phone whatever its
-    browser calls itself, and the community map opens on its members and can zoom out on a phone."""
+    browser calls itself, and the community map (check_community_map) draws, zooms and shows its cities."""
     expect = expectation(failures, "review fixes")
     page = new_page(browser, 1440)
     if selected is None or "/publications/" in selected:
@@ -1866,24 +1867,125 @@ def check_review_pages(browser, base, failures, selected=None):
         page.wait_for_timeout(1500)
         turned = page.evaluate("document.querySelector('#df_book_page_number')?.value")
         expect(turned == "2", f"one turn of the booklet at 390 shows page 2, not a spread: page {turned}")
+    page.context.close()
+
     if selected is None or "/community-map/" in selected:
-        page.goto(base + "community-map/", wait_until="load", timeout=120000)
-        frame = "iframe[title='FORRT Community Map']"
-        page.locator(frame).scroll_into_view_if_needed()
-        try:
-            page.wait_for_function(f"""() => {{ const w = document.querySelector("{frame}").contentWindow;
-              const m = w && w.HTMLWidgets && w.HTMLWidgets.find('.leaflet')?.getMap(); return m && m.getMinZoom() < 2; }}""", timeout=30000)
-            ready = True
-        except PlaywrightError:
-            ready = False
-        expect(ready, "the community map is ready, with a minimum zoom below 2, within 30 s at 390")
-        if ready:
-            found = page.frame_locator(frame).locator("body").evaluate("""() => {
-              const m = HTMLWidgets.find('.leaflet').getMap(), b = m.getBounds();
-              return {span: b.getEast() - b.getWest(), zoomOut: m.getZoom() > m.getMinZoom()};
-            }""")
-            expect(found["span"] >= 300, f"the community map opens on its members from America to New Zealand at 390: {found['span']:.0f} degrees across")
-            expect(found["zoomOut"], "the community map can zoom out from its first view at 390")
+        for width in (390, 1440):
+            check_community_map(browser, base, width, expect)
+
+
+# The cities on /community-map/: the rows of the table the map is drawn from.
+COMMUNITY_MAP_DATA = Path(__file__).resolve().parents[2] / "assets" / "data" / "community_map.csv"
+
+
+def check_community_map(browser, base, width, expect):
+    """/community-map/ draws every city on its SVG map, zooms with 44 px buttons, a double-click and Ctrl with the wheel
+    (not with a plain scroll), pans by dragging, shows a city's members from the map, on hover and from the list, and
+    fits the screen."""
+    with COMMUNITY_MAP_DATA.open(encoding="utf-8", newline="") as handle:
+        cities = sum(1 for row in csv.DictReader(handle) if row.get("city"))
+    errors = []
+    page = new_page(browser, width, errors)
+    page.goto(base + "community-map/", wait_until="load", timeout=120000)
+    try:
+        page.wait_for_selector(".cmap-map svg .cmap-cities circle", timeout=30000)
+        ready = True
+    except PlaywrightError:
+        ready = False
+    expect(ready, f"the community map draws its cities within 30 s at {width}")
+    if not ready:
+        page.context.close()
+        return
+    settled = "() => !document.querySelector('.cmap-map').dataset.moving"
+    state = """() => { const m = document.querySelector('.cmap-map');
+      return {zoom: Number(m.dataset.zoom), box: m.querySelector('svg').getAttribute('viewBox')}; }"""
+    found = page.evaluate("""() => ({
+      circles: document.querySelectorAll('.cmap-cities circle[tabindex="0"][aria-label]').length,
+      land: document.querySelectorAll('.cmap-land path').length,
+      buttons: [...document.querySelectorAll('.cmap-zoom button')].map((b) => {
+        const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }),
+      overflow: document.scrollingElement.scrollWidth - window.innerWidth,
+    })""")
+    expect(found["circles"] == cities, f"the community map has a focusable, labelled circle for each of its {cities} cities at {width}: {found['circles']}")
+    expect(found["land"] > 100, f"the community map draws the countries from countries.geojson at {width}: {found['land']} shapes")
+    expect(len(found["buttons"]) == 3 and min(found["buttons"]) >= 44, f"the community map's zoom in, zoom out and reset buttons are at least 44 px at {width}: {found['buttons']}")
+    expect(found["overflow"] <= 0, f"/community-map/ does not scroll sideways at {width}: {found['overflow']} px")
+
+    start = page.evaluate(state)
+    page.locator(".cmap-map").scroll_into_view_if_needed()
+    box = page.locator(".cmap-map").bounding_box()
+    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.mouse.wheel(0, 200)
+    page.wait_for_timeout(200)
+    expect(page.evaluate(state)["zoom"] == 1, f"a plain scroll over the community map scrolls the page instead of zooming it at {width}")
+    page.locator(".cmap-in").click()
+    page.wait_for_function(settled, timeout=5000)
+    zoomed = page.evaluate(state)
+    expect(zoomed["zoom"] > 1 and zoomed["box"] != start["box"], f"Zoom in zooms the community map at {width}: {start} -> {zoomed}")
+    page.locator(".cmap-reset").click()
+    page.wait_for_function(settled, timeout=5000)
+    back = page.evaluate(state)
+    expect(back["zoom"] == 1 and page.locator(".cmap-reset").is_disabled(), f"Reset shows the whole world again at {width}: {back}")
+
+    tip = "() => { const t = document.querySelector('.cmap-tip'); return t && !t.hidden ? t.textContent : ''; }"
+    page.locator(".cmap-places button.cmap-name").nth(1).click()
+    page.wait_for_function(settled, timeout=5000)
+    page.wait_for_timeout(100)
+    shown = page.evaluate(tip)
+    listed = page.evaluate(state)
+    expect(shown.startswith("London: ") and shown.endswith(" members"), f"a city chosen in the list shows its members on the map at {width}: {shown!r}")
+    expect(listed["zoom"] >= 4, f"a city chosen in the list is zoomed in to at {width}: zoom {listed['zoom']}")
+    inside = page.evaluate("""() => { const m = document.querySelector('.cmap-map').getBoundingClientRect();
+      const t = document.querySelector('.cmap-tip').getBoundingClientRect();
+      return t.left >= m.left - 1 && t.right <= m.right + 1 && t.top >= m.top - 1 && t.bottom <= m.bottom + 1; }""")
+    expect(inside, f"the community map's tooltip stays inside the map at {width}")
+    page.keyboard.press("Escape")
+    expect(page.evaluate(tip) == "", f"Escape closes the tooltip after a city is chosen in the list at {width}")
+    page.locator(".cmap-reset").click()
+    page.wait_for_function(settled, timeout=5000)
+
+    # Real pointer input. New York stands clear of its neighbours, so a click on its centre reaches it.
+    york, chicago = page.locator(".cmap-cities circle").nth(2), page.locator(".cmap-cities circle").nth(3)
+    york.tap() if width < 500 else york.click()
+    expect(page.evaluate(tip).startswith("New York: "), f"selecting a circle shows its city at {width}: {page.evaluate(tip)!r}")
+    if width >= 500:
+        chicago.hover()
+        expect(page.evaluate(tip).startswith("Chicago: "), f"hovering another circle after one is chosen shows that city at {width}: {page.evaluate(tip)!r}")
+        box = page.locator(".cmap-map").bounding_box()
+        middle = (box["x"] + box["width"] / 2, box["y"] + box["height"] * 0.9)  # southern ocean, clear of cities
+        page.mouse.move(*middle)
+        expect(page.evaluate(tip).startswith("New York: "), f"leaving the hovered circle brings back the chosen city at {width}: {page.evaluate(tip)!r}")
+        page.mouse.dblclick(*middle)
+        page.wait_for_function(settled, timeout=5000)
+        expect(page.evaluate(state)["zoom"] >= 2, f"a double-click zooms the community map in at {width}: {page.evaluate(state)}")
+        before = page.evaluate(state)
+        page.keyboard.down("Control")
+        page.mouse.wheel(0, -200)
+        page.keyboard.up("Control")
+        page.wait_for_timeout(200)
+        expect(page.evaluate(state)["zoom"] > before["zoom"], f"Ctrl and the wheel zoom the community map at {width}: {before} -> {page.evaluate(state)}")
+        before = page.evaluate(state)
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        page.mouse.down()
+        page.mouse.move(box["x"] + box["width"] / 2 + 120, box["y"] + box["height"] / 2 + 40, steps=6)
+        page.mouse.up()
+        page.wait_for_timeout(100)
+        dragged = page.evaluate(state)
+        expect(dragged["zoom"] == before["zoom"] and dragged["box"] != before["box"], f"a drag moves a zoomed community map at {width}: {before} -> {dragged}")
+        expect(page.evaluate(tip).startswith("New York: ") or page.evaluate(tip) == "", f"the click that ends a drag chooses no city at {width}: {page.evaluate(tip)!r}")
+        # A button released off the map ends the drag: moving over the map afterwards must not pan it.
+        page.locator(".cmap-reset").click()
+        page.wait_for_function(settled, timeout=5000)
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        page.mouse.down()
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] - 80, steps=4)
+        page.mouse.up()
+        page.locator(".cmap-in").click()
+        page.wait_for_function(settled, timeout=5000)
+        before = page.evaluate(state)
+        page.mouse.move(box["x"] + 60, box["y"] + box["height"] / 2, steps=6)
+        expect(page.evaluate(state) == before, f"moving over the map after a release off it does not pan it at {width}: {before} -> {page.evaluate(state)}")
+    expect(not errors, f"/community-map/ runs without script errors at {width}: {errors}")
     page.context.close()
 
 
