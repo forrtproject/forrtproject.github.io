@@ -113,3 +113,8 @@ neurodiversity-lessonbank/community-psychology-diversity/index.html  # #1016: wr
 neurodiversity-lessonbank/diversity-and-research/index.html  # #1016: written meta description replacing truncated auto-summary
 neurodiversity-lessonbank/masterstools/index.html  # #1016: written meta description replacing truncated auto-summary with "neuroptype" typo
 neurodiversity-lessonbank/generalizability/index.html  # #1016: written meta description replacing truncated auto-summary
+awards/Leo_Waaijers_Open_Science_Award_2026/1.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
+awards/Leo_Waaijers_Open_Science_Award_2026/2.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
+awards/Leo_Waaijers_Open_Science_Award_2026/3.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
+awards/Leo_Waaijers_Open_Science_Award_2026/4.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
+awards/Leo_Waaijers_Open_Science_Award_2026/5.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
