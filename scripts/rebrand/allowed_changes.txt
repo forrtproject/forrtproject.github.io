@@ -118,4 +118,4 @@ awards/Leo_Waaijers_Open_Science_Award_2026/2.webp  # #1323: NWO reel slide repl
 awards/Leo_Waaijers_Open_Science_Award_2026/3.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
 awards/Leo_Waaijers_Open_Science_Award_2026/4.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
 awards/Leo_Waaijers_Open_Science_Award_2026/5.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
-apps/community_map.html  # The generated Leaflet page the community map embedded; /community-map/ now draws the map as SVG from assets/data/community_map.csv
+apps/community_map.html  # Replaced the 1.9 MB Leaflet page with a redirect stub to /community-map/ (moves from standalone to redirect stub in compare_builds.py)
