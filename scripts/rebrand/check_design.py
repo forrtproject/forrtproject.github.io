@@ -257,7 +257,7 @@ def check_articles(browser, base, paths, failures, widths=WIDTHS):
 
 
 def check_callouts(browser, base, root, failures, selected=None):
-    """Call-outs sit in the right-hand column from 1240px, clear of each other, and in the text below that."""
+    """Call-outs sit in the right-hand column from 1320px, clear of each other, and in the text below that."""
     paths = []
     for directory, _, files in os.walk(root):
         if "index.html" in files:
@@ -290,7 +290,7 @@ CALLOUTS = """() => {
   const notes = [...reading.querySelectorAll('.callout')].map((el) => el.getBoundingClientRect());
   const card = document.querySelector('.article-layout>.article-card')?.getBoundingClientRect();
   const problems = [];
-  if (innerWidth >= 1240) {
+  if (innerWidth >= 1320) {
     const boxes = card ? [card, ...notes] : notes;
     if (notes.some((box) => box.left < area.right)) problems.push('over the text');
     if (notes.some((box) => box.right > innerWidth)) problems.push('off the screen');
@@ -375,7 +375,7 @@ def check_other_widths(browser, base, failures, selected=None):
     for name, path in SCREENS.items():
         if selected is not None and "/" + path not in selected:
             continue
-        for width in (761, 1000, 1001, 1240, 1241):
+        for width in (761, 1000, 1001, 1240, 1241, 1319, 1320):
             page = new_page(browser, width)
             page.goto(base + path, wait_until="load", timeout=120000)
             page.wait_for_timeout(200)

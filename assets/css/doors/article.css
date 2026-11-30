@@ -99,6 +99,11 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 @media(min-width:1001px){
   .article-layout:not(.article-layout-wide){grid-template-columns:minmax(0,660px)}
   .article-layout:not(.article-layout-wide):has(>.article-card){grid-template-columns:256px minmax(0,660px);column-gap:48px}
+  /* When a PDF disclosure is opened, widen the reading column to fill .wrap (up to 976 px beside the card)
+     so embedded PDFs stay readable without making the whole page wide; prose and closed disclosures keep
+     their reading measure. */
+  .article-layout:not(.article-layout-wide,.article-layout-callouts):has(.spoiler[open] .pdf-viewer){grid-template-columns:minmax(0,960px)}
+  .article-layout:not(.article-layout-wide,.article-layout-callouts):has(>.article-card):has(.spoiler[open] .pdf-viewer){grid-template-columns:256px minmax(0,1fr)}
   .article-layout:not(.article-layout-wide):has(>.article-card)>.reading{grid-column:2;grid-row:1}
   .article-layout:not(.article-layout-wide)>.article-card{grid-column:1;grid-row:1;box-sizing:border-box;width:256px;padding:18px}
 }
@@ -113,7 +118,7 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
   .article-layout .article-style{font-size:17px}
   main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .article-style p,main:lang(ar) .article-layout .article-style li{font-size:20px}
 }
-/* Call-outs: in the text up to 1240px. On wider screens they float into a third column on the right,
+/* Call-outs: in the text up to 1320px. On wider screens they float into a third column on the right,
    where clear keeps them under each other; the contents card stays on the left and in view. */
 .article-layout .callout{box-sizing:border-box;margin:28px 0;padding:18px 20px;background:var(--res-bg);border-radius:var(--r-large);font-size:17px;line-height:1.5;color:var(--ink)}
 .article-layout .callout-example{background:var(--edu-bg)}
@@ -123,7 +128,7 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout-wide .article-style .callout{max-width:38em}
 .article-layout .article-style .callout>:last-child{margin-bottom:0}
 .article-layout .article-style .callout-title{font:500 21px/1.2 var(--display)}
-@media(min-width:1240px){
+@media(min-width:1320px){
   /* Card, text and call-outs fill the 1280 px of .wrap: 256 + 44 + 660 + 44 + 276. */
   .article-layout.article-layout-callouts{grid-template-columns:minmax(0,660px) 276px;column-gap:44px}
   .article-layout.article-layout-callouts:has(>.article-card){grid-template-columns:256px minmax(0,660px) 276px;column-gap:44px}
@@ -146,7 +151,7 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout .article-style .spoiler-body{padding:2px var(--box-pad) var(--box-pad);font-size:18px;line-height:1.55}
 .article-layout .article-style .spoiler-body>:last-child{margin-bottom:0}
 /* Disclosures hold prose, so they stay at reading width unless a PDF is open inside one. */
-.article-layout-wide .article-style .spoiler:not([open]),.article-layout-wide .article-style .spoiler:not(:has(.pdf-viewer)){max-width:660px}
+.article-layout .article-style .spoiler:not([open]),.article-layout .article-style .spoiler:not(:has(.pdf-viewer)){max-width:660px}
 .article-layout .article-style [style*="justify"]{text-align:start!important}
 /* A lesson's activity takes more room than the text around it, without growing to the full page. */
 .article-layout-wide .article-style>div[style*="padding-bottom"]:has(>.click-to-load,>iframe),.article-layout-wide .article-style :is(.video-poster,.video-frame){max-width:960px}
@@ -881,7 +886,7 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .ac-panel-edu{background:var(--edu)}
 /* The phone contents of an education article match its side card. */
 :is(.article-type-educators-corner,.article-type-pedagogies) .toc-phone{background:var(--edu-bg)}
-/* In the text column (below 1240 px) a call-out keeps to the text's measure. */
+/* In the text column (below 1320 px) a call-out keeps to the text's measure. */
 .article-layout:not(.article-layout-wide) .article-style .callout{max-width:calc(var(--measure) + 2.4em)}
 /* The end band's heading leads to the whole section (doors/read_next). */
 .read-next h2 a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}

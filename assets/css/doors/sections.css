@@ -214,8 +214,8 @@
 .reading:has(.pub-intro) .doc-section>hr:first-child{margin:0 0 20px}
 
 /* Get Involved: its project cards take the reading column and the call-out column together. */
-@media(min-width:1240px){
-  .article-layout-callouts .article-style .get-involved-projects{clear:both;width:calc(100% + 300px);grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1320px){
+  .article-layout-callouts .article-style .get-involved-projects{clear:both;width:calc(100% + 320px);grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* PDFs and the booklet are for looking at, so they take the width; their introductions do not. */
@@ -548,11 +548,11 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 @media(max-width:760px){.article-layout .article-style .tower-picture{width:min(40%,150px);margin:2px 0 10px 16px;padding:12px 6px 4px}}
 /* On a phone the tower stands above its text, so the text keeps the column's width. */
 @media(max-width:760px){.article-layout .article-style .tower-picture{float:none;width:min(60%,220px);margin:4px auto 14px}}
-/* About us: the three next steps (a callout-rail in content/about/about/about.md). In the text up to 1240 px, after the
+/* About us: the three next steps (a callout-rail in content/about/about/about.md). In the text up to 1320 px, after the
    video, as a row of bricks; on wider screens a column of bricks beside the opening, in the call-outs' third column. */
 .article-layout .article-style .callout-rail{max-width:none;margin:8px 0 28px;padding:0;background:none;border-radius:0}
 .article-layout .article-style .callout-rail .action-cards{margin:18px 0 0}
-@media(min-width:1240px){
+@media(min-width:1320px){
   .article-layout-callouts .article-style .doc-section:has(>.callout-rail){display:grid;grid-template-columns:minmax(0,1fr) 276px;column-gap:44px;align-items:start;margin-inline-end:-320px}
   .article-layout-callouts .article-style .doc-section:has(>.callout-rail)>*{grid-column:1}
   .article-layout-callouts .article-style .doc-section>.callout-rail{grid-column:2;grid-row:2/6;float:none;width:auto;margin:0}
@@ -749,7 +749,7 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 /* Callout rails pinned to the top of their section on desktop (Mission, Principles, Confidential Advisor &
    Ombuds): the rail sits at the end of the section in DOM so mobile leads with prose/contacts first, while
    desktop places it in column 2 from row 1. Update the span if any of those sections grows past 12 blocks. */
-@media(min-width:1240px){
+@media(min-width:1320px){
   .article-layout-callouts .article-style .doc-section>.callout-rail.callout-rail-top{grid-row:1/span 12}
 }
 

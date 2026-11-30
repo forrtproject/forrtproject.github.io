@@ -110,7 +110,7 @@ Images in the first screen are not lazy-loaded.
 - Text has a contrast of at least 4.5:1, large text at least 3:1.
 - Keyboard focus is always visible; pages have a skip link, landmarks and alt text on images. Escape closes menus, and an opened desktop menu takes the next Tab stop.
 - No page scrolls sideways at 390, 1024 or 1440 px, nor at 390, 760, 1024 and 1440 px with text enlarged to 200%.
-- Images, canvases and text never collide at any width, including the breakpoints either side of 760, 1000 and 1240 px, with the fonts loaded.
+- Images, canvases and text never collide at any width, including the breakpoints either side of 760, 1000, 1240 and 1320 px, with the fonts loaded.
 - No script errors and no broken images.
 
 `scripts/rebrand/check_design.py` and `scripts/rebrand/check_axe.py` test most of this on every push; `scripts/rebrand/README.md` lists what each check covers.
