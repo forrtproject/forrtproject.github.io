@@ -48,4 +48,12 @@
   --box-pad:16px;
   --box-pad-y:14px;  /* top and bottom of a one-line bar, such as a disclosure's summary */
   --box-gap:16px;
+  /* Underlines (DESIGN.md §5). A link in running text rests on a hairline at 60% of its colour and takes a
+     solid 2 px line on hover and keyboard focus; links outside running text show only the hover line. */
+  --u-thick:1px;
+  --u-thick-hover:2px;
+  --u-offset:.2em;
+  --u-mix:60%;
+  /* currentColor resolves on the link that uses this, so the hairline follows each link's own colour. */
+  --u-rest-color:color-mix(in srgb,currentColor var(--u-mix),transparent);
 }

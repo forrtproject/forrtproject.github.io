@@ -70,8 +70,8 @@
 .rh-main .article-style{max-width:38em}
 .rh-main .article-style>:first-child{margin-top:0}
 /* Inline links sit outside .article-layout here, so restore Doors text-link underlines (DESIGN.md §5, WCAG 1.4.1). */
-.rh-subpage .article-style a:not(.btn){color:var(--link);text-decoration:underline;text-underline-offset:3px}
-.rh-subpage .article-style a:not(.btn):hover{color:var(--ink)}
+.rh-subpage .article-style a:not(.btn){color:var(--link);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.rh-subpage .article-style a:not(.btn):is(:hover,:focus-visible){color:var(--ink);text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .rh-panel{padding:22px 24px;background:var(--res-bg);border-top:4px solid var(--res);border-radius:var(--r-large)}
 @media(min-width:1001px){.rh-panel{position:sticky;top:20px}}
 .rh-panel h2{margin:0 0 12px;font:var(--display-weight) 24px/1.2 var(--display);color:var(--res)}
@@ -98,7 +98,8 @@
 /* Submit page: highlight the duplicate-check step right above the click-to-load form so both steps lead on phones. */
 .rh-submit .rh-head{padding-bottom:18px}
 .rh-submit .rh-main .article-style p:has(+ .click-to-load){margin:18px 0 14px;padding:14px 18px;background:var(--res-bg);border-inline-start:4px solid var(--res);border-radius:var(--r-small);font-size:17px;line-height:1.5}
-.rh-submit .rh-main .article-style p:has(+ .click-to-load) a{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.rh-submit .rh-main .article-style p:has(+ .click-to-load) a{color:var(--link);font-weight:600;text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.rh-submit .rh-main .article-style p:has(+ .click-to-load) a:is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .rh-submit .rh-main .article-style .click-to-load{margin-top:0;padding:18px 20px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-large)}
 .rh-submit .rh-main .article-style .click-to-load p{margin:0 0 14px;font-size:16px;line-height:1.5}
 .rh-submit .rh-main .article-style .click-to-load .btn-primary{margin-inline-end:14px}

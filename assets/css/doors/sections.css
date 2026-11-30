@@ -34,9 +34,9 @@
 .article-layout .article-style .people-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px 16px;margin:18px 0;padding:0;list-style:none}
 .article-layout .article-style .people-wall li{margin:0;font-size:15px;line-height:1.35}
 .people-wall a{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:10px;color:var(--ink);text-decoration:none}
-.people-wall a:hover .people-name{text-decoration:underline}
+.people-wall a:is(:hover,:focus-visible) .people-name{text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .people-wall img,.people-initials{display:flex;align-items:center;justify-content:center;width:48px;height:48px;object-fit:cover;border-radius:50%;background:var(--surface);font-weight:600}
-.people-name{font-weight:600}
+.people-name{font-weight:600;color:var(--link)}
 .people-role{display:block;margin:4px 0 0 58px;color:var(--soft)}
 @media(max-width:760px){
   .article-layout .article-style .feature-rows li{grid-template-columns:64px minmax(0,1fr);gap:12px;font-size:16px}
@@ -70,7 +70,8 @@
 .article-layout .article-style :is(.pub-title,.partner-title,.get-involved-card h3){margin:0 0 6px;font-size:21px;line-height:1.2}
 .pub-authors,.pub-journal{margin:0 0 6px;font-size:15px}
 .journal-icon{margin-inline-end:4px}
-.btn-toggle-abstract{padding:0;background:none;border:0;color:var(--link);font:600 15px/1.4 var(--text);text-decoration:underline;text-underline-offset:3px}
+.btn-toggle-abstract{padding:0;background:none;border:0;color:var(--link);font:600 15px/1.4 var(--text);text-decoration:none}
+.btn-toggle-abstract:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .btn-toggle-abstract i{transition:transform .15s}
 .btn-toggle-abstract.active i{transform:rotate(90deg)}
 .publication-card-abstract{display:none;margin:8px 0}
@@ -81,16 +82,15 @@
 .article-layout .article-style .pub-links{display:flex;flex-wrap:wrap;gap:0 20px;margin:0;padding:0;list-style:none}
 .article-layout .article-style .pub-links li{margin:0}
 .article-layout .article-style .pub-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.article-layout .article-style .pub-title a{color:var(--ink);text-decoration-color:var(--link);text-decoration-thickness:1px;text-underline-offset:4px}
-.article-layout .article-style .pub-title a:is(:hover,:focus-visible){text-decoration-thickness:2px}
-.article-layout .article-style .pub-title a:hover{color:var(--link)}
+.article-layout .article-style .pub-title a{color:var(--link);text-decoration:none}
+.article-layout .article-style .pub-title a:is(:hover,:focus-visible){color:var(--link);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 /* The card's foot: the three toggles, then the links, in one row that wraps on a narrow card. */
 .article-layout .article-style .pub-card .pub-footer{justify-content:flex-start;gap:0 20px;padding-top:6px}
 .pub-toggles{display:flex;flex-wrap:wrap;gap:0 18px}
 .pub-toggles .btn-toggle-abstract{display:inline-flex;align-items:center;gap:5px;min-height:44px;text-decoration:none}
-/* Only the label is underlined, so the chevron turns without an underline turning with it. */
-.pub-toggles .btn-toggle-abstract span{text-decoration:underline;text-underline-offset:3px}
-.pub-toggles .btn-toggle-abstract:hover span{text-decoration-thickness:2px}
+/* Only the label underlines, so the chevron turns without an underline turning with it. */
+.pub-toggles .btn-toggle-abstract:is(:hover,:focus-visible){text-decoration:none}
+.pub-toggles .btn-toggle-abstract:is(:hover,:focus-visible) span{text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 /* The links lead off the page, so on a wide card they sit apart from the toggles, at the row's end. */
 .article-layout .article-style .pub-card .pub-footer{align-items:center}
 @media(min-width:761px){.article-layout .article-style .pub-card .pub-links,.article-layout .article-style .pub-card .pub-toggles+.pub-metrics{margin-inline-start:auto}}
@@ -367,7 +367,8 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
   .article-layout .article-style .project-tiles.is-short li:nth-child(n+7){display:none}
   .article-layout .article-style .project-tiles a{grid-template-columns:44px minmax(0,1fr);column-gap:12px;padding:7px 0 9px}
   .project-tiles .project-tile-many{font-size:24px}
-  .article-layout .article-style .project-board-more{display:inline-flex;align-items:center;min-height:44px;margin:4px 0 0;padding:0;border:0;background:none;color:var(--link);font:600 16px/1.3 var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .article-layout .article-style .project-board-more{display:inline-flex;align-items:center;min-height:44px;margin:4px 0 0;padding:0;border:0;background:none;color:var(--link);font:600 16px/1.3 var(--text);text-decoration:none;cursor:pointer}
+  .article-layout .article-style .project-board-more:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
   .article-layout .article-style .project-board-more[hidden]{display:none}
 }
 /* The first time the board is in view, each bar grows to its length in 0.4 s, 25 ms after the one before
@@ -424,7 +425,8 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 .contribution-roles::before{content:"— "}
 .article-layout .article-style .contributions-more{margin:3px 0 0}
 .article-layout .article-style .contributions-more[hidden]{display:none}
-.article-layout .article-style .contributions-more>summary{display:inline-flex;align-items:center;min-height:44px;padding:10px 0;margin:-10px 0 -10px;color:var(--link);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none;box-sizing:border-box}
+.article-layout .article-style .contributions-more>summary{display:inline-flex;align-items:center;min-height:44px;padding:10px 0;margin:-10px 0 -10px;color:var(--link);font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;list-style:none;box-sizing:border-box}
+.article-layout .article-style .contributions-more>summary:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .article-layout .article-style .contributions-more>summary[hidden]{display:none}
 .article-layout .article-style .contributions-more>summary::-webkit-details-marker{display:none}
 .article-layout .article-style .contributions-more[open]>summary{margin:-10px 0 -4px}
@@ -491,7 +493,8 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 @media(max-width:760px){:is(.clamp-desc.is-clamped,.clamp-desc>.is-clamped){-webkit-line-clamp:6;line-clamp:6}}
 .clamp-desc>p:only-child{margin-bottom:0}
 .clamp-more[hidden]{display:none}
-.clamp-more{display:inline-flex;align-self:flex-start;min-width:44px;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--link);font:600 16px/1.3 var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.clamp-more{display:inline-flex;align-self:flex-start;min-width:44px;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--link);font:600 16px/1.3 var(--text);text-decoration:none;cursor:pointer}
+.clamp-more:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 /* Partners: the linked name is a 44 px target; on a phone the logo is small, so the text has the width,
    and the category row fades at its edge to show it scrolls (DESIGN.md §9, §4). */
 .partner-title a{display:inline-flex;align-items:center;min-height:44px}
@@ -705,9 +708,9 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 .article-layout .article-style .booklet-area li{display:flex;align-items:baseline;max-width:none;margin:0;padding:5px 0;font-size:17px;line-height:1.4}
 .booklet-entry{min-width:0}
 .booklet-leader{flex:1 1 32px;min-width:32px;margin:0 8px;border-bottom:2px dotted color-mix(in srgb,var(--tone) 45%,transparent);transform:translateY(-4px)}
-.article-layout .article-style .booklet-area a{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--tone) 55%,transparent)}
-.article-layout .article-style .booklet-area a:hover{color:var(--tone);text-decoration-color:currentColor}
-.article-layout .article-style .booklet-area a.booklet-page{flex:none;color:var(--tone);font:600 17px/1.4 var(--text);font-variant-numeric:tabular-nums;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.article-layout .article-style .booklet-area a{color:var(--ink);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto;text-decoration-color:color-mix(in srgb,var(--tone) var(--u-mix),transparent)}
+.article-layout .article-style .booklet-area a.booklet-page{flex:none;color:var(--tone);font:600 17px/1.4 var(--text);font-variant-numeric:tabular-nums;text-decoration-color:var(--u-rest-color)}
+.article-layout .article-style .booklet-area a:is(:hover,:focus-visible){color:var(--tone);text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .article-layout .article-style .booklet-area li>a.booklet-page{min-width:1.6em;text-align:end}
 .article-layout .article-style .booklet-area-pages a.booklet-page{font-size:15px}
 /* The jump to the contents is a plain link after the two buttons (on a phone on its own line), a 44 px target; a wide screen shows the contents
@@ -764,8 +767,8 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 .article-layout .article-style .focus-area>p{margin:0 0 8px;max-width:29em;font-size:17px;line-height:1.55;color:var(--ink)}
 .article-layout .article-style ul.focus-area-links{display:flex;flex-wrap:wrap;gap:0 16px;max-width:none;margin:0;padding:0;list-style:none}
 .article-layout .article-style .focus-area-links li{margin:0;font-size:16px;line-height:1.4}
-.article-layout .article-style .focus-area-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--tone) 55%,transparent);text-underline-offset:3px}
-.article-layout .article-style .focus-area-links a:hover{color:var(--tone);text-decoration-color:currentColor}
+.article-layout .article-style .focus-area-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--tone);font-weight:600;text-decoration:none}
+.article-layout .article-style .focus-area-links a:is(:hover,:focus-visible){color:var(--tone);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .focus-area-links .fa-external-link-alt{margin-inline-start:4px;font-size:13px;color:var(--soft)}
 .article-layout .article-style .focus-areas-note{margin:12px 0 0;font-size:16px;color:var(--soft)}
 
@@ -814,8 +817,8 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 .article-layout-wide .article-style .awards-intro{max-width:29em;margin:0;font-size:19px;line-height:1.55}
 .awards-jump{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0}
 @media(min-width:1001px){.awards-jump{justify-content:flex-end}}
-.article-layout .article-style .awards-jump a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px}
-.article-layout .article-style .awards-jump a:hover{color:var(--ink)}
+.article-layout .article-style .awards-jump a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:var(--link);text-decoration:none}
+.article-layout .article-style .awards-jump a:is(:hover,:focus-visible){color:var(--ink);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .article-layout .article-style .awards-section-heading{margin:32px 0 16px;font-size:clamp(26px,2.4vw,32px)}
 .awards-featured-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:0 0 36px}
 .award-featured{display:flex;flex-direction:column;min-width:0;padding:26px 28px;background:var(--surface);border-radius:var(--r-large);border-top:4px solid var(--link)}
@@ -885,9 +888,8 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 .article-layout-wide .article-style .stories-head-note p:last-child{margin:0;max-width:28em;font-size:16px;line-height:1.5}
 .stories-jump{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px 14px;margin:0 0 8px;padding:16px 0 4px;border-top:1px solid var(--line)}
 .article-layout .article-style .stories-jump a{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px 6px 8px;background:var(--surface);border-radius:var(--r-small);color:var(--ink);font-size:16px;font-weight:600;text-decoration:none}
-.article-layout .article-style .stories-jump a span{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--com) 55%,transparent);text-underline-offset:3px}
 .article-layout .article-style .stories-jump a:hover{background:var(--com-bg);color:var(--com)}
-.article-layout .article-style .stories-jump a:hover span{text-decoration-color:currentColor}
+.article-layout .article-style .stories-jump a:is(:hover,:focus-visible) span{text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .article-layout .article-style .stories-jump img{display:block;flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 20%}
 .story-card{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start;padding:20px 18px;border-radius:var(--r-large);scroll-margin-top:24px}
 .story-card-warm{background:var(--com-bg)}

@@ -27,7 +27,8 @@
 .resource-search::placeholder{color:var(--soft);opacity:1}
 .result-bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-top:16px}
 .result-count{font-weight:600;margin:0}
-.text-button{background:none;border:0;padding:0;font:700 var(--text-size)/1.4 var(--text);color:var(--link);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.text-button{background:none;border:0;padding:0;font:700 var(--text-size)/1.4 var(--text);color:var(--link);text-decoration:none;cursor:pointer}
+.text-button:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .active-filters{margin:4px 0 0;font-size:16px}
 .res-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
 .res{display:flex;flex-direction:column;gap:8px;padding:18px;background:var(--surface);border-radius:var(--r-large);min-width:0}
@@ -100,7 +101,8 @@
 .pager-mini[hidden]{display:none}
 .result-bar .pager-top{margin:0 0 0 auto}
 .pager-top[hidden]{display:none}
-.collection-about>summary{cursor:pointer;color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px;margin:8px 0}
+.collection-about>summary{cursor:pointer;color:var(--link);font-weight:600;text-decoration:none;margin:8px 0}
+.collection-about>summary:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 /* Sort order and page size: two menus in the search box's style, beside it; on a phone, below it, side by side.
    The search keeps at least 18em, so with enlarged text or a narrow column the menus wrap below it. */
 .search-row{display:flex;flex-wrap:wrap;gap:10px}

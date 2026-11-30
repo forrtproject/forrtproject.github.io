@@ -33,14 +33,17 @@ nav.primary>a[aria-current]{text-decoration:underline;text-underline-offset:5px}
 .foot-top>div>p{margin:12px 0;font-size:16px;line-height:1.5;max-width:26em}
 .foot-top h2{font-size:21px;line-height:1.12;margin:0 0 10px}
 .foot-top a{display:block;padding:4px 0;font-size:16px;line-height:1.4;text-decoration:none}
-.foot-top a:hover{text-decoration:underline;text-underline-offset:3px;color:var(--link)}
+/* Footer: the link rows show the link colour (5.8:1 on the footer's tint) and underline on hover and keyboard focus;
+   links inside a sentence keep the hairline of running text (DESIGN.md §5). */
+.foot-top a:not(.brand),.socials a,.foot-legal>a{color:var(--link);text-decoration:none}
+:is(.foot-top a:not(.brand),.socials a,.foot-legal>a):is(:hover,:focus-visible){color:var(--link);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .foot-top .brand{padding:0}
-.foot-top .foot-news{margin-top:6px;color:var(--link);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.foot-top .foot-news{margin-top:6px}
 .socials{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:32px;font-weight:600;font-size:16px}
-.socials a{text-underline-offset:3px;text-decoration:underline}
 .foot-base,.foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px;margin-top:22px;font-size:15px}
 .foot-legal{justify-content:flex-start;margin-top:14px}
-.foot-base a,.foot-legal a{text-underline-offset:3px;text-decoration:underline}
+.foot-base a,.foot-legal span a{color:var(--link);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+:is(.foot-base a,.foot-legal span a):is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .foot-licence img{display:inline-block;vertical-align:middle;margin-inline-end:10px}
 .nav-button:focus:not(:focus-visible),.menu-toggle:focus:not(:focus-visible),.search-open:focus:not(:focus-visible){outline:none}
 

@@ -132,7 +132,8 @@ main:lang(ar) .glossary-layout .article-style .term-definition p{font-size:21px}
 .term-finder .glossary-card{position:static;max-height:none;margin:0;background:none;padding:0 16px 14px}
 .term-finder .glossary-card>h2{display:none}
 .term-finder .term-list{max-height:50vh;overflow-y:auto}
-.glossary-hub .standfirst a{text-decoration:underline;text-underline-offset:3px}
+.glossary-hub .standfirst a{text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.glossary-hub .standfirst a:is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .glossary-view{flex:none;display:inline-flex;border:1.5px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
 .glossary-view button{padding:10px 14px;border:0;background:transparent;color:var(--ink);font:600 16px/1.2 var(--text);cursor:pointer}
 .glossary-view button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -241,7 +242,8 @@ main:lang(ar) .glossary-layout .article-style .term-references{direction:ltr;pad
 .glossary-references .term-group ul.references-list{display:block;max-width:none;margin:0;padding:0}
 .glossary-references .term-group ul.references-list>li{max-width:29em;margin:0;padding:12px 0 12px 1.5em;text-indent:-1.5em;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;line-height:1.5}
 .glossary-references .term-group ul.references-list>li:hover{border-color:var(--line)}
-.glossary-references .reference-apa a{color:var(--link);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.glossary-references .reference-apa a{color:var(--link);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto;overflow-wrap:anywhere}
+.glossary-references .reference-apa a:is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .glossary-references .reference-cited{display:block;margin:6px 0 0;text-indent:0;font-size:16px;color:var(--soft)}
 .glossary-references .reference-cited a{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .glossary-references .reference-cited .term-en{display:none}

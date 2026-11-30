@@ -46,8 +46,12 @@
 .article-layout .article-style h2{font-size:28px}
 .article-layout .article-style h3{font-size:23px}
 .article-layout .article-style h4{font-size:20px}
-.article-layout .article-style a:not([class]){color:var(--link);text-decoration:underline;text-underline-offset:3px}
-.article-layout .article-style a:not([class]):hover{color:var(--ink)}
+/* Links in running text (DESIGN.md §5): a hairline at rest, a solid line on hover and keyboard focus. Only the a counts
+   towards specificity, so a component's own link rule wins without needing a longer selector. */
+:where(.article-layout .article-style) a:where(:not([class])){color:var(--link);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+:where(.article-layout .article-style) a:where(:not([class])):where(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
+/* Leaflet's own rules (a paler blue at 3.4:1, no underline) would win here; its attribution keeps the text-link style. */
+.article-layout .article-style .leaflet-container a{color:var(--link);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
 .article-layout .article-style blockquote{margin:28px 0;padding:18px 22px;background:var(--edu-bg);border:0;border-radius:var(--r-large);color:var(--ink);font-size:18px!important;max-width:600px}
 .article-layout .article-style blockquote p:last-child{margin-bottom:0}
 .article-layout .article-style figure{margin:28px 0}
@@ -90,7 +94,10 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout .article-card dd{margin:1px 0 0}
 .article-layout .article-toc ul{list-style:none;margin:0;padding:0}
 .article-layout .article-toc ul ul{padding-inline-start:12px}
-.article-layout .article-toc #TableOfContents a{display:block;padding:5px 0;font-size:16px;line-height:1.35;color:var(--link);text-underline-offset:3px;text-decoration:underline}
+.article-layout .article-toc #TableOfContents a{display:block;padding:5px 0;font-size:16px;line-height:1.35;color:var(--link);text-decoration:none}
+.article-layout .article-toc #TableOfContents a:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
+/* The section being read (site.js) is marked by weight and dark ink, never by an underline. */
+.article-layout .article-toc #TableOfContents a[aria-current]{color:var(--ink);font-weight:700;text-decoration:none}
 /* On a desktop the side card (contents, date, term list, profile) sits to the left of the text and the
    pair is centred, so spare width goes to the outer margins. It may come after the text in the page;
    the grid places it all the same. */
@@ -158,8 +165,8 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .glossary-card .form-control{flex:none;margin-bottom:10px}
 .term-list{flex:1;min-height:0;overflow-y:auto;margin-inline:-6px;padding-inline:6px;font-size:16px;line-height:1.3}
 .term-list ul{margin:0;padding:0;list-style:none}
-.term-list a{display:block;padding:5px 0;color:var(--link);text-decoration:underline;text-underline-offset:3px}
-.term-list a:hover{color:var(--ink)}
+.term-list a{display:block;padding:5px 0;color:var(--link);text-decoration:none}
+.term-list a:is(:hover,:focus-visible){color:var(--ink);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .term-list a[aria-current]{color:var(--ink);font-weight:700;text-decoration:none}
 @media(max-width:1000px){.term-list{max-height:340px}}
 .resource-open{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 24px}
@@ -172,8 +179,8 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
    sits in the left column beside both; the second row takes any extra height of a long card. */
 .article-layout .resource-kind{margin:0 0 12px;max-width:60ch;font-size:16px;font-weight:600;color:var(--soft)}
 .article-layout .byline-more{display:inline}
-.article-layout .byline-more>summary{display:inline-block;margin-inline-start:.3em;color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.article-layout .byline-more>summary:hover{color:var(--ink)}
+.article-layout .byline-more>summary{display:inline-block;margin-inline-start:.3em;color:var(--link);font-weight:600;text-decoration:none;cursor:pointer}
+.article-layout .byline-more>summary:is(:hover,:focus-visible){color:var(--ink);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .article-layout .byline-more>p{margin:6px 0 0}
 .article-layout.article-layout-resource .resource-keywords{margin-top:24px}
 .article-layout-resource .article-card dd a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
@@ -225,7 +232,8 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .sc-page :is(.sc-card-img,.sc-modal-img img){filter:grayscale(1)}
 .sc-page .sc-section-title{margin:0 0 4px}
 /* 44 px targets (DESIGN.md §9). */
-.sc-page .sc-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+.sc-page .sc-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0;text-decoration:none}
+.sc-page .sc-nav a:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .sc-close-btn,.sc-social-links a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .sc-team{display:contents}
 /* On a phone the cards and team names share one grid: the box gap between them, and a team's name further
@@ -284,7 +292,8 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .video-frame{display:block;width:100%;aspect-ratio:16/9;margin:0 0 18px;border:0;border-radius:var(--r-small)}
 .video-poster:has(+ .video-note){margin-bottom:6px}
 .video-note,.article-layout .article-style .video-note{margin:0 0 18px;color:var(--soft);font-size:16px;line-height:1.4}
-.video-note a{text-decoration:underline}
+.video-note a{text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.video-note a:is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .article-layout .article-style .summary-entry{margin:0;border-bottom:1px solid var(--line)}
 .article-layout .article-style .summary-entry>summary{padding:12px 0;cursor:pointer}
 .article-layout .article-style .summary-entry>summary h3{display:inline;margin:0;font-size:22px;line-height:1.25}
@@ -297,8 +306,9 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
   /* Sentence case in the heading face, as the side card's "On this page" on a desktop (DESIGN.md §1: no tracked capitals). */
   .toc-phone-label{margin:0 0 6px;font:500 20px/1.2 var(--display);color:var(--ink)}
   .toc-phone.is-short .toc-extra{display:none}
-  .toc-phone-more{margin:6px 0 0;padding:4px 0;border:0;background:none;font:600 16px/1.35 var(--text);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-  .toc-phone a{display:block;padding:5px 0;font-size:16px;line-height:1.35;color:var(--link);text-decoration:underline}
+  .toc-phone-more{margin:6px 0 0;padding:4px 0;border:0;background:none;font:600 16px/1.35 var(--text);color:var(--link);text-decoration:none;cursor:pointer}
+  .toc-phone a{display:block;padding:5px 0;font-size:16px;line-height:1.35;color:var(--link);text-decoration:none}
+  :is(.toc-phone-more,.toc-phone a):is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
   /* Each contents link and the copy button are 44 px targets on phones and tablets (DESIGN.md §9). */
   .toc-phone a{display:flex;align-items:center;min-height:44px;box-sizing:border-box}
   .article-layout .copy-link{min-height:44px}
@@ -454,7 +464,8 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout .article-style .lesson-quiz .spoiler>summary:hover{color:var(--jus)}
 .article-layout .article-style .lesson-quiz .spoiler-body{padding:0 16px 14px;font-size:16px;line-height:1.5}
 .article-layout .article-style .lesson-attribution{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--soft);max-width:34em}
-.article-layout .article-style .lesson-attribution a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.article-layout .article-style .lesson-attribution a{color:var(--link);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.article-layout .article-style .lesson-attribution a:is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .article-layout .article-style .lesson-attribution .fa-external-link-alt{margin-inline-start:3px;font-size:.78em}
 .article-layout .article-style .lesson-action-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:16px 0 22px;max-width:none}
 .article-layout .article-style .lesson-action-row .btn{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
@@ -553,7 +564,8 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 }
 /* A disclosure inside a list item (the effects on /reversals/) is a small toggle under the entry, not a full-width bar. */
 .article-layout .article-style li .spoiler{margin:4px 0 12px;background:none;border-radius:0}
-.article-layout .article-style li .spoiler>summary{display:inline-flex;padding:4px 0;font-size:15px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.article-layout .article-style li .spoiler>summary{display:inline-flex;padding:4px 0;font-size:15px;color:var(--link);text-decoration:none}
+.article-layout .article-style li .spoiler>summary:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .article-layout .article-style li .spoiler[open]{padding:4px var(--box-pad) 2px;background:var(--surface);border-radius:var(--r-small)}
 /* The open entry already pads its box, so its body adds no frame of its own. */
 .article-layout .article-style li .spoiler-body{padding:2px 0 12px}
@@ -589,7 +601,8 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout .page-hero-media img{display:block;width:100%;height:auto}
 .article-layout .page-hero-media a{display:block;border-radius:var(--r-small);overflow:hidden}
 .article-layout .page-hero-media p{margin:6px 0 0;font-size:15px}
-.article-layout .page-hero-media p a{display:inline;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.article-layout .page-hero-media p a{display:inline;color:var(--link);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.article-layout .page-hero-media p a:is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 @media(min-width:1001px){
   .article-layout:has(>.page-hero){row-gap:40px}
   .article-layout:not(.article-layout-wide)>.page-hero{grid-column:1/-1;grid-row:1}
@@ -616,8 +629,8 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
    style restores .toc-phone when JavaScript is off), avoiding a jump when site.js unhides the toolbar. */
 .reading:has(.list-filter[data-noun=effects]) .toc-phone{display:none}
 .article-layout:has(.list-filter[data-noun=effects]) .article-toc #TableOfContents a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;padding:3px 6px;border-radius:6px;font-size:16px;line-height:1.3;color:var(--ink);text-decoration:none}
-.article-layout:has(.list-filter[data-noun=effects]) .article-toc #TableOfContents a:hover{color:var(--link);text-decoration:underline}
-.article-layout:has(.list-filter[data-noun=effects]) .article-toc #TableOfContents a[aria-current]{background:#fff;font-weight:600}
+.article-layout:has(.list-filter[data-noun=effects]) .article-toc #TableOfContents a:is(:hover,:focus-visible){color:var(--link);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
+.article-layout:has(.list-filter[data-noun=effects]) .article-toc #TableOfContents a[aria-current]{background:#fff;font-weight:600;color:var(--ink);text-decoration:none}
 .article-layout:has(.list-filter[data-noun=effects]) .article-toc #TableOfContents a.is-empty{color:var(--soft)}
 .toc-many{font-size:15px;font-weight:400;text-align:end}
 /* The note that the project has ended is one band, its button beside the text. */
@@ -698,7 +711,8 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .article-layout .article-style .list-filter-section .is-long:not(.is-open)>.entry-text{max-height:calc(4 * 1.6em);max-height:calc(4 * 1lh);overflow:hidden}
 .article-layout .article-style .list-filter-section:is(.is-searching,.is-measuring) .entry-text{max-height:none!important}
 .article-layout .article-style .list-filter-section .entry-more{display:none}
-.article-layout .article-style .list-filter-section .is-long>.entry-text>.entry-more{display:block;position:absolute;bottom:0;inset-inline-end:0;padding:0;padding-inline-start:2.4em;border:0;background:linear-gradient(to right,transparent,var(--page) 2em);font:inherit;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.article-layout .article-style .list-filter-section .is-long>.entry-text>.entry-more{display:block;position:absolute;bottom:0;inset-inline-end:0;padding:0;padding-inline-start:2.4em;border:0;background:linear-gradient(to right,transparent,var(--page) 2em);font:inherit;font-weight:600;color:var(--link);text-decoration:none;cursor:pointer}
+.article-layout .article-style .list-filter-section .is-long>.entry-text>.entry-more:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 /* In right-to-left text the fade runs the other way. */
 .article-layout .article-style .list-filter-section .is-long>.entry-text>.entry-more:dir(rtl){background:linear-gradient(to left,transparent,var(--page) 2em)}
 .article-layout .article-style .list-filter-section .is-open>.entry-text>.entry-more{position:static;display:inline;padding:0 0 0 6px;background:none}
@@ -754,7 +768,8 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .ac-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px;font-size:15px;color:var(--soft)}
 .ac-cat{padding:1px 8px;background:#fff;border-radius:var(--r-small);font-weight:600;color:var(--ink)}
 .article-layout .ac-body h2,.ac-body :is(h2,h3){margin:0 0 6px;font-size:22px;line-height:1.2}
-.ac-link{color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.ac-link{color:var(--link);text-decoration:none}
+:is(.announcement-card:hover,.announcement-card:has(.ac-link:focus-visible)) .ac-link{text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .ac-link::after{content:"";position:absolute;inset:0}
 .announcement-card:hover .ac-link{color:var(--ink)}
 @supports selector(:has(*)){.ac-link:focus-visible{outline:none}.announcement-card:has(.ac-link:focus-visible){outline:3px solid var(--ink);outline-offset:3px}}
@@ -771,8 +786,8 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .article-layout .card-authors>li:not(:has(>img))>div>*{grid-column:1/-1}
 .article-layout .card-authors img{grid-row:1/span 3;width:56px;height:56px;border-radius:50%;object-fit:cover;background:#fff}
 .article-layout .card-author-name{font:500 19px/1.2 var(--display);color:var(--ink);overflow-wrap:anywhere}
-.article-layout a.card-author-name{color:var(--link);text-decoration:underline;text-underline-offset:3px}
-.article-layout a.card-author-name:hover{color:var(--ink)}
+.article-layout a.card-author-name{color:var(--link);text-decoration:none}
+.article-layout a.card-author-name:is(:hover,:focus-visible){color:var(--ink);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .article-layout .card-author-role,.article-layout .card-author-bio{margin:3px 0 0;font-size:15px;line-height:1.4}
 .article-layout .card-authors>li>div>.network-icon{grid-column:1/-1;grid-row:4;display:flex;flex-wrap:nowrap;gap:0;width:max-content;margin:6px 0 0 -8px;padding:0;list-style:none}
 .article-layout .card-authors .network-icon li{flex:none;margin:0}
@@ -820,8 +835,8 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .read-next .ac-panel-title{margin:0;font-size:inherit;line-height:1.1}
 .read-next .ac-panel-title .ac-link,.read-next .announcement-card:hover .ac-panel-title .ac-link{display:flex;flex-direction:column;gap:2px;color:#fff;text-decoration:none}
 .read-next .ac-panel-title span{font:600 15px/1.25 var(--text)}
-.read-next .ac-panel-title strong{font:var(--display-weight) 28px/1.1 var(--display);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
-.read-next .announcement-card:hover .ac-panel-title strong{text-decoration-thickness:2.5px}
+.read-next .ac-panel-title strong{font:var(--display-weight) 28px/1.1 var(--display)}
+.read-next .announcement-card:is(:hover,:has(.ac-link:focus-visible)) .ac-panel-title strong{text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .read-next .ac-issue .ac-summary{font-size:16px;-webkit-line-clamp:3;line-clamp:3}
 @media(max-width:760px){
   .read-next{padding-bottom:32px}
@@ -872,7 +887,8 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 /* In the text column (below 1240 px) a call-out keeps its lines under 80 characters, as the text around it does. */
 .article-layout:not(.article-layout-wide) .article-style .callout{max-width:32em}
 /* The end band's heading leads to the whole section (doors/read_next). */
-.read-next h2 a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.read-next h2 a{color:var(--link);text-decoration:none}
+.read-next h2 a:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .read-next h2 a:hover{color:var(--link)}
 .read-next h2 a span{font-family:var(--text);font-size:.8em;margin-inline-start:4px}
 @media(max-width:760px){.read-next h2 a{display:inline-block;padding:8px 0}}
@@ -942,11 +958,11 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .summary-hero-res{--tone:var(--res)}.summary-hero-jus{--tone:var(--jus)}
 .summary-hero li::before{content:"";position:absolute;left:18px;right:18px;top:-10px;height:10px;background:linear-gradient(90deg,transparent 7px,var(--tone) 7px 34px,transparent 34px) left top/41px 10px space no-repeat;border-radius:3px 3px 0 0;pointer-events:none}
 .article-layout .article-style .summary-hero a{display:flex;flex-direction:column;align-items:flex-start;height:100%;box-sizing:border-box;padding:26px 30px 34px;background:var(--tone);border-radius:3px;box-shadow:inset 0 -8px 0 rgb(0 0 0/.24);color:#fff;text-decoration:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.article-layout .article-style .summary-hero strong{margin:0 0 8px;font:var(--display-weight) clamp(28px,2.6vw,36px)/1.12 var(--display);color:#fff;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:rgb(255 255 255/.5)}
+.article-layout .article-style .summary-hero strong{margin:0 0 8px;font:var(--display-weight) clamp(28px,2.6vw,36px)/1.12 var(--display);color:#fff}
 .summary-hero-text{max-width:28em;font-size:18px;line-height:1.45}
 .summary-hero-go{margin-top:auto;padding-top:18px;font-weight:600;font-size:18px}
 .summary-hero-go>span{display:inline-block;margin-inline-start:6px;transition:transform .15s}
-.article-layout .article-style .summary-hero a:hover strong{text-decoration-color:#fff}
+.article-layout .article-style .summary-hero a:is(:hover,:focus-visible) strong{text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .summary-hero a:hover .summary-hero-go>span{transform:translateX(4px)}
 .article-layout .article-style .summary-hero a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.summary-hero-go>span{transition:none}}
@@ -1078,7 +1094,8 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .summary-questions-next:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 /* Topics to try (site.js): plain text buttons that fill in the filter, each with its number of matches. */
 .article-layout .summary-try{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:0 0 20px;font-weight:600;font-size:17px;line-height:1.4;color:var(--ink)}
-.summary-try button{min-height:36px;padding:0;background:none;border:0;color:var(--link);font:400 18px/1.3 var(--text);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.summary-try button{min-height:36px;padding:0;background:none;border:0;color:var(--link);font:400 18px/1.3 var(--text);text-decoration:none;cursor:pointer}
+.summary-try button:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .summary-try-n{display:inline-block;margin-inline-start:5px;color:var(--soft);font-size:15px;text-decoration:none}
 .summary-try button:hover{color:var(--ink)}
 /* A retracted paper says so where the others preview their first takeaway. */
