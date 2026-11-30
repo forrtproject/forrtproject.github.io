@@ -1,26 +1,44 @@
-{{/* The community map: a world map of FORRT's contributors by city beside the cities ranked by contributors, drawn
-     from data/community_map.json (doors/community_map_data.html). The map is SVG, drawn by
-     assets/js/doors/community-map.js from the local countries.geojson; without JavaScript, or if the shapes fail to
-     load, only the ranked cities show. Styles: assets/css/doors/map.css, which doors/assets.html loads on
+{{/* The community map: an SVG world map beside its ranked list of cities or time-zone hubs.
+     Drawn by assets/js/doors/community-map.js from the local countries.geojson; without JavaScript, or if the shapes
+     fail to load, only the ranked list shows. Styles: assets/css/doors/map.css, which doors/assets.html loads on
      /community-map/ and this partial links anywhere else.
-     Input: dict with `page` (the page it sits on) and `level` (heading level of its panels, default 2). Used by
-     layouts/community-map/single.html and the community_map shortcode. */}}
-{{ $data := partialCached "doors/community_map_data.html" "community_map" }}
+     Input: dict with:
+       - `page`: the page it sits on
+       - `dataset`: "contributors" (default, data/community_map.json) or "slack" (assets/data/community_map_slack.csv)
+       - `level`: heading level of its panels (default 2)
+       - `omit_js`: true to skip repeating the script tag when rendered more than once on a page */}}
+{{ $dataset := .dataset | default "contributors" }}
+{{ $isSlack := eq $dataset "slack" }}
+{{ $data := cond $isSlack (partialCached "doors/community_map_slack_data.html" "community_map_slack") (partialCached "doors/community_map_data.html" "community_map") }}
 {{ $cities := $data.cities }}
 {{ $h := printf "h%d" (int (.level | default 2)) }}
-{{ $bins := slice 1 2 5 10 20 }}
+{{ $bins := cond $isSlack (slice 1 5 20 50 200) (slice 1 2 5 10 20) }}
+{{ $mapTitle := cond $isSlack "Slack members by time zone" "Contributors by city" }}
+{{ $mapAria := cond $isSlack "Map of Slack members by time-zone hub" "Map of contributors by city" }}
+{{ $listTitle := cond $isSlack "Top time-zone hubs" "Top cities" }}
+{{ $listAria := cond $isSlack "Time-zone hubs by Slack members" "Cities by contributors" }}
+{{ $colLabel := cond $isSlack "Members" "Contributors" }}
+{{ $unitSingular := cond $isSlack "member" "contributor" }}
+{{ $unitPlural := cond $isSlack "members" "contributors" }}
+{{ $placeNoun := cond $isSlack "time-zone hubs" "cities" }}
+{{ $allNoun := cond $isSlack "hubs" "cities" }}
 {{ if not (and .page (eq .page.Path "/community-map")) }}
   {{ $css := resources.Get "css/doors/map.css" | minify | fingerprint "md5" }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ end }}
 {{ if $cities }}
 {{ $max := (index $cities 0).count }}
-<div class="cmap" data-geo="{{ "countries.geojson" | relURL }}" data-bins="{{ $bins | jsonify }}">
+<div class="cmap"
+  data-geo="{{ "countries.geojson" | relURL }}"
+  data-bins="{{ $bins | jsonify }}"
+  data-unit-singular="{{ $unitSingular }}"
+  data-unit-plural="{{ $unitPlural }}"
+  data-place-noun="{{ $placeNoun }}">
   <script>document.currentScript.parentElement.classList.add('cmap-js')</script>
   <div class="cmap-row">
-    <section class="cmap-panel cmap-map-panel" data-needs-js aria-label="Map of contributors by city">
+    <section class="cmap-panel cmap-map-panel" data-needs-js aria-label="{{ $mapAria }}">
       <div class="cmap-panel-head">
-        {{ printf "<%s>Contributors by city</%s>" $h $h | safeHTML }}
+        {{ printf "<%s>%s</%s>" $h $mapTitle $h | safeHTML }}
         <div class="cmap-zoom" role="group" aria-label="Zoom the map">
           <button type="button" class="cmap-in" aria-label="Zoom in" aria-disabled="false"><span aria-hidden="true">+</span></button>
           <button type="button" class="cmap-out" aria-label="Zoom out" aria-disabled="true"><span aria-hidden="true">&minus;</span></button>
@@ -29,7 +47,7 @@
       </div>
       <div class="cmap-map" data-zoom="1"></div>
       <div class="cmap-legend">
-        <p>Contributors</p>
+        <p>{{ $colLabel }}</p>
         <ul>
           {{ range $i, $low := $bins }}
           <li><span class="cmap-swatch cmap-step-{{ add $i 1 }}" aria-hidden="true"></span>{{ $low }}
@@ -40,24 +58,28 @@
           {{ end }}
         </ul>
       </div>
-      <p class="cmap-note cmap-note-mouse">Select a circle to see its city. Drag to move a zoomed map; double-click, or scroll with Ctrl held, to zoom in.</p>
-      <p class="cmap-note cmap-note-touch">Tap a circle to see its city. Pinch to zoom, and drag to move a zoomed map.</p>
+      <p class="cmap-note cmap-note-mouse">Select a circle to see its location. Drag to move a zoomed map; double-click, or scroll with Ctrl held, to zoom in.</p>
+      <p class="cmap-note cmap-note-touch">Tap a circle to see its location. Pinch to zoom, and drag to move a zoomed map.</p>
     </section>
 
-    <section class="cmap-panel cmap-places" aria-label="Cities by contributors">
-      <div class="cmap-panel-head">{{ printf "<%s>Top cities</%s>" $h $h | safeHTML }}<span class="cmap-col-label" aria-hidden="true">Contributors</span></div>
+    <section class="cmap-panel cmap-places" aria-label="{{ $listAria }}">
+      <div class="cmap-panel-head">{{ printf "<%s>%s</%s>" $h $listTitle $h | safeHTML }}<span class="cmap-col-label" aria-hidden="true">{{ $colLabel }}</span></div>
       <ol class="cmap-ranked">
         {{ range $i, $c := first 10 $cities }}
         <li><span class="cmap-rank">{{ add $i 1 }}</span><span class="cmap-name" data-city="{{ $i }}">{{ $c.city }}{{ with $c.country }}<span class="cmap-country">, {{ . }}</span>{{ end }}</span><span class="cmap-num">{{ lang.FormatNumberCustom 0 $c.count }}</span><span class="cmap-bar" style="--w:{{ div (mul $c.count 100.0) $max | math.Round }}%"></span></li>
         {{ end }}
       </ol>
-      {{ with $data.country_only_total }}
+      {{ if $isSlack }}
+      <p class="cmap-note">Slack groups members by IANA time-zone city, so hubs such as Amsterdam and London cover wider regions.</p>
+      {{ else }}
+        {{ with $data.country_only_total }}
       <p class="cmap-note">{{ lang.FormatNumberCustom 0 . }} more {{ cond (eq . 1) "contributor lists" "contributors list" }} only a country.</p>
+        {{ end }}
       {{ end }}
       {{ if gt (len $cities) 10 }}
       <details class="cmap-all">
-        <summary>Show all {{ len $cities }} cities</summary>
-        <ol class="cmap-all-list" tabindex="0" aria-label="All {{ len $cities }} cities by contributors">
+        <summary>Show all {{ len $cities }} {{ $allNoun }}</summary>
+        <ol class="cmap-all-list" tabindex="0" aria-label="All {{ len $cities }} {{ $allNoun }} by {{ $unitPlural }}">
           {{ range $i, $c := $cities }}<li><span class="cmap-rank">{{ add $i 1 }}</span><span class="cmap-name" data-city="{{ $i }}">{{ $c.city }}{{ with $c.country }}<span class="cmap-country">, {{ . }}</span>{{ end }}</span><span class="cmap-num">{{ lang.FormatNumberCustom 0 $c.count }}</span></li>{{ end }}
         </ol>
       </details>
@@ -66,6 +88,8 @@
   </div>
   <script type="application/json" class="cmap-data">{{ $cities | jsonify | safeJS }}</script>
 </div>
+{{ if not .omit_js }}
 {{ $js := resources.Get "js/doors/community-map.js" | js.Build (dict "minify" true "format" "iife" "target" "es2019") | fingerprint "md5" }}
 <script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}
 {{ end }}

@@ -248,7 +248,6 @@ jobs:
 
       - name: Build Community Map data
         id: community-map
-        continue-on-error: true  # Keep committed/previous data if external APIs are unavailable
         run: python3 scripts/build_community_map.py
 
       #========================================

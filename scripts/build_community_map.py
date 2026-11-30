@@ -786,8 +786,13 @@ def build_known_city_index(geo_cache: dict) -> dict[tuple[str, str], dict]:
     return index
 
 
-def resolve_nominatim_cities(cities: dict[str, tuple[str, str, str]], geo_cache: dict) -> None:
-    """Geocode remaining free-text ORCID cities politely via OpenStreetMap Nominatim (1 req/s)."""
+def resolve_nominatim_cities(cities: dict[str, tuple[str, str, str]], geo_cache: dict) -> set[str]:
+    """Geocode remaining free-text ORCID cities politely via OpenStreetMap Nominatim (1 req/s).
+
+    Returns the set of city keys that failed due to transient network/HTTP errors (left uncached
+    so prior contributor cache entries are preserved and retried on the next run).
+    """
+    transient_failures: set[str] = set()
     for ck, (city, region, cc) in sorted(cities.items()):
         if ck in geo_cache["city"]:
             continue
@@ -847,7 +852,9 @@ def resolve_nominatim_cities(cities: dict[str, tuple[str, str, str]], geo_cache:
                 geo_cache["city"][ck] = None
         except Exception as exc:
             print(f"Warning: Nominatim lookup failed for {ck}: {exc}", file=sys.stderr)
+            transient_failures.add(ck)
         time.sleep(1.05)
+    return transient_failures
 
 
 def is_fresh(entry: dict | None, cutoff: date) -> bool:
@@ -900,6 +907,36 @@ def atomic_write_json(path: Path, payload: dict) -> None:
         raise
 
 
+def has_usable_cached_record(entry: dict | None) -> bool:
+    """Return True if an ORCID cache record holds a usable non-error resolution."""
+    return isinstance(entry, dict) and entry.get("status") in ("city", "country_only", "unresolved")
+
+
+def has_valid_existing_output(path: Path) -> bool:
+    """Return True if an existing community_map.json on disk parses and contains at least one city."""
+    if not path.is_file():
+        return False
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    return isinstance(data, dict) and isinstance(data.get("cities"), list) and len(data["cities"]) > 0
+
+
+def matching_openalex_geo(oa_inst: dict | None, expected_country: str | None, geo_cache: dict) -> dict | None:
+    """Return OpenAlex ROR geo only when it agrees with the ORCID affiliation's country (if set)."""
+    oa_ror = (oa_inst or {}).get("ror")
+    if not oa_ror:
+        return None
+    geo = geo_cache["ror"].get(oa_ror)
+    if not isinstance(geo, dict):
+        return None
+    expected = (expected_country or "").strip().upper()
+    if expected and (geo.get("country_code") or "").strip().upper() != expected:
+        return None
+    return geo
+
+
 def refresh_stale_orcids(
     orcids: list[str],
     cache: dict,
@@ -907,12 +944,16 @@ def refresh_stale_orcids(
     cutoff: date,
     refresh_all: bool,
     workers: int,
-) -> int:
-    """Query ORCID + OpenAlex + ROR + Nominatim for any ORCID missing or older than cutoff."""
+) -> tuple[int, int]:
+    """Query ORCID + OpenAlex + ROR + Nominatim for any ORCID missing or older than cutoff.
+
+    Returns (updated_count, unbacked_failures), where unbacked_failures counts stale/new ORCIDs
+    that failed transiently without a usable prior cached record to fall back on.
+    """
     stale = [o for o in orcids if refresh_all or not is_fresh(cache["orcids"].get(o), cutoff)]
     if not stale:
         print(f"All {len(orcids)} ORCIDs are fresh in cache.")
-        return 0
+        return 0, 0
 
     print(f"Refreshing {len(stale)} of {len(orcids)} ORCIDs...")
     oa_authors, _ = fetch_openalex_authors_batch(stale)
@@ -934,15 +975,13 @@ def refresh_stale_orcids(
     grids_needed: set[str] = set()
     fundrefs_needed: set[str] = set()
     affs_needed: dict[str, tuple[str, str]] = {}
+    unbacked_failures = 0
 
     for orcid in stale:
         if orcid in orcid_failed:
-            # Keep any previous cached entry if ORCID temporarily errored; otherwise skip caching as resolved.
-            if orcid not in cache["orcids"] and orcid not in oa_authors:
-                continue
-            if orcid in cache["orcids"] and cache["orcids"][orcid].get("status") != "error":
-                continue
-            # If ORCID failed but we have OpenAlex and no prior cache, wait for next run rather than bypassing ORCID.
+            # Keep any usable prior cached entry on transient ORCID errors; track unbacked misses.
+            if not has_usable_cached_record(cache["orcids"].get(orcid)):
+                unbacked_failures += 1
             continue
 
         rec = orcid_records[orcid]
@@ -1023,10 +1062,10 @@ def refresh_stale_orcids(
                 pending_nominatim[ck] = (entry["city"].strip(), entry.get("region", "").strip(), entry["country"])
                 provisional[orcid] = {"pending_city": ck, "source": kind, "entry": entry, "oa_inst": p.get("oa_inst")}
                 continue
-            # Bogus/missing city in ORCID entry: fall back to OpenAlex institution if available.
-            oa_ror = (p.get("oa_inst") or {}).get("ror")
-            if oa_ror and geo_cache["ror"].get(oa_ror):
-                provisional[orcid] = {"status": "city", "source": "openalex", **geo_cache["ror"][oa_ror]}
+            # Bogus/missing city in ORCID entry: fall back to OpenAlex institution only when country matches.
+            oa_geo = matching_openalex_geo(p.get("oa_inst"), entry.get("country"), geo_cache)
+            if oa_geo:
+                provisional[orcid] = {"status": "city", "source": "openalex", **oa_geo}
                 continue
             if entry.get("country"):
                 cc = entry["country"]
@@ -1064,20 +1103,27 @@ def refresh_stale_orcids(
         else:
             provisional[orcid] = {"status": "unresolved", "source": "none"}
 
+    nominatim_failed: set[str] = set()
     if pending_nominatim:
         print(f"Geocoding {len(pending_nominatim)} free-text cities via Nominatim...")
-        resolve_nominatim_cities(pending_nominatim, geo_cache)
+        nominatim_failed = resolve_nominatim_cities(pending_nominatim, geo_cache)
 
     updated = 0
     for orcid, item in provisional.items():
         if "pending_city" in item:
-            geo = geo_cache["city"].get(item["pending_city"])
+            ck = item["pending_city"]
+            geo = geo_cache["city"].get(ck)
             if geo:
                 rec_out = {"status": "city", "source": item["source"], **geo}
             else:
-                oa_ror = (item.get("oa_inst") or {}).get("ror")
-                if oa_ror and geo_cache["ror"].get(oa_ror):
-                    rec_out = {"status": "city", "source": "openalex", **geo_cache["ror"][oa_ror]}
+                oa_geo = matching_openalex_geo(item.get("oa_inst"), item["entry"].get("country"), geo_cache)
+                if oa_geo:
+                    rec_out = {"status": "city", "source": "openalex", **oa_geo}
+                elif ck in nominatim_failed:
+                    # Transient Nominatim error: preserve any existing cached resolution rather than downgrading.
+                    if not has_usable_cached_record(cache["orcids"].get(orcid)):
+                        unbacked_failures += 1
+                    continue
                 else:
                     cc = item["entry"]["country"]
                     rec_out = {
@@ -1091,7 +1137,7 @@ def refresh_stale_orcids(
         rec_out["checked"] = today
         cache["orcids"][orcid] = rec_out
         updated += 1
-    return updated
+    return updated, unbacked_failures
 
 
 def build_map_payload(contributors: dict, cache: dict, today: str) -> dict:
@@ -1202,6 +1248,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-age-days", type=int, default=90)
     parser.add_argument("--refresh", action="store_true", help="Re-query every ORCID regardless of cache age")
     parser.add_argument("--offline", action="store_true", help="Build from local files and existing cache without network calls")
+    parser.add_argument("--strict", action="store_true", help="Exit non-zero if any unbacked ORCID fails transiently")
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args(argv)
 
@@ -1223,8 +1270,9 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     updated = 0
+    unbacked_failures = 0
     if not args.offline:
-        updated = refresh_stale_orcids(
+        updated, unbacked_failures = refresh_stale_orcids(
             contributors["orcids"], cache, today, cutoff, args.refresh, args.workers
         )
         if updated or snapshots_updated:
@@ -1232,6 +1280,21 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Saved cache ({len(cache['orcids'])} ORCIDs) to {args.cache}")
     else:
         print("Offline mode: using existing cache only.")
+
+    if unbacked_failures > 0:
+        if has_valid_existing_output(args.output) and not args.strict:
+            print(
+                f"::warning::Transient API failures left {unbacked_failures} uncached ORCID(s) unresolved; "
+                f"preserving existing {args.output} to avoid writing reduced coverage.",
+                file=sys.stderr,
+            )
+            return 0
+        print(
+            f"ERROR: transient API failures left {unbacked_failures} uncached ORCID(s) unresolved "
+            f"and no usable prior {args.output} is preserved; aborting.",
+            file=sys.stderr,
+        )
+        return 1
 
     payload = build_map_payload(contributors, cache, today)
     if not payload["cities"]:

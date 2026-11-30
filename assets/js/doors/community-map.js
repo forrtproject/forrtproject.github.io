@@ -1,6 +1,7 @@
-// The community map (layouts/partials/doors/community_map.html): FORRT's contributors by city on an SVG world map,
-// with zoom and pan, and the ranked cities beside it as a way in. The cities come from the page (data/
-// community_map.json), the country shapes from countries.geojson, drawn as on /about/visitors/ (visitors.js).
+// The community map (layouts/partials/doors/community_map.html): FORRT's contributors by city (or Slack members
+// by time-zone hub) on an SVG world map, with zoom and pan, ranked locations beside it, and a tab switch on
+// /community-map/ between the two views (drawing each view lazily on first reveal so a hidden map is never measured
+// at zero width, as on /about/visitors/). Country shapes come from countries.geojson.
 
 // Equirectangular, cut to the inhabited latitudes.
 const WIDTH = 1000;
@@ -9,15 +10,11 @@ const SOUTH = -58;
 const HEIGHT = Math.round(((NORTH - SOUTH) / 360) * WIDTH);
 const MAX_ZOOM = 12;
 const CITY_ZOOM = 4; // how far a city chosen from the list is zoomed in to, at least
-const MIN_RADIUS = 2.5; // px on screen, so 1-contributor cities stay visible without crowding Europe
 const SVG = 'http://www.w3.org/2000/svg';
 const number = new Intl.NumberFormat('en-GB');
 const still = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const x = (lon) => ((lon + 180) / 360) * WIDTH;
 const y = (lat) => ((NORTH - lat) / 360) * WIDTH;
-// Area follows contributors; 1-contributor cities stay compact while larger hubs stand out.
-const baseRadius = (count) => 1.8 + 1.45 * Math.sqrt(count);
-const contributors = (count) => `${number.format(count)} ${count === 1 ? 'contributor' : 'contributors'}`;
 const placeLabel = (city) => city.label || city.city;
 
 let shapes;
@@ -26,12 +23,51 @@ const loadShapes = (url) => {
   return shapes;
 };
 
-document.querySelectorAll('.cmap').forEach((root) => {
-  if (root.dataset.ready) return; // the script is on the page once per map
+function mountMap(root) {
+  if (!root || root.dataset.ready) return;
   root.dataset.ready = 'true';
   const panel = root.querySelector('.cmap-map-panel');
   if (!panel) return;
   loadShapes(root.dataset.geo).then((paths) => init(root, panel, paths), () => panel.remove());
+}
+
+// View tabs on /community-map/ (Contributors by affiliation | Slack members by time zone).
+document.querySelectorAll('.map-page').forEach((page) => {
+  const tabs = [...page.querySelectorAll('.cmap-tabs [role=tab]')];
+  if (!tabs.length) return;
+  const panelOf = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
+  const select = (tab, focus = false) => {
+    tabs.forEach((other) => {
+      const on = other === tab;
+      other.setAttribute('aria-selected', String(on));
+      other.tabIndex = on ? 0 : -1;
+      const view = panelOf(other);
+      if (view) {
+        view.hidden = !on;
+        view.removeAttribute('data-inactive');
+      }
+    });
+    if (focus) tab.focus();
+    const active = panelOf(tab);
+    if (active) active.querySelectorAll('.cmap').forEach(mountMap);
+  };
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (event) => {
+      const last = tabs.length - 1;
+      const to = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: last }[event.key];
+      if (to === undefined) return;
+      event.preventDefault();
+      select(tabs[(to + tabs.length) % tabs.length], true);
+    });
+  });
+  const linked = tabs.find((tab) => `#${tab.getAttribute('aria-controls')}` === window.location.hash);
+  select(linked || tabs[0]);
+});
+
+// Standalone maps (e.g. {{< community_map >}} inside an article) mount straight away.
+document.querySelectorAll('.cmap').forEach((root) => {
+  if (!root.closest('.cmap-view')) mountMap(root);
 });
 
 // Each country as one path.
@@ -51,6 +87,16 @@ function toPaths(geojson) {
 function init(root, panel, paths) {
   const cities = JSON.parse(root.querySelector('.cmap-data').textContent);
   const bins = JSON.parse(root.dataset.bins);
+  const unitSingular = root.dataset.unitSingular || 'contributor';
+  const unitPlural = root.dataset.unitPlural || 'contributors';
+  const placeNoun = root.dataset.placeNoun || 'cities';
+  const formatCount = (count) => `${number.format(count)} ${count === 1 ? unitSingular : unitPlural}`;
+  const maxCount = cities.reduce((m, c) => Math.max(m, c.count), 1);
+  // Scale bubble radii to fit either dense contributor hubs (1–21) or large timezone hubs (1–483).
+  const minRadius = maxCount > 100 ? 3 : 2.5;
+  const baseRadius = maxCount > 100
+    ? (count) => 1.6 + 0.85 * Math.sqrt(count)
+    : (count) => 1.8 + 1.45 * Math.sqrt(count);
   const step = (count) => bins.filter((low) => count >= low).length;
   const map = panel.querySelector('.cmap-map');
   const zoomIn = panel.querySelector('.cmap-in');
@@ -59,7 +105,7 @@ function init(root, panel, paths) {
 
   const svg = document.createElementNS(SVG, 'svg');
   svg.setAttribute('role', 'group');
-  svg.setAttribute('aria-label', `World map of FORRT's contributors in ${cities.length} cities. Each circle is a city; the list of cities gives the same figures.`);
+  svg.setAttribute('aria-label', `World map of FORRT's ${unitPlural} across ${cities.length} ${placeNoun}. Each circle is a location; the ranked list gives the same figures.`);
   const land = document.createElementNS(SVG, 'g');
   land.setAttribute('class', 'cmap-land');
   land.setAttribute('aria-hidden', 'true');
@@ -79,7 +125,7 @@ function init(root, panel, paths) {
     circle.setAttribute('class', `cmap-step-${step(city.count)}`);
     circle.setAttribute('tabindex', '0');
     circle.setAttribute('role', 'button');
-    circle.setAttribute('aria-label', `${placeLabel(city)}: ${contributors(city.count)}`);
+    circle.setAttribute('aria-label', `${placeLabel(city)}: ${formatCount(city.count)}`);
     circle.dataset.city = String(i);
     dots.appendChild(circle);
     return circle;
@@ -115,7 +161,7 @@ function init(root, panel, paths) {
   const draw = () => {
     zoom = WIDTH / view.w;
     svg.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.w.toFixed(2)} ${view.h.toFixed(2)}`);
-    const floor = MIN_RADIUS / scale();
+    const floor = minRadius / scale();
     circles.forEach((circle, i) => circle.setAttribute('r', Math.max(baseRadius(cities[i].count) / Math.sqrt(zoom), floor).toFixed(2)));
     map.dataset.zoom = String(Math.round(zoom * 100) / 100);
     // Keep zoom controls focusable via aria-disabled so keyboard users do not lose focus on reaching a limit or pressing Reset.
@@ -170,6 +216,7 @@ function init(root, panel, paths) {
     ring.setAttribute('r', (r + 1.5 / scale()).toFixed(2));
     ring.style.display = '';
     const box = map.getBoundingClientRect();
+    if (!box.width || !box.height) { tip.hidden = true; return; }
     const at = circle.getBoundingClientRect();
     const left = (at.left + at.right) / 2 - box.left;
     const top = at.top - box.top;
@@ -177,14 +224,16 @@ function init(root, panel, paths) {
     if (left < 0 || left > box.width || bottom < 0 || top > box.height) { tip.hidden = true; return; }
     tip.hidden = false;
     const half = tip.offsetWidth / 2;
-    tip.style.left = `${Math.min(Math.max(left, half + 4), box.width - half - 4)}px`;
+    const minLeft = Math.min(half + 4, box.width / 2);
+    const maxLeft = Math.max(box.width - half - 4, box.width / 2);
+    tip.style.left = `${Math.min(Math.max(left, minLeft), maxLeft)}px`;
     const below = top < tip.offsetHeight + 14;
-    tip.style.top = `${below ? Math.min(bottom, box.height - tip.offsetHeight - 14) : top}px`;
+    tip.style.top = `${below ? Math.min(bottom, Math.max(box.height - tip.offsetHeight - 14, 4)) : top}px`;
     tip.classList.toggle('cmap-tip-below', below);
   }
   const show = (i) => {
     shown = i;
-    tip.textContent = `${placeLabel(cities[i])}: ${contributors(cities[i].count)}`;
+    tip.textContent = `${placeLabel(cities[i])}: ${formatCount(cities[i].count)}`;
     place();
   };
   // Back to the chosen city, if there is one, once a hover or the focus moves on.
@@ -316,9 +365,16 @@ function init(root, panel, paths) {
   zoomIn.addEventListener('click', () => { if (zoomIn.getAttribute('aria-disabled') !== 'true') zoomBy(2); });
   zoomOut.addEventListener('click', () => { if (zoomOut.getAttribute('aria-disabled') !== 'true') zoomBy(0.5); });
   reset.addEventListener('click', () => { if (reset.getAttribute('aria-disabled') !== 'true') go(fit(WIDTH / 2, HEIGHT / 2, 1)); });
-  if (window.ResizeObserver) new ResizeObserver(() => { const [cx, cy] = centre(); view = fit(cx, cy, zoom); draw(); }).observe(map);
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => {
+      if (!map.clientWidth) return;
+      const [cx, cy] = centre();
+      view = fit(cx, cy, zoom);
+      draw();
+    }).observe(map);
+  }
 
-  // The ranked cities become buttons that show their city on the map. The focus stays in the list, so the keyboard
+  // The ranked locations become buttons that show them on the map. Focus stays in the list, so the keyboard
   // can run down it; on a phone the map scrolls into view.
   const buttons = [];
   root.querySelectorAll('.cmap-places .cmap-name[data-city]').forEach((name) => {

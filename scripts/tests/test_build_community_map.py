@@ -66,7 +66,25 @@ class AffiliationSelectionTests(unittest.TestCase):
         self.assertEqual(kind, "orcid_current_education")
         self.assertEqual(entry["city"], "Paris")
 
-    def test_current_employment_prefers_latest_start_then_openalex_tiebreaker(self):
+    def test_current_employment_prefers_latest_start_date(self):
+        rec = {
+            "employments": [
+                {"org": "University of Oxford", "city": "Oxford", "country": "GB", "start": "2021-10-01", "end": None, "dis_src": "ROR", "dis_id": "https://ror.org/052gg0110"},
+                {"org": "LMU Munich", "city": "Munich", "country": "DE", "start": "2025-06-16", "end": None, "dis_src": "", "dis_id": ""},
+            ],
+            "educations": [],
+            "addresses": [],
+        }
+        oa = {
+            "last_known_institutions": [
+                {"id": "https://openalex.org/I40120149", "ror": "https://ror.org/052gg0110", "country_code": "GB"}
+            ]
+        }
+        entry, kind = cm.pick_best_orcid_entry(rec, oa, today="2026-11-30")
+        self.assertEqual(kind, "orcid_current_employment")
+        self.assertEqual(entry["city"], "Munich")
+
+    def test_current_employment_uses_openalex_tiebreaker_when_undated(self):
         rec = {
             "employments": [
                 {"org": "Ruhr-Universität Bochum", "city": "Bochum", "country": "DE", "start": None, "end": None, "dis_src": "ROR", "dis_id": "https://ror.org/04tsk2644"},
@@ -179,6 +197,8 @@ class CollectAndBuildPayloadTests(unittest.TestCase):
         self.assertEqual(s["orcid_coverage_pct"], 60)
         self.assertEqual(s["sources"], {"orcid_current": 2, "openalex": 1, "orcid_past": 0})
 
+
+class ResilienceAndFallbackTests(unittest.TestCase):
     def test_is_fresh_and_empty_output_preserves_existing_file(self):
         cutoff = date(2026, 9, 1)
         self.assertTrue(cm.is_fresh({"checked": "2026-11-30", "status": "city"}, cutoff))
@@ -202,26 +222,25 @@ class CollectAndBuildPayloadTests(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertEqual(out.read_text(encoding="utf-8"), existing)
 
-    def test_refresh_preserves_prior_cache_when_orcid_api_errors(self):
+    def test_refresh_preserves_full_prior_cache_when_orcid_api_errors(self):
+        prior = {
+            "checked": "2025-01-01",
+            "status": "city",
+            "source": "orcid_current_employment",
+            "city": "Utrecht",
+            "country": "Netherlands",
+            "country_code": "NL",
+            "lat": 52.09083,
+            "lon": 5.12222,
+        }
         cache = {
             "version": 1,
-            "orcids": {
-                "0000-0001-9000-8513": {
-                    "checked": "2025-01-01",
-                    "status": "city",
-                    "source": "orcid_current_employment",
-                    "city": "Utrecht",
-                    "country": "Netherlands",
-                    "country_code": "NL",
-                    "lat": 52.09083,
-                    "lon": 5.12222,
-                }
-            },
+            "orcids": {"0000-0001-9000-8513": dict(prior)},
             "geo": {"ror": {}, "grid": {}, "fundref": {}, "aff": {}, "city": {}},
         }
         with patch.object(cm, "fetch_openalex_authors_batch", return_value=({}, True)), \
              patch.object(cm, "fetch_one_orcid", return_value=("0000-0001-9000-8513", None, "error")):
-            updated = cm.refresh_stale_orcids(
+            updated, unbacked = cm.refresh_stale_orcids(
                 ["0000-0001-9000-8513"],
                 cache,
                 today="2026-11-30",
@@ -229,8 +248,130 @@ class CollectAndBuildPayloadTests(unittest.TestCase):
                 refresh_all=False,
                 workers=1,
             )
-        self.assertEqual(updated, 0)
-        self.assertEqual(cache["orcids"]["0000-0001-9000-8513"]["city"], "Utrecht")
+        self.assertEqual((updated, unbacked), (0, 0))
+        self.assertEqual(cache["orcids"]["0000-0001-9000-8513"], prior)
+
+    def test_openalex_fallback_does_not_override_orcid_country(self):
+        orcid = "0000-0001-9000-8513"
+        cache = {
+            "version": 1,
+            "orcids": {},
+            "geo": {
+                "ror": {
+                    "https://ror.org/wrong": {
+                        "city": "Rabat",
+                        "country": "Morocco",
+                        "country_code": "MA",
+                        "lat": 34.02088,
+                        "lon": -6.84165,
+                    }
+                },
+                "grid": {},
+                "fundref": {},
+                "aff": {},
+                "city": {},
+            },
+        }
+        orcid_rec = {
+            "employments": [
+                {"org": "Small Lab", "city": "Unknown City", "region": "", "country": "DE", "dis_id": "", "dis_src": "", "start": "2024-01-01", "end": None}
+            ],
+            "educations": [],
+            "addresses": [],
+        }
+        oa_rec = {
+            "last_known_institutions": [{"id": "I1", "ror": "https://ror.org/wrong", "country_code": "MA"}],
+            "affiliations": [{"institution": {"id": "I1", "ror": "https://ror.org/wrong", "country_code": "MA"}, "years": [2026]}],
+        }
+        with patch.object(cm, "fetch_openalex_authors_batch", return_value=({orcid: oa_rec}, False)), \
+             patch.object(cm, "fetch_one_orcid", return_value=(orcid, orcid_rec, "ok")), \
+             patch.object(cm, "resolve_affiliations", return_value=None):
+            updated, unbacked = cm.refresh_stale_orcids(
+                [orcid], cache, today="2026-11-30", cutoff=date(2026, 9, 1), refresh_all=False, workers=1
+            )
+        self.assertEqual((updated, unbacked), (1, 0))
+        self.assertEqual(cache["orcids"][orcid]["status"], "country_only")
+        self.assertEqual(cache["orcids"][orcid]["country_code"], "DE")
+
+    def test_transient_nominatim_failure_preserves_prior_cached_city(self):
+        orcid = "0000-0001-9000-8513"
+        prior = {
+            "checked": "2025-01-01",
+            "status": "city",
+            "source": "orcid_current_employment",
+            "city": "Podgorica",
+            "country": "Montenegro",
+            "country_code": "ME",
+            "lat": 42.44152,
+            "lon": 19.26211,
+        }
+        cache = {
+            "version": 1,
+            "orcids": {orcid: dict(prior)},
+            "geo": {"ror": {}, "grid": {}, "fundref": {}, "aff": {}, "city": {}},
+        }
+        orcid_rec = {
+            "employments": [
+                {"org": "Independent Lab", "city": "Podgorica", "region": "", "country": "ME", "dis_id": "", "dis_src": "", "start": "2024-01-01", "end": None}
+            ],
+            "educations": [],
+            "addresses": [],
+        }
+        with patch.object(cm, "fetch_openalex_authors_batch", return_value=({}, False)), \
+             patch.object(cm, "fetch_one_orcid", return_value=(orcid, orcid_rec, "ok")), \
+             patch.object(cm, "resolve_affiliations", return_value=None), \
+             patch.object(cm, "resolve_nominatim_cities", return_value={"Podgorica||ME"}):
+            updated, unbacked = cm.refresh_stale_orcids(
+                [orcid], cache, today="2026-11-30", cutoff=date(2026, 9, 1), refresh_all=False, workers=1
+            )
+        self.assertEqual((updated, unbacked), (0, 0))
+        self.assertEqual(cache["orcids"][orcid], prior)
+
+    def test_unbacked_orcid_outage_aborts_output_update_and_preserves_existing_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / "community_map.json"
+            existing = json.dumps({"cities": [{"city": "London", "count": 1, "lat": 51.5, "lon": -0.1}]}) + "\n"
+            out.write_text(existing, encoding="utf-8")
+            csv_path = root / "contributors_cache.csv"
+            csv_path.write_text(
+                "First name,Middle name,Surname,ORCID iD,Project Name\n"
+                "Flavio,,Azevedo,0000-0001-9000-8513,Glossary\n",
+                encoding="utf-8",
+            )
+            with patch.object(cm, "fetch_csv_rows", side_effect=OSError("offline")), \
+                 patch.object(cm, "fetch_openalex_authors_batch", return_value=({}, True)), \
+                 patch.object(cm, "fetch_one_orcid", return_value=("0000-0001-9000-8513", None, "error")):
+                # With an existing valid output and default mode, preserves output without writing reduced coverage.
+                code = cm.main([
+                    "--output", str(out),
+                    "--cache", str(root / "cache.json"),
+                    "--contributors-cache", str(csv_path),
+                    "--authors-dir", str(root / "no_authors"),
+                ])
+                self.assertEqual(code, 0)
+                self.assertEqual(out.read_text(encoding="utf-8"), existing)
+
+                # In --strict mode (or when no prior output exists), fails loudly without writing output.
+                code_strict = cm.main([
+                    "--strict",
+                    "--output", str(out),
+                    "--cache", str(root / "cache.json"),
+                    "--contributors-cache", str(csv_path),
+                    "--authors-dir", str(root / "no_authors"),
+                ])
+                self.assertEqual(code_strict, 1)
+                self.assertEqual(out.read_text(encoding="utf-8"), existing)
+
+                out.unlink()
+                code_cold = cm.main([
+                    "--output", str(out),
+                    "--cache", str(root / "cache.json"),
+                    "--contributors-cache", str(csv_path),
+                    "--authors-dir", str(root / "no_authors"),
+                ])
+                self.assertEqual(code_cold, 1)
+                self.assertFalse(out.exists())
 
 
 if __name__ == "__main__":
