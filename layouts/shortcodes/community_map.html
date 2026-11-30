@@ -1,2 +1,2 @@
-{{/* Usage: {{< community_map [height] >}}. Embeds the community map (layouts/partials/doors/community_map.html); height is in px (default 600). */}}
-{{ partial "doors/community_map" (dict "height" (.Get 0 | default 600)) }}
+{{/* Usage: {{< community_map >}}. Embeds the Doors SVG community map and ranked cities (layouts/partials/doors/community_map.html), scaling fluidly to its container. */}}
+{{ partial "doors/community_map" (dict "page" .Page) }}

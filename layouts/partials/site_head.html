@@ -154,9 +154,8 @@
       {{ end }}
     {{ end }}
 
-    {{/* Leaflet is retired: the Visitors map is drawn as SVG without it (`ga_visitors`),
-         the Contact widget is unused, and the standalone community map iframe
-         (`static/apps/community_map.html`) bundles its own copy. */}}
+    {{/* Leaflet is retired: the Visitors and Community maps are drawn as SVG without it
+         (`ga_visitors`, `doors/community_map`), and the Contact widget is unused. */}}
 
     {{ if eq site.Params.search.engine 2 }}
       {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.instantsearch.url $css.instantsearch.version) $css.instantsearch.sri | safeHTML }}

@@ -1835,7 +1835,7 @@ PANEL_TEXT = """() => [...document.querySelectorAll('.cluster-description, .acc-
 def check_review_pages(browser, base, failures, selected=None):
     """Fixes from the final design review: the abstract toggle says what it does, panel text keeps to
     the reading measure on a wide screen, the booklet turns one page at a time on a phone whatever its
-    browser calls itself, and the community map opens on its members and can zoom out on a phone."""
+    browser calls itself, and the community map (check_community_map) draws, zooms and shows its cities."""
     expect = expectation(failures, "review fixes")
     page = new_page(browser, 1440)
     if selected is None or "/publications/" in selected:
@@ -1866,24 +1866,209 @@ def check_review_pages(browser, base, failures, selected=None):
         page.wait_for_timeout(1500)
         turned = page.evaluate("document.querySelector('#df_book_page_number')?.value")
         expect(turned == "2", f"one turn of the booklet at 390 shows page 2, not a spread: page {turned}")
+    page.context.close()
+
     if selected is None or "/community-map/" in selected:
-        page.goto(base + "community-map/", wait_until="load", timeout=120000)
-        frame = "iframe[title='FORRT Community Map']"
-        page.locator(frame).scroll_into_view_if_needed()
-        try:
-            page.wait_for_function(f"""() => {{ const w = document.querySelector("{frame}").contentWindow;
-              const m = w && w.HTMLWidgets && w.HTMLWidgets.find('.leaflet')?.getMap(); return m && m.getMinZoom() < 2; }}""", timeout=30000)
-            ready = True
-        except PlaywrightError:
-            ready = False
-        expect(ready, "the community map is ready, with a minimum zoom below 2, within 30 s at 390")
-        if ready:
-            found = page.frame_locator(frame).locator("body").evaluate("""() => {
-              const m = HTMLWidgets.find('.leaflet').getMap(), b = m.getBounds();
-              return {span: b.getEast() - b.getWest(), zoomOut: m.getZoom() > m.getMinZoom()};
-            }""")
-            expect(found["span"] >= 300, f"the community map opens on its members from America to New Zealand at 390: {found['span']:.0f} degrees across")
-            expect(found["zoomOut"], "the community map can zoom out from its first view at 390")
+        for width in (390, 1440):
+            check_community_map(browser, base, width, expect)
+
+
+def check_community_map(browser, base, width, expect):
+    """/community-map/ draws its default contributor map and its Slack time-zone view behind a tab switch, zooms with
+    44 px buttons, a double-click and Ctrl with the wheel (not with a plain scroll), pans by dragging, shows a city's
+    contributors or members from the map, on hover and from the list, keeps tooltips inside the map, and fits the screen."""
+    errors = []
+    page = new_page(browser, width, errors)
+    page.goto(base + "community-map/", wait_until="load", timeout=120000)
+    try:
+        page.wait_for_selector("#contributors .cmap-map svg .cmap-cities circle", timeout=30000)
+        ready = True
+    except PlaywrightError:
+        ready = False
+    expect(ready, f"the community map draws its cities within 30 s at {width}")
+    if not ready:
+        page.context.close()
+        return
+    settled = "() => !document.querySelector('#contributors .cmap-map').dataset.moving"
+    state = """() => { const m = document.querySelector('#contributors .cmap-map');
+      return {zoom: Number(m.dataset.zoom), box: m.querySelector('svg').getAttribute('viewBox')}; }"""
+    found = page.evaluate("""() => {
+      const view = document.querySelector('#contributors');
+      const data = JSON.parse(view.querySelector('.cmap-data').textContent);
+      return {
+        expected: data.length,
+        circles: view.querySelectorAll('.cmap-cities circle[tabindex="0"][aria-label]').length,
+        land: view.querySelectorAll('.cmap-land path').length,
+        buttons: [...view.querySelectorAll('.cmap-zoom button')].map((b) => {
+          const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }),
+        tabs: [...document.querySelectorAll('.cmap-tabs [role=tab]')].map((b) => {
+          const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }),
+        slackHidden: Boolean(document.querySelector('#slack')?.hidden),
+        overflow: document.scrollingElement.scrollWidth - window.innerWidth,
+      };
+    }""")
+    expect(found["expected"] > 0 and found["circles"] == found["expected"], f"the community map has a focusable, labelled circle for each of its {found['expected']} cities at {width}: {found['circles']}")
+    expect(found["land"] > 100, f"the community map draws the countries from countries.geojson at {width}: {found['land']} shapes")
+    expect(len(found["buttons"]) == 3 and min(found["buttons"]) >= 44, f"the community map's zoom in, zoom out and reset buttons are at least 44 px at {width}: {found['buttons']}")
+    expect(len(found["tabs"]) == 2 and min(found["tabs"]) >= 44, f"the community map's view tabs are at least 44 px at {width}: {found['tabs']}")
+    expect(found["slackHidden"], f"the Slack time-zone view starts hidden behind its tab at {width}")
+    expect(found["overflow"] <= 0, f"/community-map/ does not scroll sideways at {width}: {found['overflow']} px")
+
+    start = page.evaluate(state)
+    page.locator("#contributors .cmap-map").scroll_into_view_if_needed()
+    box = page.locator("#contributors .cmap-map").bounding_box()
+    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.mouse.wheel(0, 200)
+    page.wait_for_timeout(200)
+    expect(page.evaluate(state)["zoom"] == 1, f"a plain scroll over the community map scrolls the page instead of zooming it at {width}")
+    page.locator("#contributors .cmap-in").click()
+    page.wait_for_function(settled, timeout=5000)
+    zoomed = page.evaluate(state)
+    expect(zoomed["zoom"] > 1 and zoomed["box"] != start["box"], f"Zoom in zooms the community map at {width}: {start} -> {zoomed}")
+    page.locator("#contributors .cmap-reset").focus()
+    page.keyboard.press("Enter")
+    page.wait_for_function(settled, timeout=5000)
+    back = page.evaluate(state)
+    reset_disabled = page.locator("#contributors .cmap-reset").get_attribute("aria-disabled") == "true"
+    kept_focus = page.evaluate("() => document.activeElement?.classList.contains('cmap-reset')")
+    expect(back["zoom"] == 1 and reset_disabled and kept_focus, f"Reset shows the whole world again and keeps focus at {width}: {back}, disabled={reset_disabled}, kept_focus={kept_focus}")
+
+    tip = "() => { const t = document.querySelector('#contributors .cmap-tip'); return t && !t.hidden ? t.textContent : ''; }"
+    chosen_btn = page.locator("#contributors .cmap-places button.cmap-name").nth(1)
+    chosen_city = chosen_btn.text_content().strip()
+    chosen_btn.click()
+    page.wait_for_function(settled, timeout=5000)
+    page.wait_for_timeout(100)
+    shown = page.evaluate(tip)
+    listed = page.evaluate(state)
+    expect(shown.startswith(f"{chosen_city}: ") and (shown.endswith(" contributors") or shown.endswith(" contributor")), f"a city chosen in the list shows its contributors on the map at {width}: {shown!r}")
+    expect(listed["zoom"] >= 4, f"a city chosen in the list is zoomed in to at {width}: zoom {listed['zoom']}")
+    inside = page.evaluate("""() => { const m = document.querySelector('#contributors .cmap-map').getBoundingClientRect();
+      const t = document.querySelector('#contributors .cmap-tip').getBoundingClientRect();
+      return t.left >= m.left - 1 && t.right <= m.right + 1 && t.top >= m.top - 1 && t.bottom <= m.bottom + 1; }""")
+    expect(inside, f"the community map's tooltip stays inside the map at {width}")
+    page.keyboard.press("Escape")
+    expect(page.evaluate(tip) == "", f"Escape closes the tooltip after a city is chosen in the list at {width}")
+    page.locator("#contributors .cmap-reset").click()
+    page.wait_for_function(settled, timeout=5000)
+
+    # Long city labels must also stay inside the map on narrow screens (wrapping instead of clipping).
+    longest_idx = page.evaluate("""() => {
+      const data = JSON.parse(document.querySelector('#contributors .cmap-data').textContent);
+      let best = 0;
+      data.forEach((c, i) => { if ((c.label || c.city).length > (data[best].label || data[best].city).length) best = i; });
+      return best;
+    }""")
+    page.locator(f'#contributors .cmap-cities circle[data-city="{longest_idx}"]').focus()
+    page.wait_for_function(settled, timeout=5000)
+    page.wait_for_timeout(100)
+    long_inside = page.evaluate("""() => { const m = document.querySelector('#contributors .cmap-map').getBoundingClientRect();
+      const t = document.querySelector('#contributors .cmap-tip').getBoundingClientRect();
+      return t.width > 0 && t.left >= m.left - 1 && t.right <= m.right + 1 && t.top >= m.top - 1 && t.bottom <= m.bottom + 1; }""")
+    expect(long_inside, f"the longest city label's tooltip wraps and stays inside the map at {width}")
+    page.keyboard.press("Escape")
+
+    # Real pointer input. Dynamically pick two well-separated circles so daily ORCID data refreshes never break the test.
+    isolated = page.evaluate("""() => {
+      const circles = [...document.querySelectorAll('#contributors .cmap-cities circle')].map((el) => ({
+        idx: el.dataset.city,
+        label: el.getAttribute('aria-label').split(':')[0],
+        x: Number(el.getAttribute('cx')),
+        y: Number(el.getAttribute('cy')),
+      }));
+      const scored = circles.map((c) => ({
+        ...c,
+        clear: Math.min(...circles.filter((o) => o.idx !== c.idx).map((o) => Math.hypot(c.x - o.x, c.y - o.y))),
+      }));
+      scored.sort((a, b) => b.clear - a.clear);
+      const first = scored[0];
+      const second = scored.find((c) => c.idx !== first.idx && Math.hypot(c.x - first.x, c.y - first.y) > 40);
+      return first && second ? [first, second] : [];
+    }""")
+    expect(len(isolated) == 2, f"found two isolated cities for pointer tests at {width}: {isolated}")
+    if len(isolated) == 2:
+        first_city, second_city = isolated[0], isolated[1]
+        first_el = page.locator(f'#contributors .cmap-cities circle[data-city="{first_city["idx"]}"]')
+        second_el = page.locator(f'#contributors .cmap-cities circle[data-city="{second_city["idx"]}"]')
+        first_el.tap() if width < 500 else first_el.click()
+        expect(page.evaluate(tip).startswith(f"{first_city['label']}: "), f"selecting a circle shows its city at {width}: {page.evaluate(tip)!r}")
+        if width >= 500:
+            second_el.hover()
+            expect(page.evaluate(tip).startswith(f"{second_city['label']}: "), f"hovering another circle after one is chosen shows that city at {width}: {page.evaluate(tip)!r}")
+            box = page.locator("#contributors .cmap-map").bounding_box()
+            middle = (box["x"] + box["width"] / 2, box["y"] + box["height"] * 0.9)  # southern ocean, clear of cities
+            page.mouse.move(*middle)
+            expect(page.evaluate(tip).startswith(f"{first_city['label']}: "), f"leaving the hovered circle brings back the chosen city at {width}: {page.evaluate(tip)!r}")
+            page.mouse.dblclick(*middle)
+            page.wait_for_function(settled, timeout=5000)
+            expect(page.evaluate(state)["zoom"] >= 2, f"a double-click zooms the community map in at {width}: {page.evaluate(state)}")
+            before = page.evaluate(state)
+            page.keyboard.down("Control")
+            page.mouse.wheel(0, -200)
+            page.keyboard.up("Control")
+            page.wait_for_timeout(200)
+            expect(page.evaluate(state)["zoom"] > before["zoom"], f"Ctrl and the wheel zoom the community map at {width}: {before} -> {page.evaluate(state)}")
+            before = page.evaluate(state)
+            page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+            page.mouse.down()
+            page.mouse.move(box["x"] + box["width"] / 2 + 120, box["y"] + box["height"] / 2 + 40, steps=6)
+            page.mouse.up()
+            page.wait_for_timeout(100)
+            dragged = page.evaluate(state)
+            expect(dragged["zoom"] == before["zoom"] and dragged["box"] != before["box"], f"a drag moves a zoomed community map at {width}: {before} -> {dragged}")
+            expect(page.evaluate(tip).startswith(f"{first_city['label']}: ") or page.evaluate(tip) == "", f"the click that ends a drag chooses no city at {width}: {page.evaluate(tip)!r}")
+            # A button released off the map ends an active drag (requires zoom > 1): moving over the map afterwards must not pan it.
+            page.locator("#contributors .cmap-reset").click()
+            page.wait_for_function(settled, timeout=5000)
+            page.locator("#contributors .cmap-in").click()
+            page.wait_for_function(settled, timeout=5000)
+            page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+            page.mouse.down()
+            page.mouse.move(box["x"] + box["width"] / 2, box["y"] - 80, steps=4)
+            page.mouse.up()
+            before = page.evaluate(state)
+            page.mouse.move(box["x"] + 60, box["y"] + box["height"] / 2, steps=6)
+            expect(page.evaluate(state) == before, f"moving over the map after a release off it does not pan it at {width}: {before} -> {page.evaluate(state)}")
+
+    # Switch to the Slack time-zone view and confirm it mounts lazily with all hubs and corrected coordinates.
+    page.locator("#slack-tab").click()
+    try:
+        page.wait_for_selector("#slack .cmap-map svg .cmap-cities circle", timeout=15000)
+        slack_ready = True
+    except PlaywrightError:
+        slack_ready = False
+    expect(slack_ready, f"switching to the Slack time-zone tab draws its map at {width}")
+    if slack_ready:
+        slack_info = page.evaluate("""() => {
+          const view = document.querySelector('#slack');
+          const data = JSON.parse(view.querySelector('.cmap-data').textContent);
+          const athens = view.querySelector('.cmap-cities circle[aria-label^="Athens:"]');
+          const santiago = view.querySelector('.cmap-cities circle[aria-label^="Santiago:"]');
+          const stJohns = view.querySelector('.cmap-cities circle[aria-label^="St Johns:"]');
+          return {
+            expected: data.length,
+            circles: view.querySelectorAll('.cmap-cities circle[tabindex="0"][aria-label]').length,
+            contributorsHidden: Boolean(document.querySelector('#contributors')?.hidden),
+            athensCx: athens ? Number(athens.getAttribute('cx')) : 0,
+            santiagoCy: santiago ? Number(santiago.getAttribute('cy')) : 0,
+            stJohnsCy: stJohns ? Number(stJohns.getAttribute('cy')) : 999,
+            overflow: document.scrollingElement.scrollWidth - window.innerWidth,
+          };
+        }""")
+        expect(slack_info["expected"] > 0 and slack_info["circles"] == slack_info["expected"], f"the Slack map draws every time-zone hub at {width}: {slack_info['circles']}/{slack_info['expected']}")
+        expect(slack_info["contributorsHidden"], f"switching to Slack hides the contributors panel at {width}")
+        expect(slack_info["athensCx"] > 550, f"Athens sits in Greece (not Georgia, USA) on the Slack map at {width}: cx={slack_info['athensCx']}")
+        expect(slack_info["santiagoCy"] > 320, f"Santiago sits in Chile (not Costa Rica) on the Slack map at {width}: cy={slack_info['santiagoCy']}")
+        expect(slack_info["stJohnsCy"] < 150, f"St Johns sits in Newfoundland (not Florida) on the Slack map at {width}: cy={slack_info['stJohnsCy']}")
+        expect(slack_info["overflow"] <= 0, f"the Slack map view does not scroll sideways at {width}: {slack_info['overflow']} px")
+        slack_btn = page.locator("#slack .cmap-places button.cmap-name").first
+        slack_hub = slack_btn.text_content().strip()
+        slack_btn.click()
+        page.wait_for_function("() => !document.querySelector('#slack .cmap-map').dataset.moving", timeout=5000)
+        page.wait_for_timeout(100)
+        slack_tip = page.evaluate("() => { const t = document.querySelector('#slack .cmap-tip'); return t && !t.hidden ? t.textContent : ''; }")
+        expect(slack_tip.startswith(f"{slack_hub}: ") and (slack_tip.endswith(" members") or slack_tip.endswith(" member")), f"choosing a hub in the Slack list shows its members at {width}: {slack_tip!r}")
+    expect(not errors, f"/community-map/ runs without script errors at {width}: {errors}")
     page.context.close()
 
 
