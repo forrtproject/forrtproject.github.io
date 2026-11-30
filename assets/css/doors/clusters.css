@@ -2343,7 +2343,7 @@ body.clusters-mobile-nav-open .clusters-back-to-top{display:none}
 
 /* Explanations inside the panels keep to the reading measure of .article-style; the cards and
    resource lists around them stay wide. */
-.cluster-description,.sc-description{max-width:580px}
+.cluster-description,.sc-description{max-width:660px}
 /* Labels, tags and counts at the site's smallest UI size, as the design check requires. */
 .acc-count,.cluster-stats,.acc-toggle-all,.fc-tags .tag,.disciplines-category-badge{font-size:15px}
 .fc-tags{flex-wrap:wrap}

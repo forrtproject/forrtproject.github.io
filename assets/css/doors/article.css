@@ -1,7 +1,9 @@
 /* Articles and plain content, every rule under .article-layout. Content here is Markdown written
    for the old theme, so lists, tables and embeds are styled but not rebuilt. */
-.article-layout{display:grid;grid-template-columns:minmax(0,580px) 300px;justify-content:center;gap:64px;padding:32px 0 32px;align-items:start}
-.article-layout-single{grid-template-columns:minmax(0,580px)}
+/* The reading measure: about 640 px at 18 px, so paragraphs average about 75 characters a line (DESIGN.md §7). In em,
+   so it is resolved at each element's own size. The column is 660 px, so pictures, tables and embeds get a little more. */
+.article-layout{--measure:35.6em;display:grid;grid-template-columns:256px minmax(0,660px);justify-content:center;gap:64px;padding:32px 0 32px;align-items:start}
+.article-layout-single{grid-template-columns:minmax(0,660px)}
 .article-layout-wide{grid-template-columns:minmax(0,1fr)}
 .article-layout .reading{min-width:0}
 .article-layout .crumbs{margin-bottom:18px}
@@ -18,7 +20,7 @@
 .article-layout .reading h1:lang(de),.article-layout .reading h1:lang(tr){hyphens:auto}
 .article-layout .standfirst{font:500 clamp(21px,1.9vw,23px)/1.4 var(--display);margin:18px 0 0;max-width:30em;color:var(--ink)}
 /* A wide page (directories, programmes) runs its standfirst further, so a one-sentence line does not break halfway
-   across a page whose content fills the width; it stays under 80 characters a line (DESIGN.md §7). */
+   across a page whose content fills the width; its lines stay within the reading limit (DESIGN.md §7). */
 .article-layout-wide .standfirst{max-width:32.5em}
 .article-layout .byline{display:flex;flex-wrap:wrap;gap:4px 18px;margin:16px 0 0;font-size:16px}
 .article-layout .byline a{color:var(--link);text-underline-offset:3px;text-decoration:underline}
@@ -31,11 +33,11 @@
 .article-layout .article-style{font-size:18px;line-height:1.6;color:var(--ink);text-align:start;overflow-wrap:break-word}
 .article-layout .article-style p,.article-layout .article-style li{font-size:inherit;line-height:inherit}
 /* Wide pages keep the reading width for their prose, and give the rest of the page to tables and charts. */
-.article-layout-wide .article-style p,.article-layout-wide .article-style li{max-width:29em}
-.article-layout .article-style p{margin:0 0 16px;max-width:28.4em}
-/* Under 80 characters a line (checked by check_design.py). The column is wider so pictures, tables and
-   embeds get the room; plain lists and reference lists keep to the text's measure plus their indent. */
-.article-layout:not(.article-layout-wide) .article-style :is(ul:not([class]),ol:not([class]),.references-list){max-width:29.8em}
+.article-layout-wide .article-style p,.article-layout-wide .article-style li{max-width:var(--measure)}
+.article-layout .article-style p{margin:0 0 16px;max-width:var(--measure)}
+/* Under the line-length limit (checked by check_design.py). Plain lists and reference lists keep to the text's
+   measure plus their indent. */
+.article-layout:not(.article-layout-wide) .article-style :is(ul:not([class]),ol:not([class]),.references-list){max-width:calc(var(--measure) + 1.4em)}
 /* Old pages put <br> on its own line between blocks to add space under the previous theme. Between
    blocks it only opens a gap (up to 1,600px on a page), so drop it. A <br> inside a paragraph, or one that
    clears floats (Awards), is untouched. */
@@ -102,12 +104,18 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
    pair is centred, so spare width goes to the outer margins. It may come after the text in the page;
    the grid places it all the same. */
 @media(min-width:1001px){
-  .article-layout:not(.article-layout-wide){grid-template-columns:minmax(0,640px)}
-  .article-layout:not(.article-layout-wide):has(>.article-card){grid-template-columns:220px minmax(0,640px);column-gap:48px}
+  .article-layout:not(.article-layout-wide){grid-template-columns:minmax(0,660px)}
+  .article-layout:not(.article-layout-wide):has(>.article-card){grid-template-columns:256px minmax(0,660px);column-gap:48px}
+  /* When a PDF disclosure is opened, widen the reading column to fill .wrap (up to 976 px beside the card)
+     so embedded PDFs stay readable without making the whole page wide; prose and closed disclosures keep
+     their reading measure. */
+  .article-layout:not(.article-layout-wide,.article-layout-callouts):has(.spoiler[open] .pdf-viewer){grid-template-columns:minmax(0,960px)}
+  .article-layout:not(.article-layout-wide,.article-layout-callouts):has(>.article-card):has(.spoiler[open] .pdf-viewer){grid-template-columns:256px minmax(0,1fr)}
   .article-layout:not(.article-layout-wide):has(>.article-card)>.reading{grid-column:2;grid-row:1}
-  .article-layout:not(.article-layout-wide)>.article-card{grid-column:1;grid-row:1;box-sizing:border-box;width:220px;padding:18px}
+  .article-layout:not(.article-layout-wide)>.article-card{grid-column:1;grid-row:1;box-sizing:border-box;width:256px;padding:18px}
 }
 @media(max-width:1000px){
+  /* Tablets keep the 640 px column, clear of the chat launcher's corner at 768 px. */
   .article-layout{grid-template-columns:minmax(0,640px);gap:36px}
   .article-layout-wide{grid-template-columns:minmax(0,1fr)}
   .article-layout .article-card{position:static;max-height:none}
@@ -117,23 +125,32 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
   .article-layout .article-style{font-size:17px}
   main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .article-style p,main:lang(ar) .article-layout .article-style li{font-size:20px}
 }
-/* Call-outs: in the text up to 1240px. On wider screens they float into a third column on the right,
+/* Call-outs: in the text up to 1320px. On wider screens they float into a third column on the right,
    where clear keeps them under each other; the contents card stays on the left and in view. */
 .article-layout .callout{box-sizing:border-box;margin:28px 0;padding:18px 20px;background:var(--res-bg);border-radius:var(--r-large);font-size:17px;line-height:1.5;color:var(--ink)}
 .article-layout .callout-example{background:var(--edu-bg)}
 .article-layout .callout-warning{background:var(--com-bg)}
 .article-layout .article-style .callout p,.article-layout .article-style .callout ul,.article-layout .article-style .callout ol{margin:0 0 10px;max-width:none}
 /* On a full-width page a call-out keeps to the reading width of the text around it. */
-.article-layout-wide .article-style .callout{max-width:34em}
+.article-layout-wide .article-style .callout{max-width:38em}
 .article-layout .article-style .callout>:last-child{margin-bottom:0}
 .article-layout .article-style .callout-title{font:500 21px/1.2 var(--display)}
-@media(min-width:1240px){
-  .article-layout.article-layout-callouts{grid-template-columns:minmax(0,600px) 260px;column-gap:40px}
-  .article-layout.article-layout-callouts:has(>.article-card){grid-template-columns:220px minmax(0,600px) 260px}
-  .article-layout-callouts .callout{float:right;float:inline-end;clear:right;clear:inline-end;width:260px;margin:4px -300px 18px 0;margin-inline:0 -300px}
-  .article-layout-callouts .doc-section-tinted .callout{margin-inline-end:-324px}
+@media(min-width:1320px){
+  /* Card, text and call-outs fill the 1280 px of .wrap: 256 + 44 + 660 + 44 + 276. */
+  .article-layout.article-layout-callouts{grid-template-columns:minmax(0,660px) 276px;column-gap:44px}
+  .article-layout.article-layout-callouts:has(>.article-card){grid-template-columns:256px minmax(0,660px) 276px;column-gap:44px}
+  .article-layout-callouts .callout{float:right;float:inline-end;clear:right;clear:inline-end;width:276px;margin:4px -320px 18px 0;margin-inline:0 -320px}
+  .article-layout-callouts .doc-section-tinted .callout{margin-inline-end:-344px}
 }
 @media(max-width:1000px){.article-layout .article-card{order:1}}
+/* The side card listing the other pages of the page's menu group (doors/section_nav_card). Phones and tablets have
+   the menu for that, so the card is left out there rather than following the text (DESIGN.md §9). */
+.article-layout .section-nav ul{list-style:none;margin:0;padding:0}
+.article-layout .section-nav li>*{display:block;padding:5px 0;font-size:16px;line-height:1.35}
+.article-layout .section-nav a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.article-layout .section-nav a:hover{color:var(--ink)}
+.article-layout .section-nav [aria-current]{color:var(--ink);font-weight:700}
+@media(max-width:1000px){.article-layout .section-nav{display:none}}
 /* Sections that open: the spoiler and expand shortcodes. */
 .article-layout .article-style .spoiler{margin:0 0 var(--box-gap);background:var(--surface);border-radius:var(--r-small)}
 .article-layout .article-style .spoiler>summary{padding:var(--box-pad-y) var(--box-pad);font-weight:600;font-size:18px;line-height:1.35;color:var(--link);cursor:pointer}
@@ -141,16 +158,16 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout .article-style .spoiler-body{padding:2px var(--box-pad) var(--box-pad);font-size:18px;line-height:1.55}
 .article-layout .article-style .spoiler-body>:last-child{margin-bottom:0}
 /* Disclosures hold prose, so they stay at reading width unless a PDF is open inside one. */
-.article-layout-wide .article-style .spoiler:not([open]),.article-layout-wide .article-style .spoiler:not(:has(.pdf-viewer)){max-width:580px}
+.article-layout .article-style .spoiler:not([open]),.article-layout .article-style .spoiler:not(:has(.pdf-viewer)){max-width:660px}
 .article-layout .article-style [style*="justify"]{text-align:start!important}
 /* A lesson's activity takes more room than the text around it, without growing to the full page. */
 .article-layout-wide .article-style>div[style*="padding-bottom"]:has(>.click-to-load,>iframe),.article-layout-wide .article-style :is(.video-poster,.video-frame){max-width:960px}
 .article-layout-wide .article-style>div[style*="padding-bottom"]:has(>iframe){height:auto!important;padding-bottom:0!important;aspect-ratio:3/2}
 /* Tables and text panels fit what they hold, so a wide page does not leave them mostly empty. */
 .article-layout-wide .article-style table{width:fit-content}
-.article-layout-wide .article-style>div[style*="border"]:not([style*="padding-bottom"]){max-width:640px;margin-inline:0!important;padding:14px 18px!important}
-.article-layout-wide .article-style blockquote{max-width:640px}
-.article-layout-wide .article-style>hr{max-width:580px;margin-inline:0}
+.article-layout-wide .article-style>div[style*="border"]:not([style*="padding-bottom"]){max-width:660px;margin-inline:0!important;padding:14px 18px!important}
+.article-layout .article-style blockquote{max-width:660px}
+.article-layout-wide .article-style>hr{max-width:660px;margin-inline:0}
 /* Buttons in Markdown keep their own colours, against the rule for links in text. */
 /* Glossary pages: the reading layout, with the list of terms in the side card. */
 .glossary-layout .language-switcher{margin:10px 0 14px;font-size:16px}
@@ -433,13 +450,13 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout .article-style .lesson-figure-sm{max-width:420px}
 .article-layout .article-style .lesson-figure img{display:block;width:100%;height:auto;border-radius:var(--r-small)}
 .article-layout .article-style .lesson-figure figcaption{margin-top:8px;font-size:15px;line-height:1.4;color:var(--soft);text-align:start}
-.article-layout .article-style .lesson-note-box{margin:24px 0;padding:16px 20px;background:var(--jus-bg);border-inline-start:4px solid var(--jus);border-radius:var(--r-small);max-width:31em}
+.article-layout .article-style .lesson-note-box{margin:24px 0;padding:16px 20px;background:var(--jus-bg);border-inline-start:4px solid var(--jus);border-radius:var(--r-small);max-width:calc(var(--measure) + 2.6em)}
 .article-layout .article-style .lesson-note-box p:last-child{margin-bottom:0}
-.article-layout .article-style .lesson-prompt-box{margin:20px 0;padding:16px 20px;background:var(--surface);border-inline-start:4px solid var(--soft);border-radius:var(--r-small);max-width:31em}
+.article-layout .article-style .lesson-prompt-box{margin:20px 0;padding:16px 20px;background:var(--surface);border-inline-start:4px solid var(--soft);border-radius:var(--r-small);max-width:calc(var(--measure) + 2.6em)}
 .article-layout .article-style .lesson-prompt-box p:last-child,.article-layout .article-style .lesson-prompt-box ul:last-child{margin-bottom:0}
-.article-layout .article-style .lesson-excerpt{margin:20px 0;padding:18px 22px;background:var(--surface);border-radius:var(--r-large);max-width:31em}
+.article-layout .article-style .lesson-excerpt{margin:20px 0;padding:18px 22px;background:var(--surface);border-radius:var(--r-large);max-width:calc(var(--measure) + 2.6em)}
 .article-layout .article-style .lesson-excerpt p:last-child{margin-bottom:0}
-.article-layout .article-style .lesson-annotated-excerpt{margin:20px 0 28px;padding:22px 24px;background:var(--surface);border-inline-start:4px solid var(--jus);border-radius:var(--r-large);max-width:31em}
+.article-layout .article-style .lesson-annotated-excerpt{margin:20px 0 28px;padding:22px 24px;background:var(--surface);border-inline-start:4px solid var(--jus);border-radius:var(--r-large);max-width:calc(var(--measure) + 2.6em)}
 .article-layout .article-style .lesson-excerpt-head{margin:0 0 16px;padding:0 0 12px;border-bottom:1px solid var(--line)}
 .article-layout .article-style .lesson-excerpt-title{margin:0 0 4px;font:500 21px/1.25 var(--display);color:var(--ink)}
 .article-layout .article-style .lesson-excerpt-byline{margin:0;font-size:15px;color:var(--soft)}
@@ -455,7 +472,7 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout .article-style .lesson-hint>summary:hover{color:var(--ink)}
 .article-layout .article-style .lesson-hint-body{padding:0 14px 14px;font-size:16px;line-height:1.5;color:var(--ink)}
 .article-layout .article-style .lesson-hint-body p:last-child{margin-bottom:0}
-.article-layout .article-style .lesson-quiz{margin:16px 0 24px;max-width:31em}
+.article-layout .article-style .lesson-quiz{margin:16px 0 24px;max-width:calc(var(--measure) + 2.6em)}
 .article-layout .article-style .lesson-quiz .spoiler{margin:0 0 10px;background:var(--jus-bg);border-radius:var(--r-small)}
 .article-layout .article-style .lesson-quiz .spoiler>summary{display:flex;align-items:baseline;min-height:44px;padding:10px 16px;font-size:17px;color:var(--ink);list-style:none}
 .article-layout .article-style .lesson-quiz .spoiler>summary::-webkit-details-marker{display:none}
@@ -481,13 +498,13 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout .article-style .lesson-option-card ul{margin:10px 0 0;padding-inline-start:1.2em;font-size:16px;line-height:1.45}
 .article-layout .article-style .lesson-option-card li{margin-bottom:4px;max-width:none}
 .article-layout .article-style .lesson-option-card li:last-child{margin-bottom:0}
-.article-layout .article-style .lesson-quotes{counter-reset:lesson-quote;margin:18px 0 24px;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;max-width:30em}
+.article-layout .article-style .lesson-quotes{counter-reset:lesson-quote;margin:18px 0 24px;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;max-width:calc(var(--measure) + 1.6em)}
 .article-layout .article-style .lesson-quotes li{counter-increment:lesson-quote;margin:0;padding:16px 20px;background:var(--jus-bg);border-inline-start:4px solid var(--jus);border-radius:var(--r-small)}
 .article-layout .article-style .lesson-quotes li::before{content:counter(lesson-quote) ". ";font-weight:700;color:var(--jus)}
-.article-layout .article-style .lesson-cases{margin:18px 0 24px;padding-inline-start:1.4em;max-width:29.8em}
+.article-layout .article-style .lesson-cases{margin:18px 0 24px;padding-inline-start:1.4em;max-width:calc(var(--measure) + 1.4em)}
 .article-layout .article-style .lesson-cases li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
 .article-layout .article-style .lesson-cases li:last-child{border-bottom:0}
-.article-layout .article-style .lesson-reading{margin:32px 0 0;padding:20px 22px;background:var(--surface);border-radius:var(--r-large);max-width:31em}
+.article-layout .article-style .lesson-reading{margin:32px 0 0;padding:20px 22px;background:var(--surface);border-radius:var(--r-large);max-width:calc(var(--measure) + 2.6em)}
 .article-layout .article-style .lesson-reading h2{margin:0 0 6px;font-size:24px}
 .article-layout .article-style .lesson-reading p,.article-layout .article-style .lesson-reading li{font-size:16px;line-height:1.5;overflow-wrap:anywhere}
 .article-layout .article-style .lesson-reading p:last-child,.article-layout .article-style .lesson-reading ul:last-child{margin-bottom:0}
@@ -886,8 +903,8 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .ac-panel-edu{background:var(--edu)}
 /* The phone contents of an education article match its side card. */
 :is(.article-type-educators-corner,.article-type-pedagogies) .toc-phone{background:var(--edu-bg)}
-/* In the text column (below 1240 px) a call-out keeps its lines under 80 characters, as the text around it does. */
-.article-layout:not(.article-layout-wide) .article-style .callout{max-width:32em}
+/* In the text column (below 1320 px) a call-out keeps to the text's measure. */
+.article-layout:not(.article-layout-wide) .article-style .callout{max-width:calc(var(--measure) + 2.4em)}
 /* The end band's heading leads to the whole section (doors/read_next). */
 .read-next h2 a{color:var(--link);text-decoration:none}
 .read-next h2 a:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
@@ -992,7 +1009,7 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .article-layout .article-style .summary-sample ul{margin:0;padding-inline-start:22px}
 .article-layout .article-style .summary-sample li{max-width:none;margin:0 0 10px;font-size:17px;line-height:1.5}
 .article-layout .article-style .summary-sample p{max-width:none}
-/* The takeaways keep the reading measure (DESIGN.md §7: under 80 characters a line). */
+/* The takeaways keep a reading measure (DESIGN.md §7). */
 .article-layout .article-style .summary-sample ul{max-width:none}
 .article-layout .article-style .summary-sample-main li{max-width:28em}
 .article-layout .article-style .summary-sample-ref{max-width:30em;font-size:16px;line-height:1.5;overflow-wrap:break-word}
