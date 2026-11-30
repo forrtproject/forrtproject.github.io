@@ -30,7 +30,7 @@ document.querySelectorAll('.cmap').forEach((root) => {
   root.dataset.ready = 'true';
   const panel = root.querySelector('.cmap-map-panel');
   if (!panel) return;
-  loadShapes(root.dataset.geo).then((paths) => init(root, panel, paths)).catch(() => panel.remove());
+  loadShapes(root.dataset.geo).then((paths) => init(root, panel, paths), () => panel.remove());
 });
 
 // Each country as one path.
@@ -117,9 +117,10 @@ function init(root, panel, paths) {
     const floor = MIN_RADIUS / scale();
     circles.forEach((circle, i) => circle.setAttribute('r', Math.max(baseRadius(cities[i].count) / Math.sqrt(zoom), floor).toFixed(2)));
     map.dataset.zoom = String(Math.round(zoom * 100) / 100);
-    zoomIn.disabled = zoom >= MAX_ZOOM - 0.01;
-    zoomOut.disabled = zoom <= 1.01;
-    reset.disabled = zoom <= 1.01;
+    // Keep zoom controls focusable via aria-disabled so keyboard users do not lose focus on reaching a limit or pressing Reset.
+    zoomIn.setAttribute('aria-disabled', String(zoom >= MAX_ZOOM - 0.01));
+    zoomOut.setAttribute('aria-disabled', String(zoom <= 1.01));
+    reset.setAttribute('aria-disabled', String(zoom <= 1.01));
     place();
   };
 
@@ -311,9 +312,9 @@ function init(root, panel, paths) {
     }
   });
 
-  zoomIn.addEventListener('click', () => zoomBy(2));
-  zoomOut.addEventListener('click', () => zoomBy(0.5));
-  reset.addEventListener('click', () => go(fit(WIDTH / 2, HEIGHT / 2, 1)));
+  zoomIn.addEventListener('click', () => { if (zoomIn.getAttribute('aria-disabled') !== 'true') zoomBy(2); });
+  zoomOut.addEventListener('click', () => { if (zoomOut.getAttribute('aria-disabled') !== 'true') zoomBy(0.5); });
+  reset.addEventListener('click', () => { if (reset.getAttribute('aria-disabled') !== 'true') go(fit(WIDTH / 2, HEIGHT / 2, 1)); });
   if (window.ResizeObserver) new ResizeObserver(() => { const [cx, cy] = centre(); view = fit(cx, cy, zoom); draw(); }).observe(map);
 
   // The ranked cities become buttons that show their city on the map. The focus stays in the list, so the keyboard

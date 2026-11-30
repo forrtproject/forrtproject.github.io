@@ -5,6 +5,9 @@
 {{ $cities := slice }}
 {{ with resources.Get "data/community_map.csv" }}
   {{ $rows := . | transform.Unmarshal }}
+  {{ if lt (len $rows) 2 }}
+    {{ errorf "doors/community_map_data: assets/data/community_map.csv has no data rows" }}
+  {{ end }}
   {{ $head := dict }}
   {{ range $i, $name := index $rows 0 }}{{ $head = merge $head (dict (lower (trim $name " ﻿")) $i) }}{{ end }}
   {{ if and (isset $head "city") (isset $head "count") (isset $head "lat") (isset $head "lon") }}
@@ -20,7 +23,14 @@
         {{ end }}
       {{ end }}
     {{ end }}
+  {{ else }}
+    {{ errorf "doors/community_map_data: assets/data/community_map.csv must have city, count, lat and lon columns" }}
   {{ end }}
+{{ else }}
+  {{ errorf "doors/community_map_data: missing assets/data/community_map.csv" }}
+{{ end }}
+{{ if not (len $cities) }}
+  {{ errorf "doors/community_map_data: assets/data/community_map.csv produced no valid cities" }}
 {{ end }}
 {{/* Largest first; cities with the same count in alphabetical order. */}}
 {{ $cities = sort (sort $cities "city") "count" "desc" }}

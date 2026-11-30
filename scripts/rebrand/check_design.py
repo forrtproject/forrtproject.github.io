@@ -1922,18 +1922,23 @@ def check_community_map(browser, base, width, expect):
     page.wait_for_function(settled, timeout=5000)
     zoomed = page.evaluate(state)
     expect(zoomed["zoom"] > 1 and zoomed["box"] != start["box"], f"Zoom in zooms the community map at {width}: {start} -> {zoomed}")
-    page.locator(".cmap-reset").click()
+    page.locator(".cmap-reset").focus()
+    page.keyboard.press("Enter")
     page.wait_for_function(settled, timeout=5000)
     back = page.evaluate(state)
-    expect(back["zoom"] == 1 and page.locator(".cmap-reset").is_disabled(), f"Reset shows the whole world again at {width}: {back}")
+    reset_disabled = page.locator(".cmap-reset").get_attribute("aria-disabled") == "true"
+    kept_focus = page.evaluate("() => document.activeElement?.classList.contains('cmap-reset')")
+    expect(back["zoom"] == 1 and reset_disabled and kept_focus, f"Reset shows the whole world again and keeps focus at {width}: {back}, disabled={reset_disabled}, kept_focus={kept_focus}")
 
     tip = "() => { const t = document.querySelector('.cmap-tip'); return t && !t.hidden ? t.textContent : ''; }"
-    page.locator(".cmap-places button.cmap-name").nth(1).click()
+    chosen_btn = page.locator(".cmap-places button.cmap-name").nth(1)
+    chosen_city = chosen_btn.text_content().strip()
+    chosen_btn.click()
     page.wait_for_function(settled, timeout=5000)
     page.wait_for_timeout(100)
     shown = page.evaluate(tip)
     listed = page.evaluate(state)
-    expect(shown.startswith("London: ") and shown.endswith(" members"), f"a city chosen in the list shows its members on the map at {width}: {shown!r}")
+    expect(shown.startswith(f"{chosen_city}: ") and (shown.endswith(" members") or shown.endswith(" member")), f"a city chosen in the list shows its members on the map at {width}: {shown!r}")
     expect(listed["zoom"] >= 4, f"a city chosen in the list is zoomed in to at {width}: zoom {listed['zoom']}")
     inside = page.evaluate("""() => { const m = document.querySelector('.cmap-map').getBoundingClientRect();
       const t = document.querySelector('.cmap-tip').getBoundingClientRect();
@@ -1944,8 +1949,9 @@ def check_community_map(browser, base, width, expect):
     page.locator(".cmap-reset").click()
     page.wait_for_function(settled, timeout=5000)
 
-    # Real pointer input. New York stands clear of its neighbours, so a click on its centre reaches it.
-    york, chicago = page.locator(".cmap-cities circle").nth(2), page.locator(".cmap-cities circle").nth(3)
+    # Real pointer input. Locate circles by city name so an R data refresh that reorders ranks does not break the test.
+    york = page.locator('.cmap-cities circle[aria-label^="New York:"]')
+    chicago = page.locator('.cmap-cities circle[aria-label^="Chicago:"]')
     york.tap() if width < 500 else york.click()
     expect(page.evaluate(tip).startswith("New York: "), f"selecting a circle shows its city at {width}: {page.evaluate(tip)!r}")
     if width >= 500:
@@ -1973,15 +1979,15 @@ def check_community_map(browser, base, width, expect):
         dragged = page.evaluate(state)
         expect(dragged["zoom"] == before["zoom"] and dragged["box"] != before["box"], f"a drag moves a zoomed community map at {width}: {before} -> {dragged}")
         expect(page.evaluate(tip).startswith("New York: ") or page.evaluate(tip) == "", f"the click that ends a drag chooses no city at {width}: {page.evaluate(tip)!r}")
-        # A button released off the map ends the drag: moving over the map afterwards must not pan it.
+        # A button released off the map ends an active drag (requires zoom > 1): moving over the map afterwards must not pan it.
         page.locator(".cmap-reset").click()
+        page.wait_for_function(settled, timeout=5000)
+        page.locator(".cmap-in").click()
         page.wait_for_function(settled, timeout=5000)
         page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
         page.mouse.down()
         page.mouse.move(box["x"] + box["width"] / 2, box["y"] - 80, steps=4)
         page.mouse.up()
-        page.locator(".cmap-in").click()
-        page.wait_for_function(settled, timeout=5000)
         before = page.evaluate(state)
         page.mouse.move(box["x"] + 60, box["y"] + box["height"] / 2, steps=6)
         expect(page.evaluate(state) == before, f"moving over the map after a release off it does not pan it at {width}: {before} -> {page.evaluate(state)}")

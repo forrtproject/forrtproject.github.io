@@ -42,8 +42,8 @@
 .cmap .cmap-zoom{display:flex;gap:6px}
 .cmap .cmap-zoom button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;margin:0;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 17px/1 var(--text);color:var(--ink);cursor:pointer;text-decoration:none}
 .cmap .cmap-zoom :is(.cmap-in,.cmap-out){padding:0;font-size:24px;font-weight:500}
-.cmap .cmap-zoom button:hover:not(:disabled){background:var(--com-bg);border-color:var(--com);color:var(--com)}
-.cmap .cmap-zoom button:disabled{color:#6e7b88;background:var(--surface);border-color:var(--surface);cursor:default}
+.cmap .cmap-zoom button:hover:not([aria-disabled="true"]){background:var(--com-bg);border-color:var(--com);color:var(--com)}
+.cmap .cmap-zoom button[aria-disabled="true"]{color:#6e7b88;background:var(--surface);border-color:var(--surface);cursor:default}
 .cmap .cmap-zoom button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 /* Map: it fills its panel, so a taller list beside it shows more ocean rather than an empty band. */

@@ -3,9 +3,8 @@
      assets/js/doors/community-map.js from the local countries.geojson; without JavaScript, or if the shapes fail to load,
      only the ranked cities show. Styles: assets/css/doors/map.css, which doors/assets.html loads on /community-map/ and
      this partial links anywhere else.
-     Input: dict with `page` (the page it sits on) and `level` (heading level of its panels, default 2). Older calls
-     passed `height`, `ownLegend` and `eager`, which are ignored. Used by layouts/community-map/single.html and the
-     community_map shortcode. */}}
+     Input: dict with `page` (the page it sits on) and `level` (heading level of its panels, default 2). Used by
+     layouts/community-map/single.html and the community_map shortcode. */}}
 {{ $data := partialCached "doors/community_map_data.html" "community_map" }}
 {{ $cities := $data.cities }}
 {{ $h := printf "h%d" (int (.level | default 2)) }}
@@ -23,9 +22,9 @@
       <div class="cmap-panel-head">
         {{ printf "<%s>Members by city</%s>" $h $h | safeHTML }}
         <div class="cmap-zoom" role="group" aria-label="Zoom the map">
-          <button type="button" class="cmap-in" aria-label="Zoom in"><span aria-hidden="true">+</span></button>
-          <button type="button" class="cmap-out" aria-label="Zoom out" disabled><span aria-hidden="true">&minus;</span></button>
-          <button type="button" class="cmap-reset" aria-label="Reset: show the whole world" disabled>Reset</button>
+          <button type="button" class="cmap-in" aria-label="Zoom in" aria-disabled="false"><span aria-hidden="true">+</span></button>
+          <button type="button" class="cmap-out" aria-label="Zoom out" aria-disabled="true"><span aria-hidden="true">&minus;</span></button>
+          <button type="button" class="cmap-reset" aria-label="Reset: show the whole world" aria-disabled="true">Reset</button>
         </div>
       </div>
       <div class="cmap-map" data-zoom="1"></div>
