@@ -81,7 +81,8 @@
 /* A publication's title is its main link, so its other ways in are plain links in a row, each a 44 px target. */
 .article-layout .article-style .pub-links{display:flex;flex-wrap:wrap;gap:0 20px;margin:0;padding:0;list-style:none}
 .article-layout .article-style .pub-links li{margin:0}
-.article-layout .article-style .pub-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.article-layout .article-style .pub-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:600;text-decoration:none}
+.article-layout .article-style .pub-links a:is(:hover,:focus-visible){color:var(--ink);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .article-layout .article-style .pub-title a{color:var(--link);text-decoration:none}
 .article-layout .article-style .pub-title a:is(:hover,:focus-visible){color:var(--link);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 /* The card's foot: the three toggles, then the links, in one row that wraps on a narrow card. */
