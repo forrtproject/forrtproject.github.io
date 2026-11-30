@@ -224,6 +224,55 @@
 @media(min-width:761px){.article-style ._df_book{width:min(100%,calc(80vh*1.35));margin-inline:auto!important}}
 .pdf-viewer{display:block;width:100%;max-width:960px;border:1px solid var(--line);border-radius:var(--r-small)}
 
+/* CV template (content/cv/cv.md). The introduction keeps the reading measure, with the way to use the template beside
+   it on a wide screen (DESIGN.md §7); the example's five pages run the full width below, each opening the PDF there. */
+.cv-top{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:0 0 8px}
+@media(min-width:761px){.cv-top{grid-template-columns:minmax(0,29em) minmax(280px,1fr);column-gap:32px;align-items:start}}
+@media(min-width:1001px){.cv-top{grid-template-columns:minmax(0,29em) minmax(340px,1fr);column-gap:48px}}
+@media(min-width:1240px){.cv-top{column-gap:64px}}
+.article-layout .article-style .cv-intro p{margin:0}
+.cv-use{padding:20px 24px 20px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brick3);border-radius:var(--r-large)}
+.article-layout .article-style .cv-use h2{margin:0 0 4px;font-size:26px}
+.article-layout .article-style .cv-use .cv-use-lead{margin:0;max-width:none;font-size:17px;color:var(--soft)}
+.article-layout .article-style .cv-use .action-cards{grid-template-columns:minmax(0,1fr);margin:26px 0 12px}
+.article-layout .article-style .cv-use .action-cards li{--tone:var(--brick3);max-width:none}
+.article-layout .article-style .cv-use .action-cards a{min-height:0;padding:14px 18px 20px}
+.article-layout .article-style ul.cv-use-more{display:flex;flex-wrap:wrap;column-gap:28px;margin:0;padding:0;list-style:none}
+.article-layout .article-style .cv-use-more li{max-width:none;margin:0;font-size:17px;line-height:1.4}
+.article-layout .article-style .cv-use-more a{display:inline-block;padding:11px 0;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.cv-use-more .fa-external-link-alt{font-size:.75em}
+.article-layout .article-style .cv-pages{margin:44px 0 0}
+.cv-pages-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin:0 0 18px}
+.article-layout .article-style .cv-pages-head h2{margin:0;font-size:28px}
+.article-layout .article-style .cv-pages-head p{margin:0;max-width:none;font-size:16px;color:var(--soft)}
+.article-layout .article-style ol.cv-sheets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none;max-width:none}
+.article-layout .article-style .cv-sheets li{margin:0;max-width:none}
+.article-layout .article-style .cv-sheets a{display:block;color:var(--ink);text-decoration:none}
+.cv-sheets img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 14px 26px -20px rgb(38 45 53/.55)}
+.cv-sheet-label{display:block;margin:12px 0 2px;font-size:17px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.cv-sheet-sections{display:block;font-size:15px;line-height:1.4;color:var(--soft)}
+.cv-sheets a:hover .cv-sheet-label{color:var(--ink)}
+.cv-sheets a:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
+@media(prefers-reduced-motion:no-preference){
+  .cv-sheets img{transition:transform .15s,box-shadow .15s}
+  .cv-sheets a:hover img{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgb(38 45 53/.6)}
+}
+/* Below 1001 px the pages are a row that scrolls sideways, out to the screen's edges, fading at the right (DESIGN.md §9). */
+@media(max-width:1000px){
+  .cv-sheets-scroll{position:relative;margin-inline:-32px}
+  .cv-sheets-scroll::after{content:"";position:absolute;top:0;right:0;bottom:0;width:32px;background:linear-gradient(90deg,transparent,var(--page));pointer-events:none}
+  .article-layout .article-style ol.cv-sheets{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:32px;padding:10px 32px 18px}
+  .article-layout .article-style .cv-sheets li{flex:0 0 min(62vw,240px);scroll-snap-align:start}
+}
+@media(max-width:760px){
+  .cv-use{order:-1;padding:18px 16px 14px}
+  .cv-sheets-scroll{margin-inline:-20px}
+  .cv-sheets-scroll::after{width:20px}
+  .article-layout .article-style ol.cv-sheets{scroll-padding-inline:20px;padding-inline:20px}
+  .article-layout .article-style .cv-pages{margin-top:34px}
+  .article-layout .article-style .cv-pages-head h2{font-size:24px}
+}
+
 /* The chatbot's page is a tool: on a wide screen its input is in view beside the introduction. */
 @media(min-width:1001px){
   .article-layout-wide .doc-section:has(>#just-os-fullpage){display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);column-gap:48px;align-items:start}
