@@ -881,16 +881,15 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 .article-layout .article-style .awards-feature-title a{color:var(--ink);text-decoration-line:underline;text-decoration-color:color-mix(in srgb,var(--link) var(--u-mix),transparent);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
 .article-layout .article-style .awards-feature-title a:is(:hover,:focus-visible){color:var(--link);text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .article-layout .article-style .awards-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:none;margin:0}
-.article-layout .article-style .awards-actions .btn:not([hidden]){display:inline-block;min-height:44px;padding:10px 22px!important;border-radius:999px!important;font-size:17px!important;line-height:1.3!important}
+.article-layout .article-style .awards-actions .btn{display:inline-block;min-height:44px;padding:10px 22px!important;border-radius:999px!important;font-size:17px!important;line-height:1.3!important}
 .article-layout .article-style .awards-actions .fa-external-link-alt{margin-inline-start:6px;font-size:.75em}
 
 /* The 2026 award: on phones title, photo, quote, text and actions in that order; on a wide screen the photo
    takes the first column and the rest sits beside it, centred on the photo's height. */
 .awards-hero{display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 48px}
 .awards-hero>*{min-width:0}
-.awards-hero-photo{position:relative;margin:0 0 22px;max-width:460px;border-radius:var(--r-large);overflow:hidden}
+.awards-hero-photo{margin:0 0 22px;max-width:460px}
 .awards-hero-photo img{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid var(--line);border-radius:var(--r-large);background:var(--surface)}
-.awards-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:inherit}
 .article-layout .article-style .awards-quote{margin:0 0 18px;padding:2px 0 2px 20px;border-inline-start:4px solid var(--brick1);max-width:30em}
 .article-layout .article-style .awards-quote blockquote{margin:0;padding:0;background:none;border:0;max-width:none}
 .article-layout .article-style .awards-quote blockquote p{margin:0;max-width:none;font:var(--display-weight) clamp(21px,1.9vw,25px)/1.3 var(--display);font-style:normal;color:var(--ink)}

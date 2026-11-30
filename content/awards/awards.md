@@ -37,13 +37,13 @@ subtitle = ""
 <div id="featured-recognitions" class="awards-hero">
 <p class="awards-kicker">2026 · Open Science NL</p>
 <h2 id="awards-2026" class="awards-feature-title">The Leo Waaijers Open Science Award 2026</h2>
-<div class="awards-hero-photo"><img src="Leo_Waaijers_Open_Science_Award_2026/stage.webp" width="683" height="683" alt="Seven FORRT team members celebrating on stage at the Leo Waaijers Open Science Award 2026 ceremony, one holding the trophy aloft with a bouquet of flowers"><canvas class="awards-confetti" aria-hidden="true"></canvas></div>
+<div class="awards-hero-photo"><img src="Leo_Waaijers_Open_Science_Award_2026/stage.webp" width="683" height="683" alt="Seven FORRT team members celebrating on stage at the Leo Waaijers Open Science Award 2026 ceremony, one holding the trophy aloft with a bouquet of flowers"></div>
 <figure class="awards-quote">
 <blockquote><p>“FORRT has made an excellent contribution to the Dutch and international open science community.”</p></blockquote>
 <figcaption>— Leo Waaijers Open Science Award jury</figcaption>
 </figure>
 <p class="awards-hero-text"><strong>The Leo Waaijers Open Science Award</strong> aims to recognise and reward outstanding contributions to open science in the Netherlands by highlighting these achievements. The award seeks to inspire others to apply and promote open science, stimulate innovation and strengthen the open science movement.</p>
-<p class="awards-actions"><a href="https://www.openscience.nl/en/news/forrt-awarded-with-the-leo-waaijers-open-science-award-2026" class="btn btn-primary" target="_blank" rel="noopener">Read the announcement <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a> <button type="button" class="btn awards-celebrate" hidden>Celebrate</button></p>
+<p class="awards-actions"><a href="https://www.openscience.nl/en/news/forrt-awarded-with-the-leo-waaijers-open-science-award-2026" class="btn btn-primary" target="_blank" rel="noopener">Read the announcement <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></p>
 </div>
 
 <div class="awards-forward">
@@ -321,21 +321,19 @@ subtitle = ""
 
 <script src="/js/js-confetti.browser.js"></script>
 <script>
-  // Paper confetti in the Doors palette confined to the stage photograph (DESIGN.md §11): a burst once the page
-  // loads unless the visitor asked for reduced motion, and again whenever someone presses Celebrate.
+  // One burst of FORRT Doors-palette paper confetti on page load unless the visitor asked for reduced motion.
   (() => {
-    const button = document.querySelector(".awards-celebrate");
-    const canvas = document.querySelector(".awards-confetti");
-    if (!button || !canvas || !window.JSConfetti) return;
-    const confetti = new JSConfetti({ canvas });
-    const colours = ["#7a3b52", "#526033", "#495a6a", "#a66b17", "#2d5750", "#005a87", "#e06919"];
-    const burst = (count) => confetti.addConfetti({ confettiColors: colours, confettiRadius: 4, confettiNumber: count });
-    const celebrate = () => {
-      burst(55);
-      setTimeout(() => burst(25), 750);
-    };
-    button.hidden = false;
-    button.addEventListener("click", celebrate);
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) window.addEventListener("load", celebrate, { once: true });
+    if (!window.JSConfetti || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    window.addEventListener("load", () => {
+      const confetti = new JSConfetti();
+      if (confetti.canvas) confetti.canvas.setAttribute("aria-hidden", "true");
+      confetti
+        .addConfetti({
+          confettiColors: ["#7a3b52", "#526033", "#495a6a", "#a66b17", "#2d5750", "#005a87", "#e06919"],
+          confettiRadius: 6,
+          confettiNumber: 120,
+        })
+        .then(() => confetti.destroyCanvas());
+    }, { once: true });
   })();
 </script>
