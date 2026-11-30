@@ -1,6 +1,6 @@
-// The community map (layouts/partials/doors/community_map.html): FORRT's members by city on an SVG world map, with
-// zoom and pan, and the ranked cities beside it as a way in. The cities come from the page (assets/data/
-// community_map.csv), the country shapes from countries.geojson, drawn as on /about/visitors/ (visitors.js).
+// The community map (layouts/partials/doors/community_map.html): FORRT's contributors by city on an SVG world map,
+// with zoom and pan, and the ranked cities beside it as a way in. The cities come from the page (data/
+// community_map.json), the country shapes from countries.geojson, drawn as on /about/visitors/ (visitors.js).
 
 // Equirectangular, cut to the inhabited latitudes.
 const WIDTH = 1000;
@@ -9,15 +9,16 @@ const SOUTH = -58;
 const HEIGHT = Math.round(((NORTH - SOUTH) / 360) * WIDTH);
 const MAX_ZOOM = 12;
 const CITY_ZOOM = 4; // how far a city chosen from the list is zoomed in to, at least
-const MIN_RADIUS = 3; // px on screen, so the smallest city stays visible on a phone
+const MIN_RADIUS = 2.5; // px on screen, so 1-contributor cities stay visible without crowding Europe
 const SVG = 'http://www.w3.org/2000/svg';
 const number = new Intl.NumberFormat('en-GB');
 const still = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const x = (lon) => ((lon + 180) / 360) * WIDTH;
 const y = (lat) => ((NORTH - lat) / 360) * WIDTH;
-// Area follows members; the 1-member cities keep a small radius of their own.
-const baseRadius = (count) => 1.6 + 0.85 * Math.sqrt(count);
-const members = (count) => `${number.format(count)} ${count === 1 ? 'member' : 'members'}`;
+// Area follows contributors; 1-contributor cities stay compact while larger hubs stand out.
+const baseRadius = (count) => 1.8 + 1.45 * Math.sqrt(count);
+const contributors = (count) => `${number.format(count)} ${count === 1 ? 'contributor' : 'contributors'}`;
+const placeLabel = (city) => city.label || city.city;
 
 let shapes;
 const loadShapes = (url) => {
@@ -58,7 +59,7 @@ function init(root, panel, paths) {
 
   const svg = document.createElementNS(SVG, 'svg');
   svg.setAttribute('role', 'group');
-  svg.setAttribute('aria-label', `World map of FORRT's members in ${cities.length} cities. Each circle is a city; the list of cities gives the same figures.`);
+  svg.setAttribute('aria-label', `World map of FORRT's contributors in ${cities.length} cities. Each circle is a city; the list of cities gives the same figures.`);
   const land = document.createElementNS(SVG, 'g');
   land.setAttribute('class', 'cmap-land');
   land.setAttribute('aria-hidden', 'true');
@@ -78,7 +79,7 @@ function init(root, panel, paths) {
     circle.setAttribute('class', `cmap-step-${step(city.count)}`);
     circle.setAttribute('tabindex', '0');
     circle.setAttribute('role', 'button');
-    circle.setAttribute('aria-label', `${city.city}: ${members(city.count)}`);
+    circle.setAttribute('aria-label', `${placeLabel(city)}: ${contributors(city.count)}`);
     circle.dataset.city = String(i);
     dots.appendChild(circle);
     return circle;
@@ -183,7 +184,7 @@ function init(root, panel, paths) {
   }
   const show = (i) => {
     shown = i;
-    tip.textContent = `${cities[i].city}: ${members(cities[i].count)}`;
+    tip.textContent = `${placeLabel(cities[i])}: ${contributors(cities[i].count)}`;
     place();
   };
   // Back to the chosen city, if there is one, once a hover or the focus moves on.
@@ -327,8 +328,9 @@ function init(root, panel, paths) {
     button.type = 'button';
     button.className = 'cmap-name';
     button.dataset.city = String(i);
-    button.textContent = name.textContent;
-    button.setAttribute('aria-label', `${name.textContent}: show on the map`);
+    const labelText = name.textContent.trim();
+    button.append(...name.childNodes);
+    button.setAttribute('aria-label', `${labelText}: show on the map`);
     name.replaceWith(button);
     buttons.push(button);
     button.addEventListener('click', () => {

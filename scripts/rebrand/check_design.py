@@ -17,7 +17,6 @@ import argparse
 import ast
 import concurrent.futures
 import contextlib
-import csv
 import functools
 import http.server
 import io
@@ -1874,16 +1873,15 @@ def check_review_pages(browser, base, failures, selected=None):
             check_community_map(browser, base, width, expect)
 
 
-# The cities on /community-map/: the rows of the table the map is drawn from.
-COMMUNITY_MAP_DATA = Path(__file__).resolve().parents[2] / "assets" / "data" / "community_map.csv"
+# The cities on /community-map/: the rows of the JSON dataset the map is drawn from.
+COMMUNITY_MAP_DATA = Path(__file__).resolve().parents[2] / "data" / "community_map.json"
 
 
 def check_community_map(browser, base, width, expect):
     """/community-map/ draws every city on its SVG map, zooms with 44 px buttons, a double-click and Ctrl with the wheel
-    (not with a plain scroll), pans by dragging, shows a city's members from the map, on hover and from the list, and
-    fits the screen."""
-    with COMMUNITY_MAP_DATA.open(encoding="utf-8", newline="") as handle:
-        cities = sum(1 for row in csv.DictReader(handle) if row.get("city"))
+    (not with a plain scroll), pans by dragging, shows a city's contributors from the map, on hover and from the list,
+    and fits the screen."""
+    cities = len(json.loads(COMMUNITY_MAP_DATA.read_text(encoding="utf-8")).get("cities") or [])
     errors = []
     page = new_page(browser, width, errors)
     page.goto(base + "community-map/", wait_until="load", timeout=120000)
@@ -1938,7 +1936,7 @@ def check_community_map(browser, base, width, expect):
     page.wait_for_timeout(100)
     shown = page.evaluate(tip)
     listed = page.evaluate(state)
-    expect(shown.startswith(f"{chosen_city}: ") and (shown.endswith(" members") or shown.endswith(" member")), f"a city chosen in the list shows its members on the map at {width}: {shown!r}")
+    expect(shown.startswith(f"{chosen_city}: ") and (shown.endswith(" contributors") or shown.endswith(" contributor")), f"a city chosen in the list shows its contributors on the map at {width}: {shown!r}")
     expect(listed["zoom"] >= 4, f"a city chosen in the list is zoomed in to at {width}: zoom {listed['zoom']}")
     inside = page.evaluate("""() => { const m = document.querySelector('.cmap-map').getBoundingClientRect();
       const t = document.querySelector('.cmap-tip').getBoundingClientRect();
@@ -1949,48 +1947,67 @@ def check_community_map(browser, base, width, expect):
     page.locator(".cmap-reset").click()
     page.wait_for_function(settled, timeout=5000)
 
-    # Real pointer input. Locate circles by city name so an R data refresh that reorders ranks does not break the test.
-    york = page.locator('.cmap-cities circle[aria-label^="New York:"]')
-    chicago = page.locator('.cmap-cities circle[aria-label^="Chicago:"]')
-    york.tap() if width < 500 else york.click()
-    expect(page.evaluate(tip).startswith("New York: "), f"selecting a circle shows its city at {width}: {page.evaluate(tip)!r}")
-    if width >= 500:
-        chicago.hover()
-        expect(page.evaluate(tip).startswith("Chicago: "), f"hovering another circle after one is chosen shows that city at {width}: {page.evaluate(tip)!r}")
-        box = page.locator(".cmap-map").bounding_box()
-        middle = (box["x"] + box["width"] / 2, box["y"] + box["height"] * 0.9)  # southern ocean, clear of cities
-        page.mouse.move(*middle)
-        expect(page.evaluate(tip).startswith("New York: "), f"leaving the hovered circle brings back the chosen city at {width}: {page.evaluate(tip)!r}")
-        page.mouse.dblclick(*middle)
-        page.wait_for_function(settled, timeout=5000)
-        expect(page.evaluate(state)["zoom"] >= 2, f"a double-click zooms the community map in at {width}: {page.evaluate(state)}")
-        before = page.evaluate(state)
-        page.keyboard.down("Control")
-        page.mouse.wheel(0, -200)
-        page.keyboard.up("Control")
-        page.wait_for_timeout(200)
-        expect(page.evaluate(state)["zoom"] > before["zoom"], f"Ctrl and the wheel zoom the community map at {width}: {before} -> {page.evaluate(state)}")
-        before = page.evaluate(state)
-        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
-        page.mouse.down()
-        page.mouse.move(box["x"] + box["width"] / 2 + 120, box["y"] + box["height"] / 2 + 40, steps=6)
-        page.mouse.up()
-        page.wait_for_timeout(100)
-        dragged = page.evaluate(state)
-        expect(dragged["zoom"] == before["zoom"] and dragged["box"] != before["box"], f"a drag moves a zoomed community map at {width}: {before} -> {dragged}")
-        expect(page.evaluate(tip).startswith("New York: ") or page.evaluate(tip) == "", f"the click that ends a drag chooses no city at {width}: {page.evaluate(tip)!r}")
-        # A button released off the map ends an active drag (requires zoom > 1): moving over the map afterwards must not pan it.
-        page.locator(".cmap-reset").click()
-        page.wait_for_function(settled, timeout=5000)
-        page.locator(".cmap-in").click()
-        page.wait_for_function(settled, timeout=5000)
-        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
-        page.mouse.down()
-        page.mouse.move(box["x"] + box["width"] / 2, box["y"] - 80, steps=4)
-        page.mouse.up()
-        before = page.evaluate(state)
-        page.mouse.move(box["x"] + 60, box["y"] + box["height"] / 2, steps=6)
-        expect(page.evaluate(state) == before, f"moving over the map after a release off it does not pan it at {width}: {before} -> {page.evaluate(state)}")
+    # Real pointer input. Dynamically pick two well-separated circles so daily ORCID data refreshes never break the test.
+    isolated = page.evaluate("""() => {
+      const circles = [...document.querySelectorAll('.cmap-cities circle')].map((el) => ({
+        idx: el.dataset.city,
+        label: el.getAttribute('aria-label').split(':')[0],
+        x: Number(el.getAttribute('cx')),
+        y: Number(el.getAttribute('cy')),
+      }));
+      const scored = circles.map((c) => ({
+        ...c,
+        clear: Math.min(...circles.filter((o) => o.idx !== c.idx).map((o) => Math.hypot(c.x - o.x, c.y - o.y))),
+      }));
+      scored.sort((a, b) => b.clear - a.clear);
+      const first = scored[0];
+      const second = scored.find((c) => c.idx !== first.idx && Math.hypot(c.x - first.x, c.y - first.y) > 40);
+      return first && second ? [first, second] : [];
+    }""")
+    expect(len(isolated) == 2, f"found two isolated cities for pointer tests at {width}: {isolated}")
+    if len(isolated) == 2:
+        first_city, second_city = isolated[0], isolated[1]
+        first_el = page.locator(f'.cmap-cities circle[data-city="{first_city["idx"]}"]')
+        second_el = page.locator(f'.cmap-cities circle[data-city="{second_city["idx"]}"]')
+        first_el.tap() if width < 500 else first_el.click()
+        expect(page.evaluate(tip).startswith(f"{first_city['label']}: "), f"selecting a circle shows its city at {width}: {page.evaluate(tip)!r}")
+        if width >= 500:
+            second_el.hover()
+            expect(page.evaluate(tip).startswith(f"{second_city['label']}: "), f"hovering another circle after one is chosen shows that city at {width}: {page.evaluate(tip)!r}")
+            box = page.locator(".cmap-map").bounding_box()
+            middle = (box["x"] + box["width"] / 2, box["y"] + box["height"] * 0.9)  # southern ocean, clear of cities
+            page.mouse.move(*middle)
+            expect(page.evaluate(tip).startswith(f"{first_city['label']}: "), f"leaving the hovered circle brings back the chosen city at {width}: {page.evaluate(tip)!r}")
+            page.mouse.dblclick(*middle)
+            page.wait_for_function(settled, timeout=5000)
+            expect(page.evaluate(state)["zoom"] >= 2, f"a double-click zooms the community map in at {width}: {page.evaluate(state)}")
+            before = page.evaluate(state)
+            page.keyboard.down("Control")
+            page.mouse.wheel(0, -200)
+            page.keyboard.up("Control")
+            page.wait_for_timeout(200)
+            expect(page.evaluate(state)["zoom"] > before["zoom"], f"Ctrl and the wheel zoom the community map at {width}: {before} -> {page.evaluate(state)}")
+            before = page.evaluate(state)
+            page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+            page.mouse.down()
+            page.mouse.move(box["x"] + box["width"] / 2 + 120, box["y"] + box["height"] / 2 + 40, steps=6)
+            page.mouse.up()
+            page.wait_for_timeout(100)
+            dragged = page.evaluate(state)
+            expect(dragged["zoom"] == before["zoom"] and dragged["box"] != before["box"], f"a drag moves a zoomed community map at {width}: {before} -> {dragged}")
+            expect(page.evaluate(tip).startswith(f"{first_city['label']}: ") or page.evaluate(tip) == "", f"the click that ends a drag chooses no city at {width}: {page.evaluate(tip)!r}")
+            # A button released off the map ends an active drag (requires zoom > 1): moving over the map afterwards must not pan it.
+            page.locator(".cmap-reset").click()
+            page.wait_for_function(settled, timeout=5000)
+            page.locator(".cmap-in").click()
+            page.wait_for_function(settled, timeout=5000)
+            page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+            page.mouse.down()
+            page.mouse.move(box["x"] + box["width"] / 2, box["y"] - 80, steps=4)
+            page.mouse.up()
+            before = page.evaluate(state)
+            page.mouse.move(box["x"] + 60, box["y"] + box["height"] / 2, steps=6)
+            expect(page.evaluate(state) == before, f"moving over the map after a release off it does not pan it at {width}: {before} -> {page.evaluate(state)}")
     expect(not errors, f"/community-map/ runs without script errors at {width}: {errors}")
     page.context.close()
 

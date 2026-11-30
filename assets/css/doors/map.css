@@ -94,6 +94,7 @@
 .cmap button.cmap-name::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
 .cmap button.cmap-name:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-thickness:var(--u-thick-hover);color:var(--com)}
 .cmap button.cmap-name[aria-current=true]{color:var(--ink)}
+.cmap .cmap-country{font-weight:400;color:var(--soft)}
 .cmap .cmap-all{margin-top:10px;border-top:1px solid var(--line)}
 .cmap .cmap-all>summary{display:flex;align-items:center;min-height:44px;padding-top:8px;color:var(--link);font-weight:600;cursor:pointer;text-decoration:none}
 .cmap .cmap-all>summary:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
@@ -103,6 +104,7 @@
 .map-after{display:grid;grid-template-columns:minmax(0,580px) minmax(0,420px);justify-content:space-between;gap:28px 56px;align-items:start;margin-top:40px}
 /* The page's own layout sits outside .article-layout, so its text takes the article's type here. */
 .map-text{font-size:18px;line-height:1.6;color:var(--ink)}
+.map-text h2{margin:26px 0 10px;font:var(--display-weight) 26px/1.2 var(--display);color:var(--ink)}
 .map-text p{max-width:none;margin:0 0 16px}
 .map-text a:not([class]){color:var(--link);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset)}
 .map-text a:not([class]):is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}

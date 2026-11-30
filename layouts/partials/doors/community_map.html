@@ -1,14 +1,14 @@
-{{/* The community map: a world map of FORRT's members by city beside the cities ranked by members, drawn from
-     assets/data/community_map.csv (doors/community_map_data.html). The map is SVG, drawn by
-     assets/js/doors/community-map.js from the local countries.geojson; without JavaScript, or if the shapes fail to load,
-     only the ranked cities show. Styles: assets/css/doors/map.css, which doors/assets.html loads on /community-map/ and
-     this partial links anywhere else.
+{{/* The community map: a world map of FORRT's contributors by city beside the cities ranked by contributors, drawn
+     from data/community_map.json (doors/community_map_data.html). The map is SVG, drawn by
+     assets/js/doors/community-map.js from the local countries.geojson; without JavaScript, or if the shapes fail to
+     load, only the ranked cities show. Styles: assets/css/doors/map.css, which doors/assets.html loads on
+     /community-map/ and this partial links anywhere else.
      Input: dict with `page` (the page it sits on) and `level` (heading level of its panels, default 2). Used by
      layouts/community-map/single.html and the community_map shortcode. */}}
 {{ $data := partialCached "doors/community_map_data.html" "community_map" }}
 {{ $cities := $data.cities }}
 {{ $h := printf "h%d" (int (.level | default 2)) }}
-{{ $bins := slice 1 5 20 50 200 }}
+{{ $bins := slice 1 2 5 10 20 }}
 {{ if not (and .page (eq .page.Path "/community-map")) }}
   {{ $css := resources.Get "css/doors/map.css" | minify | fingerprint "md5" }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
@@ -18,9 +18,9 @@
 <div class="cmap" data-geo="{{ "countries.geojson" | relURL }}" data-bins="{{ $bins | jsonify }}">
   <script>document.currentScript.parentElement.classList.add('cmap-js')</script>
   <div class="cmap-row">
-    <section class="cmap-panel cmap-map-panel" data-needs-js aria-label="Map of members by city">
+    <section class="cmap-panel cmap-map-panel" data-needs-js aria-label="Map of contributors by city">
       <div class="cmap-panel-head">
-        {{ printf "<%s>Members by city</%s>" $h $h | safeHTML }}
+        {{ printf "<%s>Contributors by city</%s>" $h $h | safeHTML }}
         <div class="cmap-zoom" role="group" aria-label="Zoom the map">
           <button type="button" class="cmap-in" aria-label="Zoom in" aria-disabled="false"><span aria-hidden="true">+</span></button>
           <button type="button" class="cmap-out" aria-label="Zoom out" aria-disabled="true"><span aria-hidden="true">&minus;</span></button>
@@ -29,11 +29,14 @@
       </div>
       <div class="cmap-map" data-zoom="1"></div>
       <div class="cmap-legend">
-        <p>Members</p>
+        <p>Contributors</p>
         <ul>
           {{ range $i, $low := $bins }}
           <li><span class="cmap-swatch cmap-step-{{ add $i 1 }}" aria-hidden="true"></span>{{ $low }}
-            {{- if lt (add $i 1) (len $bins) }}–{{ sub (index $bins (add $i 1)) 1 }}{{ else }}+{{ end }}</li>
+            {{- if lt (add $i 1) (len $bins) }}
+              {{- $high := sub (index $bins (add $i 1)) 1 -}}
+              {{- if gt $high $low }}–{{ $high }}{{ end -}}
+            {{ else }}+{{ end }}</li>
           {{ end }}
         </ul>
       </div>
@@ -41,18 +44,21 @@
       <p class="cmap-note cmap-note-touch">Tap a circle to see its city. Pinch to zoom, and drag to move a zoomed map.</p>
     </section>
 
-    <section class="cmap-panel cmap-places" aria-label="Cities by members">
-      <div class="cmap-panel-head">{{ printf "<%s>Top cities</%s>" $h $h | safeHTML }}<span class="cmap-col-label" aria-hidden="true">Members</span></div>
+    <section class="cmap-panel cmap-places" aria-label="Cities by contributors">
+      <div class="cmap-panel-head">{{ printf "<%s>Top cities</%s>" $h $h | safeHTML }}<span class="cmap-col-label" aria-hidden="true">Contributors</span></div>
       <ol class="cmap-ranked">
         {{ range $i, $c := first 10 $cities }}
-        <li><span class="cmap-rank">{{ add $i 1 }}</span><span class="cmap-name" data-city="{{ $i }}">{{ $c.city }}</span><span class="cmap-num">{{ lang.FormatNumberCustom 0 $c.count }}</span><span class="cmap-bar" style="--w:{{ div (mul $c.count 100.0) $max | math.Round }}%"></span></li>
+        <li><span class="cmap-rank">{{ add $i 1 }}</span><span class="cmap-name" data-city="{{ $i }}">{{ $c.city }}{{ with $c.country }}<span class="cmap-country">, {{ . }}</span>{{ end }}</span><span class="cmap-num">{{ lang.FormatNumberCustom 0 $c.count }}</span><span class="cmap-bar" style="--w:{{ div (mul $c.count 100.0) $max | math.Round }}%"></span></li>
         {{ end }}
       </ol>
+      {{ with $data.country_only_total }}
+      <p class="cmap-note">{{ lang.FormatNumberCustom 0 . }} more {{ cond (eq . 1) "contributor lists" "contributors list" }} only a country.</p>
+      {{ end }}
       {{ if gt (len $cities) 10 }}
       <details class="cmap-all">
         <summary>Show all {{ len $cities }} cities</summary>
-        <ol class="cmap-all-list" tabindex="0" aria-label="All {{ len $cities }} cities by members">
-          {{ range $i, $c := $cities }}<li><span class="cmap-rank">{{ add $i 1 }}</span><span class="cmap-name" data-city="{{ $i }}">{{ $c.city }}</span><span class="cmap-num">{{ lang.FormatNumberCustom 0 $c.count }}</span></li>{{ end }}
+        <ol class="cmap-all-list" tabindex="0" aria-label="All {{ len $cities }} cities by contributors">
+          {{ range $i, $c := $cities }}<li><span class="cmap-rank">{{ add $i 1 }}</span><span class="cmap-name" data-city="{{ $i }}">{{ $c.city }}{{ with $c.country }}<span class="cmap-country">, {{ . }}</span>{{ end }}</span><span class="cmap-num">{{ lang.FormatNumberCustom 0 $c.count }}</span></li>{{ end }}
         </ol>
       </details>
       {{ end }}
