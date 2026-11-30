@@ -150,7 +150,7 @@
    abstract, holds the facts a teacher needs before opening the resource: its clusters with the first one's door, what
    it is and who it is for, the button, and a quiet last row with the rest. It takes the first cluster's pale colour;
    without a cluster it is neutral. */
-.resource-decide{box-sizing:border-box;max-width:28.4em;margin:8px 0 30px;padding:18px 22px 16px;background:var(--surface);border-radius:var(--r-large)}
+.resource-decide{box-sizing:border-box;max-width:var(--measure);margin:8px 0 30px;padding:18px 22px 16px;background:var(--surface);border-radius:var(--r-large)}
 .resource-decide--cluster{background:var(--c-bg)}
 .resource-decide__head{display:flex;align-items:center;gap:14px;margin:0 0 16px}
 .resource-decide .article-card__door{position:static;flex:none}
@@ -164,8 +164,8 @@
 .resource-fit>div{display:contents}
 .resource-fit dt{font:700 15px/1.3 var(--text);color:var(--ink)}
 .resource-fit dd{margin:0;font-size:17px;line-height:1.4}
-/* The byline keeps to the width of the panel and the abstract under it. */
-.article-layout-resource .byline{max-width:660px}
+/* The byline keeps to the width of the panel and the abstract under it (640 px at 18 px body size). */
+.article-layout-resource .byline{max-width:640px}
 .resource-decide .resource-open{margin:0}
 .resource-decide .resource-host{color:var(--ink)}
 .resource-facts{display:flex;flex-wrap:wrap;gap:2px 20px;margin:16px 0 0;padding:12px 0 0;border-top:1px solid rgb(0 0 0/.12);font-size:15px;line-height:1.4;color:var(--ink)}
