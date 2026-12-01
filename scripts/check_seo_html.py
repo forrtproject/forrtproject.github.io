@@ -35,8 +35,9 @@ Hard checks (exit 1 if any fails):
      with robots noindex. A missing sitemap, or one that lists no URLs, fails.
   15. Bulgarian glossary pages have Bulgarian DefinedTerm metadata, mark the
      English heading suffix, and link only to existing internal glossary routes.
-  16. The old browser extension page redirects to FORRT ORE and robots.txt
-     drops the retired extension sitemap URL.
+  16. The old browser extension page redirects to FORRT ORE outside staging.
+     Staging leaves the separate extension site intact, and robots.txt drops
+     the retired extension sitemap URL.
 
 Report-only sections (never fail): pages with zero or several <h1>, the
 site-wide share of images that carry both width and height, pages whose
@@ -504,12 +505,8 @@ def check_third_party_forms(pages):
 def check_extension_move(public_dir, pages):
     target = "https://forrt.org/forrt-ore/"
     old_path = "chromium-extension/index.html"
-    redirect = next((p for p in pages if p.path == old_path), None)
     failures = []
-    if (redirect is None or redirect.refreshes != [f"0; url={target}"]
-            or redirect.canonical != target or target not in redirect.anchors):
-        failures.append(f"{old_path} (missing instant redirect, canonical URL or fallback link)")
-
+    staging = False
     robots_path = os.path.join(public_dir, "robots.txt")
     if not os.path.isfile(robots_path):
         failures.append("robots.txt (missing)")
@@ -518,9 +515,21 @@ def check_extension_move(public_dir, pages):
         with open(robots_path, encoding="utf-8") as handle:
             for line in handle:
                 directive, _, value = line.split("#", 1)[0].partition(":")
-                if directive.strip().lower() == "sitemap" and value.strip() == retired_sitemap:
+                directive = directive.strip().lower()
+                value = value.strip()
+                if directive == "disallow" and value == "/":
+                    staging = True
+                if directive == "sitemap" and value == retired_sitemap:
                     failures.append("robots.txt (lists the retired extension sitemap)")
-                    break
+
+    if staging:
+        if os.path.exists(os.path.join(public_dir, "chromium-extension")):
+            failures.append("chromium-extension/ (staging build would replace the extension site)")
+    else:
+        redirect = next((p for p in pages if p.path == old_path), None)
+        if (redirect is None or redirect.refreshes != [f"0; url={target}"]
+                or redirect.canonical != target or target not in redirect.anchors):
+            failures.append(f"{old_path} (missing instant redirect, canonical URL or fallback link)")
     return failures
 
 
