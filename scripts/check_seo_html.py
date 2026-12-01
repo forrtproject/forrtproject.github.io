@@ -35,6 +35,8 @@ Hard checks (exit 1 if any fails):
      with robots noindex. A missing sitemap, or one that lists no URLs, fails.
   15. Bulgarian glossary pages have Bulgarian DefinedTerm metadata, mark the
      English heading suffix, and link only to existing internal glossary routes.
+  16. The old browser extension page redirects to FORRT ORE and robots.txt
+     drops the retired extension sitemap URL.
 
 Report-only sections (never fail): pages with zero or several <h1>, the
 site-wide share of images that carry both width and height, pages whose
@@ -146,8 +148,8 @@ class Page:
                              if (m.get("name") or "").lower() == "description"]
         robots = " ".join((m.get("content") or "").lower() for m in parser.metas
                           if (m.get("name") or "").lower() == "robots")
-        refresh = any((m.get("http-equiv") or "").lower() == "refresh"
-                      for m in parser.metas)
+        self.refreshes = [m.get("content") or "" for m in parser.metas
+                          if (m.get("http-equiv") or "").lower() == "refresh"]
         url_path = "/" + os.path.dirname(path).replace(os.sep, "/")
         self.url_path = url_path.rstrip("/") + "/"
         elsewhere = (parser.canonical is not None and
@@ -155,7 +157,7 @@ class Page:
         # Redirect stubs, noindexed pages and pages canonicalised to another URL
         # (pagination pages point at page 1) never reach search results as such.
         self.noindex = "noindex" in robots
-        self.indexable = not self.noindex and not refresh and not elsewhere
+        self.indexable = not self.noindex and not self.refreshes and not elsewhere
         self.jsonld = parser.jsonld
         self.canonical = parser.canonical
         self.anchors = parser.anchors
@@ -499,6 +501,26 @@ def check_third_party_forms(pages):
     return sorted(p.path for p in pages if p.loads("recaptcha") or p.loads("eocampaign1.com"))
 
 
+def check_extension_move(public_dir, pages):
+    target = "https://forrt.org/forrt-ore/"
+    old_path = "chromium-extension/index.html"
+    redirect = next((p for p in pages if p.path == old_path), None)
+    failures = []
+    if (redirect is None or redirect.refreshes != [f"0; url={target}"]
+            or redirect.canonical != target or target not in redirect.anchors):
+        failures.append(f"{old_path} (missing instant redirect, canonical URL or fallback link)")
+
+    robots_path = os.path.join(public_dir, "robots.txt")
+    if not os.path.isfile(robots_path):
+        failures.append("robots.txt (missing)")
+    else:
+        with open(robots_path, encoding="utf-8") as handle:
+            directives = [line.strip() for line in handle]
+        if "Sitemap: https://forrt.org/chromium-extension/sitemap.xml" in directives:
+            failures.append("robots.txt (lists the retired extension sitemap)")
+    return failures
+
+
 def main(public_dir):
     pages = load_pages(public_dir)
     home = next((p for p in pages if p.path == "index.html"), None)
@@ -517,6 +539,7 @@ def main(public_dir):
         "13. list cards use image.alt_text": check_card_alt_text(pages),
         "14. no noindexed page is listed in the sitemap": check_sitemap_noindex(public_dir, pages),
         "15. Bulgarian glossary language metadata, headings and links": check_bulgarian_glossary(pages),
+        "16. old extension page redirects to FORRT ORE": check_extension_move(public_dir, pages),
     }
     conditional = check_conditional_assets(pages)
     results["3. conditional highlight.js / mermaid loading"] = [
