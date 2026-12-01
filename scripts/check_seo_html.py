@@ -514,10 +514,13 @@ def check_extension_move(public_dir, pages):
     if not os.path.isfile(robots_path):
         failures.append("robots.txt (missing)")
     else:
+        retired_sitemap = "https://forrt.org/chromium-extension/sitemap.xml"
         with open(robots_path, encoding="utf-8") as handle:
-            directives = [line.strip() for line in handle]
-        if "Sitemap: https://forrt.org/chromium-extension/sitemap.xml" in directives:
-            failures.append("robots.txt (lists the retired extension sitemap)")
+            for line in handle:
+                directive, _, value = line.split("#", 1)[0].partition(":")
+                if directive.strip().lower() == "sitemap" and value.strip() == retired_sitemap:
+                    failures.append("robots.txt (lists the retired extension sitemap)")
+                    break
     return failures
 
 
