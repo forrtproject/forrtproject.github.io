@@ -332,7 +332,7 @@
 
 [[main]]
   name = "Browser Extension"
-  url = "https://forrt.org/chromium-extension/"
+  url = "https://forrt.org/forrt-ore/"
   weight = 63
   parent = "replications"
 

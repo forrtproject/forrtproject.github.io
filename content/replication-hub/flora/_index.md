@@ -36,7 +36,7 @@ Reproductions are attempts to computationally verify whether reported results ca
 
 2.  Provide a standardized outcome (e.g., success, failure) based on the repetition report
 
-With this simple structure, FLoRA allows for tracking of replication rates across time, disciplines, academic journals, and more. FLoRA is used for a wide range of existing projects, such as the [Replication Atlas](/flora-replication-atlas/), [Zotero Replication Checker](/flora-zotero/), or [Browser Extension](/chromium-extension/).
+With this simple structure, FLoRA allows for tracking of replication rates across time, disciplines, academic journals, and more. FLoRA is used for a wide range of existing projects, such as the [Replication Atlas](/flora-replication-atlas/), [Zotero Replication Checker](/flora-zotero/), or <a href="https://forrt.org/forrt-ore/">Browser Extension</a>.
 
 ## Reuse Guidelines
 
