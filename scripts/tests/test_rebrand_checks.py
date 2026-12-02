@@ -2,6 +2,7 @@
 
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -12,11 +13,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rebrand"))
 from unittest.mock import patch
 
 from check_design import framing_problems  # noqa: E402
-from check_internal_links import broken_target, extract_links, find_broken  # noqa: E402
+from check_internal_links import broken_target, extract_links, find_broken, load_allowlist  # noqa: E402
 from check_preview import (  # noqa: E402
     canonical_problem, off_origin, production_expectation, redirect_ok, redirect_target, resolve_base, robots_problem,
 )
-from check_source_rules import GENERATED, absolute_url_findings, is_allowed_generated_change  # noqa: E402
+from check_source_rules import GENERATED, absolute_url_findings, generated_edits, is_allowed_generated_change  # noqa: E402
 from compare_builds import compare_heads, compare_paths, compare_structured  # noqa: E402
 from preview_paths import Rewriter, resolves  # noqa: E402
 import rehearse_launch  # noqa: E402
@@ -163,6 +164,17 @@ class LinkCheckTests(unittest.TestCase):
             "https://forrt.org/retired/", "/rebrand-doors/", "/rebrand-doors/", FILES, SISTERS, [re.compile("^/retired/")]
         )
         self.assertIsNone(target)
+
+    def test_historical_sister_site_redirects_keep_subpaths(self):
+        allow = load_allowlist()
+        for path in ("/LoveReplicationsWeek", "/flora_zotero", "/replication_handbook"):
+            with self.subTest(path=path):
+                self.assertIsNone(broken_target(
+                    path + "/chapter.html", "/rebrand-doors/", "/rebrand-doors/", FILES, SISTERS, allow
+                ))
+                self.assertEqual(broken_target(
+                    path + "-typo/", "/rebrand-doors/", "/rebrand-doors/", FILES, SISTERS, allow
+                ), path + "-typo/")
 
     def test_extract_skips_scripts_templates_and_placeholders(self):
         links = list(
@@ -398,6 +410,52 @@ class SourceRuleTests(unittest.TestCase):
         self.assertTrue(is_allowed_generated_change("D", ["static/data/open_research_games.json"]))
         self.assertFalse(is_allowed_generated_change("M", ["static/data/open_research_games.json"]))
         self.assertFalse(is_allowed_generated_change("D", ["static/data/fred_citation.txt"]))
+
+    def test_generated_files_merged_verbatim_from_main_pass_and_edits_fail(self):
+        """A PR into the redesign branch that merges main: --base is the redesign branch."""
+        with tempfile.TemporaryDirectory() as root:
+            def git(*args):
+                return subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, text=True).stdout.strip()
+
+            def write(path, text):
+                Path(root, path).parent.mkdir(parents=True, exist_ok=True)
+                Path(root, path).write_text(text, encoding="utf-8")
+
+            def commit(message):
+                git("add", "-A")
+                git("-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-q", "-m", message)
+
+            git("init", "-q", "-b", "main")
+            write("content/glossary/english/a.md", "v1\n")
+            write("content/glossary/english/old.md", "old\n")
+            write("content/glossary/english/c.md", "c\n")
+            commit("main 1")
+            git("checkout", "-q", "-b", "doors")
+            write("layouts/index.html", "doors\n")
+            commit("doors")
+            doors = git("rev-parse", "HEAD")
+            git("checkout", "-q", "main")
+            write("content/glossary/english/a.md", "v2\n")
+            write("content/glossary/bulgarian/б.md", "bg\n")
+            git("mv", "content/glossary/english/old.md", "content/glossary/english/new.md")
+            commit("main 2")
+            git("checkout", "-q", "-b", "pr", "doors")
+            git("-c", "user.name=t", "-c", "user.email=t@example.org", "merge", "-q", "--no-edit", "main")
+            self.assertEqual(generated_edits(doors, "main", cwd=root), [])
+            # main moving on after the merge does not turn the PR red.
+            git("checkout", "-q", "main")
+            write("content/glossary/english/a.md", "v3\n")
+            commit("main 3")
+            git("checkout", "-q", "pr")
+            self.assertEqual(generated_edits(doors, "main", cwd=root), [])
+            # One byte that differs from main is a hand edit, as is deleting a file main has.
+            write("content/glossary/english/a.md", "v2!\n")
+            Path(root, "content/glossary/english/c.md").unlink()
+            commit("hand edit")
+            self.assertEqual(sorted(generated_edits(doors, "main", cwd=root)),
+                             ["content/glossary/english/a.md", "content/glossary/english/c.md"])
+            with self.assertRaises(subprocess.CalledProcessError):
+                generated_edits(doors, "no-such-ref", cwd=root)
 
     def test_artifact_ab_tolerates_already_removed_resurrected_file(self):
         with tempfile.TemporaryDirectory() as tmp:

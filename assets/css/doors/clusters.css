@@ -2313,7 +2313,8 @@ h1.clusters-site-heading.clusters-hub-page__title {
 .cluster-section{border:0!important;border-radius:var(--r-large)!important;box-shadow:none!important}
 .acc-count,.cluster-stats,.cluster-description{color:var(--ink)!important;opacity:1!important}
 .clusters-head h1.clusters-site-heading{font-size:clamp(36px,4.2vw,58px);line-height:1.06}
-.clusters-intro a:not(.btn, .clusters-map a),.disciplines-attribution a,.sc-description a,.disciplines-leads a{text-decoration:underline;text-underline-offset:3px}
+.clusters-intro a:not(.btn, .clusters-map a, .clusters-overview__name),.disciplines-attribution a,.sc-description a,.disciplines-leads a{text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+:is(.clusters-intro a:not(.btn, .clusters-map a, .clusters-overview__name),.disciplines-attribution a,.sc-description a,.disciplines-leads a):is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 
 .sidebar-header:has(.sidebar-close){display:flex;align-items:center;justify-content:space-between;gap:8px}
 .sidebar-close{padding:8px 14px;background:#fff;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);font:600 15px/1.2 var(--text);letter-spacing:0;text-transform:none;cursor:pointer}
@@ -2342,7 +2343,7 @@ body.clusters-mobile-nav-open .clusters-back-to-top{display:none}
 
 /* Explanations inside the panels keep to the reading measure of .article-style; the cards and
    resource lists around them stay wide. */
-.cluster-description,.sc-description{max-width:580px}
+.cluster-description,.sc-description{max-width:660px}
 /* Labels, tags and counts at the site's smallest UI size, as the design check requires. */
 .acc-count,.cluster-stats,.acc-toggle-all,.fc-tags .tag,.disciplines-category-badge{font-size:15px}
 .fc-tags{flex-wrap:wrap}
@@ -2498,27 +2499,27 @@ summary.clusters-overview__heading::before{content:"";width:0;height:0;border-le
 .clusters-overview__list li{display:flex;gap:12px;align-items:flex-start;margin:0}
 .clusters-overview__num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font:700 15px/30px var(--text);text-align:center;margin-top:1px}
 .clusters-overview__text{min-width:0}
-.clusters-overview__name{font:600 18px/1.35 var(--text);color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.clusters-overview__name:hover{color:var(--ink)}
+.clusters-overview__name{font:600 18px/1.35 var(--text);color:var(--link);text-decoration:none}
+.clusters-overview__name:is(:hover,:focus-visible){color:var(--ink);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .clusters-overview__desc{margin:2px 0 0;font-size:16px;line-height:1.45;color:var(--ink);max-width:60ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .clusters-overview__count{margin:2px 0 0;font-size:15px;color:var(--soft)}
 .clusters-intro-section .clusters-intro{margin:0}
 /* Each cluster panel numbers itself in its own colour, and on /clusters/ its name links to its page. */
 .cluster-section[style*="--c"] .cluster-number{background:var(--c);color:#fff;font-size:15px;width:1.8em;height:1.8em}
-.cluster-title a{color:var(--link);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.cluster-title a:hover{color:var(--ink)}
+.cluster-title a{color:var(--link);text-decoration:none}
+.cluster-title a:is(:hover,:focus-visible){color:var(--ink);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 /* A jump to a cluster or sub-cluster stops below the pinned filters. */
 .cluster-section,.acc-section{scroll-margin-top:calc(var(--clusters-controls-height,0px) + 90px)}
 
-/* Side list: the cluster and sub-cluster names are underlined as links; the current cluster is marked by
-   weight (and aria-current), not by an underline. A shadow at the top or foot of the box shows that it
+/* Side list: the cluster and sub-cluster names show the link colour and underline on hover and keyboard focus; the
+   current cluster is marked by weight and dark ink (and aria-current), never by an underline. A shadow at the top or foot of the box shows that it
    scrolls when there is more above or below. */
 .cluster-nav-heading:has(.cluster-nav-name){font-weight:400}
-.cluster-nav-name{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:currentColor}
-.cluster-nav-heading[aria-current]{font-weight:700}
-.cluster-nav-heading[aria-current] .cluster-nav-name{text-decoration:none}
+.cluster-nav-name{color:var(--link);text-decoration:none}
 .cluster-nav-subs .nav-link .cluster-nav-name{flex:1 1 auto;min-width:0}
-.cluster-nav-heading:hover .cluster-nav-name,.cluster-nav-subs .nav-link:hover .cluster-nav-name{text-decoration-thickness:2px}
+:is(.cluster-nav-heading,.cluster-nav-subs .nav-link):is(:hover,:focus-visible) .cluster-nav-name{text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
+.cluster-nav-heading[aria-current]{font-weight:700;color:var(--ink)}
+:is(.cluster-nav-heading,.cluster-nav-subs .nav-link)[aria-current] .cluster-nav-name{color:var(--ink);text-decoration:none}
 @media (min-width:992px){
   .clusters-sidebar-inner{background:
     linear-gradient(var(--surface) 30%,rgba(240,243,245,0)) center top/100% 40px no-repeat local,
@@ -2541,7 +2542,7 @@ summary.clusters-overview__heading::before{content:"";width:0;height:0;border-le
 .clusters-map__desc{margin:2px 0 0;font-size:16px;line-height:1.4;color:var(--ink);max-width:80ch}
 .clusters-map__count{margin:2px 0 0;font-size:15px;color:var(--soft)}
 @media (max-width:941px){.clusters-map__info{display:none}}
-.clusters-overview__list li[data-cluster]:hover .clusters-overview__name{color:var(--ink)}
+.clusters-overview__list li[data-cluster]:hover .clusters-overview__name{color:var(--ink);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 
 /* Cluster cards keep the same inner space at every width (the old theme shrank it to 9 px on phones),
    and the phone "Navigate" button stands clear of the card below it. */
@@ -2576,7 +2577,8 @@ summary.clusters-overview__heading::before{content:"";width:0;height:0;border-le
 @media(max-width:760px){.cluster-hero-band .is-clamped{-webkit-line-clamp:6;line-clamp:6}}
 /* "more" as on the About directories (sections.css, which these pages do not load). */
 .cluster-hero-band .clamp-more[hidden]{display:none}
-.cluster-hero-band .clamp-more{display:inline-flex;align-items:center;min-width:44px;min-height:44px;margin-top:2px;padding:0;border:0;background:none;color:var(--link);font:600 16px/1.3 var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cluster-hero-band .clamp-more{display:inline-flex;align-items:center;min-width:44px;min-height:44px;margin-top:2px;padding:0;border:0;background:none;color:var(--link);font:600 16px/1.3 var(--text);text-decoration:none;cursor:pointer}
+.cluster-hero-band .clamp-more:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .cluster-hero__counts{margin:14px 0 0;font:600 16px/1.4 var(--text);color:var(--ink)}
 .cluster-hero__mark{display:grid;place-items:center;width:168px;height:204px;background:var(--c);border-radius:84px 84px 6px 6px;box-shadow:inset 0 -8px 0 rgb(0 0 0/.22);color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .cluster-hero__mark svg{width:84px;height:84px;margin-top:14px}
@@ -2604,8 +2606,8 @@ summary.clusters-overview__heading::before{content:"";width:0;height:0;border-le
 .cluster-neighbours__mark svg{width:20px;height:20px;margin-top:4px}
 .cluster-neighbours__text{display:flex;flex-direction:column;gap:2px;min-width:0}
 .cluster-neighbours__dir{font-size:15px;color:var(--ink)}
-.cluster-neighbours__name{font:600 17px/1.3 var(--text);color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;overflow-wrap:anywhere}
-.cluster-neighbours__link:hover .cluster-neighbours__name{color:var(--ink)}
+.cluster-neighbours__name{font:600 17px/1.3 var(--text);color:var(--link);text-decoration:none;overflow-wrap:anywhere}
+.cluster-neighbours__link:is(:hover,:focus-visible) .cluster-neighbours__name{color:var(--ink);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .cluster-neighbours__link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media(max-width:560px){.cluster-neighbours{grid-template-columns:1fr}.cluster-neighbours__link--next{grid-column:1}}
 
