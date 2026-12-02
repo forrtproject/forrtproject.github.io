@@ -1208,7 +1208,7 @@ if (listFilter) {
   }
   reset?.addEventListener('click', () => {
     facetBox?.querySelectorAll('[aria-pressed=true]').forEach((button) => button.setAttribute('aria-pressed', 'false'));
-    limit = pageSize || Infinity;
+    limit = currentPageSize() || Infinity;
     input.value = '';
     input.dispatchEvent(new Event('input'));
     input.focus();
@@ -1220,16 +1220,28 @@ if (listFilter) {
   const texts = new Map(sections.flatMap(({items}) => items.map((item) => [item, plain(words_of(item))])));
   const tokens = new Map([...texts.keys()].map((item) => [item, new Set((item.dataset.facets || '').split(' '))]));
   const total = texts.size;
-  const pageSize = parseInt(listFilter.dataset.pageSize || '', 10) || 0;
-  let limit = pageSize || Infinity;
+  const phonePage = matchMedia('(max-width: 759px)');
+  const pageSizeDesktop = parseInt(listFilter.dataset.pageSize || '', 10) || 0;
+  const pageSizePhone = parseInt(listFilter.dataset.pageSizePhone || '', 10) || pageSizeDesktop;
+  const currentPageSize = () => (phonePage.matches ? pageSizePhone : pageSizeDesktop);
+  let limit = currentPageSize() || Infinity;
   const allItems = sections.flatMap(({items}) => items);
-  const showMore = pageSize && total > pageSize ? document.querySelector('.list-filter-more') : null;
+  const showMore = (pageSizeDesktop || pageSizePhone) && total > Math.min(pageSizeDesktop || total, pageSizePhone || total)
+    ? document.querySelector('.list-filter-more') : null;
   showMore?.addEventListener('click', () => {
     const next = allItems[limit];
-    limit += pageSize;
+    limit += currentPageSize();
     input.dispatchEvent(new Event('input'));
-    next?.querySelector('a[href], button:not([hidden])')?.focus();
+    next?.querySelector('a[href], summary, button:not([hidden])')?.focus();
   });
+  if (pageSizeDesktop && pageSizePhone !== pageSizeDesktop) {
+    phonePage.addEventListener('change', () => {
+      if (limit === pageSizeDesktop || limit === pageSizePhone) {
+        limit = currentPageSize();
+        input.dispatchEvent(new Event('input'));
+      }
+    });
+  }
   let words = /./;
   input.addEventListener('input', () => {
     const query = plain(input.value.trim().toLowerCase());
@@ -1475,13 +1487,15 @@ const clamps = [...document.querySelectorAll('.clamp-desc')].map((wrap) => {
     label(open ? 'less' : 'more');
   });
   wrap.after(more);
-  return {text, more};
+  return {wrap, text, more};
 });
-const measureClamps = () => clamps.forEach(({text, more}) => {
+const measureClamps = () => clamps.forEach(({wrap, text, more}) => {
   if (more.getAttribute('aria-expanded') === 'true' || !text.getClientRects().length) return;
   text.classList.remove('is-clamped');
   const line = parseFloat(getComputedStyle(text).lineHeight) || 24;
-  const long = text.scrollHeight > line * (phoneClamp.matches ? CLAMP_ABOVE_PHONE : CLAMP_ABOVE) + 2;
+  const above = Number(wrap.dataset.clampAbove) || CLAMP_ABOVE;
+  const abovePhone = Number(wrap.dataset.clampAbovePhone) || CLAMP_ABOVE_PHONE;
+  const long = text.scrollHeight > line * (phoneClamp.matches ? abovePhone : above) + 2;
   text.classList.toggle('is-clamped', long);
   more.hidden = !long;
 });

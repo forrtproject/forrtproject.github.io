@@ -1780,7 +1780,8 @@ LESSON_PLANS = "lesson-plans/"
 
 
 def check_lesson_activities(browser, base, failures):
-    """/lesson-plans/ activity cards: no-JS fallback, cluster counts, search, Show more, keyboard, tap targets and width."""
+    """/lesson-plans/ activity cards: no-JS fallback, 3/2/1 columns, 12/6 paging, cluster chips (2+ only), Details,
+    bulleted outcomes, search, keyboard, tap targets, phone height budget and width."""
     expect = expectation(failures, "lesson activities")
     # Without JavaScript every card shows in full and no dead filter or Show more control appears.
     for width in (390, 1440):
@@ -1799,7 +1800,8 @@ def check_lesson_activities(browser, base, failures):
             expect(not found[key], f"without JavaScript at {width}, {key}: {found[key] if found[key] else 'none'}")
         page.context.close()
 
-    # With JavaScript at 1440 px: initial subset + Show more, each cluster count matches shown cards, search & reset, no Google requests.
+    # With JavaScript at 1440 px: 3 columns, 12-card paging + Show more, cluster chips (2+ only) match shown counts,
+    # Details opens without stretching neighbours, singleton clusters still searchable, no Google requests.
     errors, requests = [], []
     page = new_page(browser, 1440, errors)
     page.on("request", lambda request: requests.append(request.url))
@@ -1809,41 +1811,69 @@ def check_lesson_activities(browser, base, failures):
     visible_cards = "() => [...document.querySelectorAll('.lesson-activity-card')].filter((c) => !c.hidden).length"
     total = page.locator(".lesson-activity-card").count()
     initial = page.evaluate(visible_cards)
-    expect(total >= 50 and 0 < initial < total, f"desktop starts with a subset of cards ({initial} of {total})")
+    expect(total >= 50 and initial == 12, f"desktop starts with 12 cards ({initial} of {total})")
+    cols = page.evaluate("""() => new Set([...document.querySelectorAll('.lesson-activity-card:not([hidden])')].slice(0, 3).map((c) => Math.round(c.getBoundingClientRect().left))).size""")
+    expect(cols == 3, f"desktop at 1440 px lays out 3 cards per row: {cols}")
     expect(page.locator(".lesson-activities-more").is_visible(), "Show more is visible when more cards remain")
     expect(f"Showing {initial} of {total} activities" in page.locator(".list-filter-count").text_content(),
            f"initial count matches shown cards: {page.locator('.list-filter-count').text_content()!r}")
     expect(page.evaluate("document.getElementById('lesson-activities-drawer')?.open === true"), "cluster filter drawer opens on desktop")
 
-    # Show more reveals the next batch and moves keyboard focus into the newly revealed card.
+    # Opening Details on card 1 does not stretch its neighbour in row 1, and holds no nested clamp-more toggle.
+    neighbour_before = page.evaluate("Math.round(document.querySelectorAll('.lesson-activity-card')[1].getBoundingClientRect().height)")
+    page.locator(".lesson-activity-card .lesson-activity-details > summary").first.click()
+    open_check = page.evaluate("""() => {
+      const cards = document.querySelectorAll('.lesson-activity-card');
+      return {
+        open: cards[0].querySelector('.lesson-activity-details')?.open === true,
+        c0: Math.round(cards[0].getBoundingClientRect().height),
+        c1: Math.round(cards[1].getBoundingClientRect().height),
+        nestedMore: cards[0].querySelectorAll('.lesson-activity-details .clamp-more').length,
+      };
+    }""")
+    expect(open_check["open"] and open_check["c1"] <= neighbour_before + 4 and open_check["nestedMore"] == 0,
+           f"opening Details does not stretch its neighbour or nest a 'more' toggle: before={neighbour_before}, {open_check}")
+    page.locator(".lesson-activity-card .lesson-activity-details > summary").first.click()
+
+    # Show more reveals the next 12 cards and moves keyboard focus into the newly revealed card.
     page.locator(".lesson-activities-more").click()
     after_more = page.evaluate(visible_cards)
-    expect(after_more > initial, f"Show more reveals more cards ({initial} -> {after_more})")
+    expect(after_more == 24, f"Show more reveals 12 more cards on desktop ({initial} -> {after_more})")
     expect(page.evaluate("document.activeElement?.closest('.lesson-activity-card') !== null"),
            "Show more moves focus into the newly revealed card")
 
-    # Every cluster chip's badge count matches the exact number of cards shown when chosen.
+    # Only clusters with 2+ activities appear as chips, and every chip's count matches the exact cards shown.
     chips = page.locator(".lesson-activity-chip")
     mismatches = []
+    min_chip_count = 999
     for i in range(chips.count()):
         chip = chips.nth(i)
         label = chip.text_content().strip()
         expected_n = int(chip.locator(".lesson-activity-chip-count").text_content().strip())
+        min_chip_count = min(min_chip_count, expected_n)
         chip.click()
         shown = page.evaluate(visible_cards)
         more_hidden = not page.locator(".lesson-activities-more").is_visible()
         if shown != expected_n or not more_hidden:
             mismatches.append(f"{label}: expected {expected_n}, got {shown} (more_hidden={more_hidden})")
         chip.click()  # Toggle back off.
+    expect(min_chip_count >= 2, f"singleton clusters stay out of the chip row (min count {min_chip_count})")
     expect(not mismatches, f"every cluster chip count matches the cards shown: {mismatches[:3]}")
 
-    # Search narrows, no-match shows empty state, Reset restores and focuses search input.
+    # Singleton-cluster activities remain findable by search; bulleted outcomes render as lists without stray hyphens.
+    page.fill("#list-filter-input", "FAIR")
+    expect(page.evaluate(visible_cards) >= 1, "singleton cluster 'FAIR' remains findable by search")
+    page.fill("#list-filter-input", "Optimism about the future")
+    bullet_ok = page.evaluate("""() => {
+      const card = [...document.querySelectorAll('.lesson-activity-card')].find((c) => !c.hidden);
+      return card ? card.querySelectorAll('.lesson-activity-outcomes-list li').length >= 2 : false;
+    }""")
+    expect(bullet_ok, "hyphen-bulleted outcomes render as a list inside Details")
+
+    # Search with no match shows empty state; Reset restores initial subset and focuses search input.
     page.fill("#list-filter-input", "zzzzqqqq")
     expect(page.evaluate(visible_cards) == 0 and page.locator(".lesson-activities-empty").is_visible(),
            "a search with no match hides cards and shows the empty message")
-    page.fill("#list-filter-input", "p-hacking")
-    hits = page.evaluate(visible_cards)
-    expect(0 < hits < total, f"search narrows activities ({hits} of {total})")
     page.locator(".list-filter-reset").click()
     expect(page.input_value("#list-filter-input") == "" and page.evaluate(visible_cards) == initial
            and page.evaluate("document.activeElement?.id === 'list-filter-input'"),
@@ -1852,7 +1882,16 @@ def check_lesson_activities(browser, base, failures):
     expect(not errors, f"no script errors on /lesson-plans/: {errors[:2]}")
     page.context.close()
 
-    # Phone (390 px) and narrow phone (320 px): drawer starts closed, tap targets >= 44 px, long descriptions clamp with "more", no overflow.
+    # Tablet (1024 px): 2 columns, no overflow.
+    page = new_page(browser, 1024)
+    page.goto(base + LESSON_PLANS, wait_until="load", timeout=120000)
+    page.evaluate("document.fonts.ready")
+    tab_cols = page.evaluate("""() => new Set([...document.querySelectorAll('.lesson-activity-card:not([hidden])')].slice(0, 2).map((c) => Math.round(c.getBoundingClientRect().left))).size""")
+    tab_over = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    expect(tab_cols == 2 and tab_over <= 0, f"at 1024 px cards sit 2 per row ({tab_cols}) with no overflow ({tab_over} px)")
+    page.context.close()
+
+    # Phone (390 px) and narrow phone (320 px): 6 initial cards in <= 2500 px, +6 on Show more, drawer closed, tap targets >= 44 px, no overflow.
     for width in (320, 390):
         page = new_page(browser, width)
         page.goto(base + LESSON_PLANS, wait_until="load", timeout=120000)
@@ -1860,11 +1899,20 @@ def check_lesson_activities(browser, base, failures):
         over = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         expect(over <= 0, f"/lesson-plans/ has no horizontal overflow at {width} px ({over} px)")
         if width == 390:
+            phone_initial = page.evaluate(visible_cards)
+            expect(phone_initial == 6, f"phone starts with 6 cards ({phone_initial})")
+            six_h = page.evaluate("""() => {
+              const cards = [...document.querySelectorAll('.lesson-activity-card:not([hidden])')];
+              return Math.round(cards[cards.length - 1].getBoundingClientRect().bottom - cards[0].getBoundingClientRect().top);
+            }""")
+            expect(six_h <= 2500, f"first 6 cards at 390 px fit within 2500 px ({six_h} px)")
             expect(page.evaluate("document.getElementById('lesson-activities-drawer')?.open === false"),
                    "cluster filter drawer starts closed on a phone")
             summary_h = page.evaluate("document.querySelector('.lesson-activities-drawer > summary').getBoundingClientRect().height")
             more_h = page.evaluate("document.querySelector('.lesson-activities-more').getBoundingClientRect().height")
-            expect(summary_h >= 44 and more_h >= 44, f"drawer summary ({summary_h:.0f} px) and Show more ({more_h:.0f} px) are >= 44 px at 390 px")
+            details_h = page.evaluate("document.querySelector('.lesson-activity-details > summary').getBoundingClientRect().height")
+            expect(summary_h >= 44 and more_h >= 44 and details_h >= 44,
+                   f"drawer summary ({summary_h:.0f} px), Details ({details_h:.0f} px) and Show more ({more_h:.0f} px) are >= 44 px at 390 px")
             page.locator(".lesson-activities-drawer > summary").click()
             chip_min = page.evaluate("Math.min(...[...document.querySelectorAll('.lesson-activity-chip')].map((b) => b.getBoundingClientRect().height))")
             expect(chip_min >= 44, f"every cluster chip is at least 44 px tall at 390 px (min {chip_min:.0f} px)")
@@ -1875,6 +1923,9 @@ def check_lesson_activities(browser, base, failures):
                 clamp_btn.click()
                 expect(clamp_btn.text_content().strip() == "less" and clamp_btn.get_attribute("aria-expanded") == "true",
                        "tapping 'more' expands a clamped card description to 'less'")
+            page.locator(".lesson-activities-more").click()
+            phone_after = page.evaluate(visible_cards)
+            expect(phone_after == 12, f"Show more reveals 6 more cards on phone ({phone_initial} -> {phone_after})")
         page.context.close()
 
 
