@@ -2072,6 +2072,100 @@ def check_community_map(browser, base, width, expect):
     page.context.close()
 
 
+def check_image_viewer(browser, base, failures):
+    """Same-origin image links in main content open in a native dialog with a 44 px Close button,
+    an Open original link, fitted aspect-preserving image, and focus returning to the link."""
+    expect = expectation(failures, "image viewer")
+    targets = (
+        ("awop/", "main .page-hero-media a:has(img)", "main .page-hero-media p a"),
+        ("educators-corner/025-active-learning-open-research-phd/", 'main a[href="./ecological_systems_model.webp"]', None),
+    )
+    measure = """() => {
+      const d = document.querySelector('dialog.image-dialog[open]');
+      if (!d) return null;
+      const close = d.querySelector('.media-dialog-close');
+      const orig = d.querySelector('.image-dialog-original');
+      const img = d.querySelector('.image-dialog-img');
+      const dr = d.getBoundingClientRect(), cr = close.getBoundingClientRect(), ir = img.getBoundingClientRect();
+      return {
+        label: d.getAttribute('aria-label') || '',
+        alt: img.alt || '',
+        origTarget: orig?.getAttribute('target') || '',
+        origRel: orig?.getAttribute('rel') || '',
+        dr: {x: dr.x, y: dr.y, w: dr.width, h: dr.height},
+        cr: {x: cr.x, y: cr.y, w: cr.width, h: cr.height},
+        ir: {x: ir.x, y: ir.y, w: ir.width, h: ir.height},
+        nw: img.naturalWidth,
+        nh: img.naturalHeight,
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        scrollY: window.scrollY,
+        vw: window.innerWidth,
+        vh: window.innerHeight,
+      };
+    }"""
+    for width in (390, 1440):
+        for path, img_sel, text_sel in targets:
+            errors = []
+            page = new_page(browser, width, errors)
+            page.context.add_cookies([{"name": "forrt_analytics_choice", "value": "deny", "url": base}])
+            page.goto(base + path, wait_until="load", timeout=120000)
+            link = page.locator(img_sel).first
+            link.scroll_into_view_if_needed()
+            y_before = page.evaluate("window.scrollY")
+            link.click()
+            page.wait_for_function("""() => {
+              const img = document.querySelector('dialog.image-dialog[open] img.image-dialog-img');
+              return img && img.complete && img.naturalWidth > 0;
+            }""", timeout=15000)
+            found = page.evaluate(measure)
+            expect(found is not None, f"{path} opens the image dialog at {width}")
+            if found:
+                cr, ir = found["cr"], found["ir"]
+                vw, vh = found["vw"], found["vh"]
+                close_ok = cr["w"] >= 44 and cr["h"] >= 44 and cr["x"] >= 0 and cr["y"] >= 0 and cr["x"] + cr["w"] <= vw + 1 and cr["y"] + cr["h"] <= vh + 1
+                expect(close_ok, f"{path} Close button is visible and at least 44 px at {width}: {cr}")
+                img_in = ir["x"] >= -1 and ir["y"] >= -1 and ir["x"] + ir["w"] <= vw + 1 and ir["y"] + ir["h"] <= vh + 1
+                ratio_diff = abs((ir["w"] / ir["h"]) - (found["nw"] / found["nh"])) / (found["nw"] / found["nh"])
+                not_upscaled = ir["w"] <= found["nw"] + 1 and ir["h"] <= found["nh"] + 1
+                expect(img_in and ratio_diff < 0.02 and not_upscaled, f"{path} image fits without distortion or upscaling at {width}: {ir} vs {found['nw']}x{found['nh']}")
+                expect(found["label"] == "Image viewer" and len(found["alt"]) > 20, f"{path} the dialog has a short name and the image its description at {width}")
+                expect(found["origTarget"] == "_blank" and found["origRel"] == "noopener", f"{path} Open original opens safely in a new tab at {width}")
+                expect(found["overflow"] <= 0, f"{path} has no horizontal overflow with dialog open at {width}: {found['overflow']} px")
+                expect(abs(found["scrollY"] - y_before) <= 1, f"{path} scroll position stays put on open at {width}: {y_before} -> {found['scrollY']}")
+                zoom = page.locator(".image-dialog-zoom")
+                page.wait_for_timeout(150)
+                if width == 390:
+                    expect(zoom.is_visible(), f"{path} offers zoom at {width}")
+                if zoom.is_visible():
+                    zoom.click()
+                    zoomed = page.evaluate(measure)
+                    expect(ir["w"] * 1.2 <= zoomed["ir"]["w"] <= zoomed["nw"] + 1, f"{path} Zoom in enlarges the image, not past its own size, at {width}")
+                    expect(abs(zoomed["cr"]["y"] + zoomed["cr"]["h"] / 2 - zoomed["vh"] / 2) < zoomed["vh"] / 2 and zoomed["cr"]["x"] + zoomed["cr"]["w"] <= zoomed["vw"] and zoomed["overflow"] <= 0, f"{path} Close stays on screen while zoomed at {width}")
+                    zoom.click()
+                    expect(abs(page.evaluate(measure)["ir"]["w"] - ir["w"]) <= 1, f"{path} Fit image restores the size at {width}")
+                page.keyboard.press("/")
+                expect(page.locator("dialog[open]").count() == 1, f"{path} the search shortcut waits while the viewer is open at {width}")
+                page.keyboard.press("Escape")
+                page.wait_for_timeout(80)
+                closed = page.evaluate("!document.querySelector('dialog.image-dialog')")
+                back = page.evaluate("(s) => document.activeElement === document.querySelector(s)", img_sel)
+                y_after = page.evaluate("window.scrollY")
+                expect(closed and back and abs(y_after - y_before) <= 1, f"{path} Escape closes and returns focus without jumping at {width}")
+            if text_sel:
+                tlink = page.locator(text_sel).first
+                tlink.scroll_into_view_if_needed()
+                tlink.click()
+                page.wait_for_selector("dialog.image-dialog[open]")
+                tlabel = page.evaluate("document.querySelector('.image-dialog-img')?.alt || ''")
+                expect(bool(tlabel) and tlabel != tlink.text_content().strip(), f"{path} text link inherits the linked image alt at {width}: {tlabel[:50]!r}")
+                page.locator("dialog.image-dialog .media-dialog-close").click()
+                page.wait_for_timeout(80)
+                tback = page.evaluate("(s) => !document.querySelector('dialog.image-dialog') && document.activeElement === document.querySelector(s)", text_sel)
+                expect(tback, f"{path} Close button closes and returns focus to text link at {width}")
+            expect(not errors, f"{path} image viewer runs without script errors at {width}: {errors}")
+            page.context.close()
+
+
 def report_budgets(browser, base, root, subfolder, failures):
     from capture_pages import weigh
 
@@ -2263,6 +2357,7 @@ def main():
         sections.append(("Call-outs", "check_callouts", (public,)))
     sections += [
         ("Header mega menus", "check_mega_menu", ()),
+        ("Image viewer", "check_image_viewer", ()),
         ("Sample pages", "check_samples", ()),
         ("Reading on a phone", "check_phone_reading", ()),
         ("Directory widths", "check_directory_widths", ()),
@@ -2296,10 +2391,11 @@ def main():
         "check_contributor_network": (NETWORK_PATH,),
         "check_directory": ("", "resources/"),
         "check_mega_menu": ("",),
+        "check_image_viewer": ("awop/", "educators-corner/025-active-learning-open-research-phd/"),
     }
     # Phone reading holds the JUST-OS launcher checks, which test CSS and JS rather than one page.
     core = {"check_floating_controls", "check_articles", "check_screens", "check_other_widths", "check_samples",
-            "check_phone_reading", "check_mega_menu"}
+            "check_phone_reading", "check_mega_menu", "check_image_viewer"}
     jobs = []
     for title, name, extra in sections:
         if mode == "core" and name in core:
