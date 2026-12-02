@@ -44,7 +44,7 @@
 /* Side by side when the map has the room, wherever it sits: on its page or inside an article's column. */
 @container (min-width:940px){
   /* Two columns only while the map is there (it is not without JavaScript, or when the shapes fail to load). */
-  .cmap-js .cmap-row:has(.cmap-map-panel){grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+  .cmap-js:not(.cmap-compact) .cmap-row:has(.cmap-map-panel){grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
   /* With every city open, the map keeps its own height instead of growing with the list. */
   .cmap .cmap-row:has(.cmap-all[open]) .cmap-map-panel{align-self:start}
 }
@@ -116,6 +116,19 @@
 .cmap .cmap-all>summary:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .cmap ol.cmap-all-list{max-height:24em;overflow-y:auto;margin-top:6px;padding-inline-end:6px}
 
+/* Compact map card (Nowhere Lab): single card with the disclosure inside it, keeping the map and the
+   following introduction within the first screen on desktop and phone. */
+.cmap.cmap-compact{margin:0 0 20px}
+.cmap.cmap-compact .cmap-panel{padding:16px 18px 12px}
+.cmap.cmap-compact .cmap-panel-head{gap:6px 10px;margin-bottom:10px}
+.cmap.cmap-compact .cmap-zoom button[aria-disabled="true"]{color:var(--soft)}
+.cmap.cmap-compact .cmap-map{flex:0 0 auto}
+.cmap.cmap-compact .cmap-legend{gap:4px 12px;margin-top:10px}
+.cmap.cmap-compact .cmap-places-compact .cmap-all{margin-top:8px}
+.cmap.cmap-compact .cmap-places-compact .cmap-all>summary{padding-top:4px}
+.cmap.cmap-compact:not(.cmap-js) .cmap-panel-head{margin-bottom:8px}
+.cmap.cmap-compact:not(.cmap-js) .cmap-places-compact .cmap-all{margin-top:8px}
+
 /* The page's text beside the ways to take part. */
 .map-after{display:grid;grid-template-columns:minmax(0,580px) minmax(0,420px);justify-content:space-between;gap:28px 56px;align-items:start;margin-top:40px}
 /* The page's own layout sits outside .article-layout, so its text takes the article's type here. */
@@ -145,6 +158,7 @@
   .cmap-stats .cmap-figure{font-size:32px}
   .cmap-stats .cmap-figure-text{margin-top:6px;font-size:21px}
   .cmap .cmap-panel{padding:16px}
+  .cmap.cmap-compact .cmap-panel{padding:16px 16px 10px}
   .cmap .cmap-panel-head :is(h2,h3,h4){font-size:20px}
   .cmap .cmap-zoom{gap:4px}
   .cmap .cmap-zoom .cmap-reset{padding:0 10px}

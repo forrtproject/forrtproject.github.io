@@ -1,0 +1,43 @@
+{{/* The Nowhere Lab member map's figures, read from static/data/nowherelab_members.json (generated daily by
+     scripts/build_nowherelab_map.py from the Nowhere Lab members Google Sheet). Returns a dict matching the shape
+     expected by layouts/partials/doors/community_map.html: `cities` (one entry per country with `city`, `country`,
+     `label`, `count`, `lat`, `lon` — largest first), `members`, `countries`, and `largest`. Call with partialCached. */}}
+{{ $path := "static/data/nowherelab_members.json" }}
+{{ if not (os.FileExists $path) }}
+  {{ errorf "doors/nowherelab_map_data: missing %s" $path }}
+{{ end }}
+{{ $raw := os.ReadFile $path | transform.Unmarshal }}
+{{ if not (and $raw (gt (len $raw) 0)) }}
+  {{ errorf "doors/nowherelab_map_data: %s has no country entries" $path }}
+{{ end }}
+
+{{ $places := slice }}
+{{ range $raw }}
+  {{ $country := trim (printf "%v" (.country | default "")) " " }}
+  {{ $n := int (math.Round (float (.count | default 0))) }}
+  {{ if and $country (gt $n 0) (ne .lat nil) (ne .lon nil) }}
+    {{ $places = $places | append (dict
+      "city" $country
+      "country" ""
+      "label" $country
+      "count" $n
+      "lat" (float .lat)
+      "lon" (float .lon)
+    ) }}
+  {{ end }}
+{{ end }}
+{{ if not (len $places) }}
+  {{ errorf "doors/nowherelab_map_data: %s produced no valid countries" $path }}
+{{ end }}
+
+{{/* Largest first; countries with the same count in alphabetical order. */}}
+{{ $places = sort (sort $places "label") "count" "desc" }}
+{{ $members := 0 }}{{ range $places }}{{ $members = add $members .count }}{{ end }}
+{{ $largest := index $places 0 }}
+
+{{ return dict
+  "cities" $places
+  "members" $members
+  "countries" (len $places)
+  "largest" $largest
+}}

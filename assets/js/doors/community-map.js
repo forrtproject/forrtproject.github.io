@@ -28,7 +28,13 @@ function mountMap(root) {
   root.dataset.ready = 'true';
   const panel = root.querySelector('.cmap-map-panel');
   if (!panel) return;
-  loadShapes(root.dataset.geo).then((paths) => init(root, panel, paths), () => panel.remove());
+  loadShapes(root.dataset.geo).then(
+    (paths) => init(root, panel, paths),
+    () => {
+      if (root.classList.contains('cmap-compact')) root.classList.remove('cmap-js');
+      else panel.remove();
+    },
+  );
 }
 
 // View tabs on /community-map/ (Contributors by affiliation | Slack members by time zone).
@@ -105,7 +111,10 @@ function init(root, panel, paths) {
 
   const svg = document.createElementNS(SVG, 'svg');
   svg.setAttribute('role', 'group');
-  svg.setAttribute('aria-label', `World map of FORRT's ${unitPlural} across ${cities.length} ${placeNoun}. Each circle is a location; the ranked list gives the same figures.`);
+  svg.setAttribute(
+    'aria-label',
+    root.dataset.svgLabel || `World map of FORRT's ${unitPlural} across ${cities.length} ${placeNoun}. Each circle is a location; the ranked list gives the same figures.`,
+  );
   const land = document.createElementNS(SVG, 'g');
   land.setAttribute('class', 'cmap-land');
   land.setAttribute('aria-hidden', 'true');
