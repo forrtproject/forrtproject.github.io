@@ -522,8 +522,8 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 /* Get involved: projects grouped by FORRT's real areas (using Doors area tints and illustrations, DESIGN.md §6),
    clearly distinct from the white, quietly framed Getting started panel above them. */
 .gi-jumps{display:flex;flex-wrap:wrap;gap:0 20px;margin:6px 0 12px;font-size:16px}
-.gi-jumps a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.gi-jumps a:hover{color:var(--ink)}
+.gi-jumps a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:600;text-decoration:none}
+.gi-jumps a:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .gi-areas{display:grid;gap:32px;margin:22px 0 0}
 .gi-area-block[data-area=edu]{--gi-tone:var(--edu);--gi-bg:var(--edu-bg)}
 .gi-area-block[data-area=res]{--gi-tone:var(--res);--gi-bg:var(--res-bg)}
@@ -551,10 +551,10 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 @media(max-width:760px){.get-involved-card{padding:16px}}
 .get-involved-card--team{background:var(--surface)}
 .article-layout .article-style .get-involved-card h4{margin:0 0 8px;font:var(--display-weight) 22px/1.2 var(--display);color:var(--ink)}
-/* Linked titles keep a resting underline (some titles have no link): 1 px in the area colour at 70%, 2 px solid on
-   hover and focus. Teams sit outside the areas, so theirs is the link colour. */
-.article-layout .article-style .get-involved-card h4 a{color:var(--ink);text-decoration:underline 1px color-mix(in srgb,var(--gi-tone,var(--link)) 70%,transparent);text-underline-offset:.2em}
-.article-layout .article-style .get-involved-card h4 a:is(:hover,:focus-visible){color:var(--gi-tone,var(--link));text-decoration-color:currentColor;text-decoration-thickness:2px}
+/* Linked titles take the area's colour (some titles have no link) and underline on hover and focus (DESIGN.md §5).
+   Teams sit outside the areas, so theirs is the link colour. */
+.article-layout .article-style .get-involved-card h4 a{color:var(--gi-tone,var(--link));text-decoration:none}
+.article-layout .article-style .get-involved-card h4 a:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 /* Descriptions stay under 80 characters a line in the wide two-up cards (DESIGN.md §7). */
 .get-involved-card .clamp-desc{max-width:29em}
 .get-involved-card .get-involved-actions{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;min-height:56px;margin-top:auto;padding-top:14px}
