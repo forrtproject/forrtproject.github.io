@@ -72,7 +72,7 @@ Your copy belongs to you and comes with instructions. It needs a Google account.
 19. Do you feel you have enough time to meet with me? (scale from 1, “Inadequate”, to 10, “Perfect”)
 20. How useful do you find one-on-one meetings with me? (scale from 1, “Useless”, to 10, “Perfect”)
 21. Is there something that could make these meetings more useful or productive?
-22. Do you think the current system of formal scheduled\[monthly/weekly/daily\] one-on-one meetings is working? Should these be less frequent, more frequent, or stay as is?
+22. Do you think the current system of formal scheduled \[monthly/weekly/daily\] one-on-one meetings is working? Should these be less frequent, more frequent, or stay as is?
 23. Do you think you would benefit from more formal feedback on your progress?
 24. How supported do you feel by me, and do you think that you are getting the mentoring, career advice, and general guidance to succeed? (scale from 1, “Poorly”, to 10, “Perfect”)
 25. Do you want formal training in giving talks? (Yes, No)
@@ -96,7 +96,7 @@ Your copy belongs to you and comes with instructions. It needs a Google account.
 43. Please rate whether you feel the lab provides you with the tools and technologies you need? (scale from 1, “Inadequate”, to 10, “Perfect”)
 44. Do you feel you have received proper training to perform the techniques required for your work?
 45. Is there further training you would like to receive to help you accomplish your goals?
-46. How easy is it easy to locate things in the lab? (scale from 1, “Impossible”, to 10, “Perfect”)
+46. How easy is it to locate things in the lab? (scale from 1, “Impossible”, to 10, “Perfect”)
 47. How often do you encounter issues that could have been averted if things were better organized? E.g. reagent missing, equipment broken. (Daily, Weekly, Monthly, Rarely)
 48. Please tell me more about the kinds of organizational issues you have encountered and any suggestions to improve such issues.
 49. What is your opinion of the level of technical support in the laboratory? (scale from 1, “Inadequate”, to 10, “Perfect”)
