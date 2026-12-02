@@ -48,16 +48,27 @@ ul.network-icon .ai-google-scholar{font-size:1.24em;line-height:1;-webkit-text-s
 .cite-dialog{width:min(640px,calc(100% - 32px));padding:22px;border:0;border-radius:var(--r-large);background:var(--page);color:var(--ink)}
 .cite-dialog::backdrop{background:rgba(38,45,53,.55)}
 .cite-dialog h2{font-size:26px}
-/* A video from a side column, played at full size (site.js). The close button sits above the player. */
-.video-dialog{width:min(960px,calc(100% - 32px));padding:14px 18px 18px;border:0;border-radius:var(--r-large);background:var(--page);color:var(--ink)}
-.video-dialog::backdrop{background:rgba(38,45,53,.7)}
-.video-dialog-close{display:block;min-height:44px;margin:0 0 10px auto}
+/* Full-size video and image dialogs (media-dialog.js). The bar keeps Close reachable without scrolling. */
+html.media-dialog-lock{overflow:hidden}
+html.media-dialog-gutter{scrollbar-gutter:stable}
+.media-dialog{padding:0;border:0;border-radius:var(--r-large);background:var(--page);color:var(--ink);box-shadow:0 18px 60px rgba(38,45,53,.35)}
+.media-dialog::backdrop{background:rgba(38,45,53,.7)}
+.media-dialog-inner{display:flex;flex-direction:column;gap:10px;padding:12px 16px 16px}
+.media-dialog-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;flex:none}
+.media-dialog-close{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-inline-start:auto;flex:none}
+.video-dialog{width:min(960px,calc(100% - 32px))}
 .video-dialog .video-frame{margin:0}
+.image-dialog{--viewer-chrome:114px;--viewer-pad:32px;width:fit-content;max-width:min(calc(100% - 32px),max(280px,calc((100dvh - var(--viewer-chrome)) * var(--img-ratio,100) + var(--viewer-pad))));max-height:calc(100dvh - 32px);overflow:hidden}
+.image-dialog .media-dialog-inner{max-height:calc(100dvh - 32px)}
+.image-dialog-original{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font:600 16px/1.35 var(--text);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.image-dialog-original:is(:hover,:focus-visible){color:var(--ink);text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
+.image-dialog-img{display:block;flex:0 1 auto;align-self:center;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - var(--viewer-chrome));min-height:0;object-fit:contain;background:#fff;overflow-wrap:break-word}
 .cite-dialog pre{max-height:50vh;overflow:auto;padding:12px;background:var(--surface);border-radius:var(--r-small)}
 
 /* Forced colours drop backgrounds, so filled buttons need an edge, and the dark logo needs a light plate. */
 @media (forced-colors:active){
   .head-join,.cc-window.cc-window .cc-btn,.newsletter-submit,.btn,.tower-entry,.motion-toggle{border:2px solid ButtonText!important}
+  .media-dialog{border:2px solid CanvasText}
   .brand img{background:#fff;padding:2px;border-radius:4px;forced-color-adjust:none}
 }
 /* On a phone the consent banner is compact: tighter padding and its two buttons side by side. The wording stays. */
@@ -67,4 +78,7 @@ ul.network-icon .ai-google-scholar{font-size:1.24em;line-height:1;-webkit-text-s
   .cc-window.cc-window .cc-compliance{display:flex;gap:8px}
   /* The plug-in's second-button margin and the 140 px minimum would overflow a 320 px screen. */
   .cc-window.cc-window .cc-compliance .cc-btn{flex:1 1 0;min-width:0;margin:0;padding:9px 12px}
+  .media-dialog-inner{gap:8px;padding:10px 12px 12px}
+  .image-dialog{--viewer-chrome:90px;--viewer-pad:24px;max-width:min(calc(100% - 16px),max(260px,calc((100dvh - var(--viewer-chrome)) * var(--img-ratio,100) + var(--viewer-pad))));max-height:calc(100dvh - 16px)}
+  .image-dialog .media-dialog-inner{max-height:calc(100dvh - 16px)}
 }

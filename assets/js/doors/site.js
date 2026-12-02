@@ -4,6 +4,7 @@
 import './citations.js';
 import { copyWithFeedback } from './references.js';
 import './glossary.js';
+import { openMediaDialog } from './media-dialog.js';
 
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('nav.primary');
@@ -287,19 +288,7 @@ document.addEventListener('click', (event) => {
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.className = 'video-frame';
   if (poster.closest('[data-video-dialog]') && poster.offsetWidth < 560 && matchMedia('(min-width: 1240px)').matches) {
-    const dialog = document.createElement('dialog');
-    dialog.className = 'video-dialog';
-    dialog.setAttribute('aria-label', frame.title);
-    dialog.innerHTML = '<button class="btn video-dialog-close" type="button">Close</button>';
-    dialog.append(frame);
-    document.body.append(dialog);
-    dialog.querySelector('button').addEventListener('click', () => dialog.close());
-    // A click on the backdrop closes it too.
-    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener('close', () => { dialog.remove(); poster.focus(); });
-    // Focus starts on Close, so Escape closes the dialog until someone moves into the player.
-    dialog.showModal();
-    return;
+    if (openMediaDialog({ className: 'video-dialog', label: frame.title, body: frame, trigger: poster })) return;
   }
   poster.replaceWith(frame);
   frame.focus();
