@@ -1,6 +1,14 @@
 {
   "issues": [
     {
+      "id": "297eb06e-ecd6-11f1-a445-1786c8405abc",
+      "year": 2026,
+      "month": "November",
+      "month_number": 11,
+      "sent_at": "2026-12-01T09:01:12+00:00",
+      "url": "/newsletters/2026-11/"
+    },
+    {
       "id": "4942948c-d3c3-11f1-b6a4-0529705393d3",
       "year": 2026,
       "month": "October",
