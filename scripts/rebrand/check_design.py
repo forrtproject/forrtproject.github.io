@@ -2481,7 +2481,7 @@ def report_budgets(browser, base, root, subfolder, failures):
 def check_icons(root, failures):
     """Every Font Awesome class in the build must be in the subset, or its icon shows nothing."""
     here = os.path.dirname(os.path.abspath(__file__))
-    with open(os.path.join(here, "..", "..", "assets", "css", "doors", "icons.css"), encoding="utf-8") as handle:
+    with open(os.path.join(here, "..", "..", "assets", "css", "icons.css"), encoding="utf-8") as handle:
         known = set(re.findall(r"\.(fa-[a-z0-9-]+)::before", handle.read()))
     used = {}
     # The class pattern and sizing modifiers are the same for pages and for scripts that add icons.
@@ -2504,7 +2504,7 @@ def check_icons(root, failures):
             if name.endswith(".html"):
                 scan(os.path.join(folder, name), os.path.relpath(folder, root))
     for name, where in sorted(used.items()):
-        failures.append(f"icon {name} in {where} is missing from assets/css/doors/icons.css (build_fonts.py --icons)")
+        failures.append(f"icon {name} in {where} is missing from assets/css/icons.css (build_fonts.py --icons)")
     print(f"  {len(known)} icons in the subset, {len(used)} used but missing", flush=True)
 
 

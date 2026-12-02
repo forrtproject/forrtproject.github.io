@@ -200,7 +200,7 @@ reading:
     text: This Library holds a collection of open-access articles and books, websites, and YouTube videos on Indigenous and anti-colonial research methodologies.
 ` | transform.Unmarshal }}
 {{ $page := .Page }}
-{{ $css := resources.Get "css/doors/toolkit.css" | minify | fingerprint "md5" }}
+{{ $css := resources.Get "css/toolkit.css" | minify | fingerprint "md5" }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ $wheel := "img/citation-politics-toolkit.webp" | relURL }}
 <div class="cpt">

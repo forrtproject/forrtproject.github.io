@@ -1,10 +1,10 @@
-{{/* In place of the theme's site_js. Doors pages run assets/js/doors/site.js, loaded from the head,
+{{/* In place of the theme's site_js. Doors pages run assets/js/site.js, loaded from the head,
      and whatever a page itself asks for. jQuery, Bootstrap's script and academic.js load only on
-     pages still on the theme (doors/on_theme). Comments on the conditional libraries are in
+     pages still on the theme (on_theme). Comments on the conditional libraries are in
      site_head.html, which decides them. */}}
 {{ $scr := $.Scratch }}
 {{ $js := hugo.Data.assets.js }}
-{{ $themed := partial "doors/on_theme" . }}
+{{ $themed := partial "on_theme" . }}
 {{ if $themed }}
   {{ printf "<script src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\"></script>" (printf $js.jQuery.url $js.jQuery.version) $js.jQuery.sri | safeHTML }}
   {{ printf "<script src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\"></script>" (printf $js.imagesLoaded.url $js.imagesLoaded.version) $js.imagesLoaded.sri | safeHTML }}

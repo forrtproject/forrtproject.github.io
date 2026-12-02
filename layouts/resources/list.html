@@ -3,14 +3,14 @@
      resources.js loads a small data file for filtering and a fuller one for searching on first
      use, and keeps the state in the address, which is where the home page's topics link to. */}}
 {{ define "main" }}
-{{ $index := partialCached "doors/resource_index" . "resources" }}
+{{ $index := partialCached "resource_index" . "resources" }}
 {{ $total := len $index.pages }}
 {{ $pager := .Paginate $index.pages 24 }}
-{{ $data := partialCached "doors/resource_data" (dict "index" $index) "resources" }}
-{{ $plate := resources.Get "images/doors/area-education-bricks.webp" }}
+{{ $data := partialCached "resource_data" (dict "index" $index) "resources" }}
+{{ $plate := resources.Get "images/area-education-bricks.webp" }}
 <div class="wrap">
   <header class="page-heading">
-    {{ partial "doors/crumbs" (dict "page" . "label" .Params.heading) }}
+    {{ partial "crumbs" (dict "page" . "label" .Params.heading) }}
     <div class="heading-grid">
       <div>
         <h1>{{ .Params.heading }}</h1>
@@ -67,12 +67,12 @@
       <div class="result-bar">
         <p class="result-count" id="resultCount" role="status">{{ if gt $pager.TotalPages 1 }}{{ $first := add 1 (mul (sub $pager.PageNumber 1) $pager.PagerSize) }}Showing {{ lang.FormatNumber 0 $first }}–{{ lang.FormatNumber 0 (math.Min $total (add $first (sub $pager.PagerSize 1))) }} of {{ lang.FormatNumber 0 $total }} resources<span class="visually-hidden">, A to Z</span>{{ else }}Showing all {{ lang.FormatNumber 0 $total }} resources<span class="visually-hidden">, A to Z</span>{{ end }}</p>
         <button class="text-button" id="clearFilters" type="button" hidden>Reset filters</button>
-        {{ partial "doors/pager_top" $pager }}
+        {{ partial "pager_top" $pager }}
         <nav class="pager pager-top" id="clientPagerTop" aria-label="Pages, at the top" hidden></nav>
       </div>
       <p class="active-filters" id="activeFilters" hidden></p>
       <div class="res-grid" id="results">
-        {{ range $pager.Pages }}{{ partial "doors/resource_card" (index $index.items .RelPermalink) }}{{ end }}
+        {{ range $pager.Pages }}{{ partial "resource_card" (index $index.items .RelPermalink) }}{{ end }}
       </div>
       <div class="empty" id="empty" hidden>
         <h2>No resources match these filters.</h2>
@@ -80,7 +80,7 @@
         <p><button class="text-button" id="emptyReset" type="button">Reset filters and search</button></p>
       </div>
       <nav class="pager" id="clientPager" aria-label="Pages" hidden></nav>
-      {{ partial "doors/pager" $pager }}
+      {{ partial "pager" $pager }}
     </div>
   </div>
 
@@ -92,7 +92,7 @@
     <details class="collection-about"><summary>How the collection grew</summary>{{ .Content }}</details>
   </section>
 </div>
-<template id="resCard">{{ partial "doors/resource_card" (dict "title" "" "url" "" "desc" "" "types" slice "levels" slice "clusters" slice) }}</template>
-{{ $js := resources.Get "js/doors/resources.js" | js.Build (dict "minify" true "format" "iife" "target" "es2019") | fingerprint "md5" }}
+<template id="resCard">{{ partial "resource_card" (dict "title" "" "url" "" "desc" "" "types" slice "levels" slice "clusters" slice) }}</template>
+{{ $js := resources.Get "js/resources.js" | js.Build (dict "minify" true "format" "iife" "target" "es2019") | fingerprint "md5" }}
 <script src="{{ $js.RelPermalink }}" defer></script>
 {{ end }}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make shadowless copies of the area plates: assets/images/doors/area-<area>-bricks.webp.
+"""Make shadowless copies of the area plates: assets/images/area-<area>-bricks.webp.
 
     python3 scripts/rebrand/area_plate_bricks.py
 

@@ -3,7 +3,7 @@
 
   {{ partial "disciplines/seo_jsonld.html" . }}
   <div class="wrap clusters-head">
-    {{ partial "doors/crumbs" (dict "page" .) }}
+    {{ partial "crumbs" (dict "page" .) }}
     <h1 class="clusters-site-heading" itemprop="headline">{{ .Params.heading_title | default .Title }}</h1>
     {{ with .Params.subtitle }}<p class="standfirst">{{ . | markdownify }}</p>{{ end }}
   </div>

@@ -6,7 +6,7 @@
 {{ if ge $count 100 }}{{ $resources = printf "%s+" (lang.FormatNumberCustom 0 (mul (div $count 100) 100)) }}{{ end }}
 <div class="wrap welcome-page">
   <header class="article-head">
-    {{ partial "doors/crumbs" (dict "page" .) }}
+    {{ partial "crumbs" (dict "page" .) }}
     <h1>{{ .Title }}</h1>
     <p class="standfirst">For new FORRT members: an introduction to our work and ways to take part.</p>
   </header>
@@ -29,7 +29,7 @@
     <div class="areas">
       {{ range . }}
       <article class="area area-{{ .key }}" aria-labelledby="welcome-area-{{ .key }}">
-        {{ partial "doors/area_plate" (dict "image" .image "alt" .alt) }}
+        {{ partial "area_plate" (dict "image" .image "alt" .alt) }}
         <div class="area-body">
           <h3 id="welcome-area-{{ .key }}">{{ .title }}</h3>
           <ul class="welcome-links">

@@ -48,7 +48,7 @@ summary = "Learn more about FORRT in the interactive flipbook below: If you pref
 +++
 
 <!-- The introduction, the flipbook across the column and then the booklet's contents, whose page numbers turn it
-     (assets/css/doors/sections.css, "The booklet"). -->
+     (assets/css/sections.css, "The booklet"). -->
 
 A 20-page introduction to FORRT: what it is, projects from each of its four areas, and its vision for FORRT's future.
 

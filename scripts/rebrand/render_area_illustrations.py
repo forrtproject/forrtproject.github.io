@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the education, research and community area plates (assets/images/doors/area-*.webp).
+"""Render the education, research and community area plates (assets/images/area-*.webp).
 
     python3 scripts/rebrand/render_area_illustrations.py [education research community]
 
@@ -64,7 +64,7 @@ def main(areas):
             x0, y0, x1, y1 = plate.getchannel("A").point(lambda a: 255 if a > 4 else 0).getbbox()
             plate = plate.crop((max(0, x0 - 5), max(0, y0 - 5), min(plate.width, x1 + 5), min(plate.height, y1 + 5)))
             plate = plate.resize((640, round(640 * plate.height / plate.width)), Image.LANCZOS)
-            plate.save(ROOT / f"assets/images/doors/area-{area}.webp", quality=88, method=6)
+            plate.save(ROOT / f"assets/images/area-{area}.webp", quality=88, method=6)
             print(f"area-{area}.webp from {kind}: {plate.width} × {plate.height}")
         browser.close()
 

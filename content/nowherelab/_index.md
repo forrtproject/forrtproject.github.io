@@ -10,7 +10,7 @@ header_logo: "img/nowherelab-logo.png"
 sharing_image_alt: "Nowhere Lab logo"
 ---
 
-<!-- Layout (assets/css/doors/article.css, "Nowhere Lab"): on a wide screen the meetings, Slack and the guide sit
+<!-- Layout (assets/css/article.css, "Nowhere Lab"): on a wide screen the meetings, Slack and the guide sit
      beside the introduction and the story. The meeting times are given once, set large under
      "Weekly meetings". -->
 <div class="nl-layout">
