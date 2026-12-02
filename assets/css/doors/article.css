@@ -1300,7 +1300,7 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .article-layout .byline-portrait :is(.byline-role,.byline-bio) p{margin:0}
 .article-layout .byline-portrait .network-icon{display:flex;gap:0;margin:2px 0 0 -10px;padding:0;list-style:none}
 .article-layout .byline-portrait .network-icon li{margin:0}
-.article-layout .byline-portrait .network-icon a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--link);font-size:17px}
+.article-layout .byline-portrait .network-icon a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--link);font-size:17px;text-decoration:none}
 .article-layout:has(.byline-portrait) .article-card{display:none}
 }
 .article-layout .article-card-edu .card-authors>li:only-child{grid-template-columns:minmax(0,1fr)}
