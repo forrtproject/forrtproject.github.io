@@ -69,7 +69,7 @@ Other services, some of them in the USA, host our videos, calendars and some tea
 
 | Provider | Content |
 |---|---|
-| Google (YouTube, Calendar, Sheets), [privacy policy](https://policies.google.com/privacy) | Videos, calendars, spreadsheets |
+| Google (YouTube, Calendar), [privacy policy](https://policies.google.com/privacy) | Videos, calendars |
 | LearningApps, Padlet, Rebus Press, NeuroQueer | Teaching activities and pages in the neurodiversity lesson bank |
 
 Videos use the `youtube-nocookie.com` player.

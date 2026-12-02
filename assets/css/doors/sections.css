@@ -766,8 +766,106 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 @media(min-width:1240px){.article-layout .article-style .lesson-plan-pair{grid-template-columns:minmax(0,580px) minmax(0,1fr)}}
 @media(max-width:1000px){.article-layout .article-style .lesson-plan-panel{margin-top:16px}}
 @media(max-width:760px){.article-layout .article-style .lesson-plan-panel{padding:18px 16px}}
-.article-layout .article-style .lesson-plan-sheet-head{margin-bottom:20px}
-@media(min-width:761px){.narrow-screen-only{display:none}}
+.article-layout .article-style .lesson-plan-sheet>h2:first-child{margin:48px 0 8px}
+.article-layout .article-style .lesson-plan-sheet>p:first-of-type{margin:0 0 20px}
+/* Pedagogical activities (shortcodes/lesson_activities.html): search and cluster filters via site.js list_filter,
+   then aligned rows of pale education cards (3 columns from 1240 px, 2 from 760 px, 1 on phones), with progressive
+   "Show more" and .clamp-desc truncation for link-free descriptions. Without JavaScript the toolbar and Show more
+   stay hidden and all cards show. */
+.lesson-activities-toolbar{margin:0 0 24px;padding:20px 22px;background:var(--surface);border-radius:var(--r-large)}
+.lesson-activities-toolbar:not(:has(.list-filter:not([hidden]))){display:none}
+.article-layout .article-style .list-filter.lesson-activities-search{max-width:none;margin:0;padding:0;background:none;border-radius:0}
+.lesson-activities-search .list-filter-search{display:grid;grid-template-columns:minmax(0,520px) auto;align-items:center;column-gap:18px;row-gap:8px}
+.article-layout .article-style .lesson-activities-search label{grid-column:1/-1;margin:0;font:var(--display-weight) 22px/1.2 var(--display);color:var(--ink)}
+.article-layout .article-style .lesson-activities-search input{grid-column:1;grid-row:2;min-height:44px;padding:10px 14px;border:1.5px solid var(--soft);border-radius:var(--r-small);background:#fff;font:400 17px/1.3 var(--text);color:var(--ink)}
+.article-layout .article-style .lesson-activities-search input::placeholder{color:var(--soft);opacity:1}
+.article-layout .article-style .lesson-activities-search .list-filter-count{grid-column:2;grid-row:2;margin:0;font-size:16px;font-weight:600;color:var(--soft);white-space:nowrap}
+.lesson-activities-facets{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.lesson-activities-drawer>summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0;font:700 16px/1.3 var(--text);color:var(--ink);cursor:pointer;list-style:none}
+.lesson-activities-drawer>summary::-webkit-details-marker{display:none}
+.lesson-activities-drawer>summary::after{content:"";flex:none;width:8px;height:8px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.lesson-activities-drawer[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.lesson-activities-fieldset{margin:10px 0 0;padding:0;border:0;min-width:0}
+.lesson-activities-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lesson-activity-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:100%;padding:7px 14px;background:#fff;border:1.5px solid var(--soft);border-radius:999px;font:600 15px/1.3 var(--text);color:var(--ink);text-align:start;cursor:pointer}
+.lesson-activity-chip:hover{border-color:var(--edu);color:var(--edu)}
+.lesson-activity-chip[aria-pressed=true]{background:var(--edu);border-color:var(--edu);color:#fff}
+.lesson-activity-chip-count{color:var(--soft);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.lesson-activity-chip[aria-pressed=true] .lesson-activity-chip-count{color:inherit}
+.article-layout .article-style .lesson-activities-reset{max-width:none;margin:8px 0 0}
+.lesson-activities-reset:has([hidden]){display:none}
+.lesson-activities-reset .list-filter-reset{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;font:700 16px/1.4 var(--text);color:var(--edu);text-decoration:none;cursor:pointer}
+.lesson-activities-reset .list-filter-reset:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
+.article-layout .article-style ul.lesson-activities-list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:none;margin:0;padding:0;list-style:none}
+@media(min-width:761px){.article-layout .article-style ul.lesson-activities-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(min-width:1240px){.article-layout .article-style ul.lesson-activities-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.article-layout .article-style li.lesson-activity-card{display:flex;flex-direction:column;min-width:0;max-width:none;margin:0;padding:18px 20px 12px;background:var(--edu-bg);border-radius:var(--r-large);font-size:16px;line-height:1.48;color:var(--ink);overflow-wrap:anywhere}
+.article-layout .article-style .lesson-activity-title{margin:0 0 8px;font:var(--display-weight) 21px/1.25 var(--display);color:var(--edu);white-space:pre-line}
+.article-layout .article-style .lesson-activity-title--plain{color:var(--ink)}
+.article-layout .article-style .lesson-activity-title a{color:var(--edu);text-decoration:none}
+.article-layout .article-style .lesson-activity-title a:is(:hover,:focus-visible){color:var(--edu);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:4px}
+.lesson-activity-title .fa-external-link-alt{margin-inline-start:4px;font-size:13px;color:var(--soft);vertical-align:1px}
+.article-layout .article-style .lesson-activity-desc{max-width:var(--measure);margin:0;font-size:16px;line-height:1.48;white-space:pre-line}
+.article-layout .article-style .lesson-activity-desc>p{max-width:none;margin:0;font-size:inherit;line-height:inherit}
+/* Activity descriptions clamp tighter than About directories: 3 lines on desktop, 4 on phones before "more". */
+.lesson-activity-desc.is-clamped,.lesson-activity-desc>.is-clamped{-webkit-line-clamp:3;line-clamp:3}
+@media(max-width:760px){.lesson-activity-desc.is-clamped,.lesson-activity-desc>.is-clamped{-webkit-line-clamp:4;line-clamp:4}}
+.article-layout .article-style .lesson-activity-card a:not(.lesson-activity-title a){color:var(--edu);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.article-layout .article-style .lesson-activity-card a:not(.lesson-activity-title a):is(:hover,:focus-visible){color:var(--ink);text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
+.lesson-activity-card .clamp-more{color:var(--edu);font-size:15px}
+.article-layout .article-style .lesson-activity-facts{max-width:none;margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--soft)}
+/* Footer row: Details toggle on the left, small cluster tag on the right when it fits. When Details opens it takes the
+   full width below its summary so the toggle stays put and the cluster tag sits cleanly beneath the panel. */
+.lesson-activity-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-top:auto;padding-top:8px}
+.lesson-activity-details{margin:0;max-width:100%}
+.lesson-activity-details[open]{flex:1 0 100%}
+.lesson-activity-details>summary{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:600 15px/1.3 var(--text);color:var(--edu);cursor:pointer;list-style:none}
+.lesson-activity-details>summary::-webkit-details-marker{display:none}
+.lesson-activity-details>summary::before{content:"";flex:none;width:7px;height:7px;margin-inline-start:2px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.lesson-activity-details[open]>summary::before{transform:translateY(-2px) rotate(45deg)}
+.lesson-activity-details>summary:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
+.lesson-activity-details-body{margin:4px 0 8px;padding:12px 14px;background:#fff;border-radius:var(--r-small);font-size:15px;line-height:1.48;color:var(--ink)}
+.article-layout .article-style .lesson-activity-details-body dl{margin:0}
+.lesson-activity-details-body dl>div{padding:8px 0;border-top:1px solid var(--line)}
+.lesson-activity-details-body dl>div:first-child{padding-top:0;border-top:0}
+.lesson-activity-details-body dl>div:last-child{padding-bottom:0}
+.article-layout .article-style .lesson-activity-details-body dt{margin:0 0 2px;font-size:15px;font-weight:600;color:var(--edu);line-height:1.35}
+.article-layout .article-style .lesson-activity-details-body dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.article-layout .article-style ul.lesson-activity-outcomes-list{margin:2px 0 0;padding-inline-start:1.2em;list-style:disc;white-space:normal}
+.article-layout .article-style ul.lesson-activity-outcomes-list li{max-width:none;margin:0 0 4px;font-size:15px;line-height:1.45}
+.article-layout .article-style ul.lesson-activity-outcomes-list li:last-child{margin-bottom:0}
+.article-layout .article-style .lesson-activity-clusters{display:flex;flex-wrap:wrap;gap:6px;max-width:none;margin:0;margin-inline-start:auto}
+.lesson-activity-details[open]+.lesson-activity-clusters{margin-inline-start:0}
+.lesson-activity-cluster{display:inline-block;padding:2px 9px;background:#fff;border-radius:var(--r-small);font-size:15px;font-weight:600;line-height:1.35;color:var(--edu)}
+.article-layout .article-style .lesson-activities-empty{max-width:none;margin:16px 0 0;padding:22px 24px;background:var(--surface);border-radius:var(--r-large)}
+.article-layout .article-style .lesson-activities-empty h3{margin:0 0 8px;font-size:22px}
+.article-layout .article-style .lesson-activities-empty p{margin:0;font-size:16px}
+.lesson-activities-more-wrap{margin:22px 0 0;text-align:center}
+.lesson-activities-more-wrap:has([hidden]){display:none}
+.article-layout .article-style .btn.lesson-activities-more{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 24px;background:#fff;border:1.5px solid var(--edu);border-radius:999px;font:600 16px/1.3 var(--text)!important;color:var(--edu);cursor:pointer}
+.article-layout .article-style .btn.lesson-activities-more:is(:hover,:focus-visible){background:var(--edu);border-color:var(--edu);color:#fff}
+/* Additional resources beside Contributorship below the activity cards: plain hairline rows (DESIGN.md §4) in the
+   left column of .lesson-plan-pair so neither leaves a half-empty row on desktop. */
+.article-layout .article-style .lesson-plan-sheet-foot{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.article-layout .article-style .lesson-plan-additional{max-width:none;margin:0}
+.article-layout .article-style .lesson-plan-additional>h3{margin:0 0 12px;font-size:23px}
+.article-layout .article-style .lesson-plan-additional ul{max-width:none;margin:0;padding:0;list-style:none}
+.article-layout .article-style .lesson-plan-additional li{max-width:none;margin:0;padding:10px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.45}
+.lesson-plan-additional .fa-external-link-alt{margin-inline-start:3px;font-size:13px;color:var(--soft)}
+@media(max-width:760px){
+  .lesson-activities-toolbar{padding:16px}
+  .lesson-activities-facets{margin:12px 0 0;padding-top:6px}
+  .lesson-activities-drawer>summary{display:flex;justify-content:space-between;width:100%}
+  .lesson-activities-search .list-filter-search{grid-template-columns:minmax(0,1fr)}
+  .article-layout .article-style .lesson-activities-search .list-filter-count{grid-column:1;grid-row:3;margin:4px 0 0;white-space:normal}
+  .article-layout .article-style ul.lesson-activities-list{gap:12px}
+  .article-layout .article-style li.lesson-activity-card{padding:14px 16px 8px}
+  .article-layout .article-style .lesson-activity-title{margin:0 0 6px;font-size:19px}
+  .article-layout .article-style .lesson-activity-title a{display:inline-block;padding:8px 0;margin:-8px 0}
+  .lesson-activity-extra-resources a{display:inline-block;max-width:100%;padding:10px 0;margin:-6px 0}
+  .article-layout .article-style .lesson-plan-additional li{padding:12px 0}
+  .lesson-plan-additional a{padding:10px 0}
+}
 .lesson-plan-motivation{display:flex;flex-direction:column}
 /* The note on the article about the plans is a pale side panel, so it reads as an aside to the motivation. */
 .article-layout .article-style .lesson-plan-article{order:1;margin:8px 0 0;padding:20px 22px;background:var(--edu-bg);border-radius:var(--r-large)}

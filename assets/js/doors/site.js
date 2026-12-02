@@ -4,6 +4,7 @@
 import './citations.js';
 import { copyWithFeedback } from './references.js';
 import './glossary.js';
+import { openMediaDialog } from './media-dialog.js';
 
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('nav.primary');
@@ -140,7 +141,7 @@ if (searchDialog) {
     history.replaceState(null, '', url);
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === '/' && !event.target.closest('input,textarea,select,[contenteditable]')) {
+    if (event.key === '/' && !event.target.closest('input,textarea,select,[contenteditable]') && !document.querySelector('dialog[open]')) {
       event.preventDefault();
       openSearch();
     }
@@ -287,19 +288,7 @@ document.addEventListener('click', (event) => {
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.className = 'video-frame';
   if (poster.closest('[data-video-dialog]') && poster.offsetWidth < 560 && matchMedia('(min-width: 1240px)').matches) {
-    const dialog = document.createElement('dialog');
-    dialog.className = 'video-dialog';
-    dialog.setAttribute('aria-label', frame.title);
-    dialog.innerHTML = '<button class="btn video-dialog-close" type="button">Close</button>';
-    dialog.append(frame);
-    document.body.append(dialog);
-    dialog.querySelector('button').addEventListener('click', () => dialog.close());
-    // A click on the backdrop closes it too.
-    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener('close', () => { dialog.remove(); poster.focus(); });
-    // Focus starts on Close, so Escape closes the dialog until someone moves into the player.
-    dialog.showModal();
-    return;
+    if (openMediaDialog({ className: 'video-dialog', label: frame.title, body: frame, trigger: poster })) return;
   }
   poster.replaceWith(frame);
   frame.focus();
@@ -1047,6 +1036,7 @@ document.querySelectorAll('.list-filter ~ ul > li').forEach((item) => {
 // A search over the list items after it (shortcodes/list_filter.html): items match on their text, and a
 // heading whose lists are all hidden hides too, so the page reads as the matches.
 const listFilter = document.querySelector('.list-filter');
+let refreshClamps = () => {};
 if (listFilter) {
   listFilter.hidden = false;
   const input = listFilter.querySelector('input');
@@ -1207,6 +1197,7 @@ if (listFilter) {
   }
   reset?.addEventListener('click', () => {
     facetBox?.querySelectorAll('[aria-pressed=true]').forEach((button) => button.setAttribute('aria-pressed', 'false'));
+    limit = currentPageSize() || Infinity;
     input.value = '';
     input.dispatchEvent(new Event('input'));
     input.focus();
@@ -1214,17 +1205,49 @@ if (listFilter) {
   // Each entry's text is read once, without its buttons (such as "and 9 more"), so controls are never searched.
   // Accents are set aside on both sides, so "Roseler" finds Röseler and "Lazic" finds Lazić.
   const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '');
-  const words_of = (item) => { const copy = item.cloneNode(true); copy.querySelectorAll('button').forEach((b) => b.remove()); return copy.textContent; };
+  const words_of = (item) => {
+    const copy = item.cloneNode(true);
+    copy.querySelectorAll('button').forEach((b) => b.remove());
+    copy.querySelectorAll('p, div, li, dt, dd, h1, h2, h3, h4, h5, h6, summary, td, th, br, .lesson-activity-cluster, .cluster-resources__type, .game-cluster').forEach((el) => {
+      el.before(' ');
+      el.after(' ');
+    });
+    return copy.textContent;
+  };
   const texts = new Map(sections.flatMap(({items}) => items.map((item) => [item, plain(words_of(item))])));
   const tokens = new Map([...texts.keys()].map((item) => [item, new Set((item.dataset.facets || '').split(' '))]));
   const total = texts.size;
+  const phonePage = matchMedia('(max-width: 759px)');
+  const pageSizeDesktop = parseInt(listFilter.dataset.pageSize || '', 10) || 0;
+  const pageSizePhone = parseInt(listFilter.dataset.pageSizePhone || '', 10) || pageSizeDesktop;
+  const currentPageSize = () => (phonePage.matches ? pageSizePhone : pageSizeDesktop);
+  let limit = currentPageSize() || Infinity;
+  const allItems = sections.flatMap(({items}) => items);
+  const showMore = (pageSizeDesktop || pageSizePhone) && total > Math.min(pageSizeDesktop || total, pageSizePhone || total)
+    ? document.querySelector('.list-filter-more') : null;
+  showMore?.addEventListener('click', () => {
+    const next = allItems[limit];
+    limit += currentPageSize();
+    input.dispatchEvent(new Event('input'));
+    next?.querySelector('a[href], summary, button:not([hidden])')?.focus();
+  });
+  if (pageSizeDesktop && pageSizePhone !== pageSizeDesktop) {
+    phonePage.addEventListener('change', () => {
+      if (limit === pageSizeDesktop || limit === pageSizePhone) {
+        limit = currentPageSize();
+        input.dispatchEvent(new Event('input'));
+      }
+    });
+  }
   let words = /./;
   input.addEventListener('input', () => {
     const query = plain(input.value.trim().toLowerCase());
     words = new RegExp(`(^|[^\\p{L}\\p{N}])${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'iu');
     const chosen = groups.map((group) => [...group.querySelectorAll('[aria-pressed=true]')].map((button) => button.dataset.value))
       .filter((values) => values.length);
+    const filtering = Boolean(query || status || chosen.length);
     let shown = 0;
+    let matched = 0;
     sections.forEach(({heading, items}) => {
       if (!items.length) return;
       let any = false;
@@ -1232,10 +1255,12 @@ if (listFilter) {
         // Matches the start of a word, so "ego" finds ego depletion and not "category".
         const match = (!query || words.test(texts.get(item))) && (!status || item.querySelector(`.status-${status}`))
           && chosen.every((values) => values.some((value) => tokens.get(item).has(value)));
-        item.hidden = !match;
-        if (match) { any = true; shown += 1; }
+        if (match) matched += 1;
+        const visible = match && (filtering || matched <= limit);
+        item.hidden = !visible;
+        if (visible) { any = true; shown += 1; }
       });
-      if (heading) heading.hidden = Boolean(query || status || chosen.length) && !any;
+      if (heading) heading.hidden = filtering && !any;
       const inCard = tocCounts.get(heading);
       if (inCard) {
         inCard.textContent = items.filter((item) => !item.hidden).length;
@@ -1245,6 +1270,8 @@ if (listFilter) {
     count.textContent = query && !shown ? `No ${noun} match “${input.value.trim()}”.` : !query && 'quiet' in listFilter.dataset ? '' : tocCounts.size ? (query || statusWord ? `${shown} of ${total} ${noun}${statusWord ? `: ${statusWord}` : ''}` : '') : `Showing ${shown} of ${total} ${noun}`;
     if (empty) empty.hidden = shown > 0;
     if (reset) reset.hidden = !query && !chosen.length;
+    if (showMore) showMore.hidden = filtering || shown >= matched;
+    refreshClamps();
   });
   input.dispatchEvent(new Event('input'));
 }
@@ -1457,19 +1484,42 @@ const clamps = [...document.querySelectorAll('.clamp-desc')].map((wrap) => {
     label(open ? 'less' : 'more');
   });
   wrap.after(more);
-  return {text, more};
+  return {wrap, text, more};
 });
-const measureClamps = () => clamps.forEach(({text, more}) => {
-  if (more.getAttribute('aria-expanded') === 'true') return;
+const measureClamps = () => clamps.forEach(({wrap, text, more}) => {
+  if (more.getAttribute('aria-expanded') === 'true' || !text.getClientRects().length) return;
   text.classList.remove('is-clamped');
   const line = parseFloat(getComputedStyle(text).lineHeight) || 24;
-  const long = text.scrollHeight > line * (phoneClamp.matches ? CLAMP_ABOVE_PHONE : CLAMP_ABOVE) + 2;
+  const above = Number(wrap.dataset.clampAbove) || CLAMP_ABOVE;
+  const abovePhone = Number(wrap.dataset.clampAbovePhone) || CLAMP_ABOVE_PHONE;
+  const long = text.scrollHeight > line * (phoneClamp.matches ? abovePhone : above) + 2;
   text.classList.toggle('is-clamped', long);
   more.hidden = !long;
 });
 if (clamps.length) {
+  refreshClamps = measureClamps;
   measureClamps();
   document.fonts?.ready.then(measureClamps);
   let timer;
   addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(measureClamps, 150); });
+}
+
+// The footer's "Back to top" tab. It scrolls without adding #top to the address, which some pages use for filters,
+// and stays away from pages of less than two screens. Keyboard focus starts again at the top.
+const topLink = document.querySelector('.foot-top-link');
+if (topLink) {
+  topLink.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.body.tabIndex = -1;
+    document.body.focus({ preventScroll: true });
+    document.body.removeAttribute('tabindex');
+  });
+  const showTopLink = () => {
+    topLink.hidden = document.documentElement.scrollHeight < 2 * innerHeight;
+  };
+  showTopLink();
+  new ResizeObserver(showTopLink).observe(document.body);
+  addEventListener('resize', showTopLink, { passive: true });
 }
