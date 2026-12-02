@@ -1819,7 +1819,7 @@ def check_lesson_activities(browser, base, failures):
            f"initial count matches shown cards: {page.locator('.list-filter-count').text_content()!r}")
     expect(page.evaluate("document.getElementById('lesson-activities-drawer')?.open === true"), "cluster filter drawer opens on desktop")
 
-    # Opening Details on card 1 does not change the height of its neighbour in row 1 or cards in row 2,
+    # Cards in a row share their height; opening Details on card 1 stretches only its own row
     # and holds no nested clamp-more toggle.
     heights_before = page.evaluate("[...document.querySelectorAll('.lesson-activity-card')].slice(0, 6).map((c) => Math.round(c.getBoundingClientRect().height))")
     page.locator(".lesson-activity-card .lesson-activity-details > summary").first.click()
@@ -1831,8 +1831,8 @@ def check_lesson_activities(browser, base, failures):
         nestedMore: cards[0].querySelectorAll('.lesson-activity-details .clamp-more').length,
       };
     }""")
-    expect(open_check["open"] and open_check["heights"][1:] == heights_before[1:] and open_check["nestedMore"] == 0,
-           f"opening Details leaves neighbours and other rows unchanged and nests no 'more' toggle: before={heights_before}, {open_check}")
+    expect(open_check["open"] and open_check["heights"][3:] == heights_before[3:] and len(set(heights_before[:3])) == 1 and open_check["nestedMore"] == 0,
+           f"a row's cards share one height, opening Details leaves other rows unchanged and nests no 'more' toggle: before={heights_before}, {open_check}")
     page.locator(".lesson-activity-card .lesson-activity-details > summary").first.click()
 
     # Show more reveals the next 12 cards and moves keyboard focus into the newly revealed card.
