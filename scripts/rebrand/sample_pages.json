@@ -41,6 +41,6 @@
   "one-off (welcome)": "/welcome/",
   "games": "/games/",
   "booklet": "/booklet/",
-  "chatbot": "/just_os_chatbot/",
+  "chatbot": "/just-os-chatbot/",
   "404": "/404.html"
 }

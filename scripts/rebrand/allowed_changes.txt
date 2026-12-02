@@ -119,3 +119,5 @@ awards/Leo_Waaijers_Open_Science_Award_2026/3.webp  # #1323: NWO reel slide repl
 awards/Leo_Waaijers_Open_Science_Award_2026/4.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
 awards/Leo_Waaijers_Open_Science_Award_2026/5.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
 apps/community_map.html  # Redirect stub to /community-map/ replaces the 1.9 MB Leaflet page; skips standalone-count and SEO-head comparison in compare_builds.py. Remove once main has the redirect
+just-os-chatbot/index.html  # Hyphenated URL replacing /just_os_chatbot/ (old URL kept as a Hugo alias)
+just_os_chatbot/index.html  # Now a Hugo alias redirect to /just-os-chatbot/, so it moves out of the plain-page structured-data count

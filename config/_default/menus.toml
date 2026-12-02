@@ -317,7 +317,7 @@
 
 [[main]]
   name = "JUST-OS Chatbot"
-  url = "just_os_chatbot"
+  url = "just-os-chatbot"
   weight = 46
   parent = "nexus"
   [main.params]
