@@ -2157,7 +2157,7 @@ def check_nowherelab_map(browser, base, width, expect):
     last_btn.focus()
     page.keyboard.press("Enter")
     page.wait_for_function(settled, timeout=5000)
-    page.wait_for_timeout(100)
+    page.wait_for_function("() => { const r = document.activeElement.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }", timeout=5000)
     activated = page.evaluate("""() => {
       const el = document.activeElement;
       const rect = el ? el.getBoundingClientRect() : null;

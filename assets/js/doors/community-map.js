@@ -418,13 +418,12 @@ function init(root, panel, paths) {
     name.replaceWith(button);
     buttons.push(button);
     button.addEventListener('click', (event) => {
+      // Before the zoom: focus moves the map on its own, at the zoom it has.
+      if (root.classList.contains('cmap-compact') && event.detail === 0) circles[i].focus({ preventScroll: true });
       pin(i);
       reveal(i, Math.max(zoom, CITY_ZOOM));
       const box = map.getBoundingClientRect();
       if (box.top < 0 || box.bottom > window.innerHeight) map.scrollIntoView({ block: 'center', behavior: still() ? 'auto' : 'smooth' });
-      if (root.classList.contains('cmap-compact') && event.detail === 0) {
-        circles[i].focus({ preventScroll: true });
-      }
     });
   });
   function markList(i) {
