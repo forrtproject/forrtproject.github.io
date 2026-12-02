@@ -129,3 +129,4 @@ teaching_os/PostEdu1_hu.png # Social-image derivative moved with /teaching_os/ t
 mapping-os/index.html       # Hyphenated URL replacing /mapping_os/ (old URL kept as a Hugo alias)
 about/cite-us/index.html    # Hyphenated URL replacing /about/cite_us/ (old URL kept as a Hugo alias)
 about/cite_us/index.html    # Now a Hugo alias redirect to /about/cite-us/, so it moves out of the plain-page structured-data count
+talk/openday22/index.html   # Hugo alias redirecting retired /talk/openday22/ links to /about/us/
