@@ -247,7 +247,7 @@
 
   [[main]]
     name = "Mapping OS Communities"
-    url = "/mapping_os"
+    url = "/mapping-os"
     weight = 43
     parent = "nexus"
 
