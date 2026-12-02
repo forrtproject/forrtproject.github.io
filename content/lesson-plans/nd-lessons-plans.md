@@ -55,8 +55,8 @@ subtitle = ""
      panel beside it holding the way into the whole collection and the quieter routes for writing a plan and for
      feedback; on a phone the lessons follow the introduction straight away and that panel comes after them. The
      effect sizes plan leads the OSF plans with its teaching sequence, taken from LessonPlans1.pdf, and its first page.
-     Then the external plans beside the PhD workshop, contributing beside feedback, the table of activities with its
-     credit, and the background. -->
+     Then the external plans beside the PhD workshop, contributing beside feedback, the filterable pedagogical
+     activities with their credit and additional resources, and the background. -->
 <div class="lesson-plan-top">
 <div class="lesson-plan-intro">
 
@@ -176,9 +176,9 @@ Browse all lesson plans | The full collection in FORRT's OSF repository | https:
 
 ## Contribute
 
-You can still contribute to the collection of Lesson Plans by adding your ideas in the Google sheet below. Furthermore, if you would like your lesson plans to be included among the several others [in this OSF repository](https://osf.io/th254/), please use the [Lesson Plan's template](https://docs.google.com/document/d/1OMyhKBUUceJHvZRJ0lNSclDXBcoYpQQDCn-zJ_2teXI/edit) and contact Madeleine Pownall or Flavio Azevedo at FORRT's slack channel. Or feel free to email [info@forrt.org](mailto:info@forrt.org).
+You can contribute to the collection of Lesson Plans by adding your ideas to the [Activities tab of our Google sheet](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit#gid=0). Furthermore, if you would like your lesson plans to be included among the several others [in this OSF repository](https://osf.io/th254/), please use the [Lesson Plan's template](https://docs.google.com/document/d/1OMyhKBUUceJHvZRJ0lNSclDXBcoYpQQDCn-zJ_2teXI/edit) and contact Madeleine Pownall or Flavio Azevedo at FORRT's slack channel. Or feel free to email [info@forrt.org](mailto:info@forrt.org).
 
-We hope to keep producing more Lesson Plans, so please check this space. Our community is working on this ["Table of Activities"](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit#gid=0) to which you can add your own ideas (see how to contribute below) and help us empower educators and stakeholders with high quality and accessible lesson plans (and educational materials) to accelerate institutional change towards the integration of open and reproducible science into Higher Education curricula!
+We hope to keep producing more Lesson Plans, so please check this space. Your ideas help empower educators and stakeholders with high quality and accessible lesson plans (and educational materials) to accelerate institutional change towards the integration of open and reproducible science into Higher Education curricula!
 
 </div>
 <div class="lesson-plan-panel">
@@ -193,19 +193,25 @@ Please consider [giving us your feedback (critical or otherwise) when using thes
 </div>
 
 <div class="lesson-plan-sheet">
-<div class="lesson-plan-pair lesson-plan-sheet-head">
-<div>
 
 ## Pedagogical Activities
 
-<div class="lesson-plan-sheet-links">
+Suggest an activity in [FORRT's Table of Activities (Google Sheets)](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit#gid=0); reviewed suggestions are added here.
 
-[Open the full table](https://docs.google.com/spreadsheets/d/e/2PACX-1vRxqwa1rfgn-mB2hdCd3DzQHYMV7bOpQw6hRwXQodSnKjL1QvV4r5Aaf0kr-AVKc9zk60ejgDhZ-FLV/pubhtml) in Google Sheets.<span class="narrow-screen-only"> On a narrow screen, the table below scrolls sideways.</span>
+{{< lesson_activities >}}
 
-Contribute to [FORRT's Lesson Plans (Google sheets)](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk)
+<div class="lesson-plan-pair lesson-plan-sheet-foot">
+<section class="lesson-plan-additional" aria-labelledby="additional-resources">
 
-</div>
-</div>
+### Additional resources
+
+- [Course syllabi for open and reproducible methods <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span>](https://osf.io/vkhbt/)
+- [Introduction to preregistration lecture by SIOS <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span>](https://osf.io/p4g53/)
+- [Presentation with open science teaching formats <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span>](https://docs.google.com/presentation/d/1KbysZCt7C-RDE7v8Sa_aIB14ZQGTwhe5k2TZrJOHCM0/edit)
+- [FAIRsharing](https://fairsharing.org/), a registry of repositories, standards and data policies
+- Journals on teaching psychology: Teaching of Psychology (Scholarly Teaching Corner), Scholarship of Teaching and Learning in Psychology, Psychology Teaching Review and Psychology Learning and Teaching
+
+</section>
 <div class="lesson-plan-panel">
 
 ### Contributorship
@@ -216,8 +222,6 @@ These resources were created as part of the Society for Improving Psychological 
 
 </div>
 </div>
-
-{{< click_to_load src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRxqwa1rfgn-mB2hdCd3DzQHYMV7bOpQw6hRwXQodSnKjL1QvV4r5Aaf0kr-AVKc9zk60ejgDhZ-FLV/pubhtml?widget=true&headers=false" provider="Google" label="This document" title="Table of lesson plans" height="700" style="width:100%;" >}}
 
 </div>
 
