@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-DOORS = ROOT / "assets/images/doors"
+DOORS = ROOT / "assets/images"
 AREAS = ("education", "research", "justice", "community")
 REACH = 3  # px: how far a brick edge looks for the shadow behind it
 

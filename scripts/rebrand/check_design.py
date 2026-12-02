@@ -2495,7 +2495,7 @@ def check_icons(root, failures):
                     if name not in known:
                         used.setdefault(name, where)
 
-    for folder in ("static/js", "assets/js/doors"):
+    for folder in ("static/js", "assets/js"):
         for name in os.listdir(os.path.join(here, "..", "..", folder)):
             if name.endswith(".js"):
                 scan(os.path.join(here, "..", "..", folder, name), folder)
