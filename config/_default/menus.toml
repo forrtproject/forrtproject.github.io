@@ -373,7 +373,7 @@
 
 [[main]]
   name = "Mapping Open Science Communities"
-  url = "mapping_os"
+  url = "mapping-os"
   weight = 53
   parent = "nexus"
   [main.params]

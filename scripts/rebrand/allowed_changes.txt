@@ -62,7 +62,7 @@ about/page/1/index.html    # The same: the About list page and its pager are gon
 about/page/2/index.html    # The same
 equityinos/index.html      # Content review (init-eq-04): title is now "Equity in Open Scholarship"
 impact/index.html          # Content review (nexus-impact-recently): description no longer opens with "Recently"
-mapping_os/index.html      # Content review (init-mo-03): description uses the name "Mapping Open Science Communities"
+mapping_os/index.html      # Content review (init-mo-03) and now a Hugo alias redirect to /mapping-os/, so it moves out of the plain-page structured-data count
 pedagogies/004-thomas-rhys-evans/index.html  # Content review (nexus-pedagogies-evan-name): summary spells "Evans" correctly
 welcome/index.html         # Content review (sol-welcome-counters): description drops the outdated list of teams
 about/teams/index.html     # Content review (community-teams-intro-grammar): description's list of purposes made grammatical
@@ -126,3 +126,4 @@ teaching_os/index.html      # Now a Hugo alias redirect to /teaching-os/, so it 
 teaching_os/PostEdu.webp    # Page-bundle image moved with /teaching_os/ to /teaching-os/
 teaching_os/PostEdu1.webp   # Page-bundle image moved with /teaching_os/ to /teaching-os/
 teaching_os/PostEdu1_hu.png # Social-image derivative moved with /teaching_os/ to /teaching-os/
+mapping-os/index.html       # Hyphenated URL replacing /mapping_os/ (old URL kept as a Hugo alias)

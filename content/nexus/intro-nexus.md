@@ -75,7 +75,7 @@ FORRT's e-learning platform (or Nexus) is a hub for community-driven initiatives
 * [Impact of Open Science on students](/impact)
 * [JUST-OS Chatbot](/just-os-chatbot)
 * [Lesson Plans](/lesson-plans/)
-* [Mapping Open Science Communities](/mapping_os)
+* [Mapping Open Science Communities](/mapping-os)
 * [Pedagogies](/pedagogies)
 * [Social Justice Initiatives](/dei)
 * [Summaries](/summaries)
