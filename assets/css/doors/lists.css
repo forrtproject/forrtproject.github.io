@@ -391,7 +391,7 @@ ul.ped-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;
 .ped-materials-label{font-weight:700;color:var(--ink)}
 .ped-links{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;padding:0;list-style:none}
 .ped-links li{margin:0}
-.ped-links a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:36px;color:var(--link);font-weight:600;text-decoration:none}
+.ped-links a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;min-height:36px;color:var(--link);font-weight:600;text-decoration:none}
 .ped-links a:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 @media(max-width:760px){
   .ped-card .ac-body{padding:16px 18px 18px}
