@@ -69,6 +69,9 @@ Hard checks (exit 1 if any fails):
      their first letter.
   34. The Visitors page names its most-read pages by title, not as a path,
      whenever this build has the page.
+  35. The old browser extension page redirects to FORRT ORE outside staging.
+     Staging leaves the separate extension site intact, and robots.txt drops
+     the retired extension sitemap URL.
 
 Report-only sections (never fail): pages with no <h1>, the
 site-wide share of images that carry both width and height, pages whose
@@ -290,8 +293,8 @@ class Page:
                              if (m.get("name") or "").lower() == "description"]
         robots = " ".join((m.get("content") or "").lower() for m in parser.metas
                           if (m.get("name") or "").lower() == "robots")
-        refresh = any((m.get("http-equiv") or "").lower() == "refresh"
-                      for m in parser.metas)
+        self.refreshes = [m.get("content") or "" for m in parser.metas
+                          if (m.get("http-equiv") or "").lower() == "refresh"]
         url_path = "/" + os.path.dirname(path).replace(os.sep, "/")
         self.url_path = url_path.rstrip("/") + "/"
         elsewhere = (parser.canonical is not None and
@@ -299,7 +302,7 @@ class Page:
         # Redirect stubs, noindexed pages and pages canonicalised to another URL
         # never reach search results as such.
         self.noindex = "noindex" in robots
-        self.indexable = not self.noindex and not refresh and not elsewhere
+        self.indexable = not self.noindex and not self.refreshes and not elsewhere
         self.jsonld = parser.jsonld
         self.canonical = parser.canonical
         self.largest_inline_script = parser.largest_inline_script
@@ -1173,6 +1176,37 @@ def check_visitors_page_titles(public_dir, base_prefix=""):
     return sorted(set(failures))
 
 
+def check_extension_move(public_dir, pages):
+    target = "https://forrt.org/forrt-ore/"
+    old_path = "chromium-extension/index.html"
+    failures = []
+    staging = False
+    robots_path = os.path.join(public_dir, "robots.txt")
+    if not os.path.isfile(robots_path):
+        failures.append("robots.txt (missing)")
+    else:
+        retired_sitemap = "https://forrt.org/chromium-extension/sitemap.xml"
+        with open(robots_path, encoding="utf-8") as handle:
+            for line in handle:
+                directive, _, value = line.split("#", 1)[0].partition(":")
+                directive = directive.strip().lower()
+                value = value.strip()
+                if directive == "disallow" and value == "/":
+                    staging = True
+                if directive == "sitemap" and value == retired_sitemap:
+                    failures.append("robots.txt (lists the retired extension sitemap)")
+
+    if staging:
+        if os.path.exists(os.path.join(public_dir, "chromium-extension")):
+            failures.append("chromium-extension/ (staging build would replace the extension site)")
+    else:
+        redirect = next((p for p in pages if p.path == old_path), None)
+        if (redirect is None or redirect.refreshes != [f"0; url={target}"]
+                or redirect.canonical != target or target not in redirect.anchors):
+            failures.append(f"{old_path} (missing instant redirect, canonical URL or fallback link)")
+    return failures
+
+
 def main(public_dir, summaries=None):
     pages = load_pages(public_dir)
     home = next((p for p in pages if p.path == "index.html"), None)
@@ -1212,6 +1246,7 @@ def main(public_dir, summaries=None):
         "32. Bulgarian glossary language metadata, headings and links": check_bulgarian_glossary(pages),
         "33. each glossary hub lists every letter once": check_glossary_hub_letters(public_dir),
         "34. the Visitors page names its most-read pages by title": check_visitors_page_titles(public_dir, base_prefix),
+        "35. old extension page redirects to FORRT ORE": check_extension_move(public_dir, pages),
     }
     conditional = check_conditional_assets(pages)
     results["3. conditional highlight.js / mermaid loading"] = [
