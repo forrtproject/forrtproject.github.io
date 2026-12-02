@@ -1914,7 +1914,8 @@ def check_lesson_activities(browser, base, failures):
     expect(page.input_value("#list-filter-input") == "" and page.evaluate(visible_cards) == initial
            and page.evaluate("document.activeElement?.id === 'list-filter-input'"),
            "Reset clears filters/search, restores initial subset and focuses the search field")
-    expect(not any("google" in url for url in requests), f"no request goes to Google: {[u for u in requests if 'google' in u][:3]}")
+    to_google = [url for url in requests if "google" in (urlsplit(url).hostname or "")]
+    expect(not to_google, f"no request goes to Google: {to_google[:3]}")
     expect(not errors, f"no script errors on /lesson-plans/: {errors[:2]}")
     page.context.close()
 
