@@ -10,6 +10,7 @@ flora-pubpeer
 flora-replication-atlas
 flora-validation
 flora-zotero
+forrt-ore
 fred
 fred-apps
 handbook

@@ -69,6 +69,7 @@ class DescriptionURLReport(unittest.TestCase):
                     "<meta name='twitter:card' content='summary_large_image'>")
             (Path(public) / "index.html").write_text(html, encoding="utf-8")
             (Path(public) / "sitemap.xml").write_text(URLSET % "<url><loc>https://forrt.org/</loc></url>", encoding="utf-8")
+            (Path(public) / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
             cluster = Path(public) / "clusters" / "cluster-1" / "index.html"
             cluster.parent.mkdir(parents=True)
             cluster.write_text("<meta name='description' content='Cluster 1'><h1>Cluster 1</h1>", encoding="utf-8")
