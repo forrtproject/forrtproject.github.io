@@ -43,6 +43,8 @@ def parse(text: str) -> list[dict]:
         if count < 1 or not (-90 <= lat <= 90) or not (-180 <= lon <= 180):
             raise ValueError(f"row {i} has an implausible value: {row}")
         members.append({"country": country, "count": count, "lat": round(lat, 4), "lon": round(lon, 4)})
+    if len({m["country"].casefold() for m in members}) < len(members):
+        raise ValueError("a country is listed twice")
     if not members:
         raise ValueError("no member rows found")
     return sorted(members, key=lambda m: m["country"])

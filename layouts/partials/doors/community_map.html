@@ -55,7 +55,7 @@
         <div class="cmap-zoom"{{ if $isNowhere }} data-needs-js{{ end }} role="group" aria-label="Zoom the map">
           <button type="button" class="cmap-in" aria-label="Zoom in" aria-disabled="false"><span aria-hidden="true">+</span></button>
           <button type="button" class="cmap-out" aria-label="Zoom out" aria-disabled="true"><span aria-hidden="true">&minus;</span></button>
-          <button type="button" class="cmap-reset" aria-label="Reset: show the whole world" aria-disabled="true">Reset</button>
+          <button type="button" class="cmap-reset" aria-label="Reset: show the whole {{ if $data.bounds }}map{{ else }}world{{ end }}" aria-disabled="true">Reset</button>
         </div>
       </div>
       <div class="cmap-map"{{ if $isNowhere }} data-needs-js{{ end }} data-zoom="1"></div>
