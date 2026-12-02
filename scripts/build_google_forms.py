@@ -20,6 +20,7 @@ import html
 import json
 import re
 import sys
+import traceback
 import time
 import urllib.error
 import urllib.request
@@ -261,6 +262,9 @@ def main():
         return check() if "--check" in sys.argv[1:] else build()
     except GoogleUnreachable as problem:
         print(f"Could not reach Google: {problem}", file=sys.stderr)
+        return 2
+    except Exception:  # Python's own exit code for a crash is 1, which means "a form changed"
+        traceback.print_exc()
         return 2
 
 
