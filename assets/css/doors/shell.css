@@ -41,7 +41,7 @@ nav.primary>a[aria-current]{text-decoration:underline;text-underline-offset:5px}
 .site-foot .foot-top-link[hidden]{display:none}
 .site-foot .foot-top-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
 @media print{.site-foot .foot-top-link{display:none}}
-.site-foot .foot-top-link:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+.site-foot .foot-top-link:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
 .site-foot p{text-align:inherit}
 .site-foot a{color:inherit}
 .foot-top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
