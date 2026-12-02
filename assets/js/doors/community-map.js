@@ -90,10 +90,37 @@ function toPaths(geojson) {
   }).filter(Boolean);
 }
 
+// A hexagon standing on a corner, by its centre and width.
+function hexagon(cx, cy, w) {
+  const h = w / Math.sqrt(3);
+  const p = (px, py) => `${(cx + px).toFixed(2)} ${(cy + py).toFixed(2)}`;
+  return `M${p(0, -h)}L${p(w / 2, -h / 2)}L${p(w / 2, h / 2)}L${p(0, h)}L${p(-w / 2, h / 2)}L${p(-w / 2, -h / 2)}Z`;
+}
+
+// The land as one path of hexagon tiles: the countries are painted on a canvas, and a tile stands where its centre is land.
+function hexLand(paths, bounds) {
+  const canvas = document.createElement('canvas');
+  canvas.width = WIDTH;
+  canvas.height = HEIGHT;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  paths.forEach((d) => context.fill(new Path2D(d), 'evenodd'));
+  const { data } = context.getImageData(0, 0, WIDTH, HEIGHT);
+  const tile = 8.2;
+  const rowStep = (tile * Math.sqrt(3)) / 2;
+  let d = '';
+  for (let row = 0, cy = bounds.y; cy < bounds.y + bounds.h; row += 1, cy += rowStep) {
+    for (let cx = bounds.x + (row % 2 ? tile / 2 : 0); cx < bounds.x + bounds.w; cx += tile) {
+      if (data[(Math.round(cy) * WIDTH + Math.round(cx)) * 4 + 3] > 100) d += hexagon(cx, cy, tile * 0.86);
+    }
+  }
+  return d;
+}
+
 function init(root, panel, paths) {
   const cities = JSON.parse(root.querySelector('.cmap-data').textContent);
   const bins = JSON.parse(root.dataset.bins);
-  const stepDiameters = root.dataset.stepDiameters ? JSON.parse(root.dataset.stepDiameters) : null;
+  // Nowhere Lab's map: hexagons on a land of hexagon tiles. A hexagon's area follows its number of members.
+  const hex = root.classList.contains('cmap-hex');
   const rawBounds = root.dataset.bounds ? JSON.parse(root.dataset.bounds) : null;
   const bounds = rawBounds
     ? {
@@ -129,7 +156,7 @@ function init(root, panel, paths) {
   const land = document.createElementNS(SVG, 'g');
   land.setAttribute('class', 'cmap-land');
   land.setAttribute('aria-hidden', 'true');
-  paths.forEach((d) => {
+  (hex ? [hexLand(paths, bounds)] : paths).forEach((d) => {
     const path = document.createElementNS(SVG, 'path');
     path.setAttribute('d', d);
     land.appendChild(path);
@@ -148,6 +175,8 @@ function init(root, panel, paths) {
     circle.setAttribute('aria-label', `${placeLabel(city)}: ${formatCount(city.count)}`);
     circle.dataset.city = String(i);
     dots.appendChild(circle);
+    // The circle stays the target; the hexagon drawn over it is what shows.
+    if (hex) dots.appendChild(document.createElementNS(SVG, 'path')).setAttribute('class', 'cmap-hexagon');
     return circle;
   });
   const ring = document.createElementNS(SVG, 'circle');
@@ -180,16 +209,20 @@ function init(root, panel, paths) {
   const centre = () => [view.x + view.w / 2, view.y + view.h / 2];
   const scale = () => (map.clientWidth || bounds.w) / view.w; // px per map unit
 
+  // Widths in pixels, the same at every zoom; the legend's are set with them.
+  const hexWidth = (count) => Math.max(Math.min(Math.max(map.clientWidth / 64, 6.4), 9.2) * Math.sqrt(count), 9);
   const draw = () => {
+    if (hex) panel.querySelectorAll('.cmap-hexkey').forEach((key) => key.style.setProperty('--d', `${hexWidth(Number(key.dataset.count)).toFixed(1)}px`));
     zoom = bounds.w / view.w;
     svg.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.w.toFixed(2)} ${view.h.toFixed(2)}`);
     const s = scale();
     const floor = minRadius / s;
     circles.forEach((circle, i) => {
-      const r = stepDiameters
-        ? (stepDiameters[step(cities[i].count) - 1] / 2) / s
+      const r = hex
+        ? hexWidth(cities[i].count) / 2 / s
         : Math.max(baseRadius(cities[i].count) / Math.sqrt(zoom), floor);
       circle.setAttribute('r', r.toFixed(2));
+      if (hex) circle.nextSibling.setAttribute('d', hexagon(Number(circle.getAttribute('cx')), Number(circle.getAttribute('cy')), 2 * r));
     });
     map.dataset.zoom = String(Math.round(zoom * 100) / 100);
     // Keep zoom controls focusable via aria-disabled so keyboard users do not lose focus on reaching a limit or pressing Reset.

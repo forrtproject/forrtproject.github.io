@@ -31,22 +31,21 @@
 {{ $unitPlural := cond (or $isSlack $isNowhere) "members" "contributors" }}
 {{ $placeNoun := cond $isNowhere "countries" (cond $isSlack "time-zone hubs" "cities") }}
 {{ $allNoun := cond $isNowhere "countries" (cond $isSlack "hubs" "cities") }}
-{{ $svgLabel := cond $isNowhere (printf "World map of Nowhere Lab members across %d countries. Each circle is a country; the list below gives the same figures." (len $cities)) "" }}
+{{ $svgLabel := cond $isNowhere (printf "World map of Nowhere Lab members across %d countries. Each hexagon is a country; the list below gives the same figures." (len $cities)) "" }}
 {{ if not (and .page (eq .page.Path "/community-map")) }}
   {{ $css := resources.Get "css/doors/map.css" | minify | fingerprint "md5" }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ end }}
 {{ if $cities }}
 {{ $max := (index $cities 0).count }}
-<div class="cmap{{ if $isNowhere }} cmap-compact{{ end }}"
+<div class="cmap{{ if $isNowhere }} cmap-compact cmap-hex{{ end }}"
   data-geo="{{ "countries.geojson" | relURL }}"
   data-bins="{{ $bins | jsonify }}"
   data-unit-singular="{{ $unitSingular }}"
   data-unit-plural="{{ $unitPlural }}"
   data-place-noun="{{ $placeNoun }}"{{ with $svgLabel }}
   data-svg-label="{{ . }}"{{ end }}{{ if $isNowhere }}
-  data-bounds="{{ $data.bounds | jsonify }}"
-  data-step-diameters="[8,12,17,23,30]"{{ end }}>
+  data-bounds="{{ $data.bounds | jsonify }}"{{ end }}>
   <script>document.currentScript.parentElement.classList.add('cmap-js')</script>
   <div class="cmap-row">
     <section class="cmap-panel cmap-map-panel"{{ if not $isNowhere }} data-needs-js{{ end }} aria-label="{{ $mapAria }}">
@@ -62,13 +61,14 @@
       <div class="cmap-legend"{{ if $isNowhere }} data-needs-js{{ end }}>
         <p>{{ $colLabel }}</p>
         <ul>
+          {{ if $isNowhere }}{{ range slice 1 8 20 }}<li><span class="cmap-hexkey" data-count="{{ . }}" aria-hidden="true"></span>{{ . }}</li>{{ end }}{{ else }}
           {{ range $i, $low := $bins }}
           <li><span class="cmap-swatch cmap-step-{{ add $i 1 }}" aria-hidden="true"></span>{{ $low }}
             {{- if lt (add $i 1) (len $bins) }}
               {{- $high := sub (index $bins (add $i 1)) 1 -}}
               {{- if gt $high $low }}–{{ $high }}{{ end -}}
             {{ else }}+{{ end }}</li>
-          {{ end }}
+          {{ end }}{{ end }}
         </ul>
       </div>
       {{ if $isNowhere }}

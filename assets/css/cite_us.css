@@ -1,4 +1,4 @@
-/* The citation boxes on /about/cite_us/. */
+/* The citation boxes on /about/cite-us/. */
 .cite-us-section{margin:0 0 28px}
 .cite-us-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;margin:0 0 12px;padding:14px 16px;background:var(--surface);border-radius:var(--r-small)}
 .cite-us-text{font-size:16px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}

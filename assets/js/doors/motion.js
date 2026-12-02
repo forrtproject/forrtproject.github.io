@@ -21,7 +21,7 @@ export const onMotionChange = (listener) => listeners.push(listener);
 
 function showState() {
   document.querySelectorAll('.motion-toggle').forEach((button) => {
-    button.textContent = isPaused() ? 'Play animation' : 'Pause animation';
+    button.textContent = isPaused() ? 'Play animations' : 'Pause animations';
     button.title = button.textContent;
     button.classList.toggle('is-paused', isPaused());
   });

@@ -116,28 +116,32 @@
 .cmap .cmap-all>summary:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .cmap ol.cmap-all-list{max-height:24em;overflow-y:auto;margin-top:6px;padding-inline-end:6px}
 
-/* Compact map card (Nowhere Lab): single card with the disclosure inside it, keeping the map and the
-   following introduction within the first screen on desktop and phone. Bubbles match their legend classes
-   in CSS pixels, with a light outline and slight transparency so overlaps in Europe stay readable. */
-.cmap.cmap-compact{margin:0 0 20px}
-.cmap.cmap-compact .cmap-panel{padding:16px 18px 12px}
-.cmap.cmap-compact .cmap-panel-head{gap:6px 10px;margin-bottom:10px}
-.cmap.cmap-compact .cmap-zoom button[aria-disabled="true"]{color:var(--soft)}
-.cmap.cmap-compact .cmap-map{flex:0 0 auto;aspect-ratio:5/2}
-.cmap.cmap-compact .cmap-cities circle{fill-opacity:.84;stroke:#fff;stroke-width:1.25}
-.cmap.cmap-compact .cmap-cities circle:focus-visible{stroke:var(--ink);stroke-width:3;fill-opacity:1}
-.cmap.cmap-compact .cmap-legend{gap:4px 12px;margin-top:10px}
-.cmap.cmap-compact .cmap-legend ul{gap:4px 10px}
-.cmap.cmap-compact .cmap-swatch{opacity:.84}
-.cmap.cmap-compact .cmap-swatch.cmap-step-1{--d:8px}
-.cmap.cmap-compact .cmap-swatch.cmap-step-2{--d:12px}
-.cmap.cmap-compact .cmap-swatch.cmap-step-3{--d:17px}
-.cmap.cmap-compact .cmap-swatch.cmap-step-4{--d:23px}
-.cmap.cmap-compact .cmap-swatch.cmap-step-5{--d:30px}
-.cmap.cmap-compact .cmap-places-compact .cmap-all{margin-top:8px}
-.cmap.cmap-compact .cmap-places-compact .cmap-all>summary{padding-top:4px}
-.cmap.cmap-compact:not(.cmap-js) .cmap-panel-head{margin-bottom:8px}
-.cmap.cmap-compact:not(.cmap-js) .cmap-places-compact .cmap-all{margin-top:8px}
+/* Nowhere Lab's map: no card and no sea, only land of hexagon tiles and the members' hexagons in the coral of the lab's
+   logo. It sits in the page's column, with the legend and the zoom controls in one row under it. */
+.cmap.cmap-hex{margin:0 0 22px;--lab:#ed7f61}
+.cmap.cmap-hex .cmap-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:0;background:none;border:0;border-radius:0}
+.cmap.cmap-hex .cmap-panel>*{grid-column:1/-1}
+.cmap.cmap-hex .cmap-map{order:1;aspect-ratio:5/2;background:none;border-radius:0}
+.cmap.cmap-hex .cmap-legend{order:2;grid-column:1;margin:0;gap:4px 14px}
+.cmap.cmap-hex .cmap-panel-head{order:3;grid-column:2;margin:0}
+.cmap.cmap-hex .cmap-panel-head :is(h2,h3,h4){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cmap.cmap-hex .cmap-note{order:4;margin:0}
+.cmap.cmap-hex .cmap-places-compact{order:5}
+.cmap.cmap-hex .cmap-land path{fill:#d3d9de;stroke:none}
+.cmap.cmap-hex .cmap-cities circle{fill:transparent;stroke:none}
+.cmap.cmap-hex .cmap-hexagon{fill:var(--lab);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:miter;vector-effect:non-scaling-stroke;pointer-events:none}
+.cmap.cmap-hex circle:hover+.cmap-hexagon{fill:var(--hot)}
+.cmap.cmap-hex circle:focus-visible+.cmap-hexagon{fill:var(--hot);stroke-width:3.5}
+.cmap.cmap-hex .cmap-ring{display:none!important}
+.cmap.cmap-hex .cmap-tip{border-radius:0}
+.cmap.cmap-hex .cmap-legend ul{gap:4px 14px}
+.cmap.cmap-hex .cmap-hexkey{flex:none;width:var(--d,9px);aspect-ratio:.866;background:var(--ink);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center}
+.cmap.cmap-hex .cmap-hexkey::before{content:"";width:calc(100% - 3px);height:calc(100% - 3.4px);background:var(--lab);clip-path:inherit}
+.cmap.cmap-hex .cmap-zoom{gap:0}
+.cmap.cmap-hex .cmap-zoom button{margin-inline-start:-1.5px;border:1.5px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
+.cmap.cmap-hex .cmap-zoom button:hover:not([aria-disabled="true"]){background:var(--ink);border-color:var(--ink);color:#fff}
+.cmap.cmap-hex .cmap-zoom button[aria-disabled="true"]{background:var(--page);border-color:var(--ink);color:var(--soft)}
+.cmap.cmap-hex .cmap-zoom button:focus-visible{z-index:1;position:relative}
 
 /* The page's text beside the ways to take part. */
 .map-after{display:grid;grid-template-columns:minmax(0,580px) minmax(0,420px);justify-content:space-between;gap:28px 56px;align-items:start;margin-top:40px}
@@ -168,9 +172,9 @@
   .cmap-stats .cmap-figure{font-size:32px}
   .cmap-stats .cmap-figure-text{margin-top:6px;font-size:21px}
   .cmap .cmap-panel{padding:16px}
-  .cmap.cmap-compact .cmap-panel{padding:16px 16px 10px}
   .cmap .cmap-panel-head :is(h2,h3,h4){font-size:20px}
   .cmap .cmap-zoom{gap:4px}
   .cmap .cmap-zoom .cmap-reset{padding:0 10px}
   .map-after{margin-top:28px}
+  .cmap.cmap-hex .cmap-panel{padding:0}
 }
