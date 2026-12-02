@@ -51,6 +51,7 @@ NEW_OUTPUTS = {
     "data/scholar_citations.json",
     "data/citation_oa.json",
     "data/community_map.json",
+    "data/lesson_activities.json",
 }
 # Retired generated files deliberately removed on the branch so they stop being served;
 # temporary until main removes them too (keep narrow, do not use for ordinary edits).

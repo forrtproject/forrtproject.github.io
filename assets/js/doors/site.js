@@ -1047,6 +1047,7 @@ document.querySelectorAll('.list-filter ~ ul > li').forEach((item) => {
 // A search over the list items after it (shortcodes/list_filter.html): items match on their text, and a
 // heading whose lists are all hidden hides too, so the page reads as the matches.
 const listFilter = document.querySelector('.list-filter');
+let refreshClamps = () => {};
 if (listFilter) {
   listFilter.hidden = false;
   const input = listFilter.querySelector('input');
@@ -1207,6 +1208,7 @@ if (listFilter) {
   }
   reset?.addEventListener('click', () => {
     facetBox?.querySelectorAll('[aria-pressed=true]').forEach((button) => button.setAttribute('aria-pressed', 'false'));
+    limit = pageSize || Infinity;
     input.value = '';
     input.dispatchEvent(new Event('input'));
     input.focus();
@@ -1218,13 +1220,25 @@ if (listFilter) {
   const texts = new Map(sections.flatMap(({items}) => items.map((item) => [item, plain(words_of(item))])));
   const tokens = new Map([...texts.keys()].map((item) => [item, new Set((item.dataset.facets || '').split(' '))]));
   const total = texts.size;
+  const pageSize = parseInt(listFilter.dataset.pageSize || '', 10) || 0;
+  let limit = pageSize || Infinity;
+  const allItems = sections.flatMap(({items}) => items);
+  const showMore = pageSize && total > pageSize ? document.querySelector('.list-filter-more') : null;
+  showMore?.addEventListener('click', () => {
+    const next = allItems[limit];
+    limit += pageSize;
+    input.dispatchEvent(new Event('input'));
+    next?.querySelector('a[href], button:not([hidden])')?.focus();
+  });
   let words = /./;
   input.addEventListener('input', () => {
     const query = plain(input.value.trim().toLowerCase());
     words = new RegExp(`(^|[^\\p{L}\\p{N}])${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'iu');
     const chosen = groups.map((group) => [...group.querySelectorAll('[aria-pressed=true]')].map((button) => button.dataset.value))
       .filter((values) => values.length);
+    const filtering = Boolean(query || status || chosen.length);
     let shown = 0;
+    let matched = 0;
     sections.forEach(({heading, items}) => {
       if (!items.length) return;
       let any = false;
@@ -1232,10 +1246,12 @@ if (listFilter) {
         // Matches the start of a word, so "ego" finds ego depletion and not "category".
         const match = (!query || words.test(texts.get(item))) && (!status || item.querySelector(`.status-${status}`))
           && chosen.every((values) => values.some((value) => tokens.get(item).has(value)));
-        item.hidden = !match;
-        if (match) { any = true; shown += 1; }
+        if (match) matched += 1;
+        const visible = match && (filtering || matched <= limit);
+        item.hidden = !visible;
+        if (visible) { any = true; shown += 1; }
       });
-      if (heading) heading.hidden = Boolean(query || status || chosen.length) && !any;
+      if (heading) heading.hidden = filtering && !any;
       const inCard = tocCounts.get(heading);
       if (inCard) {
         inCard.textContent = items.filter((item) => !item.hidden).length;
@@ -1245,6 +1261,8 @@ if (listFilter) {
     count.textContent = query && !shown ? `No ${noun} match “${input.value.trim()}”.` : !query && 'quiet' in listFilter.dataset ? '' : tocCounts.size ? (query || statusWord ? `${shown} of ${total} ${noun}${statusWord ? `: ${statusWord}` : ''}` : '') : `Showing ${shown} of ${total} ${noun}`;
     if (empty) empty.hidden = shown > 0;
     if (reset) reset.hidden = !query && !chosen.length;
+    if (showMore) showMore.hidden = filtering || shown >= matched;
+    refreshClamps();
   });
   input.dispatchEvent(new Event('input'));
 }
@@ -1460,7 +1478,7 @@ const clamps = [...document.querySelectorAll('.clamp-desc')].map((wrap) => {
   return {text, more};
 });
 const measureClamps = () => clamps.forEach(({text, more}) => {
-  if (more.getAttribute('aria-expanded') === 'true') return;
+  if (more.getAttribute('aria-expanded') === 'true' || !text.getClientRects().length) return;
   text.classList.remove('is-clamped');
   const line = parseFloat(getComputedStyle(text).lineHeight) || 24;
   const long = text.scrollHeight > line * (phoneClamp.matches ? CLAMP_ABOVE_PHONE : CLAMP_ABOVE) + 2;
@@ -1468,6 +1486,7 @@ const measureClamps = () => clamps.forEach(({text, more}) => {
   more.hidden = !long;
 });
 if (clamps.length) {
+  refreshClamps = measureClamps;
   measureClamps();
   document.fonts?.ready.then(measureClamps);
   let timer;

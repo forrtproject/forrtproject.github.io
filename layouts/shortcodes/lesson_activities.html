@@ -1,0 +1,91 @@
+{{/*
+  Renders the teaching activities from data/lesson_activities.json for the Doors Lesson Plans page.
+  Regenerate data with: python3 scripts/build_lesson_activities.py
+  Reuses doors/list_filter (site.js) for search, cluster filtering, live count and progressive "Show more",
+  and .clamp-desc (site.js) for long descriptions (4 lines on desktop, 6 lines on phones before "more").
+  Without JavaScript every control stays hidden and all cards show in full.
+*/}}
+{{ $data := index hugo.Data "lesson_activities" }}
+{{ $activities := $data.activities }}
+{{ $counts := dict }}
+{{ range $activities }}
+  {{ range .clusters }}
+    {{ $counts = merge $counts (dict . (add 1 (index $counts . | default 0))) }}
+  {{ end }}
+{{ end }}
+{{ $clusters := slice }}
+{{ range $data.clusters }}
+  {{ $n := index $counts . | default 0 }}
+  {{ if $n }}
+    {{ $clusters = $clusters | append (dict "label" . "slug" (urlize .) "count" $n "sort" (printf "%05d %s" (sub 10000 $n) (lower .))) }}
+  {{ end }}
+{{ end }}
+{{ $clusters = sort $clusters "sort" }}
+
+<div class="lesson-activities" id="lesson-activities">
+  <div class="lesson-activities-toolbar">
+    {{ partial "doors/list_filter" (dict
+      "label" "Search the activities"
+      "placeholder" "e.g. replication, p-hacking, seminar"
+      "noun" "activities"
+      "class" "lesson-activities-search"
+      "list" ".lesson-activities-list"
+      "pageSize" 12
+    ) }}
+    {{ if gt (len $clusters) 1 }}
+    <section class="list-filter-facets lesson-activities-facets" aria-label="Filter activities by cluster" hidden>
+      <details class="lesson-activities-drawer" id="lesson-activities-drawer">
+        <summary>Filter by cluster</summary>
+        <fieldset class="lesson-activities-fieldset" data-facet="cluster">
+          <legend class="visually-hidden">Cluster</legend>
+          <div class="lesson-activities-chips">
+            {{ range $clusters }}<button class="lesson-activity-chip" type="button" aria-pressed="false" data-value="{{ .slug }}"><span class="visually-hidden">Cluster: </span>{{ .label }} <span class="lesson-activity-chip-count">{{ .count }}</span></button>{{ end }}
+          </div>
+        </fieldset>
+      </details>
+      <p class="lesson-activities-reset"><button class="text-button list-filter-reset" type="button" hidden>Reset filters and search</button></p>
+      {{/* Open on wider screens before first paint, so the page does not jump. */}}
+      <script>if(matchMedia('(min-width:761px)').matches)document.getElementById('lesson-activities-drawer').open=true</script>
+    </section>
+    {{ end }}
+  </div>
+
+  <div class="lesson-activities-results">
+    <ul class="lesson-activities-list">
+      {{ range $activities }}
+      {{ $title := .title }}
+      {{ $cleanTitle := replaceRE "\\s+" " " $title | strings.TrimSpace }}
+      {{ $slugs := slice }}
+      {{ range .clusters }}{{ $slugs = $slugs | append (urlize .) }}{{ end }}
+      <li class="lesson-activity-card" data-facets="{{ delimit $slugs " " }}">
+        <h3 class="lesson-activity-title">{{ $title }}</h3>
+        {{ with .description }}
+        <div class="lesson-activity-desc clamp-desc" data-clamp-name="{{ $cleanTitle }}">
+          <p>{{ partial "lesson_activity_text.html" . }}</p>
+        </div>
+        {{ end }}
+        <dl class="lesson-activity-details">
+          {{ with .outcomes }}<div class="lesson-activity-detail"><dt>Learning outcomes</dt><dd><div class="clamp-desc" data-clamp-name="learning outcomes for {{ $cleanTitle }}">{{ partial "lesson_activity_text.html" . }}</div></dd></div>{{ end }}
+          {{ with .medium }}<div class="lesson-activity-detail"><dt>Medium</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with .delivery }}<div class="lesson-activity-detail"><dt>Delivery</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with .time }}<div class="lesson-activity-detail"><dt>Time</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with .resources }}<div class="lesson-activity-detail lesson-activity-resources"><dt>Supporting resources</dt><dd>{{ partial "lesson_activity_text.html" . }}</dd></div>{{ end }}
+          {{ with .reference }}<div class="lesson-activity-detail"><dt>Reference</dt><dd><div class="clamp-desc" data-clamp-name="reference for {{ $cleanTitle }}">{{ partial "lesson_activity_text.html" . }}</div></dd></div>{{ end }}
+        </dl>
+        {{ with .clusters }}
+        <p class="lesson-activity-clusters">{{ range . }}<span class="lesson-activity-cluster">{{ . }}</span>{{ end }}</p>
+        {{ end }}
+      </li>
+      {{ end }}
+    </ul>
+
+    <div class="lesson-activities-empty list-filter-empty" hidden>
+      <h3>No activity matches these filters.</h3>
+      <p>Try another search term, choose a different cluster, or reset the filters above. If an activity is missing, <a href="https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit#gid=0" target="_blank" rel="noopener">suggest it in the Table of Activities (Google Sheets)</a>.</p>
+    </div>
+
+    <div class="lesson-activities-more-wrap">
+      <button type="button" class="btn lesson-activities-more list-filter-more" hidden>Show more</button>
+    </div>
+  </div>
+</div>

@@ -1776,6 +1776,106 @@ def check_contributor_network(browser, base, failures):
 
 CONFERENCE = "ai-metascience/"
 CONFERENCE_MIN_WIDTH = 900
+LESSON_PLANS = "lesson-plans/"
+
+
+def check_lesson_activities(browser, base, failures):
+    """/lesson-plans/ activity cards: no-JS fallback, cluster counts, search, Show more, keyboard, tap targets and width."""
+    expect = expectation(failures, "lesson activities")
+    # Without JavaScript every card shows in full and no dead filter or Show more control appears.
+    for width in (390, 1440):
+        page = new_page(browser, width, java_script_enabled=False)
+        page.goto(base + LESSON_PLANS, wait_until="load", timeout=120000)
+        state = page.evaluate("""() => ({
+          total: document.querySelectorAll('.lesson-activity-card').length,
+          visible: [...document.querySelectorAll('.lesson-activity-card')].filter((c) => c.getClientRects().length).length,
+          toolbar: document.querySelector('.lesson-activities-toolbar')?.getClientRects().length || 0,
+          more: document.querySelector('.lesson-activities-more')?.getClientRects().length || 0,
+        })""")
+        expect(state["total"] > 0 and state["visible"] == state["total"], f"without JavaScript all {state['total']} cards show at {width}: {state['visible']}")
+        expect(state["toolbar"] == 0 and state["more"] == 0, f"without JavaScript no dead filter or Show more control shows at {width}: {state}")
+        found = page.evaluate(AUDIT)
+        for key in ("overflow", "italic", "contrast", "small", "long"):
+            expect(not found[key], f"without JavaScript at {width}, {key}: {found[key] if found[key] else 'none'}")
+        page.context.close()
+
+    # With JavaScript at 1440 px: initial subset + Show more, each cluster count matches shown cards, search & reset, no Google requests.
+    errors, requests = [], []
+    page = new_page(browser, 1440, errors)
+    page.on("request", lambda request: requests.append(request.url))
+    page.context.add_cookies([{"name": "forrt_analytics_choice", "value": "deny", "url": base}])
+    page.goto(base + LESSON_PLANS, wait_until="load", timeout=120000)
+    page.evaluate("document.fonts.ready")
+    visible_cards = "() => [...document.querySelectorAll('.lesson-activity-card')].filter((c) => !c.hidden).length"
+    total = page.locator(".lesson-activity-card").count()
+    initial = page.evaluate(visible_cards)
+    expect(total >= 50 and 0 < initial < total, f"desktop starts with a subset of cards ({initial} of {total})")
+    expect(page.locator(".lesson-activities-more").is_visible(), "Show more is visible when more cards remain")
+    expect(f"Showing {initial} of {total} activities" in page.locator(".list-filter-count").text_content(),
+           f"initial count matches shown cards: {page.locator('.list-filter-count').text_content()!r}")
+    expect(page.evaluate("document.getElementById('lesson-activities-drawer')?.open === true"), "cluster filter drawer opens on desktop")
+
+    # Show more reveals the next batch and moves keyboard focus into the newly revealed card.
+    page.locator(".lesson-activities-more").click()
+    after_more = page.evaluate(visible_cards)
+    expect(after_more > initial, f"Show more reveals more cards ({initial} -> {after_more})")
+    expect(page.evaluate("document.activeElement?.closest('.lesson-activity-card') !== null"),
+           "Show more moves focus into the newly revealed card")
+
+    # Every cluster chip's badge count matches the exact number of cards shown when chosen.
+    chips = page.locator(".lesson-activity-chip")
+    mismatches = []
+    for i in range(chips.count()):
+        chip = chips.nth(i)
+        label = chip.text_content().strip()
+        expected_n = int(chip.locator(".lesson-activity-chip-count").text_content().strip())
+        chip.click()
+        shown = page.evaluate(visible_cards)
+        more_hidden = not page.locator(".lesson-activities-more").is_visible()
+        if shown != expected_n or not more_hidden:
+            mismatches.append(f"{label}: expected {expected_n}, got {shown} (more_hidden={more_hidden})")
+        chip.click()  # Toggle back off.
+    expect(not mismatches, f"every cluster chip count matches the cards shown: {mismatches[:3]}")
+
+    # Search narrows, no-match shows empty state, Reset restores and focuses search input.
+    page.fill("#list-filter-input", "zzzzqqqq")
+    expect(page.evaluate(visible_cards) == 0 and page.locator(".lesson-activities-empty").is_visible(),
+           "a search with no match hides cards and shows the empty message")
+    page.fill("#list-filter-input", "p-hacking")
+    hits = page.evaluate(visible_cards)
+    expect(0 < hits < total, f"search narrows activities ({hits} of {total})")
+    page.locator(".list-filter-reset").click()
+    expect(page.input_value("#list-filter-input") == "" and page.evaluate(visible_cards) == initial
+           and page.evaluate("document.activeElement?.id === 'list-filter-input'"),
+           "Reset clears filters/search, restores initial subset and focuses the search field")
+    expect(not any("google" in url for url in requests), f"no request goes to Google: {[u for u in requests if 'google' in u][:3]}")
+    expect(not errors, f"no script errors on /lesson-plans/: {errors[:2]}")
+    page.context.close()
+
+    # Phone (390 px) and narrow phone (320 px): drawer starts closed, tap targets >= 44 px, long descriptions clamp with "more", no overflow.
+    for width in (320, 390):
+        page = new_page(browser, width)
+        page.goto(base + LESSON_PLANS, wait_until="load", timeout=120000)
+        page.evaluate("document.fonts.ready")
+        over = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        expect(over <= 0, f"/lesson-plans/ has no horizontal overflow at {width} px ({over} px)")
+        if width == 390:
+            expect(page.evaluate("document.getElementById('lesson-activities-drawer')?.open === false"),
+                   "cluster filter drawer starts closed on a phone")
+            summary_h = page.evaluate("document.querySelector('.lesson-activities-drawer > summary').getBoundingClientRect().height")
+            more_h = page.evaluate("document.querySelector('.lesson-activities-more').getBoundingClientRect().height")
+            expect(summary_h >= 44 and more_h >= 44, f"drawer summary ({summary_h:.0f} px) and Show more ({more_h:.0f} px) are >= 44 px at 390 px")
+            page.locator(".lesson-activities-drawer > summary").click()
+            chip_min = page.evaluate("Math.min(...[...document.querySelectorAll('.lesson-activity-chip')].map((b) => b.getBoundingClientRect().height))")
+            expect(chip_min >= 44, f"every cluster chip is at least 44 px tall at 390 px (min {chip_min:.0f} px)")
+            clamp_btn = page.locator(".lesson-activity-card .clamp-more:not([hidden])").first
+            if clamp_btn.count():
+                btn_h = clamp_btn.evaluate("(b) => b.getBoundingClientRect().height")
+                expect(btn_h >= 44, f"card 'more' button is at least 44 px tall at 390 px ({btn_h:.0f} px)")
+                clamp_btn.click()
+                expect(clamp_btn.text_content().strip() == "less" and clamp_btn.get_attribute("aria-expanded") == "true",
+                       "tapping 'more' expands a clamped card description to 'less'")
+        page.context.close()
 
 
 def check_conference(browser, base, failures):
@@ -2269,6 +2369,7 @@ def main():
         ("Specialist resources on cluster pages", "check_specialist_cards", ()),
         ("Clusters map", "check_clusters_map", ()),
         ("Conference programme", "check_conference", ()),
+        ("Lesson plan activities", "check_lesson_activities", ()),
         ("Final review fixes", "check_review_pages", ()),
         ("Contributor network", "check_contributor_network", ()),
         ("Resources directory", "check_directory", ()),
@@ -2292,6 +2393,7 @@ def main():
         "check_specialist_cards": tuple(f"clusters/cluster-{i}/" for i in range(1, 12)),
         "check_clusters_map": ("clusters/",),
         "check_conference": (CONFERENCE,),
+        "check_lesson_activities": (LESSON_PLANS,),
         "check_review_pages": ("publications/", "clusters/", "disciplines/", "booklet/", "community-map/"),
         "check_contributor_network": (NETWORK_PATH,),
         "check_directory": ("", "resources/"),
