@@ -93,6 +93,16 @@ function toPaths(geojson) {
 function init(root, panel, paths) {
   const cities = JSON.parse(root.querySelector('.cmap-data').textContent);
   const bins = JSON.parse(root.dataset.bins);
+  const stepDiameters = root.dataset.stepDiameters ? JSON.parse(root.dataset.stepDiameters) : null;
+  const rawBounds = root.dataset.bounds ? JSON.parse(root.dataset.bounds) : null;
+  const bounds = rawBounds
+    ? {
+      x: x(rawBounds.west),
+      y: y(rawBounds.north),
+      w: x(rawBounds.east) - x(rawBounds.west),
+      h: y(rawBounds.south) - y(rawBounds.north),
+    }
+    : { x: 0, y: 0, w: WIDTH, h: HEIGHT };
   const unitSingular = root.dataset.unitSingular || 'contributor';
   const unitPlural = root.dataset.unitPlural || 'contributors';
   const placeNoun = root.dataset.placeNoun || 'cities';
@@ -152,26 +162,34 @@ function init(root, panel, paths) {
 
   // The view: a viewBox shaped like the map's box, so a zoomed map fills it.
   let zoom = 1;
-  let view = { x: 0, y: 0, w: WIDTH, h: HEIGHT };
+  let view = { x: bounds.x, y: bounds.y, w: bounds.w, h: bounds.h };
   let shown = -1; // the city in the tooltip
   let pinned = -1; // the city chosen by a click, tap, Enter or the list: its tooltip returns after a hover elsewhere
   let frame = 0;
-  const aspect = () => (map.clientWidth ? map.clientHeight / map.clientWidth : HEIGHT / WIDTH);
+  const aspect = () => (map.clientWidth ? map.clientHeight / map.clientWidth : bounds.h / bounds.w);
   const fit = (cx, cy, z) => {
-    const w = WIDTH / z;
+    const w = bounds.w / z;
     const h = w * aspect();
-    const left = Math.min(Math.max(cx - w / 2, 0), WIDTH - w);
-    const top = h >= HEIGHT ? (HEIGHT - h) / 2 : Math.min(Math.max(cy - h / 2, 0), HEIGHT - h);
+    const left = Math.min(Math.max(cx - w / 2, bounds.x), bounds.x + bounds.w - w);
+    const top = h >= bounds.h
+      ? bounds.y + (bounds.h - h) / 2
+      : Math.min(Math.max(cy - h / 2, bounds.y), bounds.y + bounds.h - h);
     return { x: left, y: top, w, h };
   };
   const centre = () => [view.x + view.w / 2, view.y + view.h / 2];
-  const scale = () => (map.clientWidth || WIDTH) / view.w; // px per map unit
+  const scale = () => (map.clientWidth || bounds.w) / view.w; // px per map unit
 
   const draw = () => {
-    zoom = WIDTH / view.w;
+    zoom = bounds.w / view.w;
     svg.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.w.toFixed(2)} ${view.h.toFixed(2)}`);
-    const floor = minRadius / scale();
-    circles.forEach((circle, i) => circle.setAttribute('r', Math.max(baseRadius(cities[i].count) / Math.sqrt(zoom), floor).toFixed(2)));
+    const s = scale();
+    const floor = minRadius / s;
+    circles.forEach((circle, i) => {
+      const r = stepDiameters
+        ? (stepDiameters[step(cities[i].count) - 1] / 2) / s
+        : Math.max(baseRadius(cities[i].count) / Math.sqrt(zoom), floor);
+      circle.setAttribute('r', r.toFixed(2));
+    });
     map.dataset.zoom = String(Math.round(zoom * 100) / 100);
     // Keep zoom controls focusable via aria-disabled so keyboard users do not lose focus on reaching a limit or pressing Reset.
     zoomIn.setAttribute('aria-disabled', String(zoom >= MAX_ZOOM - 0.01));
@@ -204,7 +222,7 @@ function init(root, panel, paths) {
   const zoomBy = (factor, point, smooth = true) => {
     const z = Math.min(Math.max(zoom * factor, 1), MAX_ZOOM);
     const [px, py] = point || centre();
-    const w = WIDTH / z;
+    const w = bounds.w / z;
     const h = w * aspect();
     const cx = px + (view.x + view.w / 2 - px) * (w / view.w);
     const cy = py + (view.y + view.h / 2 - py) * (h / view.h);
@@ -373,7 +391,7 @@ function init(root, panel, paths) {
 
   zoomIn.addEventListener('click', () => { if (zoomIn.getAttribute('aria-disabled') !== 'true') zoomBy(2); });
   zoomOut.addEventListener('click', () => { if (zoomOut.getAttribute('aria-disabled') !== 'true') zoomBy(0.5); });
-  reset.addEventListener('click', () => { if (reset.getAttribute('aria-disabled') !== 'true') go(fit(WIDTH / 2, HEIGHT / 2, 1)); });
+  reset.addEventListener('click', () => { if (reset.getAttribute('aria-disabled') !== 'true') go(fit(bounds.x + bounds.w / 2, bounds.y + bounds.h / 2, 1)); });
   if (window.ResizeObserver) {
     new ResizeObserver(() => {
       if (!map.clientWidth) return;
@@ -412,6 +430,6 @@ function init(root, panel, paths) {
     });
   }
 
-  view = fit(WIDTH / 2, HEIGHT / 2, 1);
+  view = fit(bounds.x + bounds.w / 2, bounds.y + bounds.h / 2, 1);
   draw();
 }

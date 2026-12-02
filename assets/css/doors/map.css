@@ -117,13 +117,22 @@
 .cmap ol.cmap-all-list{max-height:24em;overflow-y:auto;margin-top:6px;padding-inline-end:6px}
 
 /* Compact map card (Nowhere Lab): single card with the disclosure inside it, keeping the map and the
-   following introduction within the first screen on desktop and phone. */
+   following introduction within the first screen on desktop and phone. Bubbles match their legend classes
+   in CSS pixels, with a light outline and slight transparency so overlaps in Europe stay readable. */
 .cmap.cmap-compact{margin:0 0 20px}
 .cmap.cmap-compact .cmap-panel{padding:16px 18px 12px}
 .cmap.cmap-compact .cmap-panel-head{gap:6px 10px;margin-bottom:10px}
 .cmap.cmap-compact .cmap-zoom button[aria-disabled="true"]{color:var(--soft)}
-.cmap.cmap-compact .cmap-map{flex:0 0 auto}
+.cmap.cmap-compact .cmap-map{flex:0 0 auto;aspect-ratio:5/2}
+.cmap.cmap-compact .cmap-cities circle{fill-opacity:.84;stroke:#fff;stroke-width:1.25}
 .cmap.cmap-compact .cmap-legend{gap:4px 12px;margin-top:10px}
+.cmap.cmap-compact .cmap-legend ul{gap:4px 10px}
+.cmap.cmap-compact .cmap-swatch{opacity:.84}
+.cmap.cmap-compact .cmap-swatch.cmap-step-1{--d:8px}
+.cmap.cmap-compact .cmap-swatch.cmap-step-2{--d:12px}
+.cmap.cmap-compact .cmap-swatch.cmap-step-3{--d:17px}
+.cmap.cmap-compact .cmap-swatch.cmap-step-4{--d:23px}
+.cmap.cmap-compact .cmap-swatch.cmap-step-5{--d:30px}
 .cmap.cmap-compact .cmap-places-compact .cmap-all{margin-top:8px}
 .cmap.cmap-compact .cmap-places-compact .cmap-all>summary{padding-top:4px}
 .cmap.cmap-compact:not(.cmap-js) .cmap-panel-head{margin-bottom:8px}

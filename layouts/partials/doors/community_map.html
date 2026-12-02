@@ -39,7 +39,9 @@
   data-unit-singular="{{ $unitSingular }}"
   data-unit-plural="{{ $unitPlural }}"
   data-place-noun="{{ $placeNoun }}"{{ with $svgLabel }}
-  data-svg-label="{{ . }}"{{ end }}>
+  data-svg-label="{{ . }}"{{ end }}{{ if $isNowhere }}
+  data-bounds='{"west":-142,"east":158,"north":72,"south":-48}'
+  data-step-diameters="[8,12,17,23,30]"{{ end }}>
   <script>document.currentScript.parentElement.classList.add('cmap-js')</script>
   <div class="cmap-row">
     <section class="cmap-panel cmap-map-panel"{{ if not $isNowhere }} data-needs-js{{ end }} aria-label="{{ $mapAria }}">
