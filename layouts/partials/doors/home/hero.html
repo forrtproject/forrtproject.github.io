@@ -19,7 +19,7 @@
       {{ if isset site.Params "justos_chatbot" }}
         {{ $justosActive = default true (index site.Params.justos_chatbot "active") }}
       {{ end }}
-      {{ $justosUrl := relref . "/just_os_chatbot" }}
+      {{ $justosUrl := relref . "/just-os-chatbot" }}
       <div class="quick-secondary">
         {{ with .Params.more }}<nav class="quick-more" aria-label="More ways in">{{ range . }}{{ $link := partial "doors/link" . }}<a href="{{ $link.href }}">{{ $link.label }}</a>{{ end }}</nav>{{ end }}
         {{ if $justosActive }}

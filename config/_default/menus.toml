@@ -126,7 +126,7 @@
 
 [[main]]
   name = "Cite us"
-  url = "about/cite_us/"
+  url = "about/cite-us/"
   weight = 25
   parent = "about"
   [main.params]
@@ -229,7 +229,7 @@
 
 [[main]]
   name = "Teaching Open Science"
-  url = "teaching_os"
+  url = "teaching-os"
   weight = 35
   parent = "nexus"
   [main.params]
@@ -317,7 +317,7 @@
 
 [[main]]
   name = "JUST-OS Chatbot"
-  url = "just_os_chatbot"
+  url = "just-os-chatbot"
   weight = 46
   parent = "nexus"
   [main.params]
@@ -373,7 +373,7 @@
 
 [[main]]
   name = "Mapping Open Science Communities"
-  url = "mapping_os"
+  url = "mapping-os"
   weight = 53
   parent = "nexus"
   [main.params]
@@ -452,7 +452,7 @@
 
 [[main]]
   name = "Browser Extension"
-  url = "https://forrt.org/chromium-extension/"
+  url = "https://forrt.org/forrt-ore/"
   weight = 67
   parent = "replications"
   [main.params]

@@ -69,6 +69,12 @@ class DescriptionURLReport(unittest.TestCase):
                     "<meta name='twitter:card' content='summary_large_image'>")
             (Path(public) / "index.html").write_text(html, encoding="utf-8")
             (Path(public) / "sitemap.xml").write_text(URLSET % "<url><loc>https://forrt.org/</loc></url>", encoding="utf-8")
+            (Path(public) / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+            moved = Path(public) / "chromium-extension" / "index.html"
+            moved.parent.mkdir()
+            moved.write_text("<link rel='canonical' href='https://forrt.org/forrt-ore/'>"
+                             "<meta http-equiv='refresh' content='0; url=https://forrt.org/forrt-ore/'>"
+                             "<a href='https://forrt.org/forrt-ore/'>Continue</a>", encoding="utf-8")
             cluster = Path(public) / "clusters" / "cluster-1" / "index.html"
             cluster.parent.mkdir(parents=True)
             cluster.write_text("<meta name='description' content='Cluster 1'><h1>Cluster 1</h1>", encoding="utf-8")
@@ -723,6 +729,20 @@ class VisitorsPageTitlesCheck(unittest.TestCase):
             (page / "index.html").write_text('<p class="vis-note">No page views reported for this period yet.</p>', encoding="utf-8")
             self.assertEqual(seo.check_visitors_page_titles(public), [])
         self.assertEqual(visitors_failures(None), [])
+
+
+class EmptyNetworkIconCheck(unittest.TestCase):
+    def test_empty_network_icon_is_flagged(self):
+        page = page_from_html('<html><body><ul class="network-icon"></ul></body></html>')
+        self.assertTrue(page.empty_network_icons)
+
+    def test_populated_network_icon_passes(self):
+        page = page_from_html('<html><body><ul class="network-icon"><li><a href="https://example.org">x</a></li></ul></body></html>')
+        self.assertFalse(page.empty_network_icons)
+
+    def test_no_network_icon_passes(self):
+        page = page_from_html('<html><body><p>Hello</p></body></html>')
+        self.assertFalse(page.empty_network_icons)
 
 
 if __name__ == "__main__":
