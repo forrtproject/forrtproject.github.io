@@ -41,7 +41,7 @@
 
 [[main]]
   name = "Cite us"  # A link title for your page.
-  url = "about/cite_us/"  # The URL of your page.
+  url = "about/cite-us/"  # The URL of your page.
   weight = 15  # The position of your page in the menu.
   parent = "about"
 
@@ -235,7 +235,7 @@
 
   [[main]]
     name = "JUST-OS Chatbot"
-    url = "/just_os_chatbot"
+    url = "/just-os-chatbot"
     weight = 41.5
     parent = "nexus"
 
@@ -247,7 +247,7 @@
 
   [[main]]
     name = "Mapping OS Communities"
-    url = "/mapping_os"
+    url = "/mapping-os"
     weight = 43
     parent = "nexus"
 
@@ -289,7 +289,7 @@
 
   [[main]]
     name = "Teaching OS"
-    url = "/teaching_os"
+    url = "/teaching-os"
     weight = 50
     parent = "nexus"
 
