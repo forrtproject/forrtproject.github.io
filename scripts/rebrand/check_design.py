@@ -1426,8 +1426,8 @@ def check_directory_widths(browser, base, failures, selected=None):
         expect(found["before"] > 0 and found["none"] == 0 and found["empty"], f"a toolkit search with no match hides every entry and says so: {found}")
         expect(0 < found["some"] < found["before"], f"a toolkit search for 'gender' narrows the entries: {found}")
         expect(found["after"] == found["before"] and found["cleared"], f"clearing the toolkit search shows every entry again: {found}")
-    if selected is None or "/just_os_chatbot/" in selected:
-        page.goto(base + "just_os_chatbot/", wait_until="load")
+    if selected is None or "/just-os-chatbot/" in selected:
+        page.goto(base + "just-os-chatbot/", wait_until="load")
         page.wait_for_selector(".just-os-input")
         bottom = page.evaluate("document.querySelector('.just-os-input').getBoundingClientRect().bottom - innerHeight")
         expect(bottom <= 0, f"the chatbot page's input ends {bottom:.0f} px below the first view")
@@ -2287,7 +2287,7 @@ def main():
         ),
         "check_directory_widths": (*DIRECTORIES, *TOOL_PAGES, "post/2026-01-newsletter/",
                                    "post/2026-05-chinese-glossary/", "publications/",
-                                   "citation-politics/toolkit/", "just_os_chatbot/", "booklet/",
+                                   "citation-politics/toolkit/", "just-os-chatbot/", "booklet/",
                                    "about/steering-committee/"),
         "check_specialist_cards": tuple(f"clusters/cluster-{i}/" for i in range(1, 12)),
         "check_clusters_map": ("clusters/",),

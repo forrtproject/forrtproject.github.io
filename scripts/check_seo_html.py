@@ -73,6 +73,7 @@ Hard checks (exit 1 if any fails):
      Staging leaves the separate extension site intact, and robots.txt drops
      the retired extension sitemap URL.
   36. No page embeds a Google Form that assets/gforms/ defines as the site's own form.
+  37. No page renders an empty <ul class="network-icon">.
 
 Report-only sections (never fail): pages with no <h1>, the
 site-wide share of images that carry both width and height, pages whose
@@ -143,6 +144,8 @@ class PageParser(HTMLParser):
         self.anchors = []
         self.h1_english_texts = []  # text of the elements marked lang="en" inside an <h1>
         self._h1_english_tag = None
+        self.empty_network_icons = False
+        self._network_icon_items = None
 
     def _finish_ref_source(self):
         if self._ref_source is not None:
@@ -153,8 +156,14 @@ class PageParser(HTMLParser):
         attrs = dict(attrs)
         if tag == "li":
             self._finish_ref_source()
-        if tag == "ul" and "summary-takeaways" in (attrs.get("class") or "").split():
-            self._in_takeaways = True
+            if self._network_icon_items is not None:
+                self._network_icon_items += 1
+        if tag == "ul":
+            ul_classes = (attrs.get("class") or "").split()
+            if "summary-takeaways" in ul_classes:
+                self._in_takeaways = True
+            if "network-icon" in ul_classes:
+                self._network_icon_items = 0
         if tag == "a" and self._in_takeaways:
             self.takeaway_links.append(attrs.get("href") or "")
         if tag == "div":
@@ -234,6 +243,10 @@ class PageParser(HTMLParser):
             self._whole_card_picture = None
         if tag == "ul":
             self._in_takeaways = False
+            if self._network_icon_items is not None:
+                if self._network_icon_items == 0:
+                    self.empty_network_icons = True
+                self._network_icon_items = None
         if tag == "nav":
             self._in_crumbs = False
         if tag == self._related_tag:
@@ -318,6 +331,7 @@ class Page:
         self.takeaway_links = parser.takeaway_links
         self.anchors = parser.anchors
         self.h1_english_texts = parser.h1_english_texts
+        self.empty_network_icons = parser.empty_network_icons
 
     def loads(self, needle):
         return any(needle in url for url in self.urls)
@@ -1173,6 +1187,10 @@ def check_visitors_page_titles(public_dir, base_prefix=""):
         rel = href_path.strip("/")
         target = os.path.join(public_dir, rel, "index.html") if rel else os.path.join(public_dir, "index.html")
         if re.match(r"(?:https?://)?(?:www\.)?forrt\.org|/", text) and os.path.exists(target):
+            # Analytics still lists a renamed page's old address, which is now a redirect without a title.
+            with open(target, encoding="utf-8", errors="replace") as handle:
+                if re.search(r"http-equiv=[\"']?refresh", handle.read(2000)):
+                    continue
             failures.append("about/visitors/index.html: %s is shown as %r, not its title" % (href, text))
     return sorted(set(failures))
 
@@ -1271,6 +1289,7 @@ def main(public_dir, summaries=None):
         "35. old extension page redirects to FORRT ORE": check_extension_move(public_dir, pages),
         "36. Google Forms in assets/gforms are native, not embedded": check_native_google_forms(
             public_dir, native_google_form_ids()),
+        '37. no page renders an empty <ul class="network-icon">': [p.path for p in pages if p.empty_network_icons],
     }
     conditional = check_conditional_assets(pages)
     results["3. conditional highlight.js / mermaid loading"] = [
