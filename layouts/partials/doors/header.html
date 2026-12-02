@@ -26,7 +26,8 @@
           {{ if $ungrouped }}{{ $groups = $groups | append "More" }}{{ end }}
           <button class="nav-button" type="button" aria-expanded="false" aria-controls="{{ $id }}">{{ .Name }}</button>
           <div class="mega" id="{{ $id }}" hidden>
-            <div class="wrap mega-inner" style="--mega-columns:{{ len $groups }}">
+            {{/* At most three columns on desktop: four groups sit two by two, so headings line up in rows. */}}
+            <div class="mega-inner" data-groups="{{ len $groups }}" style="--mega-columns:{{ if eq (len $groups) 4 }}2{{ else }}{{ len $groups }}{{ end }}">
               {{ $children := .Children }}
               {{ range $groups }}
                 {{ $group := . }}
@@ -44,6 +45,23 @@
         {{ else }}
           {{ partial "doors/menu_link" (dict "entry" . "page" $page) }}
         {{ end }}
+      {{ end }}
+      {{ $justosIcon := (resources.Get "images/doors/just-os-icon.webp").Resize "116x webp" }}
+      {{ $justosActive := true }}
+      {{ if isset site.Params "justos_chatbot" }}
+        {{ $justosActive = default true (index site.Params.justos_chatbot "active") }}
+      {{ end }}
+      {{ $justosUrl := relref $page "/just-os-chatbot" }}
+      {{ if and $justosActive (ne $page.Path "/just-os-chatbot") }}
+      <button class="nav-justos" id="nav-just-os" type="button" aria-expanded="false" data-href="{{ $justosUrl }}">
+        <img src="{{ $justosIcon.RelPermalink }}" width="32" height="32" alt="">
+        <span>Ask JUST-OS</span>
+      </button>
+      {{ else }}
+      <a href="{{ $justosUrl }}" class="nav-justos{{ if not $justosActive }} is-offline{{ end }}" id="nav-just-os"{{ if eq $page.Path "/just-os-chatbot" }} aria-current="page"{{ end }}>
+        <img src="{{ $justosIcon.RelPermalink }}" width="32" height="32" alt="">
+        <span>{{ if $justosActive }}Ask JUST-OS{{ else }}JUST-OS (offline){{ end }}</span>
+      </a>
       {{ end }}
     </nav>
     {{ if site.Params.search.engine }}

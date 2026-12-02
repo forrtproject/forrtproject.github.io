@@ -10,6 +10,8 @@ import re
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
+SOURCE_URL_TOKEN = re.compile(r'https?://[^\s<>"]+')
+
 
 class PageParser(HTMLParser):
     def __init__(self):
@@ -17,6 +19,8 @@ class PageParser(HTMLParser):
         self.h1_texts = []
         self.urls = []
         self.imgs = []
+        self.card_pictures = []
+        self._whole_card_picture = None
         self.meta = {}
         self.code_classes = []
         self.metas = []
@@ -34,19 +38,58 @@ class PageParser(HTMLParser):
         self.largest_inline_script = 0
         self._inline_script = None
         self.ids = set()
+        self.references = set()
+        self.reference_sources = []
+        self._ref_source = None
         self.citations = []
         self.crumb_links = []
         self._in_crumbs = False
         self.alternates = []
         self.related_links = []
         self._related_tag = None  # the element holding a term page's related terms (section.term-related)
+        self.takeaway_links = []
+        self._in_takeaways = False
+        self.anchors = []
+        self.h1_english_texts = []  # text of the elements marked lang="en" inside an <h1>
+        self._h1_english_tag = None
+        self.empty_network_icons = False
+        self._network_icon_items = None
+
+    def _finish_ref_source(self):
+        if self._ref_source is not None:
+            self.reference_sources.append(self._ref_source)
+            self._ref_source = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "li":
+            self._finish_ref_source()
+            if self._network_icon_items is not None:
+                self._network_icon_items += 1
+        if tag == "ul":
+            ul_classes = (attrs.get("class") or "").split()
+            if "summary-takeaways" in ul_classes:
+                self._in_takeaways = True
+            if "network-icon" in ul_classes:
+                self._network_icon_items = 0
+        if tag == "a" and self._in_takeaways:
+            self.takeaway_links.append(attrs.get("href") or "")
+        if tag == "div":
+            classes = (attrs.get("class") or "").split()
+            self._whole_card_picture = "ec-thumb-whole" in classes if "ac-thumb" in classes else None
         if tag == "script" and not attrs.get("src"):
             self._inline_script = 0
         if attrs.get("id"):
             self.ids.add(attrs["id"])
+        if attrs.get("data-reference"):
+            self.references.add(attrs["data-reference"])
+        if attrs.get("data-source"):
+            if tag == "li":
+                self._ref_source = (attrs["data-source"], [])
+            else:
+                self.reference_sources.append((attrs["data-source"], []))
+        if tag == "a" and self._ref_source is not None and attrs.get("href"):
+            self._ref_source[1].append(attrs["href"])
         if tag == "nav" and "crumbs" in (attrs.get("class") or "").split():
             self._in_crumbs = True
         if tag == "link" and attrs.get("rel") == "alternate" and attrs.get("hreflang") and attrs.get("href"):
@@ -57,18 +100,24 @@ class PageParser(HTMLParser):
             self.related_links.append(attrs.get("href") or "")
         if tag == "a" and self._in_crumbs:
             self.crumb_links.append(attrs.get("href") or "")
-        if tag == "a" and "cite" in attrs.get("class", "").split():
-            self.citations.append(attrs.get("href", ""))
+        if tag == "a" and "cite" in (attrs.get("class") or "").split():
+            self.citations.append((attrs.get("href") or "", attrs.get("data-cite") or ""))
         if tag == "script" and attrs.get("type") == "application/ld+json":
             self._jsonld_buffer = []
         elif tag == "link" and attrs.get("rel") == "canonical":
             self.canonical = attrs.get("href")
         if tag == "title":
             self._in_title = True
-        if tag == "h2" and "res-title" in attrs.get("class", "").split():
+        if tag == "h2" and "res-title" in (attrs.get("class") or "").split():
             self._in_resource_heading = True
         if tag == "a" and self._in_resource_heading and attrs.get("href"):
             self.resource_links.append(attrs["href"])
+        # The English part of a translated term's heading: <bdi lang="en"> in Doors, <span lang="en"> on main.
+        if self._h1_depth and self._h1_english_tag is None and attrs.get("lang") == "en":
+            self._h1_english_tag = tag
+            self.h1_english_texts.append("")
+        if tag == "a" and attrs.get("href"):
+            self.anchors.append(attrs["href"])
         if tag == "h1":
             self._h1_depth += 1
         elif tag in ("script", "link"):
@@ -77,6 +126,9 @@ class PageParser(HTMLParser):
                 self.urls.append(url)
         elif tag == "img":
             self.imgs.append(attrs)
+            if self._whole_card_picture is not None and attrs.get("src"):
+                folder = urlparse(attrs["src"]).path.rpartition("/")[0]
+                self.card_pictures.append((folder, self._whole_card_picture))
         elif tag == "a" and "gloss-term" in (attrs.get("class") or "").split():
             self.gloss_terms.append(attrs.get("href") or "")
         elif tag == "meta":
@@ -90,6 +142,19 @@ class PageParser(HTMLParser):
             self.code_classes.append(attrs.get("class") or "")
 
     def handle_endtag(self, tag):
+        if tag == self._h1_english_tag:
+            self.h1_english_texts[-1] = self.h1_english_texts[-1].strip()
+            self._h1_english_tag = None
+        if tag in ("li", "ul"):
+            self._finish_ref_source()
+        if tag == "div":
+            self._whole_card_picture = None
+        if tag == "ul":
+            self._in_takeaways = False
+            if self._network_icon_items is not None:
+                if self._network_icon_items == 0:
+                    self.empty_network_icons = True
+                self._network_icon_items = None
         if tag == "nav":
             self._in_crumbs = False
         if tag == self._related_tag:
@@ -114,12 +179,15 @@ class PageParser(HTMLParser):
 
     def close(self):
         super().close()
+        self._finish_ref_source()
         # A script left open at the end of the file still counts.
         if self._inline_script is not None:
             self.largest_inline_script = max(self.largest_inline_script, self._inline_script)
             self._inline_script = None
 
     def handle_data(self, data):
+        if self._ref_source is not None:
+            self._ref_source[1].extend(m.group(0) for m in SOURCE_URL_TOKEN.finditer(data))
         if self._in_title:
             self.title += data
         if self._inline_script is not None:
@@ -128,6 +196,8 @@ class PageParser(HTMLParser):
             self._jsonld_buffer.append(data)
         if self._h1_depth > 0:
             self._h1_buffer.append(data)
+            if self._h1_english_tag is not None:
+                self.h1_english_texts[-1] += data
 
 
 class Page:
@@ -138,31 +208,38 @@ class Page:
         self.resource_links = parser.resource_links
         self.urls = parser.urls
         self.imgs = parser.imgs
+        self.card_pictures = parser.card_pictures
         self.meta = parser.meta
         self.code_blocks = [cls.split() for cls in parser.code_classes]
         self.descriptions = [m.get("content") or "" for m in parser.metas
                              if (m.get("name") or "").lower() == "description"]
         robots = " ".join((m.get("content") or "").lower() for m in parser.metas
                           if (m.get("name") or "").lower() == "robots")
-        refresh = any((m.get("http-equiv") or "").lower() == "refresh"
-                      for m in parser.metas)
-        own = "/" + os.path.dirname(path).replace(os.sep, "/")
-        own = own.rstrip("/") + "/"
+        self.refreshes = [m.get("content") or "" for m in parser.metas
+                          if (m.get("http-equiv") or "").lower() == "refresh"]
+        url_path = "/" + os.path.dirname(path).replace(os.sep, "/")
+        self.url_path = url_path.rstrip("/") + "/"
         elsewhere = (parser.canonical is not None and
-                     unquote(urlparse(parser.canonical).path) != unquote(own))
+                     unquote(urlparse(parser.canonical).path) != unquote(self.url_path))
         # Redirect stubs, noindexed pages and pages canonicalised to another URL
         # never reach search results as such.
         self.noindex = "noindex" in robots
-        self.indexable = not self.noindex and not refresh and not elsewhere
+        self.indexable = not self.noindex and not self.refreshes and not elsewhere
         self.jsonld = parser.jsonld
         self.canonical = parser.canonical
         self.largest_inline_script = parser.largest_inline_script
         self.ids = parser.ids
+        self.references = parser.references
+        self.reference_sources = parser.reference_sources
         self.citations = parser.citations
         self.gloss_terms = parser.gloss_terms
         self.crumb_links = parser.crumb_links
         self.alternates = parser.alternates
         self.related_links = parser.related_links
+        self.takeaway_links = parser.takeaway_links
+        self.anchors = parser.anchors
+        self.h1_english_texts = parser.h1_english_texts
+        self.empty_network_icons = parser.empty_network_icons
 
     def loads(self, needle):
         return any(needle in url for url in self.urls)

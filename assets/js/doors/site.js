@@ -2,8 +2,9 @@
    Closing rules follow the Doors mock: Escape, a click outside and a second click all close,
    and an opened menu is next in the Tab order because it follows its button in the page. */
 import './citations.js';
-import './references.js';
+import { copyWithFeedback } from './references.js';
 import './glossary.js';
+import { openMediaDialog } from './media-dialog.js';
 
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('nav.primary');
@@ -19,6 +20,24 @@ function closeMenus(restoreFocus = false) {
   if (restoreFocus && open) open.focus();
 }
 
+// On desktop an open menu is a card: start its first column beneath the button's label, but keep the
+// card inside the header row. Measured on every opening, because fonts and breakpoints move the buttons.
+const headInner = head.querySelector('.head-inner');
+function placeMenu(button) {
+  const panel = document.getElementById(button.getAttribute('aria-controls'));
+  if (toggle.getClientRects().length) {
+    panel.style.left = '';
+    return;
+  }
+  const headLeft = head.getBoundingClientRect().left;
+  const row = headInner.getBoundingClientRect();
+  const label = button.getBoundingClientRect().left + parseFloat(getComputedStyle(button).paddingLeft);
+  const inset = panel.clientLeft + parseFloat(getComputedStyle(panel).paddingLeft);
+  const width = panel.getBoundingClientRect().width;
+  const left = Math.max(row.left - headLeft, Math.min(label - inset - headLeft, row.right - headLeft - width));
+  panel.style.left = `${Math.round(left)}px`;
+}
+
 function closePhoneMenu() {
   nav.dataset.open = 'false';
   toggle.setAttribute('aria-expanded', 'false');
@@ -31,11 +50,23 @@ buttons.forEach((button) => {
     if (!wasOpen) {
       button.setAttribute('aria-expanded', 'true');
       document.getElementById(button.getAttribute('aria-controls')).hidden = false;
+      placeMenu(button);
       // In the phone menu, keep the chosen parent in view above its opened list.
       if (toggle.getClientRects().length) button.scrollIntoView({ block: 'nearest' });
     }
   });
 });
+
+const placeOpenMenu = () => {
+  const open = buttons.find((button) => button.getAttribute('aria-expanded') === 'true');
+  if (open) placeMenu(open);
+};
+let placeFrame;
+addEventListener('resize', () => {
+  cancelAnimationFrame(placeFrame);
+  placeFrame = requestAnimationFrame(placeOpenMenu);
+}, { passive: true });
+document.fonts?.ready.then(placeOpenMenu);
 
 toggle.addEventListener('click', () => {
   const open = nav.dataset.open === 'true';
@@ -110,7 +141,7 @@ if (searchDialog) {
     history.replaceState(null, '', url);
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === '/' && !event.target.closest('input,textarea,select,[contenteditable]')) {
+    if (event.key === '/' && !event.target.closest('input,textarea,select,[contenteditable]') && !document.querySelector('dialog[open]')) {
       event.preventDefault();
       openSearch();
     }
@@ -212,17 +243,18 @@ document.querySelectorAll('.newsletter-form').forEach((form) => {
   });
 });
 
-// An article's "Copy article link" button.
+// The copy buttons of the scripts in static/js (the chat, cluster and discipline pages) share the feedback of the
+// site's own (references.js).
+window.forrtCopy = copyWithFeedback;
+
+// An article's "Copy article link" button. The button itself says when the link is copied; the line beside it
+// explains what to do if copying fails.
 document.querySelectorAll('[data-copy-link]').forEach((button) => {
   const status = button.parentElement.querySelector('[role=status]');
-  button.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(button.dataset.copyLink);
-      status.textContent = 'Link copied.';
-    } catch {
-      status.textContent = 'Copy the address from your browser to share this page.';
-    }
-  });
+  button.addEventListener('click', () => copyWithFeedback(button, button.dataset.copyLink, {
+    said: 'Link copied.',
+    onFail: () => { status.textContent = 'Copy the address from your browser to share this page.'; },
+  }));
 });
 
 // Code blocks, on the pages that load Highlight.js and Mermaid (site_head.html decides).
@@ -243,7 +275,9 @@ document.querySelectorAll('img.lazyload[data-src]').forEach((image) => {
   image.src = image.dataset.src;
 });
 
-// A video's player replaces its poster when someone asks to play it.
+// A video's player replaces its poster when someone asks to play it. A poster shown small in a side column
+// (inside [data-video-dialog], narrower than 560 px, from 1240 px where side columns appear) plays in a dialog
+// at full size instead; closing the dialog stops the video and returns focus to the poster.
 document.addEventListener('click', (event) => {
   const poster = event.target.closest('[data-video]');
   if (!poster || event.metaKey || event.ctrlKey || event.shiftKey) return;
@@ -253,6 +287,9 @@ document.addEventListener('click', (event) => {
   frame.title = poster.getAttribute('aria-label');
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.className = 'video-frame';
+  if (poster.closest('[data-video-dialog]') && poster.offsetWidth < 560 && matchMedia('(min-width: 1240px)').matches) {
+    if (openMediaDialog({ className: 'video-dialog', label: frame.title, body: frame, trigger: poster })) return;
+  }
   poster.replaceWith(frame);
   frame.focus();
 });
@@ -278,12 +315,29 @@ const summaryEntries = [...document.querySelectorAll('.summary-entry')];
 if (summaryEntries.length) {
   const tools = document.createElement('div');
   tools.className = 'summary-tools';
-  tools.innerHTML = '<label>Filter these summaries <input type="search" autocomplete="off" spellcheck="false"></label><p class="summary-count" role="status"></p>';
+  tools.innerHTML = '<label><span class="summary-tools-label">Filter these summaries</span> <input type="search" autocomplete="off" spellcheck="false"></label><p class="summary-count" role="status"></p>';
   // A collection page (layouts/_default/summaries.html) puts the filter in its slot, with a placeholder of its own:
   // beside the list on a wide screen, above it on a phone.
   const slot = document.querySelector('.summary-tools-slot');
   if (slot?.dataset.placeholder) tools.querySelector('input').placeholder = slot.dataset.placeholder;
   if (slot) slot.append(tools); else summaryEntries[0].before(tools);
+  // A collection in chapters also gets a menu of its years beside the filter. On a phone the two share one row that
+  // stays at the top of the screen, so a reader can refine or jump mid-list; a wide screen has the index of years
+  // instead and hides the menu.
+  const chapters = [...document.querySelectorAll('.summary-chapter')];
+  const pick = chapters.length ? document.createElement('select') : null;
+  if (pick) {
+    pick.className = 'summary-year-pick';
+    pick.setAttribute('aria-label', 'Go to a year');
+    pick.append(new Option('Year', ''));
+    chapters.forEach((chapter) => pick.append(new Option(chapter.querySelector('.summary-chapter-head').textContent, chapter.id)));
+    pick.options[0].disabled = true;
+    const row = document.createElement('div');
+    row.className = 'summary-tools-row';
+    row.append(tools.querySelector('label'), pick);
+    tools.prepend(row);
+    pick.addEventListener('change', () => document.getElementById(pick.value)?.scrollIntoView());
+  }
   const more = document.createElement('button');
   more.className = 'btn summary-more';
   more.type = 'button';
@@ -293,18 +347,94 @@ if (summaryEntries.length) {
   // What a filter looks through: title, takeaways, quote and abstract, not the fixed headings or related links.
   const words = new Map(summaryEntries.map((entry) => {
     const copy = entry.cloneNode(true);
-    copy.querySelectorAll('h3, .sr-only, .npr-mark').forEach((part) => part.remove());
+    copy.querySelectorAll('h4, .sr-only, .npr-mark, .summary-gist, .summary-credit').forEach((part) => part.remove());
     copy.querySelector('ul:last-of-type')?.remove();
     return [entry, copy.textContent.toLowerCase()];
   }));
-  // Pages of 30, unless that would hide only a few: then every entry shows.
-  let limit = summaryEntries.length > 40 ? 30 : summaryEntries.length;
+  // Pages of 30, unless that would hide only a few: then every entry shows. A collection page shows every entry in
+  // chapters by year, with an index of years to jump by, so it needs no pages.
+  let limit = summaryEntries.length > 40 && !chapters.length ? 30 : summaryEntries.length;
+  // The sentence of an entry's takeaways, quote, abstract or reference that holds the query, cut to about 140
+  // characters around it.
+  const hiddenSentence = (entry, query) => {
+    for (const part of entry.querySelectorAll(':scope > ul:first-of-type li, :scope > blockquote, :scope > p:not(.summary-credit)')) {
+      const text = part.textContent.replace(/\s+/g, ' ').trim();
+      if (text.toLowerCase().length !== text.length) continue;
+      const at = text.toLowerCase().indexOf(query);
+      if (at < 0) continue;
+      const before = text.slice(0, at);
+      const after = at + query.length;
+      let start = Math.max(before.search(/[^.!?]*$/), 0);
+      // The sentence ends at the first full stop after the whole match, so a match like "e.g. what" stays whole.
+      let end = text.slice(after).search(/[.!?](\s|$)/);
+      end = end < 0 ? text.length : after + end + 1;
+      // A sentence cut short is marked with "…" where it was cut, always at a space before the match and after it.
+      const space = at - start > 60 ? text.indexOf(' ', at - 60) : -1;
+      const cutStart = space >= 0 && space < at;
+      if (cutStart) start = space + 1;
+      if (end - after > 90) end = Math.max(text.lastIndexOf(' ', after + 90), after);
+      const said = text.slice(start, end).trim();
+      return `${cutStart ? '…' : ''}${said}${end < text.length && !/[.!?]$/.test(said) ? '…' : ''}`;
+    }
+    return '';
+  };
   const show = () => {
     const query = input.value.trim().toLowerCase();
     const matches = summaryEntries.filter((entry) => !query || words.get(entry).includes(query));
     const shown = query ? matches : matches.slice(0, limit);
     // An entry someone has opened, perhaps from a link to it, stays in view.
     summaryEntries.forEach((entry) => { entry.hidden = !shown.includes(entry) && !entry.open; });
+    // A row that matches only in its hidden text shows the sentence the words are in; the typed words are marked
+    // where they show in the closed row: its title, citation, preview and that sentence.
+    summaryEntries.forEach((entry) => {
+      const head = entry.querySelector('summary');
+      const seen = [...head.querySelectorAll('h3, .summary-gist')].some((part) => part.textContent.toLowerCase().includes(query));
+      let hit = head.querySelector('.summary-hit');
+      if (query && !seen && shown.includes(entry)) {
+        if (!hit) { hit = document.createElement('span'); hit.className = 'summary-hit'; head.append(hit); }
+        const said = hiddenSentence(entry, query);
+        if (said) {
+          hit.replaceChildren(Object.assign(document.createElement('span'), { className: 'summary-hit-label', textContent: 'In the summary: ' }), Object.assign(document.createElement('span'), { className: 'summary-hit-text', textContent: said }));
+        } else hit.textContent = `“${input.value.trim()}” is in the full summary`;
+      } else hit?.remove();
+    });
+    if (window.CSS?.highlights && window.Highlight) {
+      const ranges = [];
+      if (query) shown.forEach((entry) => entry.querySelectorAll('summary h3, .summary-gist, .summary-hit-text').forEach((part) => {
+        const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const text = node.data.toLowerCase();
+          // Lower case can change a text's length (İ becomes two characters), and then the places found would not fit it.
+          if (text.length !== node.data.length) continue;
+          for (let at = text.indexOf(query); at >= 0; at = text.indexOf(query, at + query.length)) {
+            const range = new Range();
+            range.setStart(node, at);
+            range.setEnd(node, at + query.length);
+            ranges.push(range);
+          }
+        }
+      }));
+      CSS.highlights.set('summary-match', new Highlight(...ranges));
+    }
+    // A chapter with nothing left in it goes, and the bars in the index of years show how the matches spread over
+    // the years.
+    const lefts = chapters.map((chapter) => chapter.querySelectorAll('.summary-entry:not([hidden])').length);
+    chapters.forEach((chapter, i) => {
+      const left = lefts[i];
+      chapter.hidden = !left;
+      const link = document.querySelector(`.summary-years a[data-chapter="${chapter.id}"]`);
+      if (!link) return;
+      link.classList.toggle('is-empty', !left);
+      // A year with no matches is not a link while its chapter is hidden.
+      if (left) link.href = `#${chapter.id}`; else link.removeAttribute('href');
+      link.querySelector('.summary-years-bar').style.setProperty('--n', left);
+      link.querySelector('.summary-years-n').textContent = left;
+    });
+    if (pick) chapters.forEach((chapter, i) => {
+      const option = pick.options[i + 1];
+      option.disabled = !lefts[i];
+      option.textContent = `${chapter.querySelector('.summary-chapter-head').textContent} (${lefts[i]})`;
+    });
     more.hidden = shown.length === matches.length;
     const kept = summaryEntries.filter((entry) => !entry.hidden).length - shown.length;
     // A collection page's header gives the total, so with no filter and every entry shown the status stays empty.
@@ -314,6 +444,52 @@ if (summaryEntries.length) {
   };
   input.addEventListener('input', show);
   addEventListener('hashchange', show);
+  // A line of topics to try, each with its number of matches, leads the list of a collection page: each fills in the
+  // filter and goes to the first summary that matches.
+  const topics = slot?.dataset.try?.split(',').map((topic) => topic.trim()).filter(Boolean);
+  if (topics?.length) {
+    const line = document.createElement('p');
+    line.className = 'summary-try';
+    line.append(document.querySelector('.summary-questions') ? 'Or try a topic: ' : 'Try a topic: ');
+    topics.forEach((topic) => {
+      const count = summaryEntries.filter((entry) => words.get(entry).includes(topic.toLowerCase())).length;
+      if (!count) return;
+      const button = Object.assign(document.createElement('button'), { type: 'button', textContent: topic });
+      button.append(Object.assign(document.createElement('span'), { className: 'summary-try-n', textContent: ` ${count}` }));
+      button.addEventListener('click', () => {
+        input.value = topic;
+        show();
+        document.querySelector('.summary-entry:not([hidden]) summary h3')?.scrollIntoView();
+      });
+      line.append(button);
+    });
+    document.querySelector('.summaries-layout .reading .article-style')?.before(line);
+  }
+  // The year whose summaries are on screen is marked in the index of years, which on a phone scrolls to keep it in view.
+  const yearLinks = [...document.querySelectorAll('.summary-years a')];
+  if ('IntersectionObserver' in window && yearLinks.length) {
+    const seen = new Map(chapters.map((chapter) => [chapter.id, false]));
+    const strip = document.querySelector('.summary-years ol');
+    const mark = () => {
+      // At the top of the page nothing is marked yet: the list has not started.
+      const current = scrollY > 0 && [...seen.entries()].find(([, on]) => on)?.[0];
+      if (pick) pick.value = current || '';
+      if (!current) { yearLinks.forEach((a) => a.classList.remove('is-current')); strip.scrollLeft = 0; return; }
+      yearLinks.forEach((a) => {
+        const on = a.dataset.chapter === current;
+        if (on && !a.classList.contains('is-current') && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: a.parentElement.offsetLeft - strip.offsetLeft - 16 });
+        a.classList.toggle('is-current', on);
+      });
+    };
+    const watch = new IntersectionObserver((entries) => {
+      entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
+      mark();
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    chapters.forEach((chapter) => watch.observe(chapter));
+    addEventListener('scroll', () => { if (!scrollY) mark(); }, { passive: true });
+    // Once the row of years has scrolled sideways, its start fades too, to show there is more before it.
+    strip.addEventListener('scroll', () => strip.classList.toggle('is-scrolled', strip.scrollLeft > 4), { passive: true });
+  }
   more.addEventListener('click', () => {
     const next = summaryEntries[limit];
     limit += 30;
@@ -334,52 +510,49 @@ document.addEventListener('click', (event) => {
 });
 
 // The cookie banner covers the foot of the screen, so scrolling and side cards leave room for it.
+const bannerListeners = [];
+let bannerWatched = false;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function watchBanner() {
+  if (bannerWatched) return;
   const banner = document.querySelector('.cc-window');
   if (!banner) return;
+  bannerWatched = true;
   banner.lang = 'en';
   banner.dir = 'ltr';
+  let bannerShown = !banner.classList.contains('cc-invisible') && banner.offsetHeight > 0;
+  const hideIfReduced = () => {
+    const invisible = banner.classList.contains('cc-invisible');
+    if (!invisible) {
+      bannerShown = true;
+      return;
+    }
+    // base.css disables transitions under prefers-reduced-motion, so cookieconsent's transitionend
+    // listener never fires; collapse the banner once dismissed (not during its initial fade-in).
+    if (bannerShown && reducedMotion.matches) {
+      banner.style.display = 'none';
+    }
+  };
+  new MutationObserver(hideIfReduced).observe(banner, { attributes: true, attributeFilter: ['class'] });
+  hideIfReduced();
   new ResizeObserver(() => {
     document.documentElement.style.setProperty('--banner', `${banner.offsetHeight}px`);
+    bannerListeners.forEach((fn) => fn());
   }).observe(banner);
 }
-if (document.readyState === 'complete') watchBanner(); else addEventListener('load', () => setTimeout(watchBanner));
-
-// A citation file, shown in a dialog built on the first click. A page offers one only when it has a cite.bib.
-let citeDialog;
-document.addEventListener('click', async (event) => {
-  const cite = event.target.closest('.js-cite-modal');
-  if (!cite) return;
-  event.preventDefault();
-  if (!citeDialog) {
-    citeDialog = document.createElement('dialog');
-    citeDialog.className = 'cite-dialog';
-    citeDialog.innerHTML = '<h2>Cite</h2><pre tabindex="0"></pre><p role="status"></p><button class="btn btn-primary" type="button" data-copy>Copy</button> <a class="btn" download>Download</a> <button class="btn" type="button" data-close>Close</button>';
-    document.body.append(citeDialog);
-    citeDialog.querySelector('[data-close]').addEventListener('click', () => citeDialog.close());
-    citeDialog.querySelector('[data-copy]').addEventListener('click', async () => {
-      const status = citeDialog.querySelector('[role=status]');
-      try {
-        await navigator.clipboard.writeText(citeDialog.querySelector('pre').textContent);
-        status.textContent = 'Copied.';
-      } catch {
-        status.textContent = 'Select the text above to copy it.';
-      }
-    });
-  }
-  citeDialog.querySelector('a').href = cite.dataset.filename;
-  citeDialog.querySelector('[role=status]').textContent = '';
-  citeDialog.showModal();
-  const text = citeDialog.querySelector('pre');
-  text.textContent = 'Loading.';
-  try {
-    const response = await fetch(cite.dataset.filename);
-    if (!response.ok) throw new Error(response.statusText);
-    text.textContent = await response.text();
-  } catch {
-    text.textContent = 'The citation could not be loaded. Use the Download button.';
-  }
-});
+if (document.readyState === 'complete') {
+  watchBanner();
+} else {
+  addEventListener('load', () => setTimeout(watchBanner));
+}
+if (!bannerWatched && document.body) {
+  const bannerWait = new MutationObserver(() => {
+    if (!document.querySelector('.cc-window')) return;
+    bannerWait.disconnect();
+    watchBanner();
+  });
+  bannerWait.observe(document.body, { childList: true });
+}
 
 // Whether nothing of the page's own lies under a box (with a 6 px margin): no text, control, image or card,
 // a card being anything with its own background, shadow or side borders that does not span the screen.
@@ -403,8 +576,15 @@ function emptyAt(el, x, y) {
   return true;
 }
 function overEmptySpace(box) {
-  for (let x = box.left - 6; x <= box.right + 6; x += 6) {
-    for (let y = box.top - 6; y <= box.bottom + 6; y += 6) {
+  if (!box || box.width <= 0 || box.height <= 0) return false;
+  const maxX = document.documentElement.clientWidth - 1;
+  const maxY = document.documentElement.clientHeight - 1;
+  const left = Math.max(0, box.left - 6);
+  const right = Math.min(maxX, box.right + 6);
+  const top = Math.max(0, box.top - 6);
+  const bottom = Math.min(maxY, box.bottom + 6);
+  for (let x = left; x <= right; x += 6) {
+    for (let y = top; y <= bottom; y += 6) {
       const el = document.elementsFromPoint(x, y).find((e) => !e.closest('#just-os-widget'));
       if (el && !emptyAt(el, x, y)) return false;
     }
@@ -416,62 +596,221 @@ function overEmptySpace(box) {
 const chatWidget = document.getElementById('just-os-widget');
 if (chatWidget) {
   const chatButton = chatWidget.querySelector('#just-os-btn');
+  const chatDismiss = chatWidget.querySelector('#just-os-dismiss');
   const chatBubble = chatWidget.querySelector('#just-os-bubble');
+  const navJustOs = document.getElementById('nav-just-os');
+  const extraJustOs = [...document.querySelectorAll('[data-open-just-os]')];
   let chatLoading = false;
   let chatFailed = false;
-  const dismissed = () => sessionStorage.getItem('just-os-dismissed');
-  if (dismissed()) chatWidget.hidden = true;
-  chatWidget.querySelector('#just-os-dismiss').addEventListener('click', () => {
-    chatWidget.hidden = true;
-    sessionStorage.setItem('just-os-dismissed', '1');
+  let lastOpener = null;
+  const dismissed = () => {
+    try { return Boolean(sessionStorage.getItem('just-os-dismissed')); } catch { return false; }
+  };
+  if (dismissed()) chatWidget.classList.add('is-dismissed');
+  chatDismiss.addEventListener('click', () => {
+    chatWidget.classList.add('is-dismissed');
+    chatBubble.classList.remove('bubble-visible');
+    try { sessionStorage.setItem('just-os-dismissed', '1'); } catch { /* storage blocked */ }
   });
-  // The invitation shows and hides on a slow cycle, as it always has, and rests while the chat is open.
-  // It shows only over empty space, so it never covers text, a card or a control.
-  // Where the launcher is a tab (launcher.css) the margin is too narrow for it: there it is offered once, at the top of the page.
   const chatOpen = () => document.getElementById('just-os-window')?.style.display === 'flex';
-  const tabbed = () => matchMedia('(max-width:1439px)').matches;
+  const mediumWidth = matchMedia('(min-width: 761px) and (max-width: 1439px)');
+  const belowDesktop = () => matchMedia('(max-width: 1439px)').matches;
+  const isVisibleControl = (el) => {
+    if (!el || !el.getClientRects().length) return false;
+    if (el.closest('#just-os-widget.is-covered, #just-os-widget.is-dismissed')) return false;
+    return getComputedStyle(el).visibility !== 'hidden';
+  };
+  const syncExpanded = () => {
+    const open = chatOpen();
+    if (chatButton.tagName === 'BUTTON') chatButton.setAttribute('aria-expanded', String(open));
+    if (navJustOs?.tagName === 'BUTTON') navJustOs.setAttribute('aria-expanded', String(open));
+    extraJustOs.forEach((btn) => btn.setAttribute('aria-expanded', String(open)));
+  };
+  const launcherFocused = () => {
+    try {
+      return chatButton.matches(':focus-visible') || chatDismiss.matches(':focus-visible');
+    } catch {
+      return false;
+    }
+  };
+  // Measure the launcher's resting footprint including its dismiss cross and any expanded touch tap target
+  // (valid even while .is-covered uses visibility: hidden).
+  const launcherFootprint = () => {
+    const btn = chatButton.getBoundingClientRect();
+    if (!btn.width || !btn.height) return null;
+    let { left, top, right, bottom } = btn;
+    const cross = chatDismiss.getBoundingClientRect();
+    if (cross.width > 0 && cross.height > 0) {
+      let cLeft = cross.left;
+      let cTop = cross.top;
+      let cRight = cross.right;
+      let cBottom = cross.bottom;
+      const after = getComputedStyle(chatDismiss, '::after');
+      if (after.content && after.content !== 'none') {
+        const aw = parseFloat(after.width) || 0;
+        const ah = parseFloat(after.height) || 0;
+        if (aw > cross.width) {
+          const cx = (cross.left + cross.right) / 2;
+          cLeft = Math.min(cLeft, cx - aw / 2);
+          cRight = Math.max(cRight, cx + aw / 2);
+        }
+        if (ah > cross.height) {
+          const cy = (cross.top + cross.bottom) / 2;
+          cTop = Math.min(cTop, cy - ah / 2);
+          cBottom = Math.max(cBottom, cy + ah / 2);
+        }
+      }
+      left = Math.min(left, cLeft);
+      top = Math.min(top, cTop);
+      right = Math.max(right, cRight);
+      bottom = Math.max(bottom, cBottom);
+    }
+    return { left, top, right, bottom, width: right - left, height: bottom - top };
+  };
+  // Between 761 and 1439 px, hide the floating launcher whenever text, a card or a control sits beneath it.
+  const updateLauncherVisibility = () => {
+    if (dismissed()) return;
+    if (!mediumWidth.matches) {
+      chatWidget.classList.remove('is-covered');
+      return;
+    }
+    if (chatOpen() || launcherFocused()) return;
+    const box = launcherFootprint();
+    if (!box) return;
+    const covered = !overEmptySpace(box);
+    chatWidget.classList.toggle('is-covered', covered);
+    if (covered) chatBubble.classList.remove('bubble-visible');
+  };
+  let settleTimer;
+  const scheduleLauncherCheck = (delay = 150) => {
+    if (!mediumWidth.matches) {
+      clearTimeout(settleTimer);
+      chatWidget.classList.remove('is-covered');
+      return;
+    }
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(updateLauncherVisibility, delay);
+  };
+  bannerListeners.push(updateLauncherVisibility);
+  updateLauncherVisibility();
+  addEventListener('load', updateLauncherVisibility);
+  document.fonts?.ready.then(updateLauncherVisibility);
+  const mainEl = document.querySelector('main');
+  const layoutObserver = new MutationObserver(() => scheduleLauncherCheck(80));
+  const syncObservers = () => {
+    layoutObserver.disconnect();
+    if (!mediumWidth.matches) return;
+    if (mainEl) layoutObserver.observe(mainEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'open'] });
+    if (nav) layoutObserver.observe(nav, { attributes: true, attributeFilter: ['data-open'] });
+    if (head) layoutObserver.observe(head, { subtree: true, attributes: true, attributeFilter: ['hidden', 'aria-expanded'] });
+  };
+  syncObservers();
+  mediumWidth.addEventListener('change', () => {
+    syncObservers();
+    updateLauncherVisibility();
+  });
+  addEventListener('resize', () => scheduleLauncherCheck(120), { passive: true });
+  window.visualViewport?.addEventListener('resize', () => scheduleLauncherCheck(120), { passive: true });
+  if ('onscrollend' in window) {
+    addEventListener('scrollend', () => {
+      clearTimeout(settleTimer);
+      updateLauncherVisibility();
+    }, { passive: true });
+  }
+  document.addEventListener('toggle', () => scheduleLauncherCheck(50), true);
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('#just-os-widget')) scheduleLauncherCheck(80);
+  });
+  document.addEventListener('input', () => scheduleLauncherCheck(180));
+  chatWidget.addEventListener('focusout', () => scheduleLauncherCheck(0));
+
+  // The invitation shows and hides on a slow cycle, as it always has, and rests while the chat is open or hidden.
+  // It shows only over empty space, so it never covers text, a card or a control.
+  // Below 1440 px it is offered at most once, at the top of the page.
   let offered = false;
   const invitation = setInterval(() => {
     if (dismissed() || chatFailed) return clearInterval(invitation);
-    if (chatOpen()) return;
+    if (chatOpen() || !isVisibleControl(chatButton)) return;
     const shown = chatBubble.classList.contains('bubble-visible');
     chatBubble.classList.remove('bubble-visible');
-    if (tabbed() && (offered || scrollY > 0)) return clearInterval(invitation);
+    if (belowDesktop() && (offered || scrollY > 0)) return clearInterval(invitation);
     offered = true;
     if (!shown && overEmptySpace(chatBubble.getBoundingClientRect())) chatBubble.classList.add('bubble-visible');
   }, 10000);
-  // Any scroll hides it, and the message that the chat did not load, which replaces it after a click.
-  addEventListener('scroll', () => chatBubble.classList.remove('bubble-visible'), { passive: true });
-  if (chatButton.tagName === 'BUTTON') {
-    chatButton.addEventListener('click', () => {
-      if (window.toggleJustOS) {
-        window.toggleJustOS();
-        chatButton.setAttribute('aria-expanded', String(chatOpen()));
+  // Any scroll hides the invitation bubble, and schedules the overlap check once scrolling settles.
+  addEventListener('scroll', () => {
+    chatBubble.classList.remove('bubble-visible');
+    scheduleLauncherCheck(150);
+  }, { passive: true });
+
+  document.addEventListener('just-os:toggle', (event) => {
+    syncExpanded();
+    if (!event.detail?.open) {
+      updateLauncherVisibility();
+      const target = [lastOpener, chatButton, toggle, document.getElementById('main')].find(isVisibleControl);
+      if (target) target.focus({ preventScroll: true });
+    }
+  });
+
+  let pendingFallbackHref = '';
+  const openOrToggleChat = ({ fallbackHref = '' } = {}) => {
+    if (window.toggleJustOS) {
+      window.toggleJustOS();
+      syncExpanded();
+      return;
+    }
+    if (fallbackHref) pendingFallbackHref = fallbackHref;
+    if (chatLoading) return;
+    chatLoading = true;
+    const styles = document.createElement('link');
+    styles.rel = 'stylesheet';
+    styles.href = chatWidget.dataset.css;
+    document.head.append(styles);
+    chatWidget.append(document.getElementById('just-os-template').content.cloneNode(true));
+    const script = document.createElement('script');
+    script.src = chatWidget.dataset.js;
+    script.onload = () => {
+      chatLoading = false;
+      pendingFallbackHref = '';
+      window.toggleJustOS();
+      syncExpanded();
+    };
+    script.onerror = () => {
+      chatLoading = false;
+      chatFailed = true;
+      const href = pendingFallbackHref;
+      pendingFallbackHref = '';
+      document.getElementById('just-os-window')?.remove();
+      if (href) {
+        location.href = href;
         return;
       }
-      if (chatLoading) return;
-      chatLoading = true;
-      const styles = document.createElement('link');
-      styles.rel = 'stylesheet';
-      styles.href = chatWidget.dataset.css;
-      document.head.append(styles);
-      chatWidget.append(document.getElementById('just-os-template').content.cloneNode(true));
-      const script = document.createElement('script');
-      script.src = chatWidget.dataset.js;
-      script.onload = () => {
-        window.toggleJustOS();
-        chatButton.setAttribute('aria-expanded', 'true');
-      };
-      script.onerror = () => {
-        chatLoading = false;
-        chatFailed = true;
-        document.getElementById('just-os-window')?.remove();
-        chatBubble.textContent = 'The chat did not load. Try again in a moment.';
-        chatBubble.classList.add('bubble-visible');
-      };
-      document.head.append(script);
+      chatBubble.textContent = 'The chat did not load. Try again in a moment.';
+      chatBubble.classList.add('bubble-visible');
+    };
+    document.head.append(script);
+  };
+
+  if (chatButton.tagName === 'BUTTON') {
+    chatButton.addEventListener('click', () => {
+      lastOpener = chatButton;
+      openOrToggleChat();
     });
   }
+  if (navJustOs?.tagName === 'BUTTON') {
+    navJustOs.addEventListener('click', () => {
+      closeMenus();
+      closePhoneMenu();
+      lastOpener = toggle;
+      openOrToggleChat({ fallbackHref: navJustOs.dataset.href });
+    });
+  }
+  extraJustOs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      lastOpener = btn;
+      openOrToggleChat({ fallbackHref: btn.dataset.href });
+    });
+  });
 }
 
 // Glossary pages: filter the list of terms, and show the current term inside its card.
@@ -572,6 +911,18 @@ if (termFilter && termGrid) {
   window.addEventListener('hashchange', openAbout);
   openAbout();
 } else if (termFilter) {
+  if (!termFilter.placeholder) {
+    const lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+    const placeholders = {
+      en: 'e.g. replication',
+      de: 'z. B. Replikation',
+      ar: 'اكتب مصطلحًا',
+      tr: 'Bir terim yazın',
+      zh: '输入术语',
+      bg: 'Въведете термин',
+    };
+    termFilter.placeholder = placeholders[lang] || placeholders.en;
+  }
   const terms = [...document.querySelectorAll('.term-list li')];
   // A count, a no-results line and a clear button under the filter.
   const status = document.createElement('p');
@@ -592,14 +943,14 @@ if (termFilter && termGrid) {
     status.textContent = !query ? '' : shown ? `${shown} ${shown === 1 ? 'term' : 'terms'}` : 'No matching terms.';
     clearTerms.hidden = !query;
   });
-  // On a phone the list moves up, into a "Find another term" disclosure right after the definition.
+  // On a phone the list moves up, into a disclosure right after the definition, keeping the same label as desktop.
   const card = document.getElementById('glossary-terms');
   const definition = document.querySelector('.term-definition');
   if (card && definition && window.matchMedia('(max-width: 1000px)').matches) {
     const finder = document.createElement('details');
     finder.className = 'term-finder';
     const summary = document.createElement('summary');
-    summary.textContent = document.documentElement.lang.startsWith('en') ? 'Find another term' : (card.querySelector('h2')?.textContent || 'Find another term');
+    summary.textContent = card.querySelector('h2')?.textContent || 'List of terms';
     finder.append(summary, card);
     definition.after(finder);
     document.querySelector('.term-list-jump')?.remove();
@@ -685,6 +1036,7 @@ document.querySelectorAll('.list-filter ~ ul > li').forEach((item) => {
 // A search over the list items after it (shortcodes/list_filter.html): items match on their text, and a
 // heading whose lists are all hidden hides too, so the page reads as the matches.
 const listFilter = document.querySelector('.list-filter');
+let refreshClamps = () => {};
 if (listFilter) {
   listFilter.hidden = false;
   const input = listFilter.querySelector('input');
@@ -711,9 +1063,10 @@ if (listFilter) {
   if (sections.some(({items}) => items.some((item) => item.querySelector('.spoiler')))) {
     sections.forEach((s) => { s.items = s.items.filter((item) => item.querySelector('.spoiler')); });
   }
-  // A menu of the sections that hold entries, with their counts, to jump straight to one.
+  // A menu of the sections that hold entries, with their counts, to jump straight to one. A list whose page already
+  // leads to each section (data-no-jump, the earlier clusters' chart) goes without.
   const withItems = sections.filter(({heading, items}) => heading && items.length && items.length < 400);
-  if (withItems.length > 3) {
+  if (withItems.length > 3 && !('noJump' in listFilter.dataset)) {
     const jump = document.createElement('label');
     jump.className = 'list-filter-jump';
     jump.textContent = 'Go to ';
@@ -767,7 +1120,11 @@ if (listFilter) {
       statusWord = word;
       row.querySelectorAll('button').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.status === key)));
       board.classList.toggle('is-chosen', Boolean(key));
+      // Choosing an outcome ends the bricks' first-view preview at once, so the dimming of the others shows (article.css).
+      board.classList.remove('is-previewing');
       if (key) listFilter.parentElement.dataset.outcome = key; else delete listFilter.parentElement.dataset.outcome;
+      // The chosen outcome's bricks rise in each discipline's strip, left to right (article.css).
+      document.querySelectorAll('.section-mix i').forEach((brick) => brick.classList.toggle('is-match', Boolean(key) && brick.classList.contains(`status-${key}`)));
       clear.hidden = !key;
       input.dispatchEvent(new Event('input'));
     };
@@ -778,12 +1135,38 @@ if (listFilter) {
       button.className = `outcome-tile status-${key}`;
       button.dataset.status = key;
       button.setAttribute('aria-pressed', 'false');
-      button.innerHTML = `<span class="outcome-many">${many}</span> <span class="outcome-word">${word}</span><span class="outcome-bricks" aria-hidden="true">${'<i></i>'.repeat(many)}</span>`;
+      const bricks = Array.from({length: many}, (_, n) => `<i style="--n:${n}"></i>`).join('');
+      button.innerHTML = `<span class="outcome-many">${many}</span> <span class="outcome-word">${word}</span><span class="outcome-bricks" aria-hidden="true">${bricks}</span>`;
       button.addEventListener('click', () => (status === key ? choose('', '') : choose(key, word)));
       row.append(button);
     });
     board.append(title, hint, row);
     listFilter.before(board);
+    // Once the reversed tile's bricks are wholly in view, and a moment later, every tile lays its bricks at the same
+    // pace, so the rare outcomes finish at once and the common ones keep going for about 1.4 s (article.css). Where the
+    // tiles stack (phones), a tile seen above it waits no more than 0.9 s, so no brick space stays empty on screen.
+    // It runs once.
+    const brickRows = [...row.querySelectorAll('.outcome-bricks')];
+    if ('IntersectionObserver' in window && brickRows.length) {
+      const reversedRow = row.querySelector('.status-reversed .outcome-bricks') || brickRows[brickRows.length - 1];
+      board.classList.add('is-previewing');
+      let timer;
+      const start = (wait) => {
+        if (timer && wait >= 900) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          seen.disconnect();
+          board.classList.add('is-seen');
+          // The longest tile's last brick starts 10 ms per brick in and takes 0.14 s (article.css).
+          const longest = Math.max(...brickRows.map((bricks) => bricks.children.length));
+          setTimeout(() => board.classList.remove('is-previewing', 'is-seen'), 140 + longest * 10 + 100);
+        }, wait);
+      };
+      const seen = new IntersectionObserver((entries) => {
+        entries.filter((entry) => entry.isIntersecting).forEach((entry) => start(entry.target === reversedRow ? 350 : 900));
+      }, {threshold: 0.95});
+      brickRows.forEach((bricks) => seen.observe(bricks));
+    }
     searchRow.append(clear);
     // Each discipline opens with its bricks, and the contents card gives its count, which follows the filters.
     withItems.forEach(({heading, items}) => {
@@ -814,23 +1197,57 @@ if (listFilter) {
   }
   reset?.addEventListener('click', () => {
     facetBox?.querySelectorAll('[aria-pressed=true]').forEach((button) => button.setAttribute('aria-pressed', 'false'));
+    limit = currentPageSize() || Infinity;
     input.value = '';
     input.dispatchEvent(new Event('input'));
     input.focus();
   });
-  // Each entry's text is read once, so controls added to the entries later (their "more" buttons) are not searched.
+  // Each entry's text is read once, without its buttons (such as "and 9 more"), so controls are never searched.
   // Accents are set aside on both sides, so "Roseler" finds Röseler and "Lazic" finds Lazić.
   const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '');
-  const texts = new Map(sections.flatMap(({items}) => items.map((item) => [item, plain(item.textContent)])));
+  const words_of = (item) => {
+    const copy = item.cloneNode(true);
+    copy.querySelectorAll('button').forEach((b) => b.remove());
+    copy.querySelectorAll('p, div, li, dt, dd, h1, h2, h3, h4, h5, h6, summary, td, th, br, .lesson-activity-cluster, .cluster-resources__type, .game-cluster').forEach((el) => {
+      el.before(' ');
+      el.after(' ');
+    });
+    return copy.textContent;
+  };
+  const texts = new Map(sections.flatMap(({items}) => items.map((item) => [item, plain(words_of(item))])));
   const tokens = new Map([...texts.keys()].map((item) => [item, new Set((item.dataset.facets || '').split(' '))]));
   const total = texts.size;
+  const phonePage = matchMedia('(max-width: 759px)');
+  const pageSizeDesktop = parseInt(listFilter.dataset.pageSize || '', 10) || 0;
+  const pageSizePhone = parseInt(listFilter.dataset.pageSizePhone || '', 10) || pageSizeDesktop;
+  const currentPageSize = () => (phonePage.matches ? pageSizePhone : pageSizeDesktop);
+  let limit = currentPageSize() || Infinity;
+  const allItems = sections.flatMap(({items}) => items);
+  const showMore = (pageSizeDesktop || pageSizePhone) && total > Math.min(pageSizeDesktop || total, pageSizePhone || total)
+    ? document.querySelector('.list-filter-more') : null;
+  showMore?.addEventListener('click', () => {
+    const next = allItems[limit];
+    limit += currentPageSize();
+    input.dispatchEvent(new Event('input'));
+    next?.querySelector('a[href], summary, button:not([hidden])')?.focus();
+  });
+  if (pageSizeDesktop && pageSizePhone !== pageSizeDesktop) {
+    phonePage.addEventListener('change', () => {
+      if (limit === pageSizeDesktop || limit === pageSizePhone) {
+        limit = currentPageSize();
+        input.dispatchEvent(new Event('input'));
+      }
+    });
+  }
   let words = /./;
   input.addEventListener('input', () => {
     const query = plain(input.value.trim().toLowerCase());
     words = new RegExp(`(^|[^\\p{L}\\p{N}])${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'iu');
     const chosen = groups.map((group) => [...group.querySelectorAll('[aria-pressed=true]')].map((button) => button.dataset.value))
       .filter((values) => values.length);
+    const filtering = Boolean(query || status || chosen.length);
     let shown = 0;
+    let matched = 0;
     sections.forEach(({heading, items}) => {
       if (!items.length) return;
       let any = false;
@@ -838,10 +1255,12 @@ if (listFilter) {
         // Matches the start of a word, so "ego" finds ego depletion and not "category".
         const match = (!query || words.test(texts.get(item))) && (!status || item.querySelector(`.status-${status}`))
           && chosen.every((values) => values.some((value) => tokens.get(item).has(value)));
-        item.hidden = !match;
-        if (match) { any = true; shown += 1; }
+        if (match) matched += 1;
+        const visible = match && (filtering || matched <= limit);
+        item.hidden = !visible;
+        if (visible) { any = true; shown += 1; }
       });
-      if (heading) heading.hidden = Boolean(query || status || chosen.length) && !any;
+      if (heading) heading.hidden = filtering && !any;
       const inCard = tocCounts.get(heading);
       if (inCard) {
         inCard.textContent = items.filter((item) => !item.hidden).length;
@@ -851,6 +1270,8 @@ if (listFilter) {
     count.textContent = query && !shown ? `No ${noun} match “${input.value.trim()}”.` : !query && 'quiet' in listFilter.dataset ? '' : tocCounts.size ? (query || statusWord ? `${shown} of ${total} ${noun}${statusWord ? `: ${statusWord}` : ''}` : '') : `Showing ${shown} of ${total} ${noun}`;
     if (empty) empty.hidden = shown > 0;
     if (reset) reset.hidden = !query && !chosen.length;
+    if (showMore) showMore.hidden = filtering || shown >= matched;
+    refreshClamps();
   });
   input.dispatchEvent(new Event('input'));
 }
@@ -986,14 +1407,45 @@ document.fonts?.ready.then(() => tables.forEach(focusableTable));
 const badges = document.querySelectorAll('.altmetric-embed');
 if (badges.length) {
   const nameBadges = () => badges.forEach((badge) => {
-    const label = badge.previousElementSibling?.classList.contains('pub-metric-label') ? badge.previousElementSibling.textContent : 'publication';
-    badge.querySelector('a:not([aria-label])')?.setAttribute('aria-label', `Altmetric attention for this ${label.toLowerCase()}`);
+    const label = badge.previousElementSibling?.classList.contains('pub-metric-label') ? badge.previousElementSibling.textContent.trim().toLowerCase() : '';
+    badge.querySelector('a:not([aria-label])')?.setAttribute('aria-label', label ? `Altmetric attention for the ${label} version` : 'Altmetric attention for this publication');
   });
+  // A version with no mentions shows no badge (data-hide-no-mentions); its label goes with it, and the scores'
+  // place in the row where no version has any. Set both ways, so a badge that arrives later brings them back.
+  const silent = (embed) => embed.classList.contains('altmetric-hidden') || embed.style.display === 'none';
+  const emptyAttention = () => document.querySelectorAll('.pub-metrics').forEach((box) => {
+    const metrics = [...box.querySelectorAll('.pub-metric')];
+    metrics.forEach((metric) => {
+      const embed = metric.querySelector('.altmetric-embed');
+      metric.hidden = Boolean(embed) && silent(embed);
+    });
+    box.hidden = metrics.length > 0 && metrics.every((metric) => metric.hidden);
+  });
+  new MutationObserver(emptyAttention).observe(document.querySelector('.pub-list, .article-style') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+  emptyAttention();
   new MutationObserver(nameBadges).observe(document.querySelector('.pub-list, .article-style') || document.body, { childList: true, subtree: true });
 }
 
+// Replication Hub: a "Start here" brick traces the outline of its stage's circle on the diagram while pointed at or
+// focused (replication_hub/list.html, hub.css); the outline stays still with reduced motion. The outline stays lit
+// while the brick is pointed at or has focus, whichever ends last.
+const hubLobes = document.querySelector('.hub-lobes');
+if (hubLobes) {
+  document.querySelectorAll('.hub-start a[data-stage]').forEach((brick) => {
+    const lobe = hubLobes.querySelector(`.hub-lobe[data-stage="${brick.dataset.stage}"]`);
+    if (!lobe) return;
+    let pointed = false;
+    const sync = () => lobe.classList.toggle('is-lit', pointed || document.activeElement === brick);
+    brick.addEventListener('pointerenter', () => { pointed = true; sync(); });
+    brick.addEventListener('pointerleave', () => { pointed = false; sync(); });
+    brick.addEventListener('focus', sync);
+    brick.addEventListener('blur', sync);
+  });
+}
+
 // Phone contents (doors/toc_phone): a list of more than six sections shows its first five and a button for the rest.
-document.querySelectorAll('.toc-phone').forEach((box) => {
+// A closed contents line (.toc-phone--closed) opens to the whole list, so it is not shortened.
+document.querySelectorAll('.toc-phone:not(.toc-phone--closed)').forEach((box) => {
   const items = [...box.querySelectorAll('nav > ul > li')];
   if (items.length <= 6) return;
   items.slice(5).forEach((item) => item.classList.add('toc-extra'));
@@ -1011,10 +1463,11 @@ document.querySelectorAll('.toc-phone').forEach((box) => {
 });
 
 // Long descriptions in the About directories (Teams, Partnerships, Get involved projects): a description that runs
-// past six lines shows four, with a "more" button for the rest; shorter ones show in full, so "more" never hides a
-// line or two. Without JavaScript the full text shows. A description that is one paragraph is clamped itself, not its
+// past six lines shows four, with a "more" button for the rest; on a phone, past eight lines shows six. Shorter ones
+// show in full, so "more" never hides a line or two. Without JavaScript the full text shows. A description that is one paragraph is clamped itself, not its
 // wrapper. Lengths are measured again once the web font has loaded and when the width changes.
-const CLAMP_LINES = 4, CLAMP_ABOVE = 6;
+const CLAMP_ABOVE = 6, CLAMP_ABOVE_PHONE = 8;
+const phoneClamp = matchMedia('(max-width: 760px)');
 const clamps = [...document.querySelectorAll('.clamp-desc')].map((wrap) => {
   const text = wrap.querySelector(':scope > p:only-child') || wrap;
   const more = document.createElement('button');
@@ -1031,19 +1484,42 @@ const clamps = [...document.querySelectorAll('.clamp-desc')].map((wrap) => {
     label(open ? 'less' : 'more');
   });
   wrap.after(more);
-  return {text, more};
+  return {wrap, text, more};
 });
-const measureClamps = () => clamps.forEach(({text, more}) => {
-  if (more.getAttribute('aria-expanded') === 'true') return;
+const measureClamps = () => clamps.forEach(({wrap, text, more}) => {
+  if (more.getAttribute('aria-expanded') === 'true' || !text.getClientRects().length) return;
   text.classList.remove('is-clamped');
   const line = parseFloat(getComputedStyle(text).lineHeight) || 24;
-  const long = text.scrollHeight > line * CLAMP_ABOVE + 2;
+  const above = Number(wrap.dataset.clampAbove) || CLAMP_ABOVE;
+  const abovePhone = Number(wrap.dataset.clampAbovePhone) || CLAMP_ABOVE_PHONE;
+  const long = text.scrollHeight > line * (phoneClamp.matches ? abovePhone : above) + 2;
   text.classList.toggle('is-clamped', long);
   more.hidden = !long;
 });
 if (clamps.length) {
+  refreshClamps = measureClamps;
   measureClamps();
   document.fonts?.ready.then(measureClamps);
   let timer;
   addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(measureClamps, 150); });
+}
+
+// The footer's "Back to top" tab. It scrolls without adding #top to the address, which some pages use for filters,
+// and stays away from pages of less than two screens. Keyboard focus starts again at the top.
+const topLink = document.querySelector('.foot-top-link');
+if (topLink) {
+  topLink.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.body.tabIndex = -1;
+    document.body.focus({ preventScroll: true });
+    document.body.removeAttribute('tabindex');
+  });
+  const showTopLink = () => {
+    topLink.hidden = document.documentElement.scrollHeight < 2 * innerHeight;
+  };
+  showTopLink();
+  new ResizeObserver(showTopLink).observe(document.body);
+  addEventListener('resize', showTopLink, { passive: true });
 }

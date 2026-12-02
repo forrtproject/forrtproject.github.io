@@ -53,7 +53,9 @@ def check(site):
             # The page itself may share the root's name (e.g. /authors/forrt/).
             if len(names) > 1 and names[-1] == names[0]:
                 names = names[1:]
-            if len(set(names)) != len(names):
+            if any(isinstance(name, (dict, list)) for name in names):
+                problems.append("invalid name")
+            elif len(set(names)) != len(names):
                 problems.append("repeated name")
             if not p.canonical:
                 problems.append("no canonical link")

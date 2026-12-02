@@ -14,15 +14,19 @@ lede: "Evidence worth building on. Tools and guidance for reproduction and repli
 # Four common starting points, shown under the introduction, in the order of the stages (hub.css colours them).
 start:
   - title: "Submit a replication"
+    stage: track  # the diagram's circle this step belongs to
     text: "Add your study to FLoRA"
     url: "replication-hub/submit/"
   - title: "Check a paper"
+    stage: explore  # the diagram's circle this step belongs to
     text: "Find replications of the studies a paper cites"
     url: "annotator/"
   - title: "Plan a replication"
+    stage: conduct  # the diagram's circle this step belongs to
     text: "The handbook for reproductions and replications"
     url: "https://forrt.org/replication-handbook/"
   - title: "Publish a replication"
+    stage: disseminate  # the diagram's circle this step belongs to
     text: "In Replication Research (R2), a diamond open access journal"
     url: "https://replicationresearch.org"
 cards:
@@ -41,7 +45,7 @@ cards:
 
   - key: explore
     title: Explore
-    summary: Find replication evidence for a study or the studies a paper cites.
+    summary: Discover and explore replications.
     links:
       - url: "https://forrt.org/flora-replication-atlas/"
         format: "Web app"
@@ -59,17 +63,19 @@ cards:
         note: "Find replication evidence in the FORRT Replication Database."
       - url: "https://forrt.org/fred/index.html"
         format: "R package"
+        label: "FReD"
         note: "Work with replication data in your own analyses."
       - url: "https://forrt.org/flora-zotero/"
-        format: "Zotero plug-in"
+        format: "Plug-in"
         note: "Check your references for replication evidence."
-      - url: "https://forrt.org/chromium-extension/"
+      - url: "https://forrt.org/forrt-ore/"
         format: "Browser extension"
+        label: "FORRT ORE"
         note: "See replication evidence, retractions, PubPeer comments and open-access copies for the papers you read."
 
   - key: conduct
     title: Conduct
-    summary: Plan and run a replication.
+    summary: Resources and guidance to run high-quality replications.
     links:
       - url: "https://forrt.org/replication-handbook/"
         format: "Guide"
@@ -91,7 +97,7 @@ cards:
 
   - key: disseminate
     title: Disseminate
-    summary: Publish and read replication studies.
+    summary: Get replications to the people who need them.
     links:
       - url: "https://replicationresearch.org"
         format: "Journal"

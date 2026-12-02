@@ -10,7 +10,8 @@ Needs `pip install fonttools brotli`. Sources are the OFL files in github.com/go
 Latin and Latin Extended-A, which cover every letter in the site's English, German and Turkish.
 Arabic pages set Arabic in Noto Naskh Arabic (headings) and Noto Sans Arabic (text), cut to the
 Arabic blocks; they load only on pages with Arabic text, through the faces' unicode-range in
-fonts.css. Chinese keeps the reader's system fonts, as a CJK web font runs to megabytes. Other
+fonts.css. Cyrillic (Bulgarian glossary pages) is set in Source Sans 3 cut to the Cyrillic block,
+also loaded only where Cyrillic text appears. Chinese keeps the reader's system fonts, as a CJK web font runs to megabytes. Other
 scripts fall back to system fonts. Newsreader is only ever set at weight 500, so it keeps only its
 optical-size axis.
 
@@ -33,12 +34,16 @@ UNICODES = (
 )
 # Arabic, its supplements and presentation forms, the joining controls and the spaces between words.
 ARABIC = "U+0020,U+00A0,U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC"
+# Cyrillic as in Google Fonts' cyrillic subset; Latin text stays in the Latin faces.
+CYRILLIC = "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
 FONTS = [
     # source, axis limits, output, characters kept
     ("Newsreader[opsz,wght].ttf", {"wght": 500, "opsz": (16, 72)}, "newsreader-var.woff2", UNICODES),
     ("SourceSans3[wght].ttf", {"wght": (400, 700)}, "source-sans-3-var.woff2", UNICODES),
     # Only reference lists use italics (decision D15), and those are in the text face.
     ("SourceSans3-Italic[wght].ttf", {"wght": 400}, "source-sans-3-italic.woff2", UNICODES),
+    ("SourceSans3[wght].ttf", {"wght": (400, 700)}, "source-sans-3-cyrillic-var.woff2", CYRILLIC),
+    ("SourceSans3-Italic[wght].ttf", {"wght": 400}, "source-sans-3-cyrillic-italic.woff2", CYRILLIC),
     ("NotoNaskhArabic[wght].ttf", {"wght": (400, 700)}, "noto-naskh-arabic-var.woff2", ARABIC),
     ("NotoSansArabic[wdth,wght].ttf", {"wdth": 100, "wght": (400, 700)}, "noto-sans-arabic-var.woff2", ARABIC),
 ]
@@ -115,6 +120,10 @@ def build(source, limits, output, unicodes=UNICODES):
     # fontTools' default set, as before.
     if unicodes == ARABIC:
         options.layout_features = ["*"]
+    # Source Sans 3 has Bulgarian localised forms (в, д, т, и drawn as in Bulgarian handwriting), which lang="bg" would
+    # switch on. The Bulgarian glossary was reviewed in Inter's standard Cyrillic, so the Cyrillic face keeps those.
+    if unicodes == CYRILLIC:
+        options.layout_features = [feature for feature in options.layout_features if feature != "locl"]
     subsetter = subset.Subsetter(options)
     subsetter.populate(unicodes=subset.parse_unicodes(unicodes))
     subsetter.subset(font)

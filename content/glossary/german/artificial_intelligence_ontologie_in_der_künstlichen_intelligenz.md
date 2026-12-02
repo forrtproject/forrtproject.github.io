@@ -10,7 +10,7 @@
         "Taxonomy"
     ],
     "references": [
-        "Noy, N. F., & McGuinness, D. L. (2001). <i>Ontology development 101: A guide to creating your first ontology</i>. https://corais.org/sites/default/files/ontology_development_101_aguide_to_creating_your_first_ontology.pdf"
+        "Noy, N. F., & McGuinness, D. L. (2001). <i>Ontology development 101: A guide to creating your first ontology</i>. https://protege.stanford.edu/publications/ontology_development/ontology101.pdf"
     ],
     "drafted_by": [
         "Emma Norris"
@@ -30,5 +30,5 @@
         "Helena Hartmann",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-08-05"
+    "lastmod": "2026-11-29"
 }

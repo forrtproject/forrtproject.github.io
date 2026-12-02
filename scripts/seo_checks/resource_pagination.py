@@ -57,8 +57,10 @@ def check(site):
                     or collection.get("name") != p.title.rsplit(" | ", 1)[0]):
                 problems.append("CollectionPage URL/name does not match metadata")
             items = collection.get("mainEntity", {})
-            listed = items.get("itemListElement", [])
-            links = [urlparse(item.get("url", "")).path for item in listed]
+            listed = items.get("itemListElement", []) if isinstance(items, dict) else None
+            well_formed = isinstance(listed, list) and all(
+                isinstance(item, dict) and isinstance(item.get("url", ""), str) for item in listed)
+            links = [urlparse(item.get("url", "")).path for item in listed] if well_formed else None
             if (not p.resource_links or links != p.resource_links
                     or items.get("numberOfItems") != len(p.resource_links)):
                 problems.append("CollectionPage subset does not match HTML cards")

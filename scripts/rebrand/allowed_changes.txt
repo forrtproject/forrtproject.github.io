@@ -21,6 +21,10 @@ js/load-theme.js                 # The theme's day/night script, gone with the t
 js/academic.min.FINGERPRINT.js   # The theme's script bundle, without its search, under a new name while some pages still need it
 curated_resources/page/*/index.html  # Decision D17: paginated lists removed, and the 404 page sends old links to /resources/
 forrt_clusters/*/page/*/index.html   # Decision D17: paginated lists removed, and the 404 page sends old links to the cluster's page
+post/*/featured_hu.webp      # Small thumbnails the old category lists made of posts that now show a brick panel there instead, as on the news list
+publication_types/index.html         # Redirects to /publications/ (an alias): the publication types taxonomy had no terms and is disabled
+publication_types/index.xml          # The disabled publication types taxonomy's empty feed
+publication_types/page/1/index.html  # The disabled publication types taxonomy's empty first page
 forrt_clusters/index.html            # #1188: titled "Earlier FORRT Clusters" (was "Forrt_clusters"), with its own description
 forrt_clusters/academic-life-and-culture/index.html  # #1188: only the breadcrumb data changes, naming the index above by its new title. Remove once main has it
 forrt_clusters/conceptual-and-statistical-knowledge/index.html  # #1188: only the breadcrumb data changes, naming the index above by its new title. Remove once main has it
@@ -58,7 +62,7 @@ about/page/1/index.html    # The same: the About list page and its pager are gon
 about/page/2/index.html    # The same
 equityinos/index.html      # Content review (init-eq-04): title is now "Equity in Open Scholarship"
 impact/index.html          # Content review (nexus-impact-recently): description no longer opens with "Recently"
-mapping_os/index.html      # Content review (init-mo-03): description uses the name "Mapping Open Science Communities"
+mapping_os/index.html      # Content review (init-mo-03) and now a Hugo alias redirect to /mapping-os/, so it moves out of the plain-page structured-data count
 pedagogies/004-thomas-rhys-evans/index.html  # Content review (nexus-pedagogies-evan-name): summary spells "Evans" correctly
 welcome/index.html         # Content review (sol-welcome-counters): description drops the outdated list of teams
 about/teams/index.html     # Content review (community-teams-intro-grammar): description's list of purposes made grammatical
@@ -97,3 +101,33 @@ summaries/diversity-equity-inclusion/index.html  # A written meta description in
 lesson-plans/index.html   # Its body now opens with action cards, so its description is set to the first sentence of its Motivation
 publications/index.html  # #1191: the citation chart moved after the introduction, so the description no longer opens with its "Details on Google Scholar" link. Exempts all its SEO tags: remove once main has the change
 nowherelab/index.html  # #1193: its description is now a written summary; the layout wrappers around the page's text cut the automatic one at "…not limited to:"
+educators-corner/012-lessons-from-non-academic-jobs/index.html  # #1249: the stray colon at the end of its title removed (approved by Lukas). Remove once main has it
+educators-corner/013-introducing-nowhere-lab/index.html  # #1249: the raw URL moved out of its summary into a link on "Nowhere Lab" (approved by Lukas). Remove once main has it
+educators-corner/004-teaching-why-how-replication/index.html  # typo fix in its summary ("how and hy", "become learn and teach"), approved by Lukas. Remove once main has it
+data/open_research_games.json  # #1151: retired stale Nov 2025 static games JSON; /open-research-games-portal/ builds from data/open_research_games.json
+about/mission/index.html       # #1297: description is now a written summary without the "Mission Statement" heading prefix
+awards/index.html              # #1297: description is now a written summary instead of concatenated heading and body text
+testimonials/index.html        # #1297: description is now a concise written summary under 250 characters without the heading prefix
+neurodiversity-lessonbank/implicit_bias/index.html  # #1016: written meta description replacing auto-summary that opened with "LEAVE FEEDBACK HERE"
+neurodiversity-lessonbank/community-psychology-diversity/index.html  # #1016: written meta description replacing auto-summary that opened with "LEAVE FEEDBACK AND LOOK AT THE LESSON PLAN HERE"
+neurodiversity-lessonbank/diversity-and-research/index.html  # #1016: written meta description replacing truncated auto-summary
+neurodiversity-lessonbank/masterstools/index.html  # #1016: written meta description replacing truncated auto-summary with "neuroptype" typo
+neurodiversity-lessonbank/generalizability/index.html  # #1016: written meta description replacing truncated auto-summary
+awards/Leo_Waaijers_Open_Science_Award_2026/1.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
+awards/Leo_Waaijers_Open_Science_Award_2026/2.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
+awards/Leo_Waaijers_Open_Science_Award_2026/3.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
+awards/Leo_Waaijers_Open_Science_Award_2026/4.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
+awards/Leo_Waaijers_Open_Science_Award_2026/5.webp  # #1323: NWO reel slide replaced by extracted stage photograph (stage.webp)
+apps/community_map.html  # Redirect stub to /community-map/ replaces the 1.9 MB Leaflet page; skips standalone-count and SEO-head comparison in compare_builds.py. Remove once main has the redirect
+just-os-chatbot/index.html  # Hyphenated URL replacing /just_os_chatbot/ (old URL kept as a Hugo alias)
+just_os_chatbot/index.html  # Now a Hugo alias redirect to /just-os-chatbot/, so it moves out of the plain-page structured-data count
+teaching-os/index.html      # Hyphenated URL replacing /teaching_os/ (old URL kept as a Hugo alias)
+teaching_os/index.html      # Now a Hugo alias redirect to /teaching-os/, so it moves out of the plain-page structured-data count
+teaching_os/PostEdu.webp    # Page-bundle image moved with /teaching_os/ to /teaching-os/
+teaching_os/PostEdu1.webp   # Page-bundle image moved with /teaching_os/ to /teaching-os/
+teaching_os/PostEdu1_hu.png # Social-image derivative moved with /teaching_os/ to /teaching-os/
+mapping-os/index.html       # Hyphenated URL replacing /mapping_os/ (old URL kept as a Hugo alias)
+about/cite-us/index.html    # Hyphenated URL replacing /about/cite_us/ (old URL kept as a Hugo alias)
+about/cite_us/index.html    # Now a Hugo alias redirect to /about/cite-us/, so it moves out of the plain-page structured-data count
+talk/openday22/index.html   # Hugo alias redirecting retired /talk/openday22/ links to /about/us/
+data/nowherelab_members.json  # Nowhere Lab member counts by country (static/data/nowherelab_members.json, built by scripts/build_nowherelab_map.py); remove once main has it

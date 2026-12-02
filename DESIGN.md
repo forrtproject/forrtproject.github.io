@@ -43,7 +43,12 @@ Every repeated device has to earn its place. In practice:
 
 ## 5. Links look like links
 
-- A link is visible as a link without hovering, normally by an underline. A row that is clickable as a whole still shows its title as a link.
+- A link is visible as a link without hovering: in running text by its underline, elsewhere by the link colour and its place, such as a list, a title or a row of links. A row or card that is clickable as a whole still marks its title as the link.
+- Links in running text are underlined at rest: a 1 px line in 70% of the link's colour, set 0.2 em below the text. On hover and keyboard focus the line turns solid and 2 px thick. This covers paragraphs and lists in an article, introductions and notes, breadcrumbs, and links inside a sentence in the footer. The values are the `--u-` tokens in `tokens.css`. Citations and glossary terms keep their dotted underline.
+- These links outside running text have no underline at rest and take the solid 2 px underline on hover and keyboard focus. Most show the link colour or their area's colour; a few stand on a tinted tile or panel that marks them instead, such as Reversals' contents list and the jump tiles on Stories. They are: contents lists, the glossary's term list and the clusters' side list; titles of publications, announcement cards, glossary term cards, previous/next cards and clusters, and names on the community wall; publication action links (`Free copy`, `Project`, `Get PDF`); rows of jump links; text toggles such as "Show Abstract" and "more"; the home page's door columns, noticeboard and "Take part" list; and the footer's rows of links.
+- In a contents or side list, the page or section being read is marked in bold, dark text, never by an underline, even on hover.
+- Framed buttons, pills, chips, bricks and boxed disclosures are never underlined at rest. A title inside a card may underline on hover or focus.
+- Keyboard focus also shows a 3 px outline around the link or its card: dark ink, or white on a dark panel.
 - Things that are not links never look like buttons or chips. An unlinked related term is plain text.
 - Buttons in a row have a gap between them, on every screen size.
 
@@ -58,12 +63,14 @@ Every repeated device has to earn its place. In practice:
 
 ## 7. Type and reading
 
-- Newsreader for headings, Source Sans 3 for text. Arabic pages use Noto Naskh Arabic for headings and Noto Sans Arabic for text, self-hosted and loaded only where Arabic text appears; Chinese uses the reader's system fonts. Body text is 18 px, and 17 px on phones (760 px and below) and in the summaries of list entries; Arabic text is set larger, at 21 px and 20 px on phones. Nothing is smaller than 15 px, except small print, which may be 14 px: footnotes, credits, legal lines, counts ("Showing 12 of 436") and metadata such as dates.
-- No italics anywhere outside reference lists, including menus, captions, labels and quotes. Emphasis is semi-bold.
+- Newsreader for headings, Source Sans 3 for text. Arabic pages use Noto Naskh Arabic for headings and Noto Sans Arabic for text, self-hosted and loaded only where Arabic text appears. Newsreader has no Cyrillic, so Bulgarian pages set headings as well as text in Source Sans 3, whose Cyrillic face loads only where Cyrillic text appears; a Latin name in a Bulgarian line then stays in the same face. Chinese uses the reader's system fonts. Body text is 18 px, and 17 px on phones (760 px and below) and in the summaries of list entries; Arabic text is set larger, at 21 px and 20 px on phones. Nothing is smaller than 15 px, except small print, which may be 14 px: footnotes, credits, legal lines, counts ("Showing 12 of 436") and metadata such as dates.
+- No italics anywhere outside references, including menus, captions, labels and quotes. A publication's venue is part of its reference, so a journal name on a publication card is italic. Emphasis is semi-bold.
 - Headings, buttons and labels are in sentence case.
-- Reading lines stay under 80 characters, measured on the rendered lines. The narrow reading column is for prose; tables, tools, programmes and directories may use the full width.
-- On a wide page, prose never stands alone in the narrow column with an empty band beside it. When a full-width list follows, the list starts beside the prose or flows around it (Community, Teams). Otherwise something useful sits beside the prose, such as a contents card, an image, the article's authors with their photos, the ways to take part (Nowhere Lab), or the search of a list long enough to need one (§4). A date alone is not enough: on news, Educators' Corner and Pedagogies articles the card also names the authors (`doors/reading_card.html`). Nothing beside or around the prose says the same thing twice: the card names the authors so the byline beside it does not, and the section is linked by the breadcrumb and the heading of the cards at the end, not again in the card. The 80-character limit is for the length of lines, not a reason to leave half the screen empty.
+- Paragraphs keep to a measure of about 640 px (`--measure` in `article.css`), so reading lines average about 75 characters, and no rendered line reaches 100. The reading column is for prose; tables, tools, programmes and directories may use the full width.
+- On a wide page, prose never stands alone in the narrow column with an empty band beside it. When a full-width list follows, the list starts beside the prose or flows around it (Community, Teams). Otherwise something useful sits beside the prose, such as a contents card, an image, the article's authors with their photos, the ways to take part (Nowhere Lab), or the search of a list long enough to need one (§4). A date alone is not enough: on news, Educators' Corner and Pedagogies articles the card also names the authors (`doors/reading_card.html`). Nothing beside or around the prose says the same thing twice: the card names the authors so the byline beside it does not, and the section is linked by the breadcrumb and the heading of the cards at the end, not again in the card. The measure is for the length of lines, not a reason to leave half the screen empty.
+- Nor does prose stand alone in the middle of the screen on the reading layout. A page with no contents, dates or contact for its side card gets the other pages of its menu group there instead (`doors/section_nav_card.html`), without those its text already links; phones have the menu for that and leave the card out. Pages outside the menu groups (Submit, Imprint, the authors index, 404), or with fewer than two unlinked peers left to list, stand alone.
 - Use the FORRT logo as supplied. Century Schoolbook is not a web font here.
+- On desktop, an open header menu is a card under its button, with its first column beneath the button's label, staying inside the header row. It has at most three columns; four groups sit two by two so headings align. The overview link that heads it is semi-bold.
 
 ## 8. Shared parts to reuse
 
@@ -109,7 +116,7 @@ Images in the first screen are not lazy-loaded.
 - Text has a contrast of at least 4.5:1, large text at least 3:1.
 - Keyboard focus is always visible; pages have a skip link, landmarks and alt text on images. Escape closes menus, and an opened desktop menu takes the next Tab stop.
 - No page scrolls sideways at 390, 1024 or 1440 px, nor at 390, 760, 1024 and 1440 px with text enlarged to 200%.
-- Images, canvases and text never collide at any width, including the breakpoints either side of 760, 1000 and 1240 px, with the fonts loaded.
+- Images, canvases and text never collide at any width, including the breakpoints either side of 760, 1000, 1240 and 1320 px, with the fonts loaded.
 - No script errors and no broken images.
 
 `scripts/rebrand/check_design.py` and `scripts/rebrand/check_axe.py` test most of this on every push; `scripts/rebrand/README.md` lists what each check covers.

@@ -57,6 +57,15 @@ class ResourcePaginationCheck(unittest.TestCase):
         pages[1].resource_links = pages[0].resource_links
         self.assertIn("subset does not match HTML cards", check(pages)[0])
 
+    def test_malformed_collection_fails_without_crashing(self):
+        for entity in (None, [], "x", {"itemListElement": None}, {"itemListElement": ["x"]}, {"itemListElement": [{"url": 1}]}):
+            with self.subTest(entity=entity):
+                pages = self.pages()
+                data = json.loads(pages[1].jsonld[0])
+                data["mainEntity"] = entity
+                pages[1].jsonld = [json.dumps(data)]
+                self.assertIn("subset does not match HTML cards", check(pages)[0])
+
     def test_query_canonical_is_never_used_for_subsets(self):
         pages = self.pages()
         pages[1].canonical += "?type=reading"
