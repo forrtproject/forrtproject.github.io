@@ -731,5 +731,19 @@ class VisitorsPageTitlesCheck(unittest.TestCase):
         self.assertEqual(visitors_failures(None), [])
 
 
+class EmptyNetworkIconCheck(unittest.TestCase):
+    def test_empty_network_icon_is_flagged(self):
+        page = page_from_html('<html><body><ul class="network-icon"></ul></body></html>')
+        self.assertTrue(page.empty_network_icons)
+
+    def test_populated_network_icon_passes(self):
+        page = page_from_html('<html><body><ul class="network-icon"><li><a href="https://example.org">x</a></li></ul></body></html>')
+        self.assertFalse(page.empty_network_icons)
+
+    def test_no_network_icon_passes(self):
+        page = page_from_html('<html><body><p>Hello</p></body></html>')
+        self.assertFalse(page.empty_network_icons)
+
+
 if __name__ == "__main__":
     unittest.main()
