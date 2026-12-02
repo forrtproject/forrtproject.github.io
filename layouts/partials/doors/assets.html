@@ -2,7 +2,7 @@
      it. Fonts are self-hosted; the two used on every page are preloaded, and the italic
      downloads only where a reference list uses it. The designed screens each add a stylesheet
      of their own, so the mock's short class names cannot reach pages still on the theme. */}}
-{{ $files := slice "tokens" "reset" "fonts" "icons" "base" "shell" "launcher" "search" "compat" "inner" "newsletter" "article" "popover" "citations" "glossary" }}
+{{ $files := slice "tokens" "reset" "fonts" "icons" "base" "shell" "launcher" "search" "compat" "inner" "newsletter" "gform" "article" "popover" "citations" "glossary" }}
 {{ $parts := slice }}
 {{ range $files }}{{ $parts = $parts | append (resources.Get (printf "css/doors/%s.css" .)) }}{{ end }}
 {{ $css := $parts | resources.Concat "css/doors.css" | minify | fingerprint "md5" }}
@@ -11,6 +11,8 @@
 {{ $language := partial "functions/page_language.html" . }}
 {{ if not (or (hasPrefix $language "ar") (hasPrefix $language "zh")) }}<link rel="preload" href="{{ "fonts/doors/newsreader-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>{{ end }}
 {{ if hasPrefix $language "ar" }}<link rel="preload" href="{{ "fonts/doors/noto-sans-arabic-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{{ "fonts/doors/noto-naskh-arabic-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>{{ end }}
+{{/* Bulgarian pages set headings and text in Source Sans 3, whose Cyrillic is a face of its own (fonts.css). */}}
+{{ if hasPrefix $language "bg" }}<link rel="preload" href="{{ "fonts/doors/source-sans-3-cyrillic-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>{{ end }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ $screen := slice }}
 {{ if .IsHome }}{{ $screen = slice "home" }}{{ end }}
@@ -25,6 +27,7 @@
 {{ if in (slice "/neurodiversity" "/syllabus" "/adopting" "/impact") .Path }}{{ $screen = slice "sections" "nexus-pages" }}{{ end }}
 {{ if in (slice "clusters" "disciplines") .Section }}{{ $screen = slice "clusters" }}{{ end }}
 {{ if eq .Path "/community-map" }}{{ $screen = slice "map" }}{{ end }}
+{{ if eq .Path "/about/visitors" }}{{ $screen = slice "visitors" }}{{ end }}
 {{ if eq .Type "welcome" }}{{ $screen = slice "home" "welcome" }}{{ end }}
 {{ if eq .Type "games_portal" }}{{ $screen = slice "page" "resources" "games" }}{{ end }}
 {{ with $screen }}

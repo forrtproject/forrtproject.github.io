@@ -35,7 +35,7 @@
         "translation_reviewed_by" "Übersetzung überprüft von"
         "home" "Startseite"
         "also_available_in" "Auch verfügbar auf"
-        "languages" (dict "arabic" "Arabisch" "chinese" "Chinesisch" "english" "Englisch" "turkish" "Türkisch")
+        "languages" (dict "arabic" "Arabisch" "bulgarian" "Bulgarisch" "chinese" "Chinesisch" "english" "Englisch" "turkish" "Türkisch")
         "reference" "Referenz"
         "references" "Referenzen"
     )
@@ -57,7 +57,7 @@
         "breadcrumb" "مسار التنقل"
         "glossary" "المسرد"
         "also_available_in" "اللغات الأخرى"
-        "languages" (dict "arabic" "العربية" "chinese" "الصينية" "english" "الإنجليزية" "german" "الألمانية" "turkish" "التركية")
+        "languages" (dict "arabic" "العربية" "bulgarian" "البلغارية" "chinese" "الصينية" "english" "الإنجليزية" "german" "الألمانية" "turkish" "التركية")
         "separator" "، "
     )
     "turkish" (dict
@@ -74,9 +74,26 @@
         "translation_reviewed_by" "Çeviriyi gözden geçirenler"
         "home" "Ana sayfa"
         "also_available_in" "Diğer diller"
-        "languages" (dict "arabic" "Arapça" "chinese" "Çince" "english" "İngilizce" "german" "Almanca")
+        "languages" (dict "arabic" "Arapça" "bulgarian" "Bulgarca" "chinese" "Çince" "english" "İngilizce" "german" "Almanca")
         "reference" "Kaynak"
         "references" "Kaynakça"
+    )
+    "bulgarian" (dict
+        "list_of_terms" "Списък на термините"
+        "filter_terms" "Филтриране на термините..."
+        "definition" "Определение"
+        "alt_definition" "Друго определение"
+        "related_term" "Свързан термин"
+        "related_terms" "Свързани термини"
+        "originally_drafted_by" "Първоначално изготвено от"
+        "reviewed_by" "Редакция"
+        "translated_by" "Превод"
+        "translation_reviewed_by" "Редакция"
+        "home" "Начало"
+        "also_available_in" "Налично и на"
+        "languages" (dict "arabic" "арабски" "chinese" "китайски" "english" "английски" "german" "немски" "turkish" "турски")
+        "reference" "Препратка"
+        "references" "Препратки"
     )
     "chinese" (dict
         "list_of_terms" "术语列表"
@@ -92,7 +109,7 @@
         "translation_reviewed_by" "译稿审阅者"
         "home" "首页"
         "also_available_in" "其他语言"
-        "languages" (dict "arabic" "阿拉伯语" "english" "英语" "german" "德语" "turkish" "土耳其语")
+        "languages" (dict "arabic" "阿拉伯语" "bulgarian" "保加利亚语" "english" "英语" "german" "德语" "turkish" "土耳其语")
         "reference" "参考文献"
         "references" "参考文献"
     )
@@ -100,21 +117,23 @@
 
 {{ $dict := index $dictionary $lang }}
 {{ $sep := $dict.separator | default ", " }}
+{{/* A title with Markdown, e.g. the italic p of "*p*-стойност", is kept apart from the plain title (display_title). */}}
+{{ $display := .Params.display_title | default .Title }}
 <div class="wrap">
   {{ $hasTerms := where (where (where site.RegularPages "Type" "glossary") "File.Dir" .File.Dir) "Params.definition" "!=" nil }}
   <div class="article-layout glossary-layout{{ if not $hasTerms }} article-layout-single{{ end }}">
     {{ if $hasTerms }}{{ partial "doors/glossary_terms" (dict "page" . "labels" $dict "defined_only" true) }}{{ end }}
     <article class="reading">
       <header class="article-head">
-        <nav class="crumbs" aria-label="{{ $dict.breadcrumb | default "Breadcrumb" }}"><a href="{{ "" | relLangURL }}">{{ $dict.home | default "Home" }}</a> <span aria-hidden="true">/</span> {{ with .Parent }}<a href="{{ .RelPermalink | default (printf "/%s/" (strings.Trim .Path "/") | relLangURL) }}">{{ $dict.glossary | default .Title }}</a> <span aria-hidden="true">/</span> {{ end }}<span aria-current="page">{{ partial "doors/term_title" .Title }}</span></nav>
-        <h1{{ if gt (strings.RuneCount .Title) 60 }} class="long-title"{{ end }}>{{ partial "doors/term_title" .Title }}</h1>
+        <nav class="crumbs" aria-label="{{ $dict.breadcrumb | default "Breadcrumb" }}"><a href="{{ "" | relLangURL }}">{{ $dict.home | default "Home" }}</a> <span aria-hidden="true">/</span> {{ with .Parent }}<a href="{{ .RelPermalink | default (printf "/%s/" (strings.Trim .Path "/") | relLangURL) }}">{{ $dict.glossary | default .Title }}</a> <span aria-hidden="true">/</span> {{ end }}<span aria-current="page">{{ partial "doors/term_title" $display }}</span></nav>
+        <h1{{ if gt (strings.RuneCount .Title) 60 }} class="long-title"{{ end }}>{{ partial "doors/term_title" $display }}</h1>
         {{/* Other names for the term, from the Glossary sheet's related_terms_linking tab (English pages only). */}}
         {{ with .Params.also_known_as }}<p class="term-aka"><span class="term-aka-label">{{ $dict.also_known_as | default "Also known as" }}:</span> {{ range $i, $name := . }}{{ if $i }}{{ $sep }}{{ end }}{{ $name | htmlEscape | markdownify }}{{ end }}</p>{{ end }}
       </header>
 
 <div class="language-switcher">
   {{ $currentLang := .Params.language | default "english" }}
-{{ $allLanguages := slice "arabic" "chinese" "english" "german" "turkish" }}
+{{ $allLanguages := slice "arabic" "bulgarian" "chinese" "english" "german" "turkish" }}
   {{ $availableLanguages := slice }}
   {{ $site := .Site }}
   
@@ -194,6 +213,11 @@
             <p class="term-line term-alt-definition"><b>{{ index (index $dictionary $lang) "alt_definition" }}: </b>{{ . | markdownify }}</p>
             {{ end }}
 
+            {{/* Bulgarian pages give their related terms as the translators wrote them, a line of text that may link to
+                 English pages; it stays outside section.term-related, whose cards link this language's pages. */}}
+            {{ with .Params.related_terms_text }}
+            <p class="term-line term-related-text"><b>{{ index (index $dictionary $lang) "related_terms" }}: </b>{{ . | markdownify }}</p>
+            {{ end }}
             {{ with .Params.related_terms }}
             {{/* Related terms link to their pages, found by title: this language's terms first, then English;
                  a translated term is also found by its English name (`en_title`), which its title shows in square brackets
@@ -225,7 +249,7 @@
             {{ with or (index $exact $full) (index $index $key) }}
             {{/* A term found in this language is named as its page is, without the English name in brackets. */}}
             {{ $name := $term_str }}
-            {{ if and (ne $lang "english") (eq .Params.language $lang) }}{{ $name = replaceRE `\s*\[.*\]\s*$` "" .Title }}{{ end }}
+            {{ if and (ne $lang "english") (eq .Params.language $lang) }}{{ $name = replaceRE `\s*\[.*\]\s*$` "" (.Params.display_title | default .Title) }}{{ end }}
             {{ $related_pages = $related_pages | append (dict "page" . "name" $name) }}
             {{ else }}
             {{ $unlinked = $unlinked | append (printf "<span class='term-unlinked'>%s</span>" ($term_str | htmlEscape | markdownify | string)) }}

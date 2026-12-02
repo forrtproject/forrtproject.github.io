@@ -1,0 +1,8 @@
+{{/* A glossary language's terms in A to Z order, the order of its hub, side card and pager. Sorted on `sort_key` without
+     leading quotation marks or brackets, so a Bulgarian title in quotation marks (“Шерпа Ромео”) files under its first
+     letter rather than ahead of A. Input: the pages. Output: the pages, sorted. */}}
+{{ $keyed := slice }}
+{{ range . }}{{ $keyed = $keyed | append (dict "key" (strings.TrimLeft "\"“”„«»'*[(_ " (.Params.sort_key | default (lower .Title))) "page" .) }}{{ end }}
+{{ $out := slice }}
+{{ range sort $keyed "key" }}{{ $out = $out | append .page }}{{ end }}
+{{ return $out }}

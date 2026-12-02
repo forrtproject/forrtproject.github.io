@@ -13,7 +13,7 @@
 ul.list-items{margin-bottom:0;padding:0;list-style:none}
 ul.list-items>li[hidden]{display:none}
 .list-item{padding:0 0 18px;border-bottom:1px solid var(--line)}
-.article-layout-wide .list-count{max-width:580px}
+.article-layout-wide .list-count{max-width:660px}
 .article-layout-wide .list-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:24px 40px}
 .article-layout-wide .list-summary{max-width:36em}
 @media(min-width:1001px){.article-layout-wide .plain-list{columns:2;column-gap:48px}.article-layout-wide .plain-list li{max-width:none;break-inside:avoid}}
@@ -287,8 +287,8 @@ html:has(.tag-az){scroll-padding-top:84px}
 .ec-intro .article-style{flex:1 1 360px;max-width:34em;margin:0;font-size:18px}
 .ec-intro .article-style>:last-child{margin-bottom:0}
 /* The introduction sits outside .article-layout, so its links take the underline of text links here (WCAG 1.4.1). */
-.ec-intro .article-style a:not([class]){color:var(--link);text-decoration:underline;text-underline-offset:3px}
-.ec-intro .article-style a:not([class]):hover{color:var(--ink)}
+.ec-intro .article-style a:not([class]){color:var(--link);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.ec-intro .article-style a:not([class]):is(:hover,:focus-visible){color:var(--ink);text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .ec-intro .list-filter-posts{flex:0 1 520px;box-sizing:border-box;margin:0;padding:16px 18px;background:var(--surface);border-radius:var(--r-large)}
 .ec-intro .list-filter-posts[hidden]{display:none}
 .ec-intro .list-filter-posts label{display:block;margin:0 0 8px;font:600 17px/1.3 var(--text)}
@@ -308,8 +308,8 @@ html:has(.tag-az){scroll-padding-top:84px}
 .news-page .ac-panel-title{margin:0;font-size:inherit;line-height:1.1}
 .news-page .ac-panel-title .ac-link,.news-page .announcement-card:hover .ac-panel-title .ac-link{display:flex;flex-direction:column;color:#fff;text-decoration:none}
 .news-page .ac-panel-title span{font:600 16px/1.3 var(--text)}
-.news-page .ac-panel-title strong{font:var(--display-weight) 34px/1.1 var(--display);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
-.news-page .announcement-card:hover .ac-panel-title strong{text-decoration-thickness:3px}
+.news-page .ac-panel-title strong{font:var(--display-weight) 34px/1.1 var(--display)}
+.news-page .announcement-card:is(:hover,:has(.ac-link:focus-visible)) .ac-panel-title strong{text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .news-page .ac-issue .ac-body{padding-top:16px}
 .news-page .ac-issue .ac-summary{-webkit-line-clamp:5;line-clamp:5}
 /* Summaries end at a whole word: a long word moves to the next line rather than breaking. */
@@ -331,9 +331,9 @@ html:has(.tag-az){scroll-padding-top:84px}
    box is 24 px tall, the minimum target the accessibility check measures, so its line is 3 px taller than the others;
    its ::after widens the tap area further (DESIGN.md §9). */
 .ec-rest[hidden]{display:none}
-.ec-more{position:relative;z-index:1;display:inline-block;min-height:24px;margin:0;padding:0 2px;border:0;background:none;color:var(--link);font:600 15px/24px var(--text);vertical-align:baseline;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.ec-more{position:relative;z-index:1;display:inline-block;min-height:24px;margin:0;padding:0 2px;border:0;background:none;color:var(--link);font:600 15px/24px var(--text);vertical-align:baseline;text-decoration:none;cursor:pointer}
 .ec-more::after{content:"";position:absolute;inset:-12px -4px}
-.ec-more:hover{color:var(--ink)}
+.ec-more:is(:hover,:focus-visible){color:var(--ink);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .ec-more:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 /* The newest post shown leads across the row on a wide screen, its picture on the left half and its text beside it,
    larger. When a filter or search hides it, the first post still shown leads instead. */
@@ -358,8 +358,8 @@ html:has(.tag-az){scroll-padding-top:84px}
 .ec-write-plate img{display:block;width:auto;max-width:100%;height:auto;max-height:100%}
 .news-page .ec-write-card h2{margin:0 0 8px;font-size:28px;line-height:1.15;color:#fff}
 .ec-write-card p{margin:0 0 18px;font-size:17px;line-height:1.45}
-.ec-write-link{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;padding:0 20px;background:#fff;border-radius:999px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.ec-write-link:hover{color:var(--link)}
+.ec-write-link{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;padding:0 20px;background:#fff;border-radius:999px;color:var(--ink);font-weight:700;text-decoration:none}
+.ec-write-link:is(:hover,:focus-visible){color:var(--link);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .ec-write-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
 /* The search box takes education's pale ground too. */
 .ec-intro .list-filter-posts{background:var(--edu-bg)}
@@ -440,7 +440,8 @@ ul.ped-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;
 /* Phones: a last brick alone in its row takes the row. */
 @media(max-width:760px){.brick-row.topic-index .action-cards>li:last-child:nth-child(odd){grid-column:1/-1}}
 .topic-index__actions .btn{margin:0}
-.taxonomy-head .standfirst a{text-decoration:underline;text-underline-offset:3px}
+.taxonomy-head .standfirst a{text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.taxonomy-head .standfirst a:is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 
 /* /forrt_clusters/<term>/ (doors/topic_resources.html). The head: a chart of where the resources are now, one row per
    current cluster, its bar in the cluster's colour and laid in bricks; the directory's illustration beside it. */
@@ -483,7 +484,8 @@ ul.ped-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;
 .topic-types .ac-chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .topic-types .chip-count{color:var(--soft);font-size:15px;font-weight:600}
 .topic-types .ac-chip[aria-pressed=true] .chip-count{color:inherit}
-.cluster-resources-list .text-button{background:none;border:0;padding:0;font:700 16px/1.4 var(--text);color:var(--link);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cluster-resources-list .text-button{background:none;border:0;padding:0;font:700 16px/1.4 var(--text);color:var(--link);text-decoration:none;cursor:pointer}
+.cluster-resources-list .text-button:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .topic-more{display:none}
 /* Wide screens: the chart in two columns, so the list starts in the first screen. */
 @media(min-width:1001px){.article-style ol.topic-now__rows{columns:2;column-gap:40px}.article-style ol.topic-now__rows>li{break-inside:avoid}.article-layout .article-style .topic-now__rows a{grid-template-columns:minmax(0,12.5rem) minmax(0,1fr);column-gap:12px}}

@@ -1,3 +1,4 @@
+{{ if .Params.social }}
 <ul class="network-icon">
   {{ range .Params.social }}
     {{ $pack := or .icon_pack "fas" }}
@@ -25,3 +26,4 @@
     </li>
   {{end}}
 </ul>
+{{ end }}

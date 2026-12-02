@@ -442,6 +442,11 @@ jobs:
         if: steps.aggregate.outputs.has_prs == 'true' || env.FORCE_BUILD == 'true'
         run: |
           hugo --gc --minify --cleanDestinationDir --destination public --baseURL https://staging.forrt.org
+          # A folder here would replace the separately deployed translation preview.
+          if [ -e public/chromium-extension ]; then
+            echo "::error::The staging build must leave /chromium-extension/ to the extension site."
+            exit 1
+          fi
         env:
           HUGO_ENV: staging
 
