@@ -41,7 +41,7 @@
         <canvas id="castle-canvas"></canvas>
       </div>
       <figcaption class="motion-bar">
-        <button class="motion-toggle" type="button">Pause animation</button>
+        <button class="motion-toggle" type="button">Pause animations</button>
         {{- if ne site.Params.doors.castle false }}
         <button class="tower-entry" type="button" aria-haspopup="dialog" data-game="{{ "js/tower/game.bundle.js" | relURL }}" hidden>Build it yourself</button>
         {{- end }}
