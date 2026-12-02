@@ -11,7 +11,7 @@
     {{ partial "doors/crumbs" (dict "page" .) }}
     <h1>{{ .Title }}</h1>
     {{ with .Params.subtitle }}<p class="standfirst">{{ . | markdownify | emojify }}</p>{{ end }}
-    {{ with resources.Get "images/doors/area-education.webp" }}
+    {{ with resources.Get "images/doors/area-education-bricks.webp" }}
       {{ $w := .Resize "440x webp q80" }}
       <figure class="topic-plate-head ped-plate" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></figure>
     {{ end }}
