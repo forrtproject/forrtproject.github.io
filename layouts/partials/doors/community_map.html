@@ -11,9 +11,14 @@
 {{ $dataset := .dataset | default "contributors" }}
 {{ $isSlack := eq $dataset "slack" }}
 {{ $isNowhere := eq $dataset "nowherelab" }}
-{{ $data := partialCached "doors/community_map_data.html" "community_map" }}
-{{ if $isSlack }}{{ $data = partialCached "doors/community_map_slack_data.html" "community_map_slack" }}{{ end }}
-{{ if $isNowhere }}{{ $data = partialCached "doors/nowherelab_map_data.html" "nowherelab_map" }}{{ end }}
+{{ $data := dict }}
+{{ if $isNowhere }}
+  {{ $data = partialCached "doors/nowherelab_map_data.html" "nowherelab_map" }}
+{{ else if $isSlack }}
+  {{ $data = partialCached "doors/community_map_slack_data.html" "community_map_slack" }}
+{{ else }}
+  {{ $data = partialCached "doors/community_map_data.html" "community_map" }}
+{{ end }}
 {{ $cities := $data.cities }}
 {{ $h := printf "h%d" (int (.level | default 2)) }}
 {{ $bins := cond $isSlack (slice 1 5 20 50 200) (slice 1 2 5 10 20) }}
@@ -40,7 +45,7 @@
   data-unit-plural="{{ $unitPlural }}"
   data-place-noun="{{ $placeNoun }}"{{ with $svgLabel }}
   data-svg-label="{{ . }}"{{ end }}{{ if $isNowhere }}
-  data-bounds='{"west":-142,"east":158,"north":72,"south":-48}'
+  data-bounds="{{ $data.bounds | jsonify }}"
   data-step-diameters="[8,12,17,23,30]"{{ end }}>
   <script>document.currentScript.parentElement.classList.add('cmap-js')</script>
   <div class="cmap-row">

@@ -125,6 +125,7 @@
 .cmap.cmap-compact .cmap-zoom button[aria-disabled="true"]{color:var(--soft)}
 .cmap.cmap-compact .cmap-map{flex:0 0 auto;aspect-ratio:5/2}
 .cmap.cmap-compact .cmap-cities circle{fill-opacity:.84;stroke:#fff;stroke-width:1.25}
+.cmap.cmap-compact .cmap-cities circle:focus-visible{stroke:var(--ink);stroke-width:3;fill-opacity:1}
 .cmap.cmap-compact .cmap-legend{gap:4px 12px;margin-top:10px}
 .cmap.cmap-compact .cmap-legend ul{gap:4px 10px}
 .cmap.cmap-compact .cmap-swatch{opacity:.84}

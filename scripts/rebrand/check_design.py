@@ -1872,6 +1872,10 @@ def check_review_pages(browser, base, failures, selected=None):
         for width in (390, 1440):
             check_community_map(browser, base, width, expect)
 
+    if selected is None or "/nowherelab/" in selected:
+        for width in (390, 1440):
+            check_nowherelab_map(browser, base, width, expect)
+
 
 def check_community_map(browser, base, width, expect):
     """/community-map/ draws its default contributor map and its Slack time-zone view behind a tab switch, zooms with
@@ -2069,6 +2073,109 @@ def check_community_map(browser, base, width, expect):
         slack_tip = page.evaluate("() => { const t = document.querySelector('#slack .cmap-tip'); return t && !t.hidden ? t.textContent : ''; }")
         expect(slack_tip.startswith(f"{slack_hub}: ") and (slack_tip.endswith(" members") or slack_tip.endswith(" member")), f"choosing a hub in the Slack list shows its members at {width}: {slack_tip!r}")
     expect(not errors, f"/community-map/ runs without script errors at {width}: {errors}")
+    page.context.close()
+
+
+def check_nowherelab_map(browser, base, width, expect):
+    """/nowherelab/ draws its compact SVG country map matching its legend bubble sizes, keeps a visible
+    focus stroke on a focused circle after Escape closes its tooltip, and moves focus to the chosen circle
+    inside the viewport when a country in the disclosure list is activated from the keyboard."""
+    errors = []
+    page = new_page(browser, width, errors)
+    page.goto(base + "nowherelab/", wait_until="load", timeout=120000)
+    try:
+        page.wait_for_selector(".cmap.cmap-compact .cmap-map svg .cmap-cities circle", timeout=30000)
+        ready = True
+    except PlaywrightError:
+        ready = False
+    expect(ready, f"the Nowhere Lab map draws its countries within 30 s at {width}")
+    if not ready:
+        page.context.close()
+        return
+    settled = "() => !document.querySelector('.cmap.cmap-compact .cmap-map').dataset.moving"
+    found = page.evaluate("""() => {
+      const root = document.querySelector('.cmap.cmap-compact');
+      const data = JSON.parse(root.querySelector('.cmap-data').textContent);
+      const swatches = {};
+      root.querySelectorAll('.cmap-legend .cmap-swatch').forEach((sw) => {
+        const cls = [...sw.classList].find((c) => c.startsWith('cmap-step-'));
+        swatches[cls] = sw.getBoundingClientRect().width;
+      });
+      let maxDiff = 0;
+      root.querySelectorAll('.cmap-cities circle').forEach((c) => {
+        const cls = [...c.classList].find((k) => k.startsWith('cmap-step-'));
+        if (cls in swatches) maxDiff = Math.max(maxDiff, Math.abs(c.getBoundingClientRect().width - swatches[cls]));
+      });
+      return {
+        expected: data.length,
+        circles: root.querySelectorAll('.cmap-cities circle[tabindex="0"][aria-label]').length,
+        land: root.querySelectorAll('.cmap-land path').length,
+        buttons: [...root.querySelectorAll('.cmap-zoom button')].map((b) => {
+          const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }),
+        maxDiff,
+        overflow: document.scrollingElement.scrollWidth - window.innerWidth,
+      };
+    }""")
+    expect(found["expected"] > 0 and found["circles"] == found["expected"], f"the Nowhere Lab map has a focusable, labelled circle for each of its {found['expected']} countries at {width}: {found['circles']}")
+    expect(found["land"] > 100, f"the Nowhere Lab map draws countries from countries.geojson at {width}: {found['land']} shapes")
+    expect(len(found["buttons"]) == 3 and min(found["buttons"]) >= 44, f"the Nowhere Lab map's zoom buttons are at least 44 px at {width}: {found['buttons']}")
+    expect(found["maxDiff"] <= 1.0, f"the Nowhere Lab map's bubbles match their legend swatches within 1 px at {width}: max_diff={found['maxDiff']:.2f} px")
+    expect(found["overflow"] <= 0, f"/nowherelab/ does not scroll sideways at {width}: {found['overflow']} px")
+
+    # Tab onto a country circle, then press Escape: tooltip closes while focus and a visible focus stroke remain.
+    page.locator(".cmap.cmap-compact .cmap-cities circle").first.focus()
+    page.keyboard.press("Tab")
+    page.wait_for_function(settled, timeout=5000)
+    tip = "() => { const t = document.querySelector('.cmap.cmap-compact .cmap-tip'); return t && !t.hidden ? t.textContent : ''; }"
+    before_esc = page.evaluate(tip)
+    expect(bool(before_esc), f"Tabbing onto a Nowhere Lab country circle shows its tooltip at {width}: {before_esc!r}")
+    page.keyboard.press("Escape")
+    after_esc = page.evaluate("""() => {
+      const el = document.activeElement;
+      const tipEl = document.querySelector('.cmap.cmap-compact .cmap-tip');
+      const style = el ? getComputedStyle(el) : null;
+      return {
+        tipHidden: !tipEl || tipEl.hidden,
+        isCircle: Boolean(el && el.tagName.toLowerCase() === 'circle' && el.hasAttribute('data-city')),
+        focusVisible: Boolean(el && el.matches(':focus-visible')),
+        stroke: style ? style.stroke : '',
+        strokeWidth: style ? parseFloat(style.strokeWidth) : 0,
+      };
+    }""")
+    expect(
+        after_esc["tipHidden"] and after_esc["isCircle"] and after_esc["focusVisible"]
+        and after_esc["strokeWidth"] >= 3 and after_esc["stroke"] != "rgb(255, 255, 255)",
+        f"Escape closes the Nowhere Lab tooltip while keeping a visible focus stroke on the circle at {width}: {after_esc}",
+    )
+
+    # Open the country list disclosure and press Enter on the last country: map zooms and focus moves to the circle in view.
+    page.locator(".cmap.cmap-compact .cmap-all > summary").click()
+    last_btn = page.locator(".cmap.cmap-compact .cmap-all-list button.cmap-name").last
+    last_country = last_btn.text_content().strip()
+    last_idx = last_btn.get_attribute("data-city")
+    last_btn.scroll_into_view_if_needed()
+    last_btn.focus()
+    page.keyboard.press("Enter")
+    page.wait_for_function(settled, timeout=5000)
+    page.wait_for_timeout(100)
+    activated = page.evaluate("""() => {
+      const el = document.activeElement;
+      const rect = el ? el.getBoundingClientRect() : null;
+      const tipEl = document.querySelector('.cmap.cmap-compact .cmap-tip');
+      return {
+        tag: el ? el.tagName.toLowerCase() : '',
+        city: el ? el.dataset.city : '',
+        focusVisible: Boolean(el && el.matches(':focus-visible')),
+        inView: Boolean(rect && rect.top >= 0 && rect.bottom <= window.innerHeight),
+        tip: tipEl && !tipEl.hidden ? tipEl.textContent : '',
+      };
+    }""")
+    expect(
+        activated["tag"] == "circle" and activated["city"] == last_idx and activated["focusVisible"]
+        and activated["inView"] and activated["tip"].startswith(f"{last_country}: "),
+        f"Enter on {last_country} in the Nowhere Lab list focuses its circle inside the viewport at {width}: {activated}",
+    )
+    expect(not errors, f"/nowherelab/ runs without script errors at {width}: {errors}")
     page.context.close()
 
 
@@ -2292,7 +2399,7 @@ def main():
         "check_specialist_cards": tuple(f"clusters/cluster-{i}/" for i in range(1, 12)),
         "check_clusters_map": ("clusters/",),
         "check_conference": (CONFERENCE,),
-        "check_review_pages": ("publications/", "clusters/", "disciplines/", "booklet/", "community-map/"),
+        "check_review_pages": ("publications/", "clusters/", "disciplines/", "booklet/", "community-map/", "nowherelab/"),
         "check_contributor_network": (NETWORK_PATH,),
         "check_directory": ("", "resources/"),
         "check_mega_menu": ("",),

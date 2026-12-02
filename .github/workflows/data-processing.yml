@@ -278,8 +278,15 @@ jobs:
 
       #========================================
       # Build the Nowhere Lab member map data from its Google Sheet
-      # Keeps the committed static/data/nowherelab_members.json if the sheet is unreachable
+      # Restores the previous static/data/nowherelab_members.json from build-resources first
+      # so a sheet outage keeps the last published counts instead of rolling back to the seed.
       #========================================
+      - name: Restore previous Nowhere Lab map data
+        continue-on-error: true
+        run: |
+          git fetch origin +refs/heads/build-resources:refs/remotes/origin/build-resources || true
+          git archive origin/build-resources static/data/nowherelab_members.json | tar -x || true
+
       - name: Build Nowhere Lab map data
         id: nowherelab-map
         continue-on-error: true

@@ -35,9 +35,27 @@
 {{ $members := 0 }}{{ range $places }}{{ $members = add $members .count }}{{ end }}
 {{ $largest := index $places 0 }}
 
+{{/* Compact frame defaults cropped to populated land, extended with a small margin if any member sits outside them. */}}
+{{ $west := -142.0 }}
+{{ $east := 158.0 }}
+{{ $north := 72.0 }}
+{{ $south := -48.0 }}
+{{ $margin := 6.0 }}
+{{ range $places }}
+  {{ $w := math.Max -180.0 (sub .lon $margin) }}
+  {{ $e := math.Min 180.0 (add .lon $margin) }}
+  {{ $n := math.Min 84.0 (add .lat $margin) }}
+  {{ $s := math.Max -58.0 (sub .lat $margin) }}
+  {{ if lt $w $west }}{{ $west = $w }}{{ end }}
+  {{ if gt $e $east }}{{ $east = $e }}{{ end }}
+  {{ if gt $n $north }}{{ $north = $n }}{{ end }}
+  {{ if lt $s $south }}{{ $south = $s }}{{ end }}
+{{ end }}
+
 {{ return dict
   "cities" $places
   "members" $members
   "countries" (len $places)
   "largest" $largest
+  "bounds" (dict "west" $west "east" $east "north" $north "south" $south)
 }}

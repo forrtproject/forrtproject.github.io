@@ -115,6 +115,7 @@ function init(root, panel, paths) {
     : (count) => 1.8 + 1.45 * Math.sqrt(count);
   const step = (count) => bins.filter((low) => count >= low).length;
   const map = panel.querySelector('.cmap-map');
+  if (rawBounds) map.style.aspectRatio = `${bounds.w} / ${bounds.h}`;
   const zoomIn = panel.querySelector('.cmap-in');
   const zoomOut = panel.querySelector('.cmap-out');
   const reset = panel.querySelector('.cmap-reset');
@@ -416,11 +417,14 @@ function init(root, panel, paths) {
     button.setAttribute('aria-label', `${labelText}: show on the map`);
     name.replaceWith(button);
     buttons.push(button);
-    button.addEventListener('click', () => {
+    button.addEventListener('click', (event) => {
       pin(i);
       reveal(i, Math.max(zoom, CITY_ZOOM));
       const box = map.getBoundingClientRect();
       if (box.top < 0 || box.bottom > window.innerHeight) map.scrollIntoView({ block: 'center', behavior: still() ? 'auto' : 'smooth' });
+      if (root.classList.contains('cmap-compact') && event.detail === 0) {
+        circles[i].focus({ preventScroll: true });
+      }
     });
   });
   function markList(i) {
