@@ -229,7 +229,7 @@
 
 [[main]]
   name = "Teaching Open Science"
-  url = "teaching_os"
+  url = "teaching-os"
   weight = 35
   parent = "nexus"
   [main.params]
