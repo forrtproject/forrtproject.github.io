@@ -1303,10 +1303,10 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .article-layout .byline-portrait .network-icon a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--link);font-size:17px;text-decoration:none}
 .article-layout:has(.byline-portrait) .article-card{display:none}
 }
-.article-layout .article-card-edu .card-authors>li:only-child{grid-template-columns:minmax(0,1fr)}
-.article-layout .article-card-edu .card-authors>li:only-child>img.card-author-portrait{grid-row:auto;width:100%;height:auto;aspect-ratio:184/220;margin:0 0 12px;border-radius:var(--r-small);object-fit:cover}
-.article-layout .article-card-edu .card-authors>li:only-child>div>*{grid-column:1}
-.article-layout .article-card-edu .card-authors>li:only-child .card-author-name{font-size:22px}
+.article-layout .article-card-edu .card-authors>li:has(>.card-author-portrait){grid-template-columns:minmax(0,1fr)}
+.article-layout .article-card-edu .card-authors>li>img.card-author-portrait{grid-row:auto;width:100%;height:auto;aspect-ratio:184/220;margin:0 0 12px;border-radius:var(--r-small);object-fit:cover}
+.article-layout .article-card-edu .card-authors>li:has(>.card-author-portrait)>div>*{grid-column:1}
+.article-layout .article-card-edu .card-authors>li:has(>.card-author-portrait) .card-author-name{font-size:22px}
 
 /* A newsletter post (doors/newsletter_post): the issue as one large brick in its year's colour, as on the archive,
    with the issues around it beside it, outlined in their years' colours. */

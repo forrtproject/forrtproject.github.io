@@ -34,7 +34,7 @@
        there (article.css). */}}
   {{ $profile := false }}{{ $photo := false }}
   {{ if and (eq (len (.Params.authors | default slice)) 1) (in (slice "educators-corner" "pedagogies") .Type) }}
-    {{ with partialCached "doors/author_profile" (index .Params.authors 0) (index .Params.authors 0) }}{{ $profile = . }}{{ $photo = (.Resources.ByType "image").GetMatch "*avatar*" }}{{ end }}
+    {{ with partialCached "doors/author_profile" (index .Params.authors 0) (index .Params.authors 0) }}{{ $profile = . }}{{ if ne (lower (.Params.name | default "")) "forrt" }}{{ $photo = (.Resources.ByType "image").GetMatch "*avatar*" }}{{ end }}{{ end }}
   {{ end }}
   <div class="byline{{ if $photo }} byline-portrait{{ end }}">
     {{ with $photo }}<img class="byline-photo" src="{{ (.Fill "192x192 Center webp q80").RelPermalink }}" width="96" height="96" alt="">{{ end }}
