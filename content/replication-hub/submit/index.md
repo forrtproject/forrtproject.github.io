@@ -11,4 +11,4 @@ If you want to check if a replication study is already included in the database,
 the easiest way is to use the 
 <a href="https://forrt.org/flora-replication-atlas/" target="_blank" rel="noopener">FLoRA Replication Atlas</a>.
 
-{{< click_to_load src="https://docs.google.com/forms/d/e/1FAIpQLSeMCwdtP0TPgL55stniuyyTxnNwyC34mO4VUuLcQwYrLI89sQ/viewform" provider="Google" label="The submission form" button="Load submission form" title="Form to submit a replication" width="100%" height="800px" >}}
+{{< gform src="1FAIpQLSeMCwdtP0TPgL55stniuyyTxnNwyC34mO4VUuLcQwYrLI89sQ" heading="false" >}}

@@ -762,7 +762,6 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 .article-layout .article-style .lesson-plan-pair>div>:is(h2,h3):first-child{margin-top:0}
 .article-layout .article-style .lesson-plan-panel{padding:22px 24px;background:var(--edu-bg);border-radius:var(--r-large)}
 .article-layout .article-style .lesson-plan-panel>:last-child{margin-bottom:0}
-.article-layout .article-style .lesson-plan-panel .click-to-load{background:#fff}
 @media(min-width:1001px){.article-layout .article-style .lesson-plan-pair{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
 @media(min-width:1240px){.article-layout .article-style .lesson-plan-pair{grid-template-columns:minmax(0,580px) minmax(0,1fr)}}
 @media(max-width:1000px){.article-layout .article-style .lesson-plan-panel{margin-top:16px}}
