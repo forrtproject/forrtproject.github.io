@@ -11,7 +11,7 @@
     ],
     "references": [
         "Macfarlane, B., & Cheng, M. (2008). Communism, Universalism and Disinterestedness: Re-examining Contemporary Support among Academics for Merton’s Scientific Norms. <i>Journal of Academic Ethics</i>, <i>6</i>(1), 67–78. https://doi.org/10.1007/s10805-008-9055-y",
-        "Merton, R. K. (1942). A note on science and democracy. <i>Journal of Legal and Political Sociology</i>, <i>1</i>, 115–126. https://doi.org/10.1515/9783110375008-013"
+        "Merton, R. K. (1942). A note on science and democracy. <i>Journal of Legal and Political Sociology</i>, <i>1</i>, 115–126."
     ],
     "drafted_by": [
         "Ryan Millager"
@@ -30,5 +30,5 @@
     "aliases": [
         "/glossary/objectivity"
     ],
-    "lastmod": "2026-08-05"
+    "lastmod": "2026-11-29"
 }

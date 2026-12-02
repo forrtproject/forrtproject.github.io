@@ -1,6 +1,7 @@
 # Main and footer menus, drawn by layouts/partials/doors/header.html and footer.html.
 # `group` sets the column in the opened menu; columns keep the order of their first entry.
 # An entry with no group goes in a final "More" column, so nothing can drop out of the menu.
+# `lead = true` marks a menu's overview link, which is set semi-bold.
 # Menu labels are unchanged from the previous site for now.
 # URLs have no leading slash, so that Hugo resolves them against the base URL.
 
@@ -17,6 +18,7 @@
   parent = "about"
   [main.params]
     group = "Who we are"
+    lead = true
 
 [[main]]
   name = "Mission & Advocacy"
@@ -124,7 +126,7 @@
 
 [[main]]
   name = "Cite us"
-  url = "about/cite_us/"
+  url = "about/cite-us/"
   weight = 25
   parent = "about"
   [main.params]
@@ -199,6 +201,7 @@
   parent = "nexus"
   [main.params]
     group = "Teach"
+    lead = true
 
 [[main]]
   name = "Lesson Plans"
@@ -226,7 +229,7 @@
 
 [[main]]
   name = "Teaching Open Science"
-  url = "teaching_os"
+  url = "teaching-os"
   weight = 35
   parent = "nexus"
   [main.params]
@@ -314,7 +317,7 @@
 
 [[main]]
   name = "JUST-OS Chatbot"
-  url = "just_os_chatbot"
+  url = "just-os-chatbot"
   weight = 46
   parent = "nexus"
   [main.params]
@@ -370,7 +373,7 @@
 
 [[main]]
   name = "Mapping Open Science Communities"
-  url = "mapping_os"
+  url = "mapping-os"
   weight = 53
   parent = "nexus"
   [main.params]
@@ -397,6 +400,7 @@
   parent = "replications"
   [main.params]
     group = "Track"
+    lead = true
 
 [[main]]
   name = "Submit a replication to FLoRA"
@@ -448,7 +452,7 @@
 
 [[main]]
   name = "Browser Extension"
-  url = "https://forrt.org/chromium-extension/"
+  url = "https://forrt.org/forrt-ore/"
   weight = 67
   parent = "replications"
   [main.params]

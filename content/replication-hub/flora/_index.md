@@ -4,6 +4,7 @@ url: "/replication-hub/flora/"
 date: 2026-03-24
 aliases:
   - /flora/
+  - /FLoRA/
 ---
 
 The aim of the **FORRT Library of Reproduction and Replication Attempts (FLoRA)** is to track all attempts to repeatedly test published findings across the sciences and humanities. In contrast to the FORRT Replication Database (FReD), FLoRA does not contain statistical data. This allows FLoRA to include references from any field of research, and to grow much faster.
@@ -35,7 +36,7 @@ Reproductions are attempts to computationally verify whether reported results ca
 
 2.  Provide a standardized outcome (e.g., success, failure) based on the repetition report
 
-With this simple structure, FLoRA allows for tracking of replication rates across time, disciplines, academic journals, and more. FLoRA is used for a wide range of existing projects, such as the [Replication Atlas](/flora-replication-atlas/), [Zotero Replication Checker](/flora-zotero/), or [Browser Extension](/chromium-extension/).
+With this simple structure, FLoRA allows for tracking of replication rates across time, disciplines, academic journals, and more. FLoRA is used for a wide range of existing projects, such as the [Replication Atlas](/flora-replication-atlas/), [Zotero Replication Checker](/flora-zotero/), or <a href="https://forrt.org/forrt-ore/">Browser Extension</a>.
 
 ## Reuse Guidelines
 

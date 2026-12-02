@@ -9,7 +9,7 @@
     {{ $shortMsg = site.Params.justos_chatbot.short_message }}
   {{ end }}
 {{ end }}
-{{ if ne .Path "/just_os_chatbot" }}
+{{ if ne .Path "/just-os-chatbot" }}
 {{ $css := resources.Get "css/doors/chatbot.css" | minify | fingerprint "md5" }}
 <div id="just-os-widget" lang="en" dir="ltr"{{ if not $active }} class="is-offline"{{ end }} data-css="{{ $css.RelPermalink }}" data-js="{{ "js/just-os-chat.js" | relURL }}">
   <button id="just-os-dismiss" type="button" aria-label="Dismiss chatbot" title="Dismiss">&times;</button>
@@ -19,7 +19,7 @@
     <span id="just-os-bubble">How can I help you?</span>
   </button>
   {{ else }}
-  <a id="just-os-btn" href="{{ relref . "/just_os_chatbot" }}" aria-label="JUST-OS chatbot is offline: open its status page">
+  <a id="just-os-btn" href="{{ relref . "/just-os-chatbot" }}" aria-label="JUST-OS chatbot is offline: open its status page">
     <img id="just-os-img" src="{{ $icon.RelPermalink }}" width="58" height="58" alt="">
     <span id="just-os-offline-badge" aria-hidden="true" title="Chatbot offline">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v4"/><path d="M15 2v4"/><path d="M7 6h10v5a5 5 0 0 1-5 5 5 5 0 0 1-5-5V6z"/><path d="M12 16v6"/><line x1="3" y1="3" x2="21" y2="21"/></svg>

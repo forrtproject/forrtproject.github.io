@@ -43,6 +43,7 @@ REDIRECTS = {
     "summaries/no-such-summary/": "",
     "reversals/no-such-reversal/": "",
     "re-searchterms": "apps/re-searchterms.html",
+    "Flora/": "replication-hub/flora/",
     "FReD/": "//fred",
     "FReD-apps/": "//fred-apps",
     "flora_zotero/": "//flora-zotero",

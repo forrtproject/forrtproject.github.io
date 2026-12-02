@@ -16,10 +16,7 @@ sharing_image_alt: "Nowhere Lab logo"
 <div class="nl-layout">
 <div class="nl-intro">
 
-<div style="min-height:458px; margin-bottom: 2rem;">
-  <script type="text/javascript" defer src="https://datawrapper.dwcdn.net/ZNe0j/embed.js?v=7" charset="utf-8"></script>
-  <noscript><img src="https://datawrapper.dwcdn.net/ZNe0j/full.png" style="display:block; width:100%; margin:auto" alt="Map of Nowhere Lab members around the world" /></noscript>
-</div>
+{{< community_map dataset="nowherelab" >}}
 
 We are Nowhere Lab. Anyone from any field is welcome to join who doesn't have a lab but would like the lab meeting experience. Target audience includes but is absolutely not limited to:
 

@@ -7,7 +7,7 @@
 {{ $total := len $index.pages }}
 {{ $pager := .Paginate $index.pages 24 }}
 {{ $data := partialCached "doors/resource_data" (dict "index" $index) "resources" }}
-{{ $plate := resources.Get "images/doors/area-education.webp" }}
+{{ $plate := resources.Get "images/doors/area-education-bricks.webp" }}
 <div class="wrap">
   <header class="page-heading">
     {{ partial "doors/crumbs" (dict "page" . "label" .Params.heading) }}
@@ -32,7 +32,7 @@
           </ul>
         </nav>
       </div>
-      <figure class="heading-plate res-plate"><img src="{{ $plate.RelPermalink }}" alt="A brick pencil standing on an open green book." width="{{ $plate.Width }}" height="{{ $plate.Height }}"></figure>
+      <figure class="heading-plate res-plate"><img src="{{ $plate.RelPermalink }}" alt="A stack of brick books in different colours, topped with a mortarboard." width="{{ $plate.Width }}" height="{{ $plate.Height }}"></figure>
     </div>
   </header>
 
