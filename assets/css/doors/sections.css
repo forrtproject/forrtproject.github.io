@@ -931,12 +931,14 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
   /* Pair About FORRT and Stay updated side-by-side so neither stands alone in a narrow column (DESIGN.md §7). */
   .article-layout-wide .article-style:has(#get-involved):has(#about):has(#newsletter){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-items:start}
   .article-layout-wide .article-style:has(#get-involved):has(#about):has(#newsletter)>.doc-section{grid-column:1/-1}
+  /* A grid does not collapse the bricks' margins into the section's. */
+  .article-layout-wide .article-style:has(#get-involved):has(#about):has(#newsletter)>#intro>.action-cards{margin-block:0}
   .article-layout-wide .article-style:has(#get-involved):has(#about):has(#newsletter)>#about{grid-column:1;margin-bottom:0}
   .article-layout-wide .article-style:has(#get-involved):has(#about):has(#newsletter)>#newsletter{grid-column:2;margin-bottom:0;padding:24px 28px;background:var(--surface);border-radius:var(--r-large)}
 }
 /* Where the guide spans two card columns, its introduction and its list sit side by side, each a short line. */
 @media(min-width:1240px){
-  .article-layout-wide .article-style .doc-section:has(.get-involved-projects)>aside.callout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-content:start}
+  .article-layout-wide .article-style .doc-section:has(.get-involved-projects)>aside.callout{display:grid;grid-template:auto auto 1fr/minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-content:start}
   .article-layout-wide .article-style .doc-section:has(.get-involved-projects)>aside.callout>:not(ol){grid-column:1}
   .article-layout-wide .article-style .doc-section:has(.get-involved-projects)>aside.callout>ol{grid-column:2;grid-row:1/span 3;margin-top:0}
 }
