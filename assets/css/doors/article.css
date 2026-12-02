@@ -1278,7 +1278,7 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .article-layout .article-style a.img-full:hover img{filter:brightness(.94)}
 .article-layout .article-style a.img-full:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 /* On a wide screen a figure runs past the text into the empty band on its right, to the page's edge. */
-@media(min-width:1241px){.article-layout:has(>.article-card):not(.article-layout-callouts,.article-layout-wide) .article-style p.img-row{width:min(calc(50vw + 98px),818px);max-width:none;gap:16px}
+@media(min-width:1241px){.article-layout:has(>.article-card):not(.article-layout-callouts,.article-layout-wide) .article-style p.img-row{width:min(calc(50vw + 130px),818px);max-width:none;gap:16px}
 }
 @media(max-width:560px){.article-layout .article-style p.img-row{flex-direction:column}
 .article-layout .article-style .img-pair-item{flex:none;max-width:100%}
