@@ -51,7 +51,7 @@ subtitle = ""
  css_class = ""
 +++
 
-<!-- Layout (assets/css/doors/sections.css, "Lesson plans"): on a wide screen the introduction, with a pale education
+<!-- Layout (assets/css/sections.css, "Lesson plans"): on a wide screen the introduction, with a pale education
      panel beside it holding the way into the whole collection and the quieter routes for writing a plan and for
      feedback; on a phone the lessons follow the introduction straight away and that panel comes after them. The
      effect sizes plan leads the OSF plans with its teaching sequence, taken from LessonPlans1.pdf, and its first page.

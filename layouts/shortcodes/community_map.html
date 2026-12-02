@@ -1,3 +1,3 @@
 {{/* Usage: {{< community_map >}} or {{< community_map dataset="nowherelab" >}}. Embeds the Doors SVG map
-     (layouts/partials/doors/community_map.html), scaling fluidly to its container. */}}
-{{ partial "doors/community_map" (dict "page" .Page "dataset" (.Get "dataset") "level" (.Get "level")) }}
+     (layouts/partials/community_map.html), scaling fluidly to its container. */}}
+{{ partial "community_map" (dict "page" .Page "dataset" (.Get "dataset") "level" (.Get "level")) }}

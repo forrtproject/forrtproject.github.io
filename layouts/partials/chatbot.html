@@ -1,6 +1,6 @@
 {{/* The JUST-OS launcher on every page but the chatbot's own. Only the button and invitation are here:
-     assets/js/doors/site.js loads the chat's styles, window and script on the first click. */}}
-{{ $icon := (resources.Get "images/doors/just-os-icon.webp").Resize "116x webp" }}
+     assets/js/site.js loads the chat's styles, window and script on the first click. */}}
+{{ $icon := (resources.Get "images/just-os-icon.webp").Resize "116x webp" }}
 {{ $active := true }}
 {{ $shortMsg := "Chatbot offline" }}
 {{ if isset site.Params "justos_chatbot" }}
@@ -10,7 +10,7 @@
   {{ end }}
 {{ end }}
 {{ if ne .Path "/just-os-chatbot" }}
-{{ $css := resources.Get "css/doors/chatbot.css" | minify | fingerprint "md5" }}
+{{ $css := resources.Get "css/chatbot.css" | minify | fingerprint "md5" }}
 <div id="just-os-widget" lang="en" dir="ltr"{{ if not $active }} class="is-offline"{{ end }} data-css="{{ $css.RelPermalink }}" data-js="{{ "js/just-os-chat.js" | relURL }}">
   <button id="just-os-dismiss" type="button" aria-label="Dismiss chatbot" title="Dismiss">&times;</button>
   {{ if $active }}

@@ -555,7 +555,7 @@
     if (refs && refs.length) {
       text += '\n\nReferences:\n' + formatReferencesText(refs);
     }
-    // The site's copy feedback (assets/js/doors/references.js): a check in the icon's place, only once copied.
+    // The site's copy feedback (assets/js/references.js): a check in the icon's place, only once copied.
     if (window.forrtCopy) { window.forrtCopy(btn, text, { said: 'Response copied.' }); return; }
     navigator.clipboard.writeText(text).catch(function () {});
   }

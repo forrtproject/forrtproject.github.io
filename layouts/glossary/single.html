@@ -1,7 +1,7 @@
 {{- define "main" -}}
 {{/* The reference list is a page of this section but is laid out as the glossary hub. Chosen here rather than by
      `layout` in its front matter, because its index.md ships from main (data-processing.yml). */}}
-{{ if eq .File.Dir "glossary/references/" }}{{ partial "doors/glossary_references" . }}{{ else }}
+{{ if eq .File.Dir "glossary/references/" }}{{ partial "glossary_references" . }}{{ else }}
 
 {{ $lang := .Params.language | default "english" }}
 {{ $dictionary := dict
@@ -122,11 +122,11 @@
 <div class="wrap">
   {{ $hasTerms := where (where (where site.RegularPages "Type" "glossary") "File.Dir" .File.Dir) "Params.definition" "!=" nil }}
   <div class="article-layout glossary-layout{{ if not $hasTerms }} article-layout-single{{ end }}">
-    {{ if $hasTerms }}{{ partial "doors/glossary_terms" (dict "page" . "labels" $dict "defined_only" true) }}{{ end }}
+    {{ if $hasTerms }}{{ partial "glossary_terms" (dict "page" . "labels" $dict "defined_only" true) }}{{ end }}
     <article class="reading">
       <header class="article-head">
-        <nav class="crumbs" aria-label="{{ $dict.breadcrumb | default "Breadcrumb" }}"><a href="{{ "" | relLangURL }}">{{ $dict.home | default "Home" }}</a> <span aria-hidden="true">/</span> {{ with .Parent }}<a href="{{ .RelPermalink | default (printf "/%s/" (strings.Trim .Path "/") | relLangURL) }}">{{ $dict.glossary | default .Title }}</a> <span aria-hidden="true">/</span> {{ end }}<span aria-current="page">{{ partial "doors/term_title" $display }}</span></nav>
-        <h1{{ if gt (strings.RuneCount .Title) 60 }} class="long-title"{{ end }}>{{ partial "doors/term_title" $display }}</h1>
+        <nav class="crumbs" aria-label="{{ $dict.breadcrumb | default "Breadcrumb" }}"><a href="{{ "" | relLangURL }}">{{ $dict.home | default "Home" }}</a> <span aria-hidden="true">/</span> {{ with .Parent }}<a href="{{ .RelPermalink | default (printf "/%s/" (strings.Trim .Path "/") | relLangURL) }}">{{ $dict.glossary | default .Title }}</a> <span aria-hidden="true">/</span> {{ end }}<span aria-current="page">{{ partial "term_title" $display }}</span></nav>
+        <h1{{ if gt (strings.RuneCount .Title) 60 }} class="long-title"{{ end }}>{{ partial "term_title" $display }}</h1>
         {{/* Other names for the term, from the Glossary sheet's related_terms_linking tab (English pages only). */}}
         {{ with .Params.also_known_as }}<p class="term-aka"><span class="term-aka-label">{{ $dict.also_known_as | default "Also known as" }}:</span> {{ range $i, $name := . }}{{ if $i }}{{ $sep }}{{ end }}{{ $name | htmlEscape | markdownify }}{{ end }}</p>{{ end }}
       </header>
@@ -208,7 +208,7 @@
         <div class="term-definition"><p class="term-definition-label">{{ index $dict "definition" }}</p><p>{{ $def | safeHTML }}</p></div>
         {{ end }}
 
-            {{ partial "doors/content" .Content }}
+            {{ partial "content" .Content }}
             {{ with .Params.alt_definition }}
             <p class="term-line term-alt-definition"><b>{{ index (index $dictionary $lang) "alt_definition" }}: </b>{{ . | markdownify }}</p>
             {{ end }}
@@ -301,28 +301,28 @@
             {{ if .Params.drafted_by }}
             {{ $drafted_by := delimit .Params.drafted_by ", " | len }}
             {{ if ne $drafted_by 0 }}
-            <p class="term-line term-credit"><b>{{ index (index $dictionary $lang) "originally_drafted_by" }}: </b>{{ partial "doors/name_list" (dict "names" .Params.drafted_by "sep" $sep) }}</p>
+            <p class="term-line term-credit"><b>{{ index (index $dictionary $lang) "originally_drafted_by" }}: </b>{{ partial "name_list" (dict "names" .Params.drafted_by "sep" $sep) }}</p>
             {{ end }}
             {{ end }}
 
             {{ if .Params.reviewed_by }}
             {{ $reviewed_by := delimit .Params.reviewed_by ", " | len }}
             {{ if ne $reviewed_by 0 }}
-            <p class="term-line term-credit"><b>{{ index (index $dictionary $lang) "reviewed_by" }}: </b>{{ partial "doors/name_list" (dict "names" .Params.reviewed_by "sep" $sep) }}</p>
+            <p class="term-line term-credit"><b>{{ index (index $dictionary $lang) "reviewed_by" }}: </b>{{ partial "name_list" (dict "names" .Params.reviewed_by "sep" $sep) }}</p>
             {{ end }}
             {{ end }}
 
             {{ if .Params.translated_by }}
             {{ $translated_by := delimit .Params.translated_by ", " | len }}
             {{ if ne $translated_by 0 }}
-            <p class="term-line term-credit"><b>{{ index (index $dictionary $lang) "translated_by" }}: </b>{{ partial "doors/name_list" (dict "names" .Params.translated_by "sep" $sep) }}</p>
+            <p class="term-line term-credit"><b>{{ index (index $dictionary $lang) "translated_by" }}: </b>{{ partial "name_list" (dict "names" .Params.translated_by "sep" $sep) }}</p>
             {{ end }}
             {{ end }}
 
             {{ if .Params.translation_reviewed_by }}
             {{ $translation_reviewed_by := delimit .Params.translation_reviewed_by ", " | len }}
             {{ if ne $translation_reviewed_by 0 }}
-            <p class="term-line term-credit"><b>{{ index (index $dictionary $lang) "translation_reviewed_by" }}: </b>{{ partial "doors/name_list" (dict "names" .Params.translation_reviewed_by "sep" $sep) }}</p>
+            <p class="term-line term-credit"><b>{{ index (index $dictionary $lang) "translation_reviewed_by" }}: </b>{{ partial "name_list" (dict "names" .Params.translation_reviewed_by "sep" $sep) }}</p>
             {{ end }}
             {{ end }}
 

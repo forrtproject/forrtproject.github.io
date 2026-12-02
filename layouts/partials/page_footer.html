@@ -1,6 +1,6 @@
 {{ $page := . }}
-{{/* News, Educators' Corner and Pedagogies articles name their authors in the side card (doors/reading_card) and end
-     with cards for the previous, next and related articles (doors/read_next), so they skip the theme's versions. */}}
+{{/* News, Educators' Corner and Pedagogies articles name their authors in the side card (reading_card) and end
+     with cards for the previous, next and related articles (read_next), so they skip the theme's versions. */}}
 {{ $article := and .IsPage (in (slice "post" "educators-corner" "pedagogies") .Type) }}
 
 {{ if ne .RelPermalink "/about/steering-committee/" }}

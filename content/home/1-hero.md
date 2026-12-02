@@ -1,5 +1,5 @@
 +++
-# The home page's sections are drawn by layouts/partials/doors/home/, in order of weight. Each
+# The home page's sections are drawn by layouts/partials/home/, in order of weight. Each
 # file here holds one section's wording and links. A link with a `url` and no `label` takes its
 # label from the main menu, so renaming a menu entry renames it here too.
 section = "hero"
