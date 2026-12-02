@@ -1473,3 +1473,23 @@ if (clamps.length) {
   let timer;
   addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(measureClamps, 150); });
 }
+
+// The footer's "Back to top" tab. It scrolls without adding #top to the address, which some pages use for filters,
+// and stays away from pages of less than two screens. Keyboard focus starts again at the top.
+const topLink = document.querySelector('.foot-top-link');
+if (topLink) {
+  topLink.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.body.tabIndex = -1;
+    document.body.focus({ preventScroll: true });
+    document.body.removeAttribute('tabindex');
+  });
+  const showTopLink = () => {
+    topLink.hidden = document.documentElement.scrollHeight < 2 * innerHeight;
+  };
+  showTopLink();
+  new ResizeObserver(showTopLink).observe(document.body);
+  addEventListener('resize', showTopLink, { passive: true });
+}
