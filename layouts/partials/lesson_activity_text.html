@@ -5,7 +5,7 @@
     {{- $u := urls.Parse .url -}}
     {{- $internal := in (slice "forrt.org" "www.forrt.org") (lower $u.Host) -}}
     {{- if $internal -}}
-      <a href="{{ $u.RequestURI | relURL }}">{{ .text }}</a>
+      <a href="{{ $u.RequestURI | relURL }}{{ with $u.Fragment }}#{{ . }}{{ end }}">{{ .text }}</a>
     {{- else -}}
       <a href="{{ .url }}" target="_blank" rel="noopener">{{ .text }}</a>
     {{- end -}}

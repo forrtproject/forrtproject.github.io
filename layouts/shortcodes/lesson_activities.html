@@ -112,7 +112,7 @@
         {{ $rawMain := (index $res 0).url }}
         {{ $u := urls.Parse $rawMain }}
         {{ $mainInternal = in (slice "forrt.org" "www.forrt.org") (lower $u.Host) }}
-        {{ $mainUrl = cond $mainInternal ($u.RequestURI | relURL) $rawMain }}
+        {{ $mainUrl = cond $mainInternal (printf "%s%s" ($u.RequestURI | relURL) (cond (ne $u.Fragment "") (printf "#%s" $u.Fragment) "")) $rawMain }}
         {{ range after 1 $res }}{{ if .url }}{{ $extraResources = $extraResources | append . }}{{ end }}{{ end }}
       {{ else if gt (len $res) 0 }}
         {{ $detailResources = $res }}
