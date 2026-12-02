@@ -95,14 +95,11 @@
 .rh-checklist{margin:0;padding-inline-start:1.25em;display:grid;gap:10px;font-size:16px;line-height:1.5}
 .rh-checklist li{margin:0}
 .rh-checklist a{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-/* Submit page: highlight the duplicate-check step right above the click-to-load form so both steps lead on phones. */
+/* Submit page: highlight the duplicate-check step right above the form so both steps lead on phones. */
 .rh-submit .rh-head{padding-bottom:18px}
-.rh-submit .rh-main .article-style p:has(+ .click-to-load){margin:18px 0 14px;padding:14px 18px;background:var(--res-bg);border-inline-start:4px solid var(--res);border-radius:var(--r-small);font-size:17px;line-height:1.5}
-.rh-submit .rh-main .article-style p:has(+ .click-to-load) a{color:var(--link);font-weight:600;text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
-.rh-submit .rh-main .article-style p:has(+ .click-to-load) a:is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
-.rh-submit .rh-main .article-style .click-to-load{margin-top:0;padding:18px 20px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-large)}
-.rh-submit .rh-main .article-style .click-to-load p{margin:0 0 14px;font-size:16px;line-height:1.5}
-.rh-submit .rh-main .article-style .click-to-load .btn-primary{margin-inline-end:14px}
+.rh-submit .rh-main .article-style p:has(+ .gform){margin:18px 0 14px;padding:14px 18px;background:var(--res-bg);border-inline-start:4px solid var(--res);border-radius:var(--r-small);font-size:17px;line-height:1.5}
+.rh-submit .rh-main .article-style p:has(+ .gform) a{color:var(--link);font-weight:600;text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.rh-submit .rh-main .article-style p:has(+ .gform) a:is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 @media(max-width:1000px){
   .rh-two-col{grid-template-columns:1fr;grid-template-areas:none;gap:24px}
   .rh-main,.rh-panel{grid-area:auto}
@@ -110,7 +107,6 @@
 @media(max-width:760px){
   .rh-submit .rh-head .heading-plate{display:none}
   .rh-panel-jumps a{min-height:44px}
-  .rh-submit .rh-main .article-style .click-to-load{padding:16px}
 }
 
 /* Large-scale replication projects directory: Research toolbar + clean linked table / phone cards. */

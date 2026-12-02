@@ -72,6 +72,7 @@ Hard checks (exit 1 if any fails):
   35. The old browser extension page redirects to FORRT ORE outside staging.
      Staging leaves the separate extension site intact, and robots.txt drops
      the retired extension sitemap URL.
+  36. No page embeds a Google Form that assets/gforms/ defines as the site's own form.
 
 Report-only sections (never fail): pages with no <h1>, the
 site-wide share of images that carry both width and height, pages whose
@@ -1207,6 +1208,27 @@ def check_extension_move(public_dir, pages):
     return failures
 
 
+def check_native_google_forms(public_dir, form_ids):
+    """Forms defined in assets/gforms/ are never embedded from Google."""
+    problems = []
+    for folder, _, files in os.walk(public_dir):
+        for name in files:
+            if not name.endswith(".html"):
+                continue
+            path = os.path.join(folder, name)
+            with open(path, encoding="utf-8", errors="replace") as handle:
+                text = handle.read()
+            for form_id in form_ids:
+                if 'src="https://docs.google.com/forms/d/e/%s/' % form_id in text:
+                    problems.append("%s embeds %s" % (os.path.relpath(path, public_dir), form_id))
+    return problems
+
+
+def native_google_form_ids():
+    folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "gforms")
+    return [name[:-len(".json")] for name in sorted(os.listdir(folder)) if name.endswith(".json")]
+
+
 def main(public_dir, summaries=None):
     pages = load_pages(public_dir)
     home = next((p for p in pages if p.path == "index.html"), None)
@@ -1247,6 +1269,8 @@ def main(public_dir, summaries=None):
         "33. each glossary hub lists every letter once": check_glossary_hub_letters(public_dir),
         "34. the Visitors page names its most-read pages by title": check_visitors_page_titles(public_dir, base_prefix),
         "35. old extension page redirects to FORRT ORE": check_extension_move(public_dir, pages),
+        "36. Google Forms in assets/gforms are native, not embedded": check_native_google_forms(
+            public_dir, native_google_form_ids()),
     }
     conditional = check_conditional_assets(pages)
     results["3. conditional highlight.js / mermaid loading"] = [
