@@ -12,7 +12,7 @@
         "Repository"
     ],
     "references": [
-        "Anon. (n.d.). <i>Welcome to Sherpa Romeo - v2.sherpa</i>. Retrieved from https://v2.sherpa.ac.uk/romeo/"
+        "Jisc. (n.d.). <i>Open policy finder</i>. https://openpolicyfinder.jisc.ac.uk/"
     ],
     "drafted_by": [
         "Aleksandra Lazić"
@@ -30,5 +30,5 @@
     "aliases": [
         "/glossary/sherpa_romeo"
     ],
-    "lastmod": "2026-08-05"
+    "lastmod": "2026-11-29"
 }

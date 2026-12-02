@@ -5,10 +5,10 @@ Run: python3 scripts/rebrand/check_design.py <public-dir> [--base /]
      python3 scripts/rebrand/check_design.py --url https://forrt.org/rebrand-doors/
 
 Needs Playwright. Covers what a build comparison cannot: nothing runs wider than the screen,
-no italic type outside references, reading lines under 80 characters, no page's own button
+no italic type outside references, reading lines under 100 characters, no page's own button
 hidden, the sample pages' width as well as the designed screens', the home page's topic
 buttons within their position limit (checklist A14), its layout shift on a slow phone, the pause
-control over the castle and the quotes, the layout of the /clusters/ illustration, and the behaviour of the resources directory. On a local build it also weighs the designed screens against the migration
+control over the castle and the quotes, the header's mega menus, the layout of the /clusters/ illustration, and the behaviour of the resources directory. On a local build it also weighs the designed screens against the migration
 plan's budgets. Those lines are a report and do not fail the check, because the theme's Bootstrap,
 jQuery and Font Awesome stay until Phase 3.
 """
@@ -38,6 +38,11 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from changed_pages import load_selection
 
 WIDTHS = {390: 844, 1024: 768, 1440: 900}
+# Rendered reading lines this long fail (DESIGN.md §7): the measure averages about 75 characters a line, and a
+# line of short words can run past 90, but a wall of text cannot.
+LINE_LIMIT = 100
+# Where /reversals/ at 768 px has text under the launcher raised by the cookie banner, and none under it at rest.
+LAUNCHER_SCROLL = 1100
 SCREENS = {
     "home": "",
     "replication hub": "replication-hub/",
@@ -139,7 +144,7 @@ AUDIT = """() => {
   // are measured on their own instead.
   const long = [...main.querySelectorAll('.reading p,.reading li,.lede,.about-statement p,.forward p')]
     .filter((el) => getComputedStyle(el).display !== 'grid')
-    .filter((el) => el.getClientRects().length && lineChars(el) >= 80)
+    .filter((el) => el.getClientRects().length && lineChars(el) >= """ + str(LINE_LIMIT) + """)
     .map((el) => lineChars(el) + ': ' + el.textContent.trim().slice(0, 40));
   return {
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -199,7 +204,7 @@ def check_screens(browser, base, failures, selected=None):
             if found["h1"] != 1:
                 failures.append(f"{name} at {width}: {found['h1']} h1 elements")
             for key, label in (("italic", "italic type"), ("contrast", "low contrast"), ("small", "text under 15 px"),
-                               ("long", "lines of 80 characters or more"), ("broken", "broken images"), ("hidden", "hidden buttons")):
+                               ("long", f"lines of {LINE_LIMIT} characters or more"), ("broken", "broken images"), ("hidden", "hidden buttons")):
                 if found[key]:
                     failures.append(f"{name} at {width}: {label}: {found[key]}")
             if errors:
@@ -242,7 +247,7 @@ def check_articles(browser, base, paths, failures, widths=WIDTHS):
             if found["overflow"] > 0:
                 failures.append(f"{path} at {width}: {found['overflow']} px wider than the screen")
             for key, label in (("italic", "italic type"), ("contrast", "low contrast"), ("small", "text under 15 px"),
-                               ("long", "lines of 80 characters or more"), ("broken", "broken images"), ("hidden", "hidden buttons")):
+                               ("long", f"lines of {LINE_LIMIT} characters or more"), ("broken", "broken images"), ("hidden", "hidden buttons")):
                 if found[key]:
                     failures.append(f"{path} at {width}: {label}: {found[key][:2]}")
             gap = page.evaluate(CARD_GAP)
@@ -252,7 +257,7 @@ def check_articles(browser, base, paths, failures, widths=WIDTHS):
 
 
 def check_callouts(browser, base, root, failures, selected=None):
-    """Call-outs sit in the right-hand column from 1240px, clear of each other, and in the text below that."""
+    """Call-outs sit in the right-hand column from 1320px, clear of each other, and in the text below that."""
     paths = []
     for directory, _, files in os.walk(root):
         if "index.html" in files:
@@ -285,7 +290,7 @@ CALLOUTS = """() => {
   const notes = [...reading.querySelectorAll('.callout')].map((el) => el.getBoundingClientRect());
   const card = document.querySelector('.article-layout>.article-card')?.getBoundingClientRect();
   const problems = [];
-  if (innerWidth >= 1240) {
+  if (innerWidth >= 1320) {
     const boxes = card ? [card, ...notes] : notes;
     if (notes.some((box) => box.left < area.right)) problems.push('over the text');
     if (notes.some((box) => box.right > innerWidth)) problems.push('off the screen');
@@ -370,7 +375,7 @@ def check_other_widths(browser, base, failures, selected=None):
     for name, path in SCREENS.items():
         if selected is not None and "/" + path not in selected:
             continue
-        for width in (761, 1000, 1001, 1240, 1241):
+        for width in (761, 1000, 1001, 1240, 1241, 1319, 1320):
             page = new_page(browser, width)
             page.goto(base + path, wait_until="load", timeout=120000)
             page.wait_for_timeout(200)
@@ -482,8 +487,8 @@ def check_home(browser, base, failures):
     expect(page.evaluate("document.querySelector('.quotes .motion-toggle').getBoundingClientRect().width") >= 36,
            "the quotes' pause button appears on keyboard focus")
     page.keyboard.press("Enter")
-    expect(button.text_content() == "Play animation", "pressing it pauses, and it says so")
-    expect(page.locator(".tower .motion-toggle").text_content() == "Play animation", "the castle's button shows the same state")
+    expect(button.text_content() == "Play animations", "pressing it pauses, and it says so")
+    expect(page.locator(".tower .motion-toggle").text_content() == "Play animations", "the castle's button shows the same state")
     page.evaluate("document.activeElement.blur()")
     page.mouse.move(2, 2)
     held = page.evaluate(current)
@@ -492,7 +497,7 @@ def check_home(browser, base, failures):
     requests.clear()
     page.reload(wait_until="load")
     page.wait_for_timeout(3000)
-    expect(page.locator(".quotes .motion-toggle").text_content() == "Play animation", "the pause is remembered on the next visit")
+    expect(page.locator(".quotes .motion-toggle").text_content() == "Play animations", "the pause is remembered on the next visit")
     expect(not any("castle." in url and "controller" not in url for url in requests), "a paused visit does not load the 3D bundle")
     page.locator(".tower .motion-toggle").focus()
     page.keyboard.press("Enter")
@@ -676,6 +681,76 @@ def check_tower_game(browser, base, expect):
     page.context.close()
 
 
+MEGA_BOXES = """(button) => {
+  const panel = document.getElementById(button.getAttribute('aria-controls'));
+  const box = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top }; };
+  return {
+    label: button.getBoundingClientRect().left + parseFloat(getComputedStyle(button).paddingLeft),
+    panel: box(panel), row: box(document.querySelector('.head-inner')),
+    columns: [...panel.querySelector('.mega-inner').children].map(box),
+    over: document.documentElement.scrollWidth - innerWidth,
+    lead: [...panel.querySelectorAll('a.mega-lead')].map((a) => getComputedStyle(a).fontWeight),
+  };
+}"""
+
+
+def check_mega_menu(browser, base, failures):
+    """Desktop menus open as a card whose first column starts under the button's label, inside the
+    header row, with at most three columns (four groups two by two); Tab enters the card and Escape
+    returns to its button. On a phone the groups stay stacked in page order."""
+    expect = expectation(failures, "mega menu")
+    for width in (1440, 1240, 1024, 980):
+        page = new_page(browser, width)
+        page.goto(base, wait_until="domcontentloaded", timeout=120000)
+        page.evaluate("document.fonts.ready")
+        buttons = page.locator(".nav-button")
+        for i in range(buttons.count()):
+            button = buttons.nth(i)
+            name = button.inner_text().strip()
+            button.click()
+            found = button.evaluate(MEGA_BOXES)
+            first = found["columns"][0]
+            where = f"{name} at {width} px"
+            expect(first["left"] - 8 <= found["label"] <= first["right"],
+                   f"{where}: label starts at {found['label']:.0f}, column 1 spans {first['left']:.0f}-{first['right']:.0f}")
+            expect(found["panel"]["left"] >= found["row"]["left"] - 1 and found["panel"]["right"] <= found["row"]["right"] + 1,
+                   f"{where}: card {found['panel']['left']:.0f}-{found['panel']['right']:.0f} inside the header row "
+                   f"{found['row']['left']:.0f}-{found['row']['right']:.0f}")
+            expect(found["over"] <= 0, f"{where}: page {found['over']} px wider than the screen")
+            lefts = sorted({round(c["left"]) for c in found["columns"]})
+            expect(len(lefts) <= 3, f"{where}: {len(lefts)} columns, at most 3")
+            if len(found["columns"]) == 4:
+                tops = [round(c["top"]) for c in found["columns"]]
+                expect(tops[0] == tops[1] < tops[2] == tops[3] and lefts == sorted({round(c["left"]) for c in found["columns"][:2]}),
+                       f"{where}: four groups sit two by two (tops {tops})")
+            expect(all(int(weight) >= 600 for weight in found["lead"]) and len(found["lead"]) == 1,
+                   f"{where}: one semi-bold overview link ({found['lead']})")
+            button.focus()
+            press_tab(page)
+            entered = page.evaluate("(i) => document.activeElement === document.querySelectorAll('.mega')[i].querySelector('a')", i)
+            expect(entered, f"{where}: Tab moves to the menu's first link")
+            page.keyboard.press("Escape")
+            back = button.evaluate("(b) => document.activeElement === b && document.getElementById(b.getAttribute('aria-controls')).hidden")
+            expect(back, f"{where}: Escape closes the menu and returns to its button")
+        page.context.close()
+
+    page = new_page(browser, 390)
+    page.goto(base, wait_until="domcontentloaded", timeout=120000)
+    page.evaluate("document.fonts.ready")
+    page.click(".menu-toggle")
+    page.locator(".nav-button").first.click()
+    found = page.evaluate("""() => {
+      const panel = document.querySelector('.mega:not([hidden])');
+      const groups = [...panel.querySelector('.mega-inner').children].map((g) => g.getBoundingClientRect());
+      return { lefts: groups.map((g) => Math.round(g.left)), tops: groups.map((g) => Math.round(g.top)),
+               over: document.documentElement.scrollWidth - innerWidth, inline: panel.style.left };
+    }""")
+    stacked = len(set(found["lefts"])) == 1 and found["tops"] == sorted(found["tops"]) and len(set(found["tops"])) == len(found["tops"])
+    expect(stacked, f"phone menu at 390 px: groups stacked in page order (tops {found['tops']})")
+    expect(found["over"] <= 0 and not found["inline"], f"phone menu at 390 px: no overflow ({found['over']} px), no inline position")
+    page.context.close()
+
+
 def check_phone_reading(browser, base, failures, selected=None):
     """On a phone JUST-OS moves into the Menu (no corner launcher, no extra footer space), tablets keep the Menu
     entry up to 979 px and hide the corner launcher while content sits beneath it (with or without the cookie banner),
@@ -785,7 +860,8 @@ def check_phone_reading(browser, base, failures, selected=None):
     page.context.close()
 
     if selected is None or "/reversals/" in selected:
-        # Portrait tablet (768 px, touch): Menu row is still available (up to 979 px), touch dismiss target is >=44 px
+        # Portrait tablet (768 px, touch), scrolled to where text lies under the launcher while the banner raises it
+        # and empty space under its resting place (a position that moves when the text reflows): Menu row is still available (up to 979 px), touch dismiss target is >=44 px
         # inside the viewport, and dismissing/reopening the cookie banner re-evaluates the launcher (including with
         # reduced motion, where transitionend does not fire).
         page = new_page(browser, 768, has_touch=True)
@@ -797,18 +873,18 @@ def check_phone_reading(browser, base, failures, selected=None):
         expect(page.evaluate("document.getElementById('nav-just-os')?.getBoundingClientRect().height >= 44"),
                "at 768 px the Menu still offers the 'Ask JUST-OS' row")
         page.keyboard.press("Escape")
-        page.evaluate("scrollTo(0, 500); dispatchEvent(new Event('scroll'))")
+        page.evaluate(f"scrollTo(0, {LAUNCHER_SCROLL}); dispatchEvent(new Event('scroll'))")
         page.wait_for_timeout(500)
         banner_open = page.evaluate("parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--banner')) || 0")
         expect(banner_open > 0, f"at 768 px the open cookie banner sets --banner ({banner_open:.0f} px)")
         expect(not page.locator("#just-os-btn").is_visible(),
-               "at 768 px on /reversals/ at scroll 500 with banner open, the launcher hides over content")
+               f"at 768 px on /reversals/ at scroll {LAUNCHER_SCROLL} with banner open, the launcher hides over content")
         page.locator(".cc-deny").click()
         page.wait_for_timeout(1500)
         banner_closed = page.evaluate("parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--banner')) || 0")
         expect(banner_closed == 0, f"dismissing the cookie banner resets --banner to 0 ({banner_closed:.0f} px)")
         expect(page.locator("#just-os-btn").is_visible(),
-               "at 768 px on /reversals/ at scroll 500 after dismissing the banner, the launcher reappears over empty space")
+               f"at 768 px on /reversals/ at scroll {LAUNCHER_SCROLL} after dismissing the banner, the launcher reappears over empty space")
         expect(not page.evaluate(FLOATING_OVER, "#just-os-btn") and not page.evaluate(FLOATING_OVER, "#just-os-dismiss"),
                "at 768 px on /reversals/ after dismissing the cookie banner, the launcher covers nothing")
         touch_dismiss = page.evaluate("""() => {
@@ -824,11 +900,11 @@ def check_phone_reading(browser, base, failures, selected=None):
         page.locator("[data-cookie-settings]").scroll_into_view_if_needed()
         page.locator("[data-cookie-settings]").click()
         page.wait_for_timeout(400)
-        page.evaluate("scrollTo(0, 500); dispatchEvent(new Event('scroll'))")
+        page.evaluate(f"scrollTo(0, {LAUNCHER_SCROLL}); dispatchEvent(new Event('scroll'))")
         page.wait_for_timeout(500)
         banner_reopened = page.evaluate("parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--banner')) || 0")
         expect(banner_reopened > 0 and not page.locator("#just-os-btn").is_visible(),
-               "reopening Cookie settings raises --banner and hides the launcher again at scroll 500")
+               f"reopening Cookie settings raises --banner and hides the launcher again at scroll {LAUNCHER_SCROLL}")
         page.context.close()
 
     if selected is None or "/reversals/" in selected:
@@ -1350,8 +1426,8 @@ def check_directory_widths(browser, base, failures, selected=None):
         expect(found["before"] > 0 and found["none"] == 0 and found["empty"], f"a toolkit search with no match hides every entry and says so: {found}")
         expect(0 < found["some"] < found["before"], f"a toolkit search for 'gender' narrows the entries: {found}")
         expect(found["after"] == found["before"] and found["cleared"], f"clearing the toolkit search shows every entry again: {found}")
-    if selected is None or "/just_os_chatbot/" in selected:
-        page.goto(base + "just_os_chatbot/", wait_until="load")
+    if selected is None or "/just-os-chatbot/" in selected:
+        page.goto(base + "just-os-chatbot/", wait_until="load")
         page.wait_for_selector(".just-os-input")
         bottom = page.evaluate("document.querySelector('.just-os-input').getBoundingClientRect().bottom - innerHeight")
         expect(bottom <= 0, f"the chatbot page's input ends {bottom:.0f} px below the first view")
@@ -1700,6 +1776,194 @@ def check_contributor_network(browser, base, failures):
 
 CONFERENCE = "ai-metascience/"
 CONFERENCE_MIN_WIDTH = 900
+LESSON_PLANS = "lesson-plans/"
+
+
+def check_lesson_activities(browser, base, failures):
+    """/lesson-plans/ activity cards: no-JS fallback, 3/2/1 columns, 12/6 paging, cluster chips (2+ only), Details,
+    bulleted outcomes, search, keyboard, tap targets, phone height budget and width."""
+    expect = expectation(failures, "lesson activities")
+    # Without JavaScript every card shows in full and no dead filter or Show more control appears.
+    for width in (390, 1440):
+        page = new_page(browser, width, java_script_enabled=False)
+        page.goto(base + LESSON_PLANS, wait_until="load", timeout=120000)
+        state = page.evaluate("""() => ({
+          total: document.querySelectorAll('.lesson-activity-card').length,
+          visible: [...document.querySelectorAll('.lesson-activity-card')].filter((c) => c.getClientRects().length).length,
+          toolbar: document.querySelector('.lesson-activities-toolbar')?.getClientRects().length || 0,
+          more: document.querySelector('.lesson-activities-more')?.getClientRects().length || 0,
+        })""")
+        expect(state["total"] > 0 and state["visible"] == state["total"], f"without JavaScript all {state['total']} cards show at {width}: {state['visible']}")
+        expect(state["toolbar"] == 0 and state["more"] == 0, f"without JavaScript no dead filter or Show more control shows at {width}: {state}")
+        found = page.evaluate(AUDIT)
+        for key in ("overflow", "italic", "contrast", "small", "long"):
+            expect(not found[key], f"without JavaScript at {width}, {key}: {found[key] if found[key] else 'none'}")
+        page.context.close()
+
+    # With JavaScript at 1440 px: 3 columns, 12-card paging + Show more, cluster chips (2+ only) match shown counts,
+    # Details opens without stretching neighbours, singleton clusters still searchable, no Google requests.
+    errors, requests = [], []
+    page = new_page(browser, 1440, errors)
+    page.on("request", lambda request: requests.append(request.url))
+    page.context.add_cookies([{"name": "forrt_analytics_choice", "value": "deny", "url": base}])
+    page.goto(base + LESSON_PLANS, wait_until="load", timeout=120000)
+    page.evaluate("document.fonts.ready")
+    visible_cards = "() => [...document.querySelectorAll('.lesson-activity-card')].filter((c) => !c.hidden).length"
+    total = page.locator(".lesson-activity-card").count()
+    initial = page.evaluate(visible_cards)
+    expect(total >= 50 and initial == 12, f"desktop starts with 12 cards ({initial} of {total})")
+    cols = page.evaluate("""() => new Set([...document.querySelectorAll('.lesson-activity-card:not([hidden])')].slice(0, 3).map((c) => Math.round(c.getBoundingClientRect().left))).size""")
+    expect(cols == 3, f"desktop at 1440 px lays out 3 cards per row: {cols}")
+    expect(page.locator(".lesson-activities-more").is_visible(), "Show more is visible when more cards remain")
+    expect(f"Showing {initial} of {total} activities" in page.locator(".list-filter-count").text_content(),
+           f"initial count matches shown cards: {page.locator('.list-filter-count').text_content()!r}")
+    expect(page.evaluate("document.getElementById('lesson-activities-drawer')?.open === true"), "cluster filter drawer opens on desktop")
+
+    # Cards in a row share their height; opening Details on card 1 stretches only its own row
+    # and holds no nested clamp-more toggle.
+    heights_before = page.evaluate("[...document.querySelectorAll('.lesson-activity-card')].slice(0, 6).map((c) => Math.round(c.getBoundingClientRect().height))")
+    page.locator(".lesson-activity-card .lesson-activity-details > summary").first.click()
+    open_check = page.evaluate("""() => {
+      const cards = [...document.querySelectorAll('.lesson-activity-card')].slice(0, 6);
+      return {
+        open: cards[0].querySelector('.lesson-activity-details')?.open === true,
+        heights: cards.map((c) => Math.round(c.getBoundingClientRect().height)),
+        nestedMore: cards[0].querySelectorAll('.lesson-activity-details .clamp-more').length,
+      };
+    }""")
+    expect(open_check["open"] and open_check["heights"][3:] == heights_before[3:] and len(set(heights_before[:3])) == 1 and open_check["nestedMore"] == 0,
+           f"a row's cards share one height, opening Details leaves other rows unchanged and nests no 'more' toggle: before={heights_before}, {open_check}")
+    page.locator(".lesson-activity-card .lesson-activity-details > summary").first.click()
+
+    # Show more reveals the next 12 cards and moves keyboard focus into the newly revealed card.
+    page.locator(".lesson-activities-more").click()
+    after_more = page.evaluate(visible_cards)
+    expect(after_more == 24, f"Show more reveals 12 more cards on desktop ({initial} -> {after_more})")
+    expect(page.evaluate("document.activeElement?.closest('.lesson-activity-card') !== null"),
+           "Show more moves focus into the newly revealed card")
+
+    # Only clusters with 2+ activities appear as chips; each chip's count matches shown cards, and searching each
+    # cluster's name returns at least as many cards as its chip filter does (fields stay space-separated in the index).
+    chips = page.locator(".lesson-activity-chip")
+    mismatches, search_misses = [], []
+    min_chip_count = 999
+    for i in range(chips.count()):
+        chip = chips.nth(i)
+        expected_n = int(chip.locator(".lesson-activity-chip-count").text_content().strip())
+        name = chip.evaluate("(b) => [...b.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim()")
+        min_chip_count = min(min_chip_count, expected_n)
+        chip.click()
+        shown = page.evaluate(visible_cards)
+        more_hidden = not page.locator(".lesson-activities-more").is_visible()
+        if shown != expected_n or not more_hidden:
+            mismatches.append(f"{name}: expected {expected_n}, got {shown} (more_hidden={more_hidden})")
+        chip.click()  # Toggle back off.
+        page.fill("#list-filter-input", name)
+        searched = page.evaluate(visible_cards)
+        if searched < expected_n:
+            search_misses.append(f"{name}: filter={expected_n}, search={searched}")
+        page.fill("#list-filter-input", "")
+    expect(min_chip_count >= 2, f"singleton clusters stay out of the chip row (min count {min_chip_count})")
+    expect(not mismatches, f"every cluster chip count matches the cards shown: {mismatches[:3]}")
+    expect(not search_misses, f"searching each cluster name returns at least its filter count: {search_misses[:3]}")
+
+    # Search reaches field boundaries ("gain a clear overview" follows <dt>Learning outcomes</dt>) and singleton clusters.
+    page.fill("#list-filter-input", "gain a clear overview")
+    expect(page.evaluate(visible_cards) >= 1, "search finds 'gain a clear overview' across field boundaries")
+    page.fill("#list-filter-input", "FAIR")
+    expect(page.evaluate(visible_cards) >= 1, "singleton cluster 'FAIR' remains findable by search")
+
+    # Title promotion, internal forrt.org links, unclamped linked descriptions, split multi-line titles & bullets.
+    card_checks = page.evaluate("""() => {
+      const cards = [...document.querySelectorAll('.lesson-activity-card')];
+      const byTitle = (prefix) => cards.find((c) => c.querySelector('.lesson-activity-title').textContent.trim().startsWith(prefix));
+      const explanatoryPlain = ['Open access', 'Fake preregistration', '"Prediction Markets"'].map((name) => {
+        const c = byTitle(name);
+        return c ? {
+          name,
+          hasTitleLink: Boolean(c.querySelector('.lesson-activity-title a')),
+          detailRes: c.querySelector('.lesson-activity-extra-resources dd')?.textContent.trim() || '',
+        } : {name, missing: true};
+      });
+      const internal = byTitle('Teaching the how and why of replication studies');
+      const internalLink = internal?.querySelector('.lesson-activity-title a');
+      const clampedWithLink = cards.filter((c) => c.querySelector('.lesson-activity-desc.clamp-desc a')).length;
+      const multiline = byTitle('Open science can enhance research quality and collaboration');
+      const opt = byTitle('Optimism about the future of Psychological Science');
+      return {
+        explanatoryPlain,
+        internalOk: Boolean(internalLink && !internalLink.getAttribute('target') && !internalLink.querySelector('.fa-external-link-alt')),
+        clampedWithLink,
+        multilineSingleLine: multiline ? !multiline.querySelector('.lesson-activity-title').textContent.includes('Ineke Wessel')
+          && multiline.querySelector('.lesson-activity-desc').textContent.includes('Ineke Wessel') : false,
+        bulletCount: opt ? opt.querySelectorAll('.lesson-activity-outcomes-list li').length : 0,
+      };
+    }""")
+    expect(all(not x.get("missing") and not x["hasTitleLink"] and bool(x["detailRes"]) for x in card_checks["explanatoryPlain"]),
+           f"explanatory resource cells stay plain titles with original text in Details: {card_checks['explanatoryPlain']}")
+    expect(card_checks["internalOk"], "forrt.org title link stays internal with no target=_blank or external icon")
+    expect(card_checks["clampedWithLink"] == 0, f"descriptions with links are never clamped: {card_checks['clampedWithLink']}")
+    expect(card_checks["multilineSingleLine"], "multi-line title splits subtitle into the start of the description")
+    expect(card_checks["bulletCount"] >= 2, f"hyphen-bulleted outcomes render as a list inside Details ({card_checks['bulletCount']} items)")
+
+    # Search with no match shows empty state; Reset restores initial subset and focuses search input.
+    page.fill("#list-filter-input", "zzzzqqqq")
+    expect(page.evaluate(visible_cards) == 0 and page.locator(".lesson-activities-empty").is_visible(),
+           "a search with no match hides cards and shows the empty message")
+    page.locator(".list-filter-reset").click()
+    expect(page.input_value("#list-filter-input") == "" and page.evaluate(visible_cards) == initial
+           and page.evaluate("document.activeElement?.id === 'list-filter-input'"),
+           "Reset clears filters/search, restores initial subset and focuses the search field")
+    to_google = [url for url in requests if "google" in (urlsplit(url).hostname or "")]
+    expect(not to_google, f"no request goes to Google: {to_google[:3]}")
+    expect(not errors, f"no script errors on /lesson-plans/: {errors[:2]}")
+    page.context.close()
+
+    # Tablet (1024 px): 2 columns, no overflow.
+    page = new_page(browser, 1024)
+    page.goto(base + LESSON_PLANS, wait_until="load", timeout=120000)
+    page.evaluate("document.fonts.ready")
+    tab_cols = page.evaluate("""() => new Set([...document.querySelectorAll('.lesson-activity-card:not([hidden])')].slice(0, 2).map((c) => Math.round(c.getBoundingClientRect().left))).size""")
+    tab_over = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    expect(tab_cols == 2 and tab_over <= 0, f"at 1024 px cards sit 2 per row ({tab_cols}) with no overflow ({tab_over} px)")
+    page.context.close()
+
+    # Phone (390 px) and narrow phone (320 px): 6 initial cards in <= 2500 px, +6 on Show more, drawer closed, tap targets >= 44 px, no overflow.
+    for width in (320, 390):
+        page = new_page(browser, width)
+        page.goto(base + LESSON_PLANS, wait_until="load", timeout=120000)
+        page.evaluate("document.fonts.ready")
+        over = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        expect(over <= 0, f"/lesson-plans/ has no horizontal overflow at {width} px ({over} px)")
+        if width == 390:
+            phone_initial = page.evaluate(visible_cards)
+            expect(phone_initial == 6, f"phone starts with 6 cards ({phone_initial})")
+            six_h = page.evaluate("""() => {
+              const cards = [...document.querySelectorAll('.lesson-activity-card:not([hidden])')];
+              return Math.round(cards[cards.length - 1].getBoundingClientRect().bottom - cards[0].getBoundingClientRect().top);
+            }""")
+            expect(six_h <= 2500, f"first 6 cards at 390 px fit within 2500 px ({six_h} px)")
+            expect(page.evaluate("document.getElementById('lesson-activities-drawer')?.open === false"),
+                   "cluster filter drawer starts closed on a phone")
+            summary_h = page.evaluate("document.querySelector('.lesson-activities-drawer > summary').getBoundingClientRect().height")
+            more_h = page.evaluate("document.querySelector('.lesson-activities-more').getBoundingClientRect().height")
+            details_h = page.evaluate("document.querySelector('.lesson-activity-details > summary').getBoundingClientRect().height")
+            expect(summary_h >= 44 and more_h >= 44 and details_h >= 44,
+                   f"drawer summary ({summary_h:.0f} px), Details ({details_h:.0f} px) and Show more ({more_h:.0f} px) are >= 44 px at 390 px")
+            page.locator(".lesson-activities-drawer > summary").click()
+            chip_min = page.evaluate("Math.min(...[...document.querySelectorAll('.lesson-activity-chip')].map((b) => b.getBoundingClientRect().height))")
+            expect(chip_min >= 44, f"every cluster chip is at least 44 px tall at 390 px (min {chip_min:.0f} px)")
+            clamp_btn = page.locator(".lesson-activity-card .clamp-more:not([hidden])").first
+            if clamp_btn.count():
+                btn_h = clamp_btn.evaluate("(b) => b.getBoundingClientRect().height")
+                expect(btn_h >= 44, f"card 'more' button is at least 44 px tall at 390 px ({btn_h:.0f} px)")
+                clamp_btn.click()
+                expect(clamp_btn.text_content().strip() == "less" and clamp_btn.get_attribute("aria-expanded") == "true",
+                       "tapping 'more' expands a clamped card description to 'less'")
+            page.locator(".lesson-activities-more").click()
+            phone_after = page.evaluate(visible_cards)
+            expect(phone_after == 12, f"Show more reveals 6 more cards on phone ({phone_initial} -> {phone_after})")
+        page.context.close()
 
 
 def check_conference(browser, base, failures):
@@ -1751,7 +2015,7 @@ def check_conference(browser, base, failures):
 
 
 # The explanations inside cluster and discipline panels keep to the reading measure (.article-style).
-PANEL_MEASURE = 580
+PANEL_MEASURE = 660
 PANEL_TEXT = """() => [...document.querySelectorAll('.cluster-description, .acc-body:not(.acc-collapsed) .sc-description')]
   .filter((el) => el.getClientRects().length).map((el) => Math.round(el.getBoundingClientRect().width))"""
 
@@ -1759,7 +2023,7 @@ PANEL_TEXT = """() => [...document.querySelectorAll('.cluster-description, .acc-
 def check_review_pages(browser, base, failures, selected=None):
     """Fixes from the final design review: the abstract toggle says what it does, panel text keeps to
     the reading measure on a wide screen, the booklet turns one page at a time on a phone whatever its
-    browser calls itself, and the community map opens on its members and can zoom out on a phone."""
+    browser calls itself, and the community map (check_community_map) draws, zooms and shows its cities."""
     expect = expectation(failures, "review fixes")
     page = new_page(browser, 1440)
     if selected is None or "/publications/" in selected:
@@ -1790,25 +2054,407 @@ def check_review_pages(browser, base, failures, selected=None):
         page.wait_for_timeout(1500)
         turned = page.evaluate("document.querySelector('#df_book_page_number')?.value")
         expect(turned == "2", f"one turn of the booklet at 390 shows page 2, not a spread: page {turned}")
-    if selected is None or "/community-map/" in selected:
-        page.goto(base + "community-map/", wait_until="load", timeout=120000)
-        frame = "iframe[title='FORRT Community Map']"
-        page.locator(frame).scroll_into_view_if_needed()
-        try:
-            page.wait_for_function(f"""() => {{ const w = document.querySelector("{frame}").contentWindow;
-              const m = w && w.HTMLWidgets && w.HTMLWidgets.find('.leaflet')?.getMap(); return m && m.getMinZoom() < 2; }}""", timeout=30000)
-            ready = True
-        except PlaywrightError:
-            ready = False
-        expect(ready, "the community map is ready, with a minimum zoom below 2, within 30 s at 390")
-        if ready:
-            found = page.frame_locator(frame).locator("body").evaluate("""() => {
-              const m = HTMLWidgets.find('.leaflet').getMap(), b = m.getBounds();
-              return {span: b.getEast() - b.getWest(), zoomOut: m.getZoom() > m.getMinZoom()};
-            }""")
-            expect(found["span"] >= 300, f"the community map opens on its members from America to New Zealand at 390: {found['span']:.0f} degrees across")
-            expect(found["zoomOut"], "the community map can zoom out from its first view at 390")
     page.context.close()
+
+    if selected is None or "/community-map/" in selected:
+        for width in (390, 1440):
+            check_community_map(browser, base, width, expect)
+
+    if selected is None or "/nowherelab/" in selected:
+        for width in (390, 1440):
+            check_nowherelab_map(browser, base, width, expect)
+
+
+def check_community_map(browser, base, width, expect):
+    """/community-map/ draws its default contributor map and its Slack time-zone view behind a tab switch, zooms with
+    44 px buttons, a double-click and Ctrl with the wheel (not with a plain scroll), pans by dragging, shows a city's
+    contributors or members from the map, on hover and from the list, keeps tooltips inside the map, and fits the screen."""
+    errors = []
+    page = new_page(browser, width, errors)
+    page.goto(base + "community-map/", wait_until="load", timeout=120000)
+    try:
+        page.wait_for_selector("#contributors .cmap-map svg .cmap-cities circle", timeout=30000)
+        ready = True
+    except PlaywrightError:
+        ready = False
+    expect(ready, f"the community map draws its cities within 30 s at {width}")
+    if not ready:
+        page.context.close()
+        return
+    settled = "() => !document.querySelector('#contributors .cmap-map').dataset.moving"
+    state = """() => { const m = document.querySelector('#contributors .cmap-map');
+      return {zoom: Number(m.dataset.zoom), box: m.querySelector('svg').getAttribute('viewBox')}; }"""
+    found = page.evaluate("""() => {
+      const view = document.querySelector('#contributors');
+      const data = JSON.parse(view.querySelector('.cmap-data').textContent);
+      return {
+        expected: data.length,
+        circles: view.querySelectorAll('.cmap-cities circle[tabindex="0"][aria-label]').length,
+        land: view.querySelectorAll('.cmap-land path').length,
+        buttons: [...view.querySelectorAll('.cmap-zoom button')].map((b) => {
+          const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }),
+        tabs: [...document.querySelectorAll('.cmap-tabs [role=tab]')].map((b) => {
+          const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }),
+        slackHidden: Boolean(document.querySelector('#slack')?.hidden),
+        overflow: document.scrollingElement.scrollWidth - window.innerWidth,
+      };
+    }""")
+    expect(found["expected"] > 0 and found["circles"] == found["expected"], f"the community map has a focusable, labelled circle for each of its {found['expected']} cities at {width}: {found['circles']}")
+    expect(found["land"] > 100, f"the community map draws the countries from countries.geojson at {width}: {found['land']} shapes")
+    expect(len(found["buttons"]) == 3 and min(found["buttons"]) >= 44, f"the community map's zoom in, zoom out and reset buttons are at least 44 px at {width}: {found['buttons']}")
+    expect(len(found["tabs"]) == 2 and min(found["tabs"]) >= 44, f"the community map's view tabs are at least 44 px at {width}: {found['tabs']}")
+    expect(found["slackHidden"], f"the Slack time-zone view starts hidden behind its tab at {width}")
+    expect(found["overflow"] <= 0, f"/community-map/ does not scroll sideways at {width}: {found['overflow']} px")
+
+    start = page.evaluate(state)
+    page.locator("#contributors .cmap-map").scroll_into_view_if_needed()
+    box = page.locator("#contributors .cmap-map").bounding_box()
+    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.mouse.wheel(0, 200)
+    page.wait_for_timeout(200)
+    expect(page.evaluate(state)["zoom"] == 1, f"a plain scroll over the community map scrolls the page instead of zooming it at {width}")
+    page.locator("#contributors .cmap-in").click()
+    page.wait_for_function(settled, timeout=5000)
+    zoomed = page.evaluate(state)
+    expect(zoomed["zoom"] > 1 and zoomed["box"] != start["box"], f"Zoom in zooms the community map at {width}: {start} -> {zoomed}")
+    page.locator("#contributors .cmap-reset").focus()
+    page.keyboard.press("Enter")
+    page.wait_for_function(settled, timeout=5000)
+    back = page.evaluate(state)
+    reset_disabled = page.locator("#contributors .cmap-reset").get_attribute("aria-disabled") == "true"
+    kept_focus = page.evaluate("() => document.activeElement?.classList.contains('cmap-reset')")
+    expect(back["zoom"] == 1 and reset_disabled and kept_focus, f"Reset shows the whole world again and keeps focus at {width}: {back}, disabled={reset_disabled}, kept_focus={kept_focus}")
+
+    tip = "() => { const t = document.querySelector('#contributors .cmap-tip'); return t && !t.hidden ? t.textContent : ''; }"
+    chosen_btn = page.locator("#contributors .cmap-places button.cmap-name").nth(1)
+    chosen_city = chosen_btn.text_content().strip()
+    chosen_btn.click()
+    page.wait_for_function(settled, timeout=5000)
+    page.wait_for_timeout(100)
+    shown = page.evaluate(tip)
+    listed = page.evaluate(state)
+    expect(shown.startswith(f"{chosen_city}: ") and (shown.endswith(" contributors") or shown.endswith(" contributor")), f"a city chosen in the list shows its contributors on the map at {width}: {shown!r}")
+    expect(listed["zoom"] >= 4, f"a city chosen in the list is zoomed in to at {width}: zoom {listed['zoom']}")
+    inside = page.evaluate("""() => { const m = document.querySelector('#contributors .cmap-map').getBoundingClientRect();
+      const t = document.querySelector('#contributors .cmap-tip').getBoundingClientRect();
+      return t.left >= m.left - 1 && t.right <= m.right + 1 && t.top >= m.top - 1 && t.bottom <= m.bottom + 1; }""")
+    expect(inside, f"the community map's tooltip stays inside the map at {width}")
+    page.keyboard.press("Escape")
+    expect(page.evaluate(tip) == "", f"Escape closes the tooltip after a city is chosen in the list at {width}")
+    page.locator("#contributors .cmap-reset").click()
+    page.wait_for_function(settled, timeout=5000)
+
+    # Long city labels must also stay inside the map on narrow screens (wrapping instead of clipping).
+    longest_idx = page.evaluate("""() => {
+      const data = JSON.parse(document.querySelector('#contributors .cmap-data').textContent);
+      let best = 0;
+      data.forEach((c, i) => { if ((c.label || c.city).length > (data[best].label || data[best].city).length) best = i; });
+      return best;
+    }""")
+    page.locator(f'#contributors .cmap-cities circle[data-city="{longest_idx}"]').focus()
+    page.wait_for_function(settled, timeout=5000)
+    page.wait_for_timeout(100)
+    long_inside = page.evaluate("""() => { const m = document.querySelector('#contributors .cmap-map').getBoundingClientRect();
+      const t = document.querySelector('#contributors .cmap-tip').getBoundingClientRect();
+      return t.width > 0 && t.left >= m.left - 1 && t.right <= m.right + 1 && t.top >= m.top - 1 && t.bottom <= m.bottom + 1; }""")
+    expect(long_inside, f"the longest city label's tooltip wraps and stays inside the map at {width}")
+    page.keyboard.press("Escape")
+
+    # Real pointer input. Dynamically pick two well-separated circles so daily ORCID data refreshes never break the test.
+    isolated = page.evaluate("""() => {
+      const circles = [...document.querySelectorAll('#contributors .cmap-cities circle')].map((el) => ({
+        idx: el.dataset.city,
+        label: el.getAttribute('aria-label').split(':')[0],
+        x: Number(el.getAttribute('cx')),
+        y: Number(el.getAttribute('cy')),
+      }));
+      const scored = circles.map((c) => ({
+        ...c,
+        clear: Math.min(...circles.filter((o) => o.idx !== c.idx).map((o) => Math.hypot(c.x - o.x, c.y - o.y))),
+      }));
+      scored.sort((a, b) => b.clear - a.clear);
+      const first = scored[0];
+      const second = scored.find((c) => c.idx !== first.idx && Math.hypot(c.x - first.x, c.y - first.y) > 40);
+      return first && second ? [first, second] : [];
+    }""")
+    expect(len(isolated) == 2, f"found two isolated cities for pointer tests at {width}: {isolated}")
+    if len(isolated) == 2:
+        first_city, second_city = isolated[0], isolated[1]
+        first_el = page.locator(f'#contributors .cmap-cities circle[data-city="{first_city["idx"]}"]')
+        second_el = page.locator(f'#contributors .cmap-cities circle[data-city="{second_city["idx"]}"]')
+        first_el.tap() if width < 500 else first_el.click()
+        expect(page.evaluate(tip).startswith(f"{first_city['label']}: "), f"selecting a circle shows its city at {width}: {page.evaluate(tip)!r}")
+        if width >= 500:
+            second_el.hover()
+            expect(page.evaluate(tip).startswith(f"{second_city['label']}: "), f"hovering another circle after one is chosen shows that city at {width}: {page.evaluate(tip)!r}")
+            box = page.locator("#contributors .cmap-map").bounding_box()
+            middle = (box["x"] + box["width"] / 2, box["y"] + box["height"] * 0.9)  # southern ocean, clear of cities
+            page.mouse.move(*middle)
+            expect(page.evaluate(tip).startswith(f"{first_city['label']}: "), f"leaving the hovered circle brings back the chosen city at {width}: {page.evaluate(tip)!r}")
+            page.mouse.dblclick(*middle)
+            page.wait_for_function(settled, timeout=5000)
+            expect(page.evaluate(state)["zoom"] >= 2, f"a double-click zooms the community map in at {width}: {page.evaluate(state)}")
+            before = page.evaluate(state)
+            page.keyboard.down("Control")
+            page.mouse.wheel(0, -200)
+            page.keyboard.up("Control")
+            page.wait_for_timeout(200)
+            expect(page.evaluate(state)["zoom"] > before["zoom"], f"Ctrl and the wheel zoom the community map at {width}: {before} -> {page.evaluate(state)}")
+            before = page.evaluate(state)
+            page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+            page.mouse.down()
+            page.mouse.move(box["x"] + box["width"] / 2 + 120, box["y"] + box["height"] / 2 + 40, steps=6)
+            page.mouse.up()
+            page.wait_for_timeout(100)
+            dragged = page.evaluate(state)
+            expect(dragged["zoom"] == before["zoom"] and dragged["box"] != before["box"], f"a drag moves a zoomed community map at {width}: {before} -> {dragged}")
+            expect(page.evaluate(tip).startswith(f"{first_city['label']}: ") or page.evaluate(tip) == "", f"the click that ends a drag chooses no city at {width}: {page.evaluate(tip)!r}")
+            # A button released off the map ends an active drag (requires zoom > 1): moving over the map afterwards must not pan it.
+            page.locator("#contributors .cmap-reset").click()
+            page.wait_for_function(settled, timeout=5000)
+            page.locator("#contributors .cmap-in").click()
+            page.wait_for_function(settled, timeout=5000)
+            page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+            page.mouse.down()
+            page.mouse.move(box["x"] + box["width"] / 2, box["y"] - 80, steps=4)
+            page.mouse.up()
+            before = page.evaluate(state)
+            page.mouse.move(box["x"] + 60, box["y"] + box["height"] / 2, steps=6)
+            expect(page.evaluate(state) == before, f"moving over the map after a release off it does not pan it at {width}: {before} -> {page.evaluate(state)}")
+
+    # Switch to the Slack time-zone view and confirm it mounts lazily with all hubs and corrected coordinates.
+    page.locator("#slack-tab").click()
+    try:
+        page.wait_for_selector("#slack .cmap-map svg .cmap-cities circle", timeout=15000)
+        slack_ready = True
+    except PlaywrightError:
+        slack_ready = False
+    expect(slack_ready, f"switching to the Slack time-zone tab draws its map at {width}")
+    if slack_ready:
+        slack_info = page.evaluate("""() => {
+          const view = document.querySelector('#slack');
+          const data = JSON.parse(view.querySelector('.cmap-data').textContent);
+          const athens = view.querySelector('.cmap-cities circle[aria-label^="Athens:"]');
+          const santiago = view.querySelector('.cmap-cities circle[aria-label^="Santiago:"]');
+          const stJohns = view.querySelector('.cmap-cities circle[aria-label^="St Johns:"]');
+          return {
+            expected: data.length,
+            circles: view.querySelectorAll('.cmap-cities circle[tabindex="0"][aria-label]').length,
+            contributorsHidden: Boolean(document.querySelector('#contributors')?.hidden),
+            athensCx: athens ? Number(athens.getAttribute('cx')) : 0,
+            santiagoCy: santiago ? Number(santiago.getAttribute('cy')) : 0,
+            stJohnsCy: stJohns ? Number(stJohns.getAttribute('cy')) : 999,
+            overflow: document.scrollingElement.scrollWidth - window.innerWidth,
+          };
+        }""")
+        expect(slack_info["expected"] > 0 and slack_info["circles"] == slack_info["expected"], f"the Slack map draws every time-zone hub at {width}: {slack_info['circles']}/{slack_info['expected']}")
+        expect(slack_info["contributorsHidden"], f"switching to Slack hides the contributors panel at {width}")
+        expect(slack_info["athensCx"] > 550, f"Athens sits in Greece (not Georgia, USA) on the Slack map at {width}: cx={slack_info['athensCx']}")
+        expect(slack_info["santiagoCy"] > 320, f"Santiago sits in Chile (not Costa Rica) on the Slack map at {width}: cy={slack_info['santiagoCy']}")
+        expect(slack_info["stJohnsCy"] < 150, f"St Johns sits in Newfoundland (not Florida) on the Slack map at {width}: cy={slack_info['stJohnsCy']}")
+        expect(slack_info["overflow"] <= 0, f"the Slack map view does not scroll sideways at {width}: {slack_info['overflow']} px")
+        slack_btn = page.locator("#slack .cmap-places button.cmap-name").first
+        slack_hub = slack_btn.text_content().strip()
+        slack_btn.click()
+        page.wait_for_function("() => !document.querySelector('#slack .cmap-map').dataset.moving", timeout=5000)
+        page.wait_for_timeout(100)
+        slack_tip = page.evaluate("() => { const t = document.querySelector('#slack .cmap-tip'); return t && !t.hidden ? t.textContent : ''; }")
+        expect(slack_tip.startswith(f"{slack_hub}: ") and (slack_tip.endswith(" members") or slack_tip.endswith(" member")), f"choosing a hub in the Slack list shows its members at {width}: {slack_tip!r}")
+    expect(not errors, f"/community-map/ runs without script errors at {width}: {errors}")
+    page.context.close()
+
+
+def check_nowherelab_map(browser, base, width, expect):
+    """/nowherelab/ draws its hexagon map of members by country on the same scale as its legend, keeps a visible
+    focus stroke on a focused circle after Escape closes its tooltip, and moves focus to the chosen circle
+    inside the viewport when a country in the disclosure list is activated from the keyboard."""
+    errors = []
+    page = new_page(browser, width, errors)
+    page.goto(base + "nowherelab/", wait_until="load", timeout=120000)
+    try:
+        page.wait_for_selector(".cmap.cmap-compact .cmap-map svg .cmap-cities circle", timeout=30000)
+        ready = True
+    except PlaywrightError:
+        ready = False
+    expect(ready, f"the Nowhere Lab map draws its countries within 30 s at {width}")
+    if not ready:
+        page.context.close()
+        return
+    settled = "() => !document.querySelector('.cmap.cmap-compact .cmap-map').dataset.moving"
+    found = page.evaluate("""() => {
+      const root = document.querySelector('.cmap.cmap-compact');
+      const data = JSON.parse(root.querySelector('.cmap-data').textContent);
+      // A hexagon's width follows the square root of its members, with a floor of 9 px; the legend uses the same rule.
+      const width = (el) => el.getBoundingClientRect().width;
+      const marks = [...root.querySelectorAll('.cmap-hexagon')].map((el, i) => [data[i].count, width(el)]);
+      const unit = marks[0][1] / Math.sqrt(marks[0][0]);
+      const keys = [...root.querySelectorAll('.cmap-hexkey')].map((el) => [Number(el.dataset.count), width(el)]);
+      const maxDiff = Math.max(...[...marks, ...keys].map(([n, w]) => Math.abs(w - Math.max(unit * Math.sqrt(n), 9))));
+      return {
+        expected: data.length,
+        circles: root.querySelectorAll('.cmap-cities circle[tabindex="0"][aria-label]').length,
+        land: (root.querySelector('.cmap-land path')?.getAttribute('d') || '').split('M').length - 1,
+        buttons: [...root.querySelectorAll('.cmap-zoom button')].map((b) => {
+          const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }),
+        maxDiff,
+        overflow: document.scrollingElement.scrollWidth - window.innerWidth,
+      };
+    }""")
+    expect(found["expected"] > 0 and found["circles"] == found["expected"], f"the Nowhere Lab map has a focusable, labelled circle for each of its {found['expected']} countries at {width}: {found['circles']}")
+    expect(found["land"] > 1000, f"the Nowhere Lab map draws its land from countries.geojson at {width}: {found['land']} tiles")
+    expect(len(found["buttons"]) == 3 and min(found["buttons"]) >= 44, f"the Nowhere Lab map's zoom buttons are at least 44 px at {width}: {found['buttons']}")
+    expect(found["maxDiff"] <= 1.0, f"the Nowhere Lab map's hexagons and their legend share one scale within 1 px at {width}: max_diff={found['maxDiff']:.2f} px")
+    expect(found["overflow"] <= 0, f"/nowherelab/ does not scroll sideways at {width}: {found['overflow']} px")
+
+    # Tab onto a country circle, then press Escape: tooltip closes while focus and a visible focus stroke remain.
+    page.locator(".cmap.cmap-compact .cmap-cities circle").first.focus()
+    page.keyboard.press("Tab")
+    page.wait_for_function(settled, timeout=5000)
+    tip = "() => { const t = document.querySelector('.cmap.cmap-compact .cmap-tip'); return t && !t.hidden ? t.textContent : ''; }"
+    before_esc = page.evaluate(tip)
+    expect(bool(before_esc), f"Tabbing onto a Nowhere Lab country circle shows its tooltip at {width}: {before_esc!r}")
+    page.keyboard.press("Escape")
+    after_esc = page.evaluate("""() => {
+      const el = document.activeElement;
+      const tipEl = document.querySelector('.cmap.cmap-compact .cmap-tip');
+      const style = el?.nextElementSibling ? getComputedStyle(el.nextElementSibling) : null; // the hexagon over the target
+      return {
+        tipHidden: !tipEl || tipEl.hidden,
+        isCircle: Boolean(el && el.tagName.toLowerCase() === 'circle' && el.hasAttribute('data-city')),
+        focusVisible: Boolean(el && el.matches(':focus-visible')),
+        stroke: style ? style.stroke : '',
+        strokeWidth: style ? parseFloat(style.strokeWidth) : 0,
+      };
+    }""")
+    expect(
+        after_esc["tipHidden"] and after_esc["isCircle"] and after_esc["focusVisible"]
+        and after_esc["strokeWidth"] >= 3 and after_esc["stroke"] != "rgb(255, 255, 255)",
+        f"Escape closes the Nowhere Lab tooltip while keeping a visible focus stroke on the hexagon at {width}: {after_esc}",
+    )
+
+    # Open the country list disclosure and press Enter on the last country: map zooms and focus moves to the circle in view.
+    page.locator(".cmap.cmap-compact .cmap-all > summary").click()
+    last_btn = page.locator(".cmap.cmap-compact .cmap-all-list button.cmap-name").last
+    last_country = last_btn.text_content().strip()
+    last_idx = last_btn.get_attribute("data-city")
+    last_btn.scroll_into_view_if_needed()
+    last_btn.focus()
+    page.keyboard.press("Enter")
+    page.wait_for_function(settled, timeout=5000)
+    page.wait_for_function("() => { const r = document.activeElement.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }", timeout=5000)
+    activated = page.evaluate("""() => {
+      const el = document.activeElement;
+      const rect = el ? el.getBoundingClientRect() : null;
+      const tipEl = document.querySelector('.cmap.cmap-compact .cmap-tip');
+      return {
+        tag: el ? el.tagName.toLowerCase() : '',
+        city: el ? el.dataset.city : '',
+        focusVisible: Boolean(el && el.matches(':focus-visible')),
+        inView: Boolean(rect && rect.top >= 0 && rect.bottom <= window.innerHeight),
+        tip: tipEl && !tipEl.hidden ? tipEl.textContent : '',
+      };
+    }""")
+    expect(
+        activated["tag"] == "circle" and activated["city"] == last_idx and activated["focusVisible"]
+        and activated["inView"] and activated["tip"].startswith(f"{last_country}: "),
+        f"Enter on {last_country} in the Nowhere Lab list focuses its circle inside the viewport at {width}: {activated}",
+    )
+    expect(not errors, f"/nowherelab/ runs without script errors at {width}: {errors}")
+    page.context.close()
+
+
+def check_image_viewer(browser, base, failures):
+    """Same-origin image links in main content open in a native dialog with a 44 px Close button,
+    an Open original link, fitted aspect-preserving image, and focus returning to the link."""
+    expect = expectation(failures, "image viewer")
+    targets = (
+        ("awop/", "main .page-hero-media a:has(img)", "main .page-hero-media p a"),
+        ("educators-corner/025-active-learning-open-research-phd/", 'main a[href="./ecological_systems_model.webp"]', None),
+    )
+    measure = """() => {
+      const d = document.querySelector('dialog.image-dialog[open]');
+      if (!d) return null;
+      const close = d.querySelector('.media-dialog-close');
+      const orig = d.querySelector('.image-dialog-original');
+      const img = d.querySelector('.image-dialog-img');
+      const dr = d.getBoundingClientRect(), cr = close.getBoundingClientRect(), ir = img.getBoundingClientRect();
+      return {
+        label: d.getAttribute('aria-label') || '',
+        alt: img.alt || '',
+        origTarget: orig?.getAttribute('target') || '',
+        origRel: orig?.getAttribute('rel') || '',
+        dr: {x: dr.x, y: dr.y, w: dr.width, h: dr.height},
+        cr: {x: cr.x, y: cr.y, w: cr.width, h: cr.height},
+        ir: {x: ir.x, y: ir.y, w: ir.width, h: ir.height},
+        nw: img.naturalWidth,
+        nh: img.naturalHeight,
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        scrollY: window.scrollY,
+        vw: window.innerWidth,
+        vh: window.innerHeight,
+      };
+    }"""
+    for width in (390, 1440):
+        for path, img_sel, text_sel in targets:
+            errors = []
+            page = new_page(browser, width, errors)
+            page.context.add_cookies([{"name": "forrt_analytics_choice", "value": "deny", "url": base}])
+            page.goto(base + path, wait_until="load", timeout=120000)
+            link = page.locator(img_sel).first
+            link.scroll_into_view_if_needed()
+            y_before = page.evaluate("window.scrollY")
+            link.click()
+            page.wait_for_function("""() => {
+              const img = document.querySelector('dialog.image-dialog[open] img.image-dialog-img');
+              return img && img.complete && img.naturalWidth > 0;
+            }""", timeout=15000)
+            found = page.evaluate(measure)
+            expect(found is not None, f"{path} opens the image dialog at {width}")
+            if found:
+                cr, ir = found["cr"], found["ir"]
+                vw, vh = found["vw"], found["vh"]
+                close_ok = cr["w"] >= 44 and cr["h"] >= 44 and cr["x"] >= 0 and cr["y"] >= 0 and cr["x"] + cr["w"] <= vw + 1 and cr["y"] + cr["h"] <= vh + 1
+                expect(close_ok, f"{path} Close button is visible and at least 44 px at {width}: {cr}")
+                img_in = ir["x"] >= -1 and ir["y"] >= -1 and ir["x"] + ir["w"] <= vw + 1 and ir["y"] + ir["h"] <= vh + 1
+                ratio_diff = abs((ir["w"] / ir["h"]) - (found["nw"] / found["nh"])) / (found["nw"] / found["nh"])
+                not_upscaled = ir["w"] <= found["nw"] + 1 and ir["h"] <= found["nh"] + 1
+                expect(img_in and ratio_diff < 0.02 and not_upscaled, f"{path} image fits without distortion or upscaling at {width}: {ir} vs {found['nw']}x{found['nh']}")
+                expect(found["label"] == "Image viewer" and len(found["alt"]) > 20, f"{path} the dialog has a short name and the image its description at {width}")
+                expect(found["origTarget"] == "_blank" and found["origRel"] == "noopener", f"{path} Open original opens safely in a new tab at {width}")
+                expect(found["overflow"] <= 0, f"{path} has no horizontal overflow with dialog open at {width}: {found['overflow']} px")
+                expect(abs(found["scrollY"] - y_before) <= 1, f"{path} scroll position stays put on open at {width}: {y_before} -> {found['scrollY']}")
+                zoom = page.locator(".image-dialog-zoom")
+                page.wait_for_timeout(150)
+                if width == 390:
+                    expect(zoom.is_visible(), f"{path} offers zoom at {width}")
+                if zoom.is_visible():
+                    zoom.click()
+                    zoomed = page.evaluate(measure)
+                    expect(ir["w"] * 1.2 <= zoomed["ir"]["w"] <= zoomed["nw"] + 1, f"{path} Zoom in enlarges the image, not past its own size, at {width}")
+                    expect(abs(zoomed["cr"]["y"] + zoomed["cr"]["h"] / 2 - zoomed["vh"] / 2) < zoomed["vh"] / 2 and zoomed["cr"]["x"] + zoomed["cr"]["w"] <= zoomed["vw"] and zoomed["overflow"] <= 0, f"{path} Close stays on screen while zoomed at {width}")
+                    zoom.click()
+                    expect(abs(page.evaluate(measure)["ir"]["w"] - ir["w"]) <= 1, f"{path} Fit image restores the size at {width}")
+                page.keyboard.press("/")
+                expect(page.locator("dialog[open]").count() == 1, f"{path} the search shortcut waits while the viewer is open at {width}")
+                page.keyboard.press("Escape")
+                page.wait_for_timeout(80)
+                closed = page.evaluate("!document.querySelector('dialog.image-dialog')")
+                back = page.evaluate("(s) => document.activeElement === document.querySelector(s)", img_sel)
+                y_after = page.evaluate("window.scrollY")
+                expect(closed and back and abs(y_after - y_before) <= 1, f"{path} Escape closes and returns focus without jumping at {width}")
+            if text_sel:
+                tlink = page.locator(text_sel).first
+                tlink.scroll_into_view_if_needed()
+                tlink.click()
+                page.wait_for_selector("dialog.image-dialog[open]")
+                tlabel = page.evaluate("document.querySelector('.image-dialog-img')?.alt || ''")
+                expect(bool(tlabel) and tlabel != tlink.text_content().strip(), f"{path} text link inherits the linked image alt at {width}: {tlabel[:50]!r}")
+                page.locator("dialog.image-dialog .media-dialog-close").click()
+                page.wait_for_timeout(80)
+                tback = page.evaluate("(s) => !document.querySelector('dialog.image-dialog') && document.activeElement === document.querySelector(s)", text_sel)
+                expect(tback, f"{path} Close button closes and returns focus to text link at {width}")
+            expect(not errors, f"{path} image viewer runs without script errors at {width}: {errors}")
+            page.context.close()
 
 
 def report_budgets(browser, base, root, subfolder, failures):
@@ -2001,12 +2647,15 @@ def main():
     if public and (mode != "core" or pages):
         sections.append(("Call-outs", "check_callouts", (public,)))
     sections += [
+        ("Header mega menus", "check_mega_menu", ()),
+        ("Image viewer", "check_image_viewer", ()),
         ("Sample pages", "check_samples", ()),
         ("Reading on a phone", "check_phone_reading", ()),
         ("Directory widths", "check_directory_widths", ()),
         ("Specialist resources on cluster pages", "check_specialist_cards", ()),
         ("Clusters map", "check_clusters_map", ()),
         ("Conference programme", "check_conference", ()),
+        ("Lesson plan activities", "check_lesson_activities", ()),
         ("Final review fixes", "check_review_pages", ()),
         ("Contributor network", "check_contributor_network", ()),
         ("Resources directory", "check_directory", ()),
@@ -2025,18 +2674,21 @@ def main():
         ),
         "check_directory_widths": (*DIRECTORIES, *TOOL_PAGES, "post/2026-01-newsletter/",
                                    "post/2026-05-chinese-glossary/", "publications/",
-                                   "citation-politics/toolkit/", "just_os_chatbot/", "booklet/",
+                                   "citation-politics/toolkit/", "just-os-chatbot/", "booklet/",
                                    "about/steering-committee/"),
         "check_specialist_cards": tuple(f"clusters/cluster-{i}/" for i in range(1, 12)),
         "check_clusters_map": ("clusters/",),
         "check_conference": (CONFERENCE,),
-        "check_review_pages": ("publications/", "clusters/", "disciplines/", "booklet/", "community-map/"),
+        "check_lesson_activities": (LESSON_PLANS,),
+        "check_review_pages": ("publications/", "clusters/", "disciplines/", "booklet/", "community-map/", "nowherelab/"),
         "check_contributor_network": (NETWORK_PATH,),
         "check_directory": ("", "resources/"),
+        "check_mega_menu": ("",),
+        "check_image_viewer": ("awop/", "educators-corner/025-active-learning-open-research-phd/"),
     }
     # Phone reading holds the JUST-OS launcher checks, which test CSS and JS rather than one page.
     core = {"check_floating_controls", "check_articles", "check_screens", "check_other_widths", "check_samples",
-            "check_phone_reading"}
+            "check_phone_reading", "check_mega_menu", "check_image_viewer"}
     jobs = []
     for title, name, extra in sections:
         if mode == "core" and name in core:

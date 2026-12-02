@@ -17,7 +17,7 @@ summary = "Learn more about FORRT in the interactive flipbook below: If you pref
     { title = "Glossary", page = 4, url = "glossary/" },
     { title = "Lesson plans", page = 5, url = "lesson-plans/" },
     { title = "Open Research Games Portal", page = 5, url = "open-research-games-portal/" },
-    { title = "JUST-OS", page = 6, url = "just_os_chatbot/" },
+    { title = "JUST-OS", page = 6, url = "just-os-chatbot/" },
   ]
 [[inside]]
   key = "res"
