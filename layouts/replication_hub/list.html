@@ -3,7 +3,7 @@
 {{ define "main" }}
 <div class="wrap">
   <header class="page-heading">
-    {{ partial "doors/crumbs" (dict "page" .) }}
+    {{ partial "crumbs" (dict "page" .) }}
     <div class="heading-grid">
       <div>
         <h1>{{ .Params.heading_title | default .Title }}</h1>
@@ -46,7 +46,7 @@
       <header><h2 id="stage-{{ .key }}">{{ .title }}</h2><p>{{ .summary }}</p></header>
       <ul>
         {{ range .links }}
-        {{ $link := partial "doors/link" . }}
+        {{ $link := partial "link" . }}
         <li class="tool">
           {{ with .format }}<p class="tool-format">{{ . }}</p>{{ end }}
           <h3><a href="{{ $link.href }}">{{ $link.label }}</a></h3>

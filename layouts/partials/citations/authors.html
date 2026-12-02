@@ -1,10 +1,10 @@
 {{/* Shortens a long author list in a full reference to its first three authors and "et al.", with a
-     control that shows the rest in place (assets/js/doors/references.js). Takes either a reference
+     control that shows the rest in place (assets/js/references.js). Takes either a reference
      as rendered HTML, or a dict with `html`, optional `lang` (for translated pages), and optional
      `limit` (default: 6 authors; e.g. 10 for suggested citations). References at or below the limit,
      or whose authors aren't followed by a "(year" date, come back unchanged. The hidden authors stay
      in the page, so copying gives the full APA text, and without JavaScript they show
-     (layouts/partials/doors/assets.html). */}}
+     (layouts/partials/assets.html). */}}
 {{- $raw := . -}}
 {{- $lang := "english" -}}
 {{- $limit := 6 -}}

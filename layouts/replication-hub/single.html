@@ -2,17 +2,17 @@
 {{/* Replication Hub sub-pages (/replication-hub/large-scale-replication-projects/ and /replication-hub/submit/):
      give both pages the Research-area (--res) identity of /replication-hub/, add filtering and search to the 35-project
      directory, and pair the submission form with a companion guide on desktop (DESIGN.md §4, §6, §7). */}}
-{{ $body := partial "doors/content" .Content }}
+{{ $body := partial "content" .Content }}
 {{ if eq .Path "/replication-hub/large-scale-replication-projects" }}
 <div class="wrap rh-subpage rh-lsrp">
   <header class="page-heading rh-head">
-    {{ partial "doors/crumbs" (dict "page" .) }}
+    {{ partial "crumbs" (dict "page" .) }}
     <div class="heading-grid">
       <div>
         <h1>{{ .Title }}</h1>
         <p class="lede">Completed and ongoing large-scale projects summarising replication and computational reproducibility efforts across sciences and humanities.</p>
       </div>
-      {{ with resources.Get "images/doors/area-research-bricks.webp" }}
+      {{ with resources.Get "images/area-research-bricks.webp" }}
       {{ $w := .Resize "440x webp q80" }}
       <figure class="heading-plate heading-plate-research" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></figure>
       {{ end }}
@@ -228,12 +228,12 @@
 {{ else if eq .Path "/replication-hub/submit" }}
 <div class="wrap rh-subpage rh-submit">
   <header class="page-heading rh-head">
-    {{ partial "doors/crumbs" (dict "page" .) }}
+    {{ partial "crumbs" (dict "page" .) }}
     <div class="heading-grid">
       <div>
         <h1>{{ .Title }}</h1>
       </div>
-      {{ with resources.Get "images/doors/area-research-bricks.webp" }}
+      {{ with resources.Get "images/area-research-bricks.webp" }}
       {{ $w := .Resize "440x webp q80" }}
       <figure class="heading-plate heading-plate-research" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></figure>
       {{ end }}
@@ -268,6 +268,6 @@
   </div>
 </div>
 {{ else }}
-{{ partial "doors/reading" . }}
+{{ partial "reading" . }}
 {{ end }}
 {{- end -}}

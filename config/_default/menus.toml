@@ -1,4 +1,4 @@
-# Main and footer menus, drawn by layouts/partials/doors/header.html and footer.html.
+# Main and footer menus, drawn by layouts/partials/header.html and site_footer.html.
 # `group` sets the column in the opened menu; columns keep the order of their first entry.
 # An entry with no group goes in a final "More" column, so nothing can drop out of the menu.
 # `lead = true` marks a menu's overview link, which is set semi-bold.

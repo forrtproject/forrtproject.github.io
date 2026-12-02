@@ -3,16 +3,16 @@
      the start of its summary, with category buttons that filter them. The newest shown leads across the row on a
      wide screen, its picture beside its text (lists.css). A post with no picture of its own, or one several posts
      share (the newsletters' stock photo), has a panel in a brick colour in the picture's place (DESIGN.md §6), a
-     newsletter's in its year's colour as on the newsletter archive (doors/post_panels). Each fact is said once: the
+     newsletter's in its year's colour as on the newsletter archive (post_panels). Each fact is said once: the
      panel names the category, so the chip goes; a newsletter's panel names the issue and is its title, so the card
      needs neither date nor a title repeating "Newsletter" and the month. */}}
 <div class="wrap news-page">
   <header class="article-head">
-    {{ partial "doors/crumbs" (dict "page" .) }}
+    {{ partial "crumbs" (dict "page" .) }}
     <h1>{{ .Title }}</h1>
     {{ with .Params.subtitle }}<p class="standfirst">{{ . | markdownify | emojify }}</p>{{ end }}
   </header>
-  {{ with .Content }}<div class="article-style">{{ partial "doors/content" . }}</div>{{ end }}
+  {{ with .Content }}<div class="article-style">{{ partial "content" . }}</div>{{ end }}
 
   {{ $posts := sort .Pages "Date" "desc" }}
   {{ $cats := slice }}
@@ -27,7 +27,7 @@
 
   <ul class="announcements-grid">
     {{ $eager := true }}{{ $lead := true }}
-    {{ $tones := partialCached "doors/post_panels" site "post-panels" }}
+    {{ $tones := partialCached "post_panels" site "post-panels" }}
     {{ range $posts }}
       {{ $cat := "" }}{{ with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
       {{ $img := (.Resources.ByType "image").GetMatch "*featured*" }}
@@ -38,7 +38,7 @@
         {{ $issue := and $tone (eq (lower $cat) "newsletter") }}
         <article class="announcement-card{{ if $issue }} ac-issue{{ end }}">
           {{ if not $tone }}
-            {{ partial "doors/card_picture" (dict "img" $img "large" $lead "lazy" (not $eager) "alt" $alt) }}
+            {{ partial "card_picture" (dict "img" $img "large" $lead "lazy" (not $eager) "alt" $alt) }}
             {{ $eager = false }}
           {{ else if $issue }}
             {{/* "FORRT Newsletter — May 2026" shows as "Newsletter" over "May 2026". */}}

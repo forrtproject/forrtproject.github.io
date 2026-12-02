@@ -26,7 +26,7 @@
 {{ range $c := site.Data.clusters_v4.clusters }}
   {{ with site.GetPage (printf "/clusters/cluster-%d" (int $c.number)) }}{{ $clusterPages = merge $clusterPages (dict (lower $c.name) .RelPermalink) }}{{ end }}
 {{ end }}
-{{ $url := partial "doors/resource_url" . }}
+{{ $url := partial "resource_url" . }}
 {{/* Where the button goes: the link's host without "www.", and doi.org for any DOI resolver. */}}
 {{ $host := "" }}
 {{ with $url }}
@@ -38,8 +38,8 @@
      with the button, which takes the pale colour and door icon of the first cluster that has one; Previous and Next
      follow that cluster. With none, the panel stays neutral. */}}
 {{ $clusterItems := slice }}{{ $lead := 0 }}
-{{ with index (partialCached "doors/resource_index" (site.GetPage "/resources") "resources").items .RelPermalink }}{{ with .clusters }}
-  {{ $num := partialCached "doors/cluster_numbers.html" "n" }}
+{{ with index (partialCached "resource_index" (site.GetPage "/resources") "resources").items .RelPermalink }}{{ with .clusters }}
+  {{ $num := partialCached "cluster_numbers.html" "n" }}
   {{ range $name := . }}
     {{ $n := index $num (lower $name | urlize) }}{{ $mark := "" }}
     {{ with $n }}{{ $mark = printf `<span class="cl-mark" style="--c: var(--cl%d)" aria-hidden="true"></span>` . }}{{ if not $lead }}{{ $lead = . }}{{ end }}{{ end }}
@@ -107,13 +107,13 @@
           {{ $abstract = replaceRE `([^\s])\n(\p{Lu}|\p{Ll}[\p{L}\- ]{0,30}:\s)` "$1  \n$2" $abstract }}
           <h2>{{ i18n "abstract" }}</h2>{{ $.RenderString (dict "display" "block") $abstract }}
         {{ end }}
-        {{ partial "doors/content" .Content }}
+        {{ partial "content" .Content }}
       </div>
-      {{ partial "doors/resource_keywords" . }}
+      {{ partial "resource_keywords" . }}
     </article>
     {{/* Previous and Next stay within the resource's first cluster, A to Z as in the directory. On a desktop they are
        the side card, beside the entry, the way a glossary term has its list of terms; on a phone they follow it. */}}
-    {{ if site.Params.section_pager }}{{ with index (partialCached "doors/resource_neighbours" (site.GetPage "/resources") "resources") .RelPermalink }}{{ if or .prev .next }}
+    {{ if site.Params.section_pager }}{{ with index (partialCached "resource_neighbours" (site.GetPage "/resources") "resources") .RelPermalink }}{{ if or .prev .next }}
     {{ $cluster := .cluster }}
     <nav class="article-card resource-nav" aria-labelledby="resource-pager-label">
       {{/* The cluster's name opens the directory filtered to it, with the slug resources.js reads from the address. */}}

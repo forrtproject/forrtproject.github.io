@@ -9,7 +9,7 @@
   ) }}
 {{ end }}
 {{ if and .IsSection (eq .Section "resources") }}
-  {{ $index := partialCached "doors/resource_index" . "resources" }}
+  {{ $index := partialCached "resource_index" . "resources" }}
   {{ $pager := .Paginate $index.pages 24 }}
   {{ $metadata = merge $metadata (dict "pages" $pager.Pages) }}
   {{ if gt $pager.PageNumber 1 }}
