@@ -167,6 +167,7 @@ document.addEventListener('click', (event) => {
       view.scrollTo((view.scrollWidth - view.clientWidth) / 2, (view.scrollHeight - view.clientHeight) / 2);
     } else {
       ['tabindex', 'role', 'aria-label'].forEach((name) => view.removeAttribute(name));
+      offerZoom();
     }
   };
   // Offered only where zooming would show clearly more.
