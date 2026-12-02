@@ -39,7 +39,7 @@
 .tool h3 a::after{content:"";position:absolute;inset:0}
 .tool p:not(.tool-format){grid-column:2;margin:2px 0 0;font-size:16px;line-height:1.45}
 .tool:hover{background:var(--tint)}
-.tool:hover h3 a{text-decoration-thickness:2px}
+.tool:hover h3 a,.tool h3 a:focus-visible{text-decoration-thickness:var(--u-thick-hover);text-decoration-color:var(--tone)}
 .tool:focus-within{outline:3px solid var(--ink);outline-offset:2px;background:var(--tint)}
 .tool h3 a:focus-visible{outline:none}
 @media(max-width:600px){
@@ -70,8 +70,8 @@
 .rh-main .article-style{max-width:38em}
 .rh-main .article-style>:first-child{margin-top:0}
 /* Inline links sit outside .article-layout here, so restore Doors text-link underlines (DESIGN.md §5, WCAG 1.4.1). */
-.rh-subpage .article-style a:not(.btn){color:var(--link);text-decoration:underline;text-underline-offset:3px}
-.rh-subpage .article-style a:not(.btn):hover{color:var(--ink)}
+.rh-subpage .article-style a:not(.btn){color:var(--link);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.rh-subpage .article-style a:not(.btn):is(:hover,:focus-visible){color:var(--ink);text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .rh-panel{padding:22px 24px;background:var(--res-bg);border-top:4px solid var(--res);border-radius:var(--r-large)}
 @media(min-width:1001px){.rh-panel{position:sticky;top:20px}}
 .rh-panel h2{margin:0 0 12px;font:var(--display-weight) 24px/1.2 var(--display);color:var(--res)}
@@ -95,13 +95,11 @@
 .rh-checklist{margin:0;padding-inline-start:1.25em;display:grid;gap:10px;font-size:16px;line-height:1.5}
 .rh-checklist li{margin:0}
 .rh-checklist a{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-/* Submit page: highlight the duplicate-check step right above the click-to-load form so both steps lead on phones. */
+/* Submit page: highlight the duplicate-check step right above the form so both steps lead on phones. */
 .rh-submit .rh-head{padding-bottom:18px}
-.rh-submit .rh-main .article-style p:has(+ .click-to-load){margin:18px 0 14px;padding:14px 18px;background:var(--res-bg);border-inline-start:4px solid var(--res);border-radius:var(--r-small);font-size:17px;line-height:1.5}
-.rh-submit .rh-main .article-style p:has(+ .click-to-load) a{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.rh-submit .rh-main .article-style .click-to-load{margin-top:0;padding:18px 20px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-large)}
-.rh-submit .rh-main .article-style .click-to-load p{margin:0 0 14px;font-size:16px;line-height:1.5}
-.rh-submit .rh-main .article-style .click-to-load .btn-primary{margin-inline-end:14px}
+.rh-submit .rh-main .article-style p:has(+ .gform){margin:18px 0 14px;padding:14px 18px;background:var(--res-bg);border-inline-start:4px solid var(--res);border-radius:var(--r-small);font-size:17px;line-height:1.5}
+.rh-submit .rh-main .article-style p:has(+ .gform) a{color:var(--link);font-weight:600;text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.rh-submit .rh-main .article-style p:has(+ .gform) a:is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 @media(max-width:1000px){
   .rh-two-col{grid-template-columns:1fr;grid-template-areas:none;gap:24px}
   .rh-main,.rh-panel{grid-area:auto}
@@ -109,7 +107,6 @@
 @media(max-width:760px){
   .rh-submit .rh-head .heading-plate{display:none}
   .rh-panel-jumps a{min-height:44px}
-  .rh-submit .rh-main .article-style .click-to-load{padding:16px}
 }
 
 /* Large-scale replication projects directory: Research toolbar + clean linked table / phone cards. */
@@ -137,8 +134,8 @@
 .rh-lsrp-item{display:flex;flex-direction:column;gap:3px;padding:13px 16px;background:var(--res-bg);border-radius:var(--r-small)}
 .rh-lsrp-item[hidden]{display:none}
 .lsrp-item-title{font-size:17px;line-height:1.3}
-.lsrp-name-link{display:inline-block;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--res);text-decoration-thickness:1.5px;text-underline-offset:3px}
-.lsrp-name-link:hover{color:var(--res);text-decoration-thickness:2px}
+.lsrp-name-link{display:inline-block;color:var(--ink);font-weight:600;text-decoration-line:underline;text-decoration-color:color-mix(in srgb,var(--res) var(--u-mix),transparent);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.lsrp-name-link:is(:hover,:focus-visible){color:var(--res);text-decoration-thickness:var(--u-thick-hover);text-decoration-color:currentColor}
 .lsrp-name-plain{font-weight:600;color:var(--ink)}
 .lsrp-item-meta{margin:0;font-size:15px;line-height:1.4;color:var(--soft)}
 .rh-lsrp-empty{margin:24px 0;font-size:18px;color:var(--soft)}

@@ -8,8 +8,8 @@
 {{/* Each cited reference, and the terms citing it, keyed by the reference's md5. */}}
 {{ $refs := newScratch }}
 {{ $cited := newScratch }}
-{{ $labels := dict "english" "" "german" "DE" "arabic" "AR" "chinese" "ZH" "turkish" "TR" }}
-{{ range $lang := slice "english" "german" "arabic" "chinese" "turkish" }}
+{{ $labels := dict "english" "" "german" "DE" "arabic" "AR" "chinese" "ZH" "turkish" "TR" "bulgarian" "BG" }}
+{{ range $lang := slice "english" "german" "arabic" "chinese" "turkish" "bulgarian" }}
   {{ range sort (where site.RegularPages "File.Dir" (printf "glossary/%s/" $lang)) "Params.sort_key" }}
     {{ $term := . }}
     {{ range .Params.references }}{{ with trim . " \n\t" }}
@@ -28,7 +28,7 @@
   {{ with $cited.Get (printf "english-%s" $md) }}
     {{ range . }}{{ $terms = $terms | append (dict "page" . "label" "") }}{{ end }}
   {{ else }}
-    {{ range $lang := slice "german" "arabic" "chinese" "turkish" }}
+    {{ range $lang := slice "german" "arabic" "chinese" "turkish" "bulgarian" }}
       {{ range $cited.Get (printf "%s-%s" $lang $md) }}{{ $terms = $terms | append (dict "page" . "label" (index $labels $lang)) }}{{ end }}
     {{ end }}
   {{ end }}

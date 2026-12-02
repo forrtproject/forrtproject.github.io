@@ -127,6 +127,42 @@ jobs:
           scripts/rebrand/apply_artifacts.sh . \
             "$RUNNER_TEMP/artifacts/data" "$RUNNER_TEMP/artifacts/announcements"
 
+      # The data artifact's Contributors page comes from main's generator, which writes the old
+      # markup until the redesign launches. Regenerate it with this branch's generator, from the
+      # contributor cache the same artifact carries (no credentials needed). The PR base build
+      # repeats this step so the two builds match; the main reference keeps main's page. Dependency
+      # and generator bugs fail the build; only a network/HTTP failure reading the two live
+      # published Sheets (column mappings and extra roles) falls back to the artifact's page.
+      - name: Rebuild the Contributors page with this branch's generator
+        id: contributors
+        shell: bash
+        env:
+          DATA_INPUT: ${{ needs.inputs.outputs.data }}
+        run: |
+          if [ "$(jq -r '.id != null' <<< "$DATA_INPUT")" = "true" ] &&
+              [ -f "$RUNNER_TEMP/artifacts/data/scripts/forrt_contribs/contributors_cache.csv" ]; then
+            echo "cache=data-artifact" >> "$GITHUB_OUTPUT"
+          else
+            echo "cache=committed" >> "$GITHUB_OUTPUT"
+          fi
+          # numpy and pandas pinned as in requirements.txt; tenzing.py needs nothing else here.
+          pip install --quiet --disable-pip-version-check numpy==1.24.4 pandas==2.0.3
+          log="$RUNNER_TEMP/tenzing-build.log"
+          set +e
+          python3 scripts/forrt_contribs/tenzing.py >"$log" 2>&1
+          status=$?
+          set -e
+          cat "$log"
+          if [ "$status" -eq 0 ]; then
+            mv scripts/forrt_contribs/tenzing.md content/contributors/tenzing.md
+            echo "source=branch" >> "$GITHUB_OUTPUT"
+          elif grep -qE "FATAL: Failed to load (column mappings|extra roles):.*(URLError|HTTPError|HTTP Error|RemoteDisconnected|IncompleteRead|TimeoutError|ConnectionError|SSLError|timed out|Temporary failure|Name or service not known)" "$log"; then
+            echo "::warning::Could not reach the published Sheets for Contributors; the preview shows the data artifact's copy."
+            echo "source=artifact" >> "$GITHUB_OUTPUT"
+          else
+            exit "$status"
+          fi
+
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@75d2e84710de30f6ff7268e08f310b60ef14033f
         with:
@@ -158,10 +194,14 @@ jobs:
         env:
           DATA_INPUT: ${{ needs.inputs.outputs.data }}
           ANNOUNCEMENTS_INPUT: ${{ needs.inputs.outputs.announcements }}
+          CONTRIBUTORS_SOURCE: ${{ steps.contributors.outputs.source }}
+          CONTRIBUTORS_CACHE: ${{ steps.contributors.outputs.cache }}
         run: |
           tar -cf site.tar -C public .
           jq -n --argjson data "$DATA_INPUT" --argjson announcements "$ANNOUNCEMENTS_INPUT" \
-            '{data: $data, announcements: $announcements, contributors: "artifact"}' > site-inputs.json
+            --arg contributors "$CONTRIBUTORS_SOURCE" \
+            --arg contributors_cache "$CONTRIBUTORS_CACHE" \
+            '{data: $data, announcements: $announcements, contributors: $contributors, contributors_cache: $contributors_cache}' > site-inputs.json
 
       - name: Upload site artifact
         uses: actions/upload-artifact@v7
@@ -230,7 +270,8 @@ jobs:
           DATA_INPUT: ${{ needs.inputs.outputs.data }}
           ANNOUNCEMENTS_INPUT: ${{ needs.inputs.outputs.announcements }}
         run: |
-          # Require the exact base commit and the same immutable input artifacts.
+          # Require the exact base commit, the same immutable input artifacts and a Contributors
+          # page from the base's own generator, as the PR base build below would produce.
           if ! run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow rebrand-preview.yaml \
             --branch "$BASE_BRANCH" --event push --status success --commit "$BASE_SHA" \
             --limit 1 --json databaseId,number --jq '.[0] | select(. != null) | [.databaseId, .number] | @tsv'); then
@@ -248,7 +289,7 @@ jobs:
             exit 0
           fi
           if ! jq -e --argjson data "$DATA_INPUT" --argjson announcements "$ANNOUNCEMENTS_INPUT" \
-            '.data == $data and .announcements == $announcements and .contributors == "artifact"' \
+            '.data == $data and .data.id != null and .announcements == $announcements and .contributors == "branch" and .contributors_cache == "data-artifact"' \
             "$RUNNER_TEMP/base-build/site-inputs.json" >/dev/null; then
             echo "Base push artifact has different or unrecorded inputs"
             exit 0
@@ -291,6 +332,28 @@ jobs:
         run: |
           scripts/rebrand/apply_artifacts.sh . \
             "$RUNNER_TEMP/artifacts/data" "$RUNNER_TEMP/artifacts/announcements"
+
+      # As in the branch build, so /contributors/ differs only when the PR changes it. The two
+      # published Sheets are live, so an edit to them after a reused push build also marks
+      # /contributors/ as changed; that adds one page to the checks.
+      - name: Rebuild the Contributors page with the PR base's generator
+        if: steps.scope.outputs.scoped == 'true' && steps.reuse.outputs.reused != 'true'
+        shell: bash
+        run: |
+          pip install --quiet --disable-pip-version-check numpy==1.24.4 pandas==2.0.3
+          log="$RUNNER_TEMP/tenzing-base.log"
+          set +e
+          python3 scripts/forrt_contribs/tenzing.py >"$log" 2>&1
+          status=$?
+          set -e
+          cat "$log"
+          if [ "$status" -eq 0 ]; then
+            mv scripts/forrt_contribs/tenzing.md content/contributors/tenzing.md
+          elif grep -qE "FATAL: Failed to load (column mappings|extra roles):.*(URLError|HTTPError|HTTP Error|RemoteDisconnected|IncompleteRead|TimeoutError|ConnectionError|SSLError|timed out|Temporary failure|Name or service not known)" "$log"; then
+            echo "::warning::Could not reach the published Sheets for the PR base Contributors page; /contributors/ may be checked as changed."
+          else
+            exit "$status"
+          fi
 
       - name: Setup Hugo
         if: steps.scope.outputs.scoped == 'true' && steps.reuse.outputs.reused != 'true'

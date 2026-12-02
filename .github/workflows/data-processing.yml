@@ -20,6 +20,7 @@ name: Data Processing
 # 6. Google Scholar citations (Python)
 # 7. Contributor analysis (R) - monthly
 # 8. Newsletter archive from EmailOctopus (Python)
+# 9. Community map locations from ORCID & OpenAlex (Python)
 #
 # Outputs:
 # - On main, `data-artifact`, which deploy.yaml unpacks before Hugo builds
@@ -234,6 +235,22 @@ jobs:
           GSHEET_CREDENTIALS: ${{ secrets.GSHEET_CREDENTIALS }}
 
       #========================================
+      # Build Community Map data from contributor ORCIDs (ORCID Public API, OpenAlex, ROR)
+      # Restores the previous 90-day lookup cache from build-resources so daily runs only query
+      # new or stale ORCIDs and keep previous data if external APIs are temporarily unavailable.
+      #========================================
+      - name: Restore previous community map cache
+        continue-on-error: true
+        run: |
+          git fetch origin +refs/heads/build-resources:refs/remotes/origin/build-resources || true
+          git archive origin/build-resources scripts/forrt_contribs/community_map_cache.json | tar -x || true
+          git archive origin/build-resources data/community_map.json | tar -x || true
+
+      - name: Build Community Map data
+        id: community-map
+        run: python3 scripts/build_community_map.py
+
+      #========================================
       # Build featured resources data from recommendations + publications
       #========================================
       - name: Build Featured Resources data
@@ -258,6 +275,38 @@ jobs:
         id: games-portal
         continue-on-error: true
         run: python3 scripts/build_games_portal.py
+
+      #========================================
+      # Build the Nowhere Lab member map data from its Google Sheet
+      # Restores the previous static/data/nowherelab_members.json from build-resources first
+      # so a sheet outage keeps the last published counts instead of rolling back to the seed.
+      #========================================
+      - name: Restore previous Nowhere Lab map data
+        continue-on-error: true
+        run: |
+          git fetch origin +refs/heads/build-resources:refs/remotes/origin/build-resources || true
+          git archive origin/build-resources static/data/nowherelab_members.json | tar -x || true
+
+      - name: Build Nowhere Lab map data
+        id: nowherelab-map
+        continue-on-error: true
+        run: python3 scripts/build_nowherelab_map.py
+
+      #========================================
+      # Build the Lesson Plans activity cards from the protected reviewed tab
+      # Restores the previous build-resources copy first so sheet outages do not
+      # fall back to an older committed copy.
+      #========================================
+      - name: Restore previous lesson activities data
+        continue-on-error: true
+        run: |
+          git fetch origin +refs/heads/build-resources:refs/remotes/origin/build-resources || true
+          git archive origin/build-resources data/lesson_activities.json | tar -x || true
+
+      - name: Build Lesson Activities data
+        id: lesson-activities
+        continue-on-error: true
+        run: python3 scripts/build_lesson_activities.py
 
       #========================================
       # Archive newsletter issues sent through EmailOctopus
@@ -604,18 +653,25 @@ jobs:
           cp -r content/curated_resources /tmp/generated-resources/
           cp content/contributors/tenzing.md /tmp/generated-resources/ || true
           cp scripts/forrt_contribs/contributors_cache.csv /tmp/generated-resources/ || true
+          cp scripts/forrt_contribs/community_map_cache.json /tmp/generated-resources/community_map_cache.json || true
+          cp data/community_map.json /tmp/generated-resources/community_map.json || true
           cp data/ga_data.json /tmp/generated-resources/ga_data.json || true
           cp data/featured_resources.json /tmp/generated-resources/featured_resources.json || true
           cp data/pub_cards.json /tmp/generated-resources/pub_cards.json || true
           cp data/scholar_citations.json /tmp/generated-resources/scholar_citations.json || true
           cp data/get_involved_projects.json /tmp/generated-resources/get_involved_projects.json || true
           cp data/open_research_games.json /tmp/generated-resources/open_research_games.json || true
+          cp data/lesson_activities.json /tmp/generated-resources/lesson_activities.json || true
           cp data/citation_oa.json /tmp/generated-resources/citation_oa.json || true
 
-          # Copy FReD citation if it exists
+          # Copy FReD citation and Nowhere Lab map data if they exist
           if [ -f static/data/fred_citation.txt ]; then
             mkdir -p /tmp/generated-resources/static/data
             cp static/data/fred_citation.txt /tmp/generated-resources/static/data/fred_citation.txt
+          fi
+          if [ -f static/data/nowherelab_members.json ]; then
+            mkdir -p /tmp/generated-resources/static/data
+            cp static/data/nowherelab_members.json /tmp/generated-resources/static/data/nowherelab_members.json
           fi
           
           # Copy additional generated files
@@ -679,6 +735,9 @@ jobs:
           if [ -f /tmp/generated-resources/static/data/fred_citation.txt ]; then
             cp /tmp/generated-resources/static/data/fred_citation.txt static/data/fred_citation.txt
           fi
+          if [ -f /tmp/generated-resources/static/data/nowherelab_members.json ]; then
+            cp /tmp/generated-resources/static/data/nowherelab_members.json static/data/nowherelab_members.json
+          fi
           # Remove retired stale static games JSON (#1151); the portal now builds from data/open_research_games.json.
           git rm -f --ignore-unmatch static/data/open_research_games.json || {
             rm -f static/data/open_research_games.json
@@ -710,12 +769,22 @@ jobs:
           if [ -f /tmp/generated-resources/open_research_games.json ]; then
             cp /tmp/generated-resources/open_research_games.json data/open_research_games.json
           fi
+          if [ -f /tmp/generated-resources/lesson_activities.json ]; then
+            cp /tmp/generated-resources/lesson_activities.json data/lesson_activities.json
+          fi
           if [ -f /tmp/generated-resources/citation_oa.json ]; then
             cp /tmp/generated-resources/citation_oa.json data/citation_oa.json
+          fi
+          if [ -f /tmp/generated-resources/community_map.json ]; then
+            cp /tmp/generated-resources/community_map.json data/community_map.json
           fi
           if [ -f /tmp/generated-resources/contributors_cache.csv ]; then
             mkdir -p scripts/forrt_contribs
             cp /tmp/generated-resources/contributors_cache.csv scripts/forrt_contribs/
+          fi
+          if [ -f /tmp/generated-resources/community_map_cache.json ]; then
+            mkdir -p scripts/forrt_contribs
+            cp /tmp/generated-resources/community_map_cache.json scripts/forrt_contribs/
           fi
 
           # Copy contributor analysis and citation chart
@@ -744,14 +813,18 @@ jobs:
             git add content/curated_resources/ 2>/dev/null || true
             git add content/contributors/tenzing.md 2>/dev/null || true
             git add scripts/forrt_contribs/contributors_cache.csv 2>/dev/null || true
+            git add scripts/forrt_contribs/community_map_cache.json 2>/dev/null || true
+            git add data/community_map.json 2>/dev/null || true
             git add data/ga_data.json 2>/dev/null || true
             git add data/featured_resources.json 2>/dev/null || true
             git add data/pub_cards.json 2>/dev/null || true
             git add data/scholar_citations.json 2>/dev/null || true
             git add data/get_involved_projects.json 2>/dev/null || true
             git add data/open_research_games.json 2>/dev/null || true
+            git add data/lesson_activities.json 2>/dev/null || true
             git add data/citation_oa.json 2>/dev/null || true
             git add static/data/fred_citation.txt 2>/dev/null || true
+            git add static/data/nowherelab_members.json 2>/dev/null || true
             git add data/summaries.json 2>/dev/null || true
             git add data/newsletters.json static/newsletters/ 2>/dev/null || true
             git add content/contributor-analysis/ 2>/dev/null || true
@@ -912,6 +985,20 @@ jobs:
             echo "❌ Games Portal data build failed"
             FAILURES_FOUND=true
             python3 scripts/create_workflow_failure_issue.py "Games Portal Data Build" "The Open Research Games Portal data build (scripts/build_games_portal.py) failed. Check that the games sheet is still published to the web as CSV and keeps its column names." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Games Portal"
+          fi
+
+          # Nowhere Lab map data
+          if [ "${{ steps.nowherelab-map.outcome }}" == "failure" ]; then
+            echo "❌ Nowhere Lab map data build failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Nowhere Lab Map Data Build" "The Nowhere Lab map data build (scripts/build_nowherelab_map.py) failed. Check that the Nowhere Lab members Google Sheet is still shared with anyone-with-link and has country, integer count, latitude and longitude columns." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Nowhere Lab Map"
+          fi
+
+          # Lesson Plans activity cards data
+          if [ "${{ steps.lesson-activities.outcome }}" == "failure" ]; then
+            echo "❌ Lesson Activities data build failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Lesson Activities Data Build" "The Lesson Plans activity cards data build (scripts/build_lesson_activities.py) failed. Check that the Reviewed activities tab of the Table of Activities sheet is still readable as CSV and keeps its column names." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Lesson Activities"
           fi
 
           # Google Scholar

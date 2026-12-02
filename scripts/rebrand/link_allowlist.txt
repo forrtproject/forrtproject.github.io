@@ -6,7 +6,3 @@
 ^/LoveReplicationsWeek(/|$)
 ^/flora_zotero(/|$)
 ^/replication_handbook(/|$)
-
-# Existing breakage also found on main (Doors preview run 44909738353).
-^/glossary/bulgarian/?$
-^/talk/openday22/?$

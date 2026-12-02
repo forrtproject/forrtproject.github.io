@@ -1,0 +1,2272 @@
+{
+  "updated_at": "2026-11-30",
+  "summary": {
+    "total_contributors": 651,
+    "contributors_with_orcid": 511,
+    "mapped_contributors": 493,
+    "country_only_contributors": 3,
+    "unresolved_orcid_contributors": 15,
+    "coverage_pct": 76,
+    "orcid_coverage_pct": 96,
+    "cities": 248,
+    "countries": 55,
+    "city_countries": 55,
+    "continents": 6,
+    "sources": {
+      "orcid_current": 409,
+      "openalex": 77,
+      "orcid_past": 7
+    }
+  },
+  "cities": [
+    {
+      "city": "London",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "London, United Kingdom",
+      "count": 21,
+      "lat": 51.50853,
+      "lon": -0.12574
+    },
+    {
+      "city": "Münster",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Münster, Germany",
+      "count": 13,
+      "lat": 51.96236,
+      "lon": 7.62571
+    },
+    {
+      "city": "Birmingham",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Birmingham, United Kingdom",
+      "count": 11,
+      "lat": 52.48142,
+      "lon": -1.89983
+    },
+    {
+      "city": "Groningen",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "label": "Groningen, Netherlands",
+      "count": 11,
+      "lat": 53.21917,
+      "lon": 6.56667
+    },
+    {
+      "city": "Oxford",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Oxford, United Kingdom",
+      "count": 10,
+      "lat": 51.75222,
+      "lon": -1.25596
+    },
+    {
+      "city": "Berlin",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Berlin, Germany",
+      "count": 8,
+      "lat": 52.52437,
+      "lon": 13.41053
+    },
+    {
+      "city": "Brighton",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Brighton, United Kingdom",
+      "count": 8,
+      "lat": 50.82838,
+      "lon": -0.13947
+    },
+    {
+      "city": "Munich",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Munich, Germany",
+      "count": 8,
+      "lat": 48.13743,
+      "lon": 11.57549
+    },
+    {
+      "city": "Belgrade",
+      "country": "Serbia",
+      "country_code": "RS",
+      "label": "Belgrade, Serbia",
+      "count": 7,
+      "lat": 44.80401,
+      "lon": 20.46513
+    },
+    {
+      "city": "Leeds",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Leeds, United Kingdom",
+      "count": 7,
+      "lat": 53.79648,
+      "lon": -1.54785
+    },
+    {
+      "city": "Leiden",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "label": "Leiden, Netherlands",
+      "count": 7,
+      "lat": 52.15833,
+      "lon": 4.49306
+    },
+    {
+      "city": "Vienna",
+      "country": "Austria",
+      "country_code": "AT",
+      "label": "Vienna, Austria",
+      "count": 7,
+      "lat": 48.20849,
+      "lon": 16.37208
+    },
+    {
+      "city": "Cambridge",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Cambridge, United Kingdom",
+      "count": 6,
+      "lat": 52.2,
+      "lon": 0.11667
+    },
+    {
+      "city": "Glasgow",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Glasgow, United Kingdom",
+      "count": 6,
+      "lat": 55.86515,
+      "lon": -4.25763
+    },
+    {
+      "city": "Hamburg",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Hamburg, Germany",
+      "count": 6,
+      "lat": 53.55073,
+      "lon": 9.99302
+    },
+    {
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "label": "Amsterdam, Netherlands",
+      "count": 5,
+      "lat": 52.37403,
+      "lon": 4.88969
+    },
+    {
+      "city": "Budapest",
+      "country": "Hungary",
+      "country_code": "HU",
+      "label": "Budapest, Hungary",
+      "count": 5,
+      "lat": 47.49835,
+      "lon": 19.04045
+    },
+    {
+      "city": "Charlottesville",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Charlottesville, United States",
+      "count": 5,
+      "lat": 38.02931,
+      "lon": -78.47668
+    },
+    {
+      "city": "Cologne",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Cologne, Germany",
+      "count": 5,
+      "lat": 50.93333,
+      "lon": 6.95
+    },
+    {
+      "city": "Frankfurt am Main",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Frankfurt am Main, Germany",
+      "count": 5,
+      "lat": 50.1185,
+      "lon": 8.68053
+    },
+    {
+      "city": "Riyadh",
+      "country": "Saudi Arabia",
+      "country_code": "SA",
+      "label": "Riyadh, Saudi Arabia",
+      "count": 5,
+      "lat": 24.68773,
+      "lon": 46.72185
+    },
+    {
+      "city": "Utrecht",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "label": "Utrecht, Netherlands",
+      "count": 5,
+      "lat": 52.09083,
+      "lon": 5.12222
+    },
+    {
+      "city": "Cambridge",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Cambridge, United States",
+      "count": 4,
+      "lat": 42.3751,
+      "lon": -71.10561
+    },
+    {
+      "city": "Graz",
+      "country": "Austria",
+      "country_code": "AT",
+      "label": "Graz, Austria",
+      "count": 4,
+      "lat": 47.06733,
+      "lon": 15.44197
+    },
+    {
+      "city": "York",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "York, United Kingdom",
+      "count": 4,
+      "lat": 53.95763,
+      "lon": -1.08271
+    },
+    {
+      "city": "Auckland",
+      "country": "New Zealand",
+      "country_code": "NZ",
+      "label": "Auckland, New Zealand",
+      "count": 3,
+      "lat": -36.84853,
+      "lon": 174.76349
+    },
+    {
+      "city": "Beijing",
+      "country": "China",
+      "country_code": "CN",
+      "label": "Beijing, China",
+      "count": 3,
+      "lat": 39.9075,
+      "lon": 116.39723
+    },
+    {
+      "city": "Bern",
+      "country": "Switzerland",
+      "country_code": "CH",
+      "label": "Bern, Switzerland",
+      "count": 3,
+      "lat": 46.94809,
+      "lon": 7.44744
+    },
+    {
+      "city": "Bristol",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Bristol, United Kingdom",
+      "count": 3,
+      "lat": 51.45523,
+      "lon": -2.59665
+    },
+    {
+      "city": "Brussels",
+      "country": "Belgium",
+      "country_code": "BE",
+      "label": "Brussels, Belgium",
+      "count": 3,
+      "lat": 50.85045,
+      "lon": 4.34878
+    },
+    {
+      "city": "Chicago",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Chicago, United States",
+      "count": 3,
+      "lat": 41.85003,
+      "lon": -87.65005
+    },
+    {
+      "city": "Hagen",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Hagen, Germany",
+      "count": 3,
+      "lat": 51.36081,
+      "lon": 7.47168
+    },
+    {
+      "city": "London",
+      "country": "Canada",
+      "country_code": "CA",
+      "label": "London, Canada",
+      "count": 3,
+      "lat": 42.98339,
+      "lon": -81.23304
+    },
+    {
+      "city": "Manchester",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Manchester, United Kingdom",
+      "count": 3,
+      "lat": 53.48095,
+      "lon": -2.23743
+    },
+    {
+      "city": "Montreal",
+      "country": "Canada",
+      "country_code": "CA",
+      "label": "Montreal, Canada",
+      "count": 3,
+      "lat": 45.50884,
+      "lon": -73.58781
+    },
+    {
+      "city": "Nottingham",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Nottingham, United Kingdom",
+      "count": 3,
+      "lat": 52.9536,
+      "lon": -1.15047
+    },
+    {
+      "city": "Oslo",
+      "country": "Norway",
+      "country_code": "NO",
+      "label": "Oslo, Norway",
+      "count": 3,
+      "lat": 59.91273,
+      "lon": 10.74609
+    },
+    {
+      "city": "Ottawa",
+      "country": "Canada",
+      "country_code": "CA",
+      "label": "Ottawa, Canada",
+      "count": 3,
+      "lat": 45.40278,
+      "lon": -75.67077
+    },
+    {
+      "city": "Prague",
+      "country": "Czechia",
+      "country_code": "CZ",
+      "label": "Prague, Czechia",
+      "count": 3,
+      "lat": 50.08804,
+      "lon": 14.42076
+    },
+    {
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "country_code": "BR",
+      "label": "Rio de Janeiro, Brazil",
+      "count": 3,
+      "lat": -22.90642,
+      "lon": -43.18223
+    },
+    {
+      "city": "Rotterdam",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "label": "Rotterdam, Netherlands",
+      "count": 3,
+      "lat": 51.9225,
+      "lon": 4.47917
+    },
+    {
+      "city": "Sydney",
+      "country": "Australia",
+      "country_code": "AU",
+      "label": "Sydney, Australia",
+      "count": 3,
+      "lat": -33.86785,
+      "lon": 151.20732
+    },
+    {
+      "city": "São Paulo",
+      "country": "Brazil",
+      "country_code": "BR",
+      "label": "São Paulo, Brazil",
+      "count": 3,
+      "lat": -23.5475,
+      "lon": -46.63611
+    },
+    {
+      "city": "Warsaw",
+      "country": "Poland",
+      "country_code": "PL",
+      "label": "Warsaw, Poland",
+      "count": 3,
+      "lat": 52.22977,
+      "lon": 21.01178
+    },
+    {
+      "city": "Wimblington",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Wimblington, United Kingdom",
+      "count": 3,
+      "lat": 52.50925,
+      "lon": 0.08416
+    },
+    {
+      "city": "Zurich",
+      "country": "Switzerland",
+      "country_code": "CH",
+      "label": "Zurich, Switzerland",
+      "count": 3,
+      "lat": 47.36667,
+      "lon": 8.55
+    },
+    {
+      "city": "Adelaide",
+      "country": "Australia",
+      "country_code": "AU",
+      "label": "Adelaide, Australia",
+      "count": 2,
+      "lat": -34.92866,
+      "lon": 138.59863
+    },
+    {
+      "city": "Arar",
+      "country": "Saudi Arabia",
+      "country_code": "SA",
+      "label": "Arar, Saudi Arabia",
+      "count": 2,
+      "lat": 30.97531,
+      "lon": 41.03808
+    },
+    {
+      "city": "Belfast",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Belfast, United Kingdom",
+      "count": 2,
+      "lat": 54.59682,
+      "lon": -5.92541
+    },
+    {
+      "city": "Bergen",
+      "country": "Norway",
+      "country_code": "NO",
+      "label": "Bergen, Norway",
+      "count": 2,
+      "lat": 60.39299,
+      "lon": 5.32415
+    },
+    {
+      "city": "Bethesda",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Bethesda, United States",
+      "count": 2,
+      "lat": 38.98067,
+      "lon": -77.10026
+    },
+    {
+      "city": "Bradford",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Bradford, United Kingdom",
+      "count": 2,
+      "lat": 53.79391,
+      "lon": -1.75206
+    },
+    {
+      "city": "Cardiff",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Cardiff, United Kingdom",
+      "count": 2,
+      "lat": 51.48,
+      "lon": -3.18
+    },
+    {
+      "city": "Coimbra",
+      "country": "Portugal",
+      "country_code": "PT",
+      "label": "Coimbra, Portugal",
+      "count": 2,
+      "lat": 40.20686,
+      "lon": -8.41996
+    },
+    {
+      "city": "Cork",
+      "country": "Ireland",
+      "country_code": "IE",
+      "label": "Cork, Ireland",
+      "count": 2,
+      "lat": 51.89797,
+      "lon": -8.47061
+    },
+    {
+      "city": "Dortmund",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Dortmund, Germany",
+      "count": 2,
+      "lat": 51.51494,
+      "lon": 7.466
+    },
+    {
+      "city": "Dublin",
+      "country": "Ireland",
+      "country_code": "IE",
+      "label": "Dublin, Ireland",
+      "count": 2,
+      "lat": 53.33306,
+      "lon": -6.24889
+    },
+    {
+      "city": "Durham",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Durham, United Kingdom",
+      "count": 2,
+      "lat": 54.77676,
+      "lon": -1.57566
+    },
+    {
+      "city": "Durham",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Durham, United States",
+      "count": 2,
+      "lat": 35.99403,
+      "lon": -78.89862
+    },
+    {
+      "city": "Edinburgh",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Edinburgh, United Kingdom",
+      "count": 2,
+      "lat": 55.95206,
+      "lon": -3.19648
+    },
+    {
+      "city": "Edmonton",
+      "country": "Canada",
+      "country_code": "CA",
+      "label": "Edmonton, Canada",
+      "count": 2,
+      "lat": 53.55014,
+      "lon": -113.46871
+    },
+    {
+      "city": "Exeter",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Exeter, United Kingdom",
+      "count": 2,
+      "lat": 50.7236,
+      "lon": -3.52751
+    },
+    {
+      "city": "Galway",
+      "country": "Ireland",
+      "country_code": "IE",
+      "label": "Galway, Ireland",
+      "count": 2,
+      "lat": 53.27245,
+      "lon": -9.05095
+    },
+    {
+      "city": "Geneva",
+      "country": "Switzerland",
+      "country_code": "CH",
+      "label": "Geneva, Switzerland",
+      "count": 2,
+      "lat": 46.20222,
+      "lon": 6.14569
+    },
+    {
+      "city": "Ghent",
+      "country": "Belgium",
+      "country_code": "BE",
+      "label": "Ghent, Belgium",
+      "count": 2,
+      "lat": 51.05,
+      "lon": 3.71667
+    },
+    {
+      "city": "Göttingen",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Göttingen, Germany",
+      "count": 2,
+      "lat": 51.53443,
+      "lon": 9.93228
+    },
+    {
+      "city": "Irvine",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Irvine, United States",
+      "count": 2,
+      "lat": 33.66946,
+      "lon": -117.82311
+    },
+    {
+      "city": "Istanbul",
+      "country": "Türkiye",
+      "country_code": "TR",
+      "label": "Istanbul, Türkiye",
+      "count": 2,
+      "lat": 41.01384,
+      "lon": 28.94966
+    },
+    {
+      "city": "Leipzig",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Leipzig, Germany",
+      "count": 2,
+      "lat": 51.33574,
+      "lon": 12.38884
+    },
+    {
+      "city": "Leuven",
+      "country": "Belgium",
+      "country_code": "BE",
+      "label": "Leuven, Belgium",
+      "count": 2,
+      "lat": 50.87959,
+      "lon": 4.70093
+    },
+    {
+      "city": "Linköping",
+      "country": "Sweden",
+      "country_code": "SE",
+      "label": "Linköping, Sweden",
+      "count": 2,
+      "lat": 58.41086,
+      "lon": 15.62157
+    },
+    {
+      "city": "Maastricht",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "label": "Maastricht, Netherlands",
+      "count": 2,
+      "lat": 50.84833,
+      "lon": 5.68889
+    },
+    {
+      "city": "Madrid",
+      "country": "Spain",
+      "country_code": "ES",
+      "label": "Madrid, Spain",
+      "count": 2,
+      "lat": 40.4165,
+      "lon": -3.70256
+    },
+    {
+      "city": "Medford",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Medford, United States",
+      "count": 2,
+      "lat": 42.41843,
+      "lon": -71.10616
+    },
+    {
+      "city": "Minneapolis",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Minneapolis, United States",
+      "count": 2,
+      "lat": 44.97997,
+      "lon": -93.26384
+    },
+    {
+      "city": "Nairobi",
+      "country": "Kenya",
+      "country_code": "KE",
+      "label": "Nairobi, Kenya",
+      "count": 2,
+      "lat": -1.28333,
+      "lon": 36.81667
+    },
+    {
+      "city": "Nantes",
+      "country": "France",
+      "country_code": "FR",
+      "label": "Nantes, France",
+      "count": 2,
+      "lat": 47.21725,
+      "lon": -1.55336
+    },
+    {
+      "city": "New Delhi",
+      "country": "India",
+      "country_code": "IN",
+      "label": "New Delhi, India",
+      "count": 2,
+      "lat": 28.53033,
+      "lon": 77.16586
+    },
+    {
+      "city": "New York",
+      "country": "United States",
+      "country_code": "US",
+      "label": "New York, United States",
+      "count": 2,
+      "lat": 40.71427,
+      "lon": -74.00597
+    },
+    {
+      "city": "Nicosia",
+      "country": "Cyprus",
+      "country_code": "CY",
+      "label": "Nicosia, Cyprus",
+      "count": 2,
+      "lat": 35.17408,
+      "lon": 33.35908
+    },
+    {
+      "city": "Nijmegen",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "label": "Nijmegen, Netherlands",
+      "count": 2,
+      "lat": 51.8425,
+      "lon": 5.85278
+    },
+    {
+      "city": "Northfield",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Northfield, United States",
+      "count": 2,
+      "lat": 44.4583,
+      "lon": -93.1616
+    },
+    {
+      "city": "Paris",
+      "country": "France",
+      "country_code": "FR",
+      "label": "Paris, France",
+      "count": 2,
+      "lat": 48.85341,
+      "lon": 2.3488
+    },
+    {
+      "city": "Saarbrücken",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Saarbrücken, Germany",
+      "count": 2,
+      "lat": 49.23262,
+      "lon": 7.00982
+    },
+    {
+      "city": "The Hague",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "label": "The Hague, Netherlands",
+      "count": 2,
+      "lat": 52.07667,
+      "lon": 4.29861
+    },
+    {
+      "city": "Tilburg",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "label": "Tilburg, Netherlands",
+      "count": 2,
+      "lat": 51.55551,
+      "lon": 5.0913
+    },
+    {
+      "city": "Toronto",
+      "country": "Canada",
+      "country_code": "CA",
+      "label": "Toronto, Canada",
+      "count": 2,
+      "lat": 43.70643,
+      "lon": -79.39864
+    },
+    {
+      "city": "Trier",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Trier, Germany",
+      "count": 2,
+      "lat": 49.75565,
+      "lon": 6.63935
+    },
+    {
+      "city": "Tübingen",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Tübingen, Germany",
+      "count": 2,
+      "lat": 48.52266,
+      "lon": 9.05222
+    },
+    {
+      "city": "Vaxjo",
+      "country": "Sweden",
+      "country_code": "SE",
+      "label": "Vaxjo, Sweden",
+      "count": 2,
+      "lat": 56.87767,
+      "lon": 14.80906
+    },
+    {
+      "city": "Wroclaw",
+      "country": "Poland",
+      "country_code": "PL",
+      "label": "Wroclaw, Poland",
+      "count": 2,
+      "lat": 51.10143,
+      "lon": 17.03169
+    },
+    {
+      "city": "Aachen",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Aachen, Germany",
+      "count": 1,
+      "lat": 50.77664,
+      "lon": 6.08342
+    },
+    {
+      "city": "Aarhus",
+      "country": "Denmark",
+      "country_code": "DK",
+      "label": "Aarhus, Denmark",
+      "count": 1,
+      "lat": 56.15674,
+      "lon": 10.21076
+    },
+    {
+      "city": "Accra",
+      "country": "Ghana",
+      "country_code": "GH",
+      "label": "Accra, Ghana",
+      "count": 1,
+      "lat": 5.55602,
+      "lon": -0.1969
+    },
+    {
+      "city": "Aizawl",
+      "country": "India",
+      "country_code": "IN",
+      "label": "Aizawl, India",
+      "count": 1,
+      "lat": 23.72894,
+      "lon": 92.71791
+    },
+    {
+      "city": "Al Kharj",
+      "country": "Saudi Arabia",
+      "country_code": "SA",
+      "label": "Al Kharj, Saudi Arabia",
+      "count": 1,
+      "lat": 24.15541,
+      "lon": 47.33457
+    },
+    {
+      "city": "Albany",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Albany, United States",
+      "count": 1,
+      "lat": 42.65258,
+      "lon": -73.75623
+    },
+    {
+      "city": "Alexandria",
+      "country": "Egypt",
+      "country_code": "EG",
+      "label": "Alexandria, Egypt",
+      "count": 1,
+      "lat": 31.20176,
+      "lon": 29.91582
+    },
+    {
+      "city": "Antwerp",
+      "country": "Belgium",
+      "country_code": "BE",
+      "label": "Antwerp, Belgium",
+      "count": 1,
+      "lat": 51.22047,
+      "lon": 4.40026
+    },
+    {
+      "city": "Astana",
+      "country": "Kazakhstan",
+      "country_code": "KZ",
+      "label": "Astana, Kazakhstan",
+      "count": 1,
+      "lat": 51.1801,
+      "lon": 71.44598
+    },
+    {
+      "city": "Bath",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Bath, United Kingdom",
+      "count": 1,
+      "lat": 51.3751,
+      "lon": -2.36172
+    },
+    {
+      "city": "Berkeley",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Berkeley, United States",
+      "count": 1,
+      "lat": 37.87159,
+      "lon": -122.27275
+    },
+    {
+      "city": "Bielefeld",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Bielefeld, Germany",
+      "count": 1,
+      "lat": 52.03333,
+      "lon": 8.53333
+    },
+    {
+      "city": "Birmingham",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Birmingham, United States",
+      "count": 1,
+      "lat": 33.52066,
+      "lon": -86.80249
+    },
+    {
+      "city": "Bochum",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Bochum, Germany",
+      "count": 1,
+      "lat": 51.48165,
+      "lon": 7.21648
+    },
+    {
+      "city": "Bolzano",
+      "country": "Italy",
+      "country_code": "IT",
+      "label": "Bolzano, Italy",
+      "count": 1,
+      "lat": 46.49067,
+      "lon": 11.33982
+    },
+    {
+      "city": "Bragança Paulista",
+      "country": "Brazil",
+      "country_code": "BR",
+      "label": "Bragança Paulista, Brazil",
+      "count": 1,
+      "lat": -22.9527,
+      "lon": -46.54418
+    },
+    {
+      "city": "Brig",
+      "country": "Switzerland",
+      "country_code": "CH",
+      "label": "Brig, Switzerland",
+      "count": 1,
+      "lat": 46.31667,
+      "lon": 7.98333
+    },
+    {
+      "city": "Buckfastleigh",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Buckfastleigh, United Kingdom",
+      "count": 1,
+      "lat": 50.49252,
+      "lon": -3.77868
+    },
+    {
+      "city": "Buenos Aires",
+      "country": "Argentina",
+      "country_code": "AR",
+      "label": "Buenos Aires, Argentina",
+      "count": 1,
+      "lat": -34.60956,
+      "lon": -58.38879
+    },
+    {
+      "city": "Burwood",
+      "country": "Australia",
+      "country_code": "AU",
+      "label": "Burwood, Australia",
+      "count": 1,
+      "lat": -37.84978,
+      "lon": 145.11901
+    },
+    {
+      "city": "Calgary",
+      "country": "Canada",
+      "country_code": "CA",
+      "label": "Calgary, Canada",
+      "count": 1,
+      "lat": 51.05011,
+      "lon": -114.08529
+    },
+    {
+      "city": "Camerino",
+      "country": "Italy",
+      "country_code": "IT",
+      "label": "Camerino, Italy",
+      "count": 1,
+      "lat": 43.13866,
+      "lon": 13.06785
+    },
+    {
+      "city": "Canoas",
+      "country": "Brazil",
+      "country_code": "BR",
+      "label": "Canoas, Brazil",
+      "count": 1,
+      "lat": -29.91778,
+      "lon": -51.18361
+    },
+    {
+      "city": "Charlotte",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Charlotte, United States",
+      "count": 1,
+      "lat": 35.22709,
+      "lon": -80.84313
+    },
+    {
+      "city": "Chester",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Chester, United Kingdom",
+      "count": 1,
+      "lat": 53.1905,
+      "lon": -2.89189
+    },
+    {
+      "city": "Claremont",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Claremont, United States",
+      "count": 1,
+      "lat": 34.09668,
+      "lon": -117.71978
+    },
+    {
+      "city": "Clemson",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Clemson, United States",
+      "count": 1,
+      "lat": 34.68344,
+      "lon": -82.83737
+    },
+    {
+      "city": "College Station",
+      "country": "United States",
+      "country_code": "US",
+      "label": "College Station, United States",
+      "count": 1,
+      "lat": 30.62798,
+      "lon": -96.33441
+    },
+    {
+      "city": "Columbia",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Columbia, United States",
+      "count": 1,
+      "lat": 38.95171,
+      "lon": -92.33407
+    },
+    {
+      "city": "Córdoba",
+      "country": "Argentina",
+      "country_code": "AR",
+      "label": "Córdoba, Argentina",
+      "count": 1,
+      "lat": -31.40648,
+      "lon": -64.18853
+    },
+    {
+      "city": "Davis",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Davis, United States",
+      "count": 1,
+      "lat": 38.54491,
+      "lon": -121.74052
+    },
+    {
+      "city": "Doha",
+      "country": "Qatar",
+      "country_code": "QA",
+      "label": "Doha, Qatar",
+      "count": 1,
+      "lat": 25.28545,
+      "lon": 51.53096
+    },
+    {
+      "city": "Dresden",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Dresden, Germany",
+      "count": 1,
+      "lat": 51.05089,
+      "lon": 13.73832
+    },
+    {
+      "city": "Dundee",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Dundee, United Kingdom",
+      "count": 1,
+      "lat": 56.46913,
+      "lon": -2.97489
+    },
+    {
+      "city": "Egham",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Egham, United Kingdom",
+      "count": 1,
+      "lat": 51.43158,
+      "lon": -0.55239
+    },
+    {
+      "city": "Eindhoven",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "label": "Eindhoven, Netherlands",
+      "count": 1,
+      "lat": 51.44083,
+      "lon": 5.47778
+    },
+    {
+      "city": "Eskişehir",
+      "country": "Türkiye",
+      "country_code": "TR",
+      "label": "Eskişehir, Türkiye",
+      "count": 1,
+      "lat": 39.77667,
+      "lon": 30.52056
+    },
+    {
+      "city": "Essen",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Essen, Germany",
+      "count": 1,
+      "lat": 51.45657,
+      "lon": 7.01228
+    },
+    {
+      "city": "Fairfax",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Fairfax, United States",
+      "count": 1,
+      "lat": 38.84622,
+      "lon": -77.30637
+    },
+    {
+      "city": "Florence",
+      "country": "Italy",
+      "country_code": "IT",
+      "label": "Florence, Italy",
+      "count": 1,
+      "lat": 43.77925,
+      "lon": 11.24626
+    },
+    {
+      "city": "Fukuoka",
+      "country": "Japan",
+      "country_code": "JP",
+      "label": "Fukuoka, Japan",
+      "count": 1,
+      "lat": 33.6,
+      "lon": 130.41667
+    },
+    {
+      "city": "Fuzhou",
+      "country": "China",
+      "country_code": "CN",
+      "label": "Fuzhou, China",
+      "count": 1,
+      "lat": 26.0775,
+      "lon": 119.29182
+    },
+    {
+      "city": "Gothenburg",
+      "country": "Sweden",
+      "country_code": "SE",
+      "label": "Gothenburg, Sweden",
+      "count": 1,
+      "lat": 57.70716,
+      "lon": 11.96679
+    },
+    {
+      "city": "Granada",
+      "country": "Spain",
+      "country_code": "ES",
+      "label": "Granada, Spain",
+      "count": 1,
+      "lat": 37.18817,
+      "lon": -3.60667
+    },
+    {
+      "city": "Guadalajara",
+      "country": "Mexico",
+      "country_code": "MX",
+      "label": "Guadalajara, Mexico",
+      "count": 1,
+      "lat": 20.66682,
+      "lon": -103.39182
+    },
+    {
+      "city": "Halden",
+      "country": "Norway",
+      "country_code": "NO",
+      "label": "Halden, Norway",
+      "count": 1,
+      "lat": 59.12478,
+      "lon": 11.38754
+    },
+    {
+      "city": "Hamilton",
+      "country": "Canada",
+      "country_code": "CA",
+      "label": "Hamilton, Canada",
+      "count": 1,
+      "lat": 43.25011,
+      "lon": -79.84963
+    },
+    {
+      "city": "Hanover",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Hanover, Germany",
+      "count": 1,
+      "lat": 52.37052,
+      "lon": 9.73322
+    },
+    {
+      "city": "Harrisburg",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Harrisburg, United States",
+      "count": 1,
+      "lat": 40.2737,
+      "lon": -76.88442
+    },
+    {
+      "city": "Hasselt",
+      "country": "Belgium",
+      "country_code": "BE",
+      "label": "Hasselt, Belgium",
+      "count": 1,
+      "lat": 50.93106,
+      "lon": 5.33781
+    },
+    {
+      "city": "Hayward",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Hayward, United States",
+      "count": 1,
+      "lat": 37.66882,
+      "lon": -122.0808
+    },
+    {
+      "city": "Helsinki",
+      "country": "Finland",
+      "country_code": "FI",
+      "label": "Helsinki, Finland",
+      "count": 1,
+      "lat": 60.19139,
+      "lon": 24.90394
+    },
+    {
+      "city": "Hermosillo",
+      "country": "Mexico",
+      "country_code": "MX",
+      "label": "Hermosillo, Mexico",
+      "count": 1,
+      "lat": 29.08874,
+      "lon": -110.96677
+    },
+    {
+      "city": "Hong Kong",
+      "country": "Hong Kong",
+      "country_code": "HK",
+      "label": "Hong Kong, Hong Kong",
+      "count": 1,
+      "lat": 22.27832,
+      "lon": 114.17469
+    },
+    {
+      "city": "Idstein",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Idstein, Germany",
+      "count": 1,
+      "lat": 50.21773,
+      "lon": 8.26679
+    },
+    {
+      "city": "Innsbruck",
+      "country": "Austria",
+      "country_code": "AT",
+      "label": "Innsbruck, Austria",
+      "count": 1,
+      "lat": 47.26266,
+      "lon": 11.39454
+    },
+    {
+      "city": "Ithaca",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Ithaca, United States",
+      "count": 1,
+      "lat": 42.44063,
+      "lon": -76.49661
+    },
+    {
+      "city": "Kalmar",
+      "country": "Sweden",
+      "country_code": "SE",
+      "label": "Kalmar, Sweden",
+      "count": 1,
+      "lat": 56.66288,
+      "lon": 16.36624
+    },
+    {
+      "city": "Kansas City",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Kansas City, United States",
+      "count": 1,
+      "lat": 39.09973,
+      "lon": -94.57857
+    },
+    {
+      "city": "Karlsruhe",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Karlsruhe, Germany",
+      "count": 1,
+      "lat": 49.00937,
+      "lon": 8.40444
+    },
+    {
+      "city": "Kassel",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Kassel, Germany",
+      "count": 1,
+      "lat": 51.31667,
+      "lon": 9.5
+    },
+    {
+      "city": "Kiel",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Kiel, Germany",
+      "count": 1,
+      "lat": 54.32133,
+      "lon": 10.13489
+    },
+    {
+      "city": "Kingston",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Kingston, United States",
+      "count": 1,
+      "lat": 41.48038,
+      "lon": -71.52256
+    },
+    {
+      "city": "Klagenfurt",
+      "country": "Austria",
+      "country_code": "AT",
+      "label": "Klagenfurt, Austria",
+      "count": 1,
+      "lat": 46.62472,
+      "lon": 14.30528
+    },
+    {
+      "city": "Krakow",
+      "country": "Poland",
+      "country_code": "PL",
+      "label": "Krakow, Poland",
+      "count": 1,
+      "lat": 50.06143,
+      "lon": 19.93658
+    },
+    {
+      "city": "Leicester",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Leicester, United Kingdom",
+      "count": 1,
+      "lat": 52.6386,
+      "lon": -1.13169
+    },
+    {
+      "city": "Lima",
+      "country": "Peru",
+      "country_code": "PE",
+      "label": "Lima, Peru",
+      "count": 1,
+      "lat": -12.04318,
+      "lon": -77.02824
+    },
+    {
+      "city": "Limerick",
+      "country": "Ireland",
+      "country_code": "IE",
+      "label": "Limerick, Ireland",
+      "count": 1,
+      "lat": 52.66472,
+      "lon": -8.62306
+    },
+    {
+      "city": "Lincoln",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Lincoln, United Kingdom",
+      "count": 1,
+      "lat": 53.22683,
+      "lon": -0.53792
+    },
+    {
+      "city": "Lincoln",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Lincoln, United States",
+      "count": 1,
+      "lat": 40.8,
+      "lon": -96.66696
+    },
+    {
+      "city": "Lisbon",
+      "country": "Portugal",
+      "country_code": "PT",
+      "label": "Lisbon, Portugal",
+      "count": 1,
+      "lat": 38.70775,
+      "lon": -9.13659
+    },
+    {
+      "city": "Liverpool",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Liverpool, United Kingdom",
+      "count": 1,
+      "lat": 53.41058,
+      "lon": -2.97794
+    },
+    {
+      "city": "Liège",
+      "country": "Belgium",
+      "country_code": "BE",
+      "label": "Liège, Belgium",
+      "count": 1,
+      "lat": 50.61094,
+      "lon": 5.51007
+    },
+    {
+      "city": "Los Angeles",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Los Angeles, United States",
+      "count": 1,
+      "lat": 34.05223,
+      "lon": -118.24368
+    },
+    {
+      "city": "Louvain-la-Neuve",
+      "country": "Belgium",
+      "country_code": "BE",
+      "label": "Louvain-la-Neuve, Belgium",
+      "count": 1,
+      "lat": 50.66829,
+      "lon": 4.61443
+    },
+    {
+      "city": "Lüneburg",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Lüneburg, Germany",
+      "count": 1,
+      "lat": 53.25122,
+      "lon": 10.41548
+    },
+    {
+      "city": "Mainz",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Mainz, Germany",
+      "count": 1,
+      "lat": 49.98185,
+      "lon": 8.28008
+    },
+    {
+      "city": "Makkah",
+      "country": "Saudi Arabia",
+      "country_code": "SA",
+      "label": "Makkah, Saudi Arabia",
+      "count": 1,
+      "lat": 21.32038,
+      "lon": 39.96795
+    },
+    {
+      "city": "Manila",
+      "country": "Philippines",
+      "country_code": "PH",
+      "label": "Manila, Philippines",
+      "count": 1,
+      "lat": 14.6042,
+      "lon": 120.9822
+    },
+    {
+      "city": "Mannheim",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Mannheim, Germany",
+      "count": 1,
+      "lat": 49.4891,
+      "lon": 8.46694
+    },
+    {
+      "city": "Marburg",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Marburg, Germany",
+      "count": 1,
+      "lat": 50.80904,
+      "lon": 8.77069
+    },
+    {
+      "city": "Maynooth",
+      "country": "Ireland",
+      "country_code": "IE",
+      "label": "Maynooth, Ireland",
+      "count": 1,
+      "lat": 53.385,
+      "lon": -6.59361
+    },
+    {
+      "city": "McMinnville",
+      "country": "United States",
+      "country_code": "US",
+      "label": "McMinnville, United States",
+      "count": 1,
+      "lat": 45.21012,
+      "lon": -123.19872
+    },
+    {
+      "city": "Medina",
+      "country": "Saudi Arabia",
+      "country_code": "SA",
+      "label": "Medina, Saudi Arabia",
+      "count": 1,
+      "lat": 24.46861,
+      "lon": 39.61417
+    },
+    {
+      "city": "Milton Keynes",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Milton Keynes, United Kingdom",
+      "count": 1,
+      "lat": 52.04172,
+      "lon": -0.75583
+    },
+    {
+      "city": "Moscow",
+      "country": "Russia",
+      "country_code": "RU",
+      "label": "Moscow, Russia",
+      "count": 1,
+      "lat": 55.75204,
+      "lon": 37.61781
+    },
+    {
+      "city": "Mumbai",
+      "country": "India",
+      "country_code": "IN",
+      "label": "Mumbai, India",
+      "count": 1,
+      "lat": 19.07283,
+      "lon": 72.88261
+    },
+    {
+      "city": "Muscat",
+      "country": "Oman",
+      "country_code": "OM",
+      "label": "Muscat, Oman",
+      "count": 1,
+      "lat": 23.58413,
+      "lon": 58.40778
+    },
+    {
+      "city": "Muğla",
+      "country": "Türkiye",
+      "country_code": "TR",
+      "label": "Muğla, Türkiye",
+      "count": 1,
+      "lat": 37.21807,
+      "lon": 28.3665
+    },
+    {
+      "city": "Namur",
+      "country": "Belgium",
+      "country_code": "BE",
+      "label": "Namur, Belgium",
+      "count": 1,
+      "lat": 50.4669,
+      "lon": 4.86746
+    },
+    {
+      "city": "Nanjing",
+      "country": "China",
+      "country_code": "CN",
+      "label": "Nanjing, China",
+      "count": 1,
+      "lat": 32.06167,
+      "lon": 118.77778
+    },
+    {
+      "city": "New Brunswick",
+      "country": "United States",
+      "country_code": "US",
+      "label": "New Brunswick, United States",
+      "count": 1,
+      "lat": 40.48622,
+      "lon": -74.45182
+    },
+    {
+      "city": "Nice",
+      "country": "France",
+      "country_code": "FR",
+      "label": "Nice, France",
+      "count": 1,
+      "lat": 43.70313,
+      "lon": 7.26608
+    },
+    {
+      "city": "Novi Sad",
+      "country": "Serbia",
+      "country_code": "RS",
+      "label": "Novi Sad, Serbia",
+      "count": 1,
+      "lat": 45.25167,
+      "lon": 19.83694
+    },
+    {
+      "city": "Ondo",
+      "country": "Nigeria",
+      "country_code": "NG",
+      "label": "Ondo, Nigeria",
+      "count": 1,
+      "lat": 7.10907,
+      "lon": 4.81503
+    },
+    {
+      "city": "Oranjestad",
+      "country": "Aruba",
+      "country_code": "AW",
+      "label": "Oranjestad, Aruba",
+      "count": 1,
+      "lat": 12.52398,
+      "lon": -70.02703
+    },
+    {
+      "city": "Ormskirk",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Ormskirk, United Kingdom",
+      "count": 1,
+      "lat": 53.56685,
+      "lon": -2.88178
+    },
+    {
+      "city": "Osnabrück",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Osnabrück, Germany",
+      "count": 1,
+      "lat": 52.27264,
+      "lon": 8.0498
+    },
+    {
+      "city": "Padua",
+      "country": "Italy",
+      "country_code": "IT",
+      "label": "Padua, Italy",
+      "count": 1,
+      "lat": 45.40797,
+      "lon": 11.88586
+    },
+    {
+      "city": "Perth",
+      "country": "Australia",
+      "country_code": "AU",
+      "label": "Perth, Australia",
+      "count": 1,
+      "lat": -31.95224,
+      "lon": 115.8614
+    },
+    {
+      "city": "Petaling Jaya",
+      "country": "Malaysia",
+      "country_code": "MY",
+      "label": "Petaling Jaya, Malaysia",
+      "count": 1,
+      "lat": 3.10726,
+      "lon": 101.60671
+    },
+    {
+      "city": "Philadelphia",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Philadelphia, United States",
+      "count": 1,
+      "lat": 39.95238,
+      "lon": -75.16362
+    },
+    {
+      "city": "Pittsburgh",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Pittsburgh, United States",
+      "count": 1,
+      "lat": 40.44062,
+      "lon": -79.99589
+    },
+    {
+      "city": "Podgorica",
+      "country": "Montenegro",
+      "country_code": "ME",
+      "label": "Podgorica, Montenegro",
+      "count": 1,
+      "lat": 42.44152,
+      "lon": 19.26211
+    },
+    {
+      "city": "Pok Fu Lam",
+      "country": "Hong Kong",
+      "country_code": "HK",
+      "label": "Pok Fu Lam, Hong Kong",
+      "count": 1,
+      "lat": 22.26861,
+      "lon": 114.12924
+    },
+    {
+      "city": "Porto Alegre",
+      "country": "Brazil",
+      "country_code": "BR",
+      "label": "Porto Alegre, Brazil",
+      "count": 1,
+      "lat": -30.03283,
+      "lon": -51.23019
+    },
+    {
+      "city": "Portsmouth",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Portsmouth, United Kingdom",
+      "count": 1,
+      "lat": 50.79899,
+      "lon": -1.09125
+    },
+    {
+      "city": "Poznan",
+      "country": "Poland",
+      "country_code": "PL",
+      "label": "Poznan, Poland",
+      "count": 1,
+      "lat": 52.40692,
+      "lon": 16.92993
+    },
+    {
+      "city": "Providence",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Providence, United States",
+      "count": 1,
+      "lat": 41.82399,
+      "lon": -71.41283
+    },
+    {
+      "city": "Puducherry",
+      "country": "India",
+      "country_code": "IN",
+      "label": "Puducherry, India",
+      "count": 1,
+      "lat": 11.93381,
+      "lon": 79.82979
+    },
+    {
+      "city": "Pullman",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Pullman, United States",
+      "count": 1,
+      "lat": 46.73127,
+      "lon": -117.17962
+    },
+    {
+      "city": "Pune",
+      "country": "India",
+      "country_code": "IN",
+      "label": "Pune, India",
+      "count": 1,
+      "lat": 18.51957,
+      "lon": 73.85535
+    },
+    {
+      "city": "Radolfzell",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Radolfzell, Germany",
+      "count": 1,
+      "lat": 47.7681,
+      "lon": 8.99639
+    },
+    {
+      "city": "Rajshahi",
+      "country": "Bangladesh",
+      "country_code": "BD",
+      "label": "Rajshahi, Bangladesh",
+      "count": 1,
+      "lat": 24.374,
+      "lon": 88.60114
+    },
+    {
+      "city": "Reading",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Reading, United Kingdom",
+      "count": 1,
+      "lat": 51.45625,
+      "lon": -0.97113
+    },
+    {
+      "city": "Regensburg",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Regensburg, Germany",
+      "count": 1,
+      "lat": 49.01513,
+      "lon": 12.10161
+    },
+    {
+      "city": "Reykjavik",
+      "country": "Iceland",
+      "country_code": "IS",
+      "label": "Reykjavik, Iceland",
+      "count": 1,
+      "lat": 64.13548,
+      "lon": -21.89541
+    },
+    {
+      "city": "Ribeirão Preto",
+      "country": "Brazil",
+      "country_code": "BR",
+      "label": "Ribeirão Preto, Brazil",
+      "count": 1,
+      "lat": -21.1775,
+      "lon": -47.81028
+    },
+    {
+      "city": "Riga",
+      "country": "Latvia",
+      "country_code": "LV",
+      "label": "Riga, Latvia",
+      "count": 1,
+      "lat": 56.946,
+      "lon": 24.10589
+    },
+    {
+      "city": "Rishikesh",
+      "country": "India",
+      "country_code": "IN",
+      "label": "Rishikesh, India",
+      "count": 1,
+      "lat": 30.10778,
+      "lon": 78.29255
+    },
+    {
+      "city": "Salvador",
+      "country": "Brazil",
+      "country_code": "BR",
+      "label": "Salvador, Brazil",
+      "count": 1,
+      "lat": -12.97563,
+      "lon": -38.49096
+    },
+    {
+      "city": "San Andrés Cholula",
+      "country": "Mexico",
+      "country_code": "MX",
+      "label": "San Andrés Cholula, Mexico",
+      "count": 1,
+      "lat": 19.05144,
+      "lon": -98.29526
+    },
+    {
+      "city": "San Francisco",
+      "country": "United States",
+      "country_code": "US",
+      "label": "San Francisco, United States",
+      "count": 1,
+      "lat": 37.77493,
+      "lon": -122.41942
+    },
+    {
+      "city": "San José",
+      "country": "Costa Rica",
+      "country_code": "CR",
+      "label": "San José, Costa Rica",
+      "count": 1,
+      "lat": 9.93388,
+      "lon": -84.08489
+    },
+    {
+      "city": "Seattle",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Seattle, United States",
+      "count": 1,
+      "lat": 47.60621,
+      "lon": -122.33207
+    },
+    {
+      "city": "Seekirchen am Wallersee",
+      "country": "Austria",
+      "country_code": "AT",
+      "label": "Seekirchen am Wallersee, Austria",
+      "count": 1,
+      "lat": 47.9,
+      "lon": 13.13333
+    },
+    {
+      "city": "Semenyih",
+      "country": "Malaysia",
+      "country_code": "MY",
+      "label": "Semenyih, Malaysia",
+      "count": 1,
+      "lat": 2.9516,
+      "lon": 101.843
+    },
+    {
+      "city": "Seville",
+      "country": "Spain",
+      "country_code": "ES",
+      "label": "Seville, Spain",
+      "count": 1,
+      "lat": 37.38283,
+      "lon": -5.97317
+    },
+    {
+      "city": "Shanghai",
+      "country": "China",
+      "country_code": "CN",
+      "label": "Shanghai, China",
+      "count": 1,
+      "lat": 31.22222,
+      "lon": 121.45806
+    },
+    {
+      "city": "Siegen",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Siegen, Germany",
+      "count": 1,
+      "lat": 50.87481,
+      "lon": 8.02431
+    },
+    {
+      "city": "Singapore",
+      "country": "Singapore",
+      "country_code": "SG",
+      "label": "Singapore, Singapore",
+      "count": 1,
+      "lat": 1.28967,
+      "lon": 103.85007
+    },
+    {
+      "city": "Skopje",
+      "country": "North Macedonia",
+      "country_code": "MK",
+      "label": "Skopje, North Macedonia",
+      "count": 1,
+      "lat": 41.99646,
+      "lon": 21.43141
+    },
+    {
+      "city": "Sofia",
+      "country": "Bulgaria",
+      "country_code": "BG",
+      "label": "Sofia, Bulgaria",
+      "count": 1,
+      "lat": 42.69751,
+      "lon": 23.32415
+    },
+    {
+      "city": "Stanford",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Stanford, United States",
+      "count": 1,
+      "lat": 37.42411,
+      "lon": -122.16608
+    },
+    {
+      "city": "Swarthmore",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Swarthmore, United States",
+      "count": 1,
+      "lat": 39.90206,
+      "lon": -75.34991
+    },
+    {
+      "city": "Tabuk",
+      "country": "Saudi Arabia",
+      "country_code": "SA",
+      "label": "Tabuk, Saudi Arabia",
+      "count": 1,
+      "lat": 28.3998,
+      "lon": 36.57151
+    },
+    {
+      "city": "Temuco",
+      "country": "Chile",
+      "country_code": "CL",
+      "label": "Temuco, Chile",
+      "count": 1,
+      "lat": -38.73628,
+      "lon": -72.59738
+    },
+    {
+      "city": "Thessaloniki",
+      "country": "Greece",
+      "country_code": "GR",
+      "label": "Thessaloniki, Greece",
+      "count": 1,
+      "lat": 40.64361,
+      "lon": 22.93086
+    },
+    {
+      "city": "Thousand Oaks",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Thousand Oaks, United States",
+      "count": 1,
+      "lat": 34.17056,
+      "lon": -118.83759
+    },
+    {
+      "city": "Toulouse",
+      "country": "France",
+      "country_code": "FR",
+      "label": "Toulouse, France",
+      "count": 1,
+      "lat": 43.60426,
+      "lon": 1.44367
+    },
+    {
+      "city": "Trondheim",
+      "country": "Norway",
+      "country_code": "NO",
+      "label": "Trondheim, Norway",
+      "count": 1,
+      "lat": 63.43049,
+      "lon": 10.39506
+    },
+    {
+      "city": "Turku",
+      "country": "Finland",
+      "country_code": "FI",
+      "label": "Turku, Finland",
+      "count": 1,
+      "lat": 60.45148,
+      "lon": 22.26869
+    },
+    {
+      "city": "Ulm",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Ulm, Germany",
+      "count": 1,
+      "lat": 48.39841,
+      "lon": 9.99155
+    },
+    {
+      "city": "Umuahia",
+      "country": "Nigeria",
+      "country_code": "NG",
+      "label": "Umuahia, Nigeria",
+      "count": 1,
+      "lat": 5.52491,
+      "lon": 7.49461
+    },
+    {
+      "city": "Uppsala",
+      "country": "Sweden",
+      "country_code": "SE",
+      "label": "Uppsala, Sweden",
+      "count": 1,
+      "lat": 59.85882,
+      "lon": 17.63889
+    },
+    {
+      "city": "Urbana",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Urbana, United States",
+      "count": 1,
+      "lat": 40.11059,
+      "lon": -88.20727
+    },
+    {
+      "city": "Victoria",
+      "country": "Argentina",
+      "country_code": "AR",
+      "label": "Victoria, Argentina",
+      "count": 1,
+      "lat": -34.45505,
+      "lon": -58.54614
+    },
+    {
+      "city": "Victoria",
+      "country": "Canada",
+      "country_code": "CA",
+      "label": "Victoria, Canada",
+      "count": 1,
+      "lat": 48.4359,
+      "lon": -123.35155
+    },
+    {
+      "city": "Villanueva de la Cañada",
+      "country": "Spain",
+      "country_code": "ES",
+      "label": "Villanueva de la Cañada, Spain",
+      "count": 1,
+      "lat": 40.44689,
+      "lon": -4.00428
+    },
+    {
+      "city": "Vinča",
+      "country": "Serbia",
+      "country_code": "RS",
+      "label": "Vinča, Serbia",
+      "count": 1,
+      "lat": 44.75907,
+      "lon": 20.61747
+    },
+    {
+      "city": "Waco",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Waco, United States",
+      "count": 1,
+      "lat": 31.54933,
+      "lon": -97.14667
+    },
+    {
+      "city": "Warrnambool",
+      "country": "Australia",
+      "country_code": "AU",
+      "label": "Warrnambool, Australia",
+      "count": 1,
+      "lat": -38.38176,
+      "lon": 142.48799
+    },
+    {
+      "city": "Washington",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Washington, United States",
+      "count": 1,
+      "lat": 38.89511,
+      "lon": -77.03637
+    },
+    {
+      "city": "Wellington",
+      "country": "New Zealand",
+      "country_code": "NZ",
+      "label": "Wellington, New Zealand",
+      "count": 1,
+      "lat": -41.28664,
+      "lon": 174.77557
+    },
+    {
+      "city": "Witten",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Witten, Germany",
+      "count": 1,
+      "lat": 51.44362,
+      "lon": 7.35258
+    },
+    {
+      "city": "Xi'an",
+      "country": "China",
+      "country_code": "CN",
+      "label": "Xi'an, China",
+      "count": 1,
+      "lat": 34.25833,
+      "lon": 108.92861
+    },
+    {
+      "city": "Yanbu",
+      "country": "Saudi Arabia",
+      "country_code": "SA",
+      "label": "Yanbu, Saudi Arabia",
+      "count": 1,
+      "lat": 24.08954,
+      "lon": 38.0618
+    }
+  ],
+  "country_only": [
+    {
+      "country": "India",
+      "country_code": "IN",
+      "count": 1
+    },
+    {
+      "country": "Saudi Arabia",
+      "country_code": "SA",
+      "count": 1
+    },
+    {
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "count": 1
+    }
+  ]
+}
