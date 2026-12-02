@@ -254,6 +254,9 @@ def build():
 
 
 def main():
+    if sys.argv[1:] not in ([], ["--check"]):
+        print("Usage: build_google_forms.py [--check]", file=sys.stderr)
+        return 2
     try:
         return check() if "--check" in sys.argv[1:] else build()
     except GoogleUnreachable as problem:
