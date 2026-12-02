@@ -289,7 +289,7 @@
 
   [[main]]
     name = "Teaching OS"
-    url = "/teaching_os"
+    url = "/teaching-os"
     weight = 50
     parent = "nexus"
 

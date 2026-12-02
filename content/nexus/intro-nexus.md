@@ -81,7 +81,7 @@ FORRT's e-learning platform (or Nexus) is a hub for community-driven initiatives
 * [Social Justice Initiatives](/dei)
 * [Summaries](/summaries)
 * [Syllabi Collection](/syllabus)
-* [Teaching OS](/teaching_os)
+* [Teaching OS](/teaching-os)
 * [Academic Wheel of Privilege (AWoP)](/awop)
 
 
