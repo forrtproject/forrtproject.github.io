@@ -44,7 +44,7 @@
 /* Side by side when the map has the room, wherever it sits: on its page or inside an article's column. */
 @container (min-width:940px){
   /* Two columns only while the map is there (it is not without JavaScript, or when the shapes fail to load). */
-  .cmap-js .cmap-row:has(.cmap-map-panel){grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+  .cmap-js:not(.cmap-compact) .cmap-row:has(.cmap-map-panel){grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
   /* With every city open, the map keeps its own height instead of growing with the list. */
   .cmap .cmap-row:has(.cmap-all[open]) .cmap-map-panel{align-self:start}
 }
@@ -116,6 +116,33 @@
 .cmap .cmap-all>summary:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .cmap ol.cmap-all-list{max-height:24em;overflow-y:auto;margin-top:6px;padding-inline-end:6px}
 
+/* Nowhere Lab's map: no card and no sea, only land of hexagon tiles and the members' hexagons in the coral of the lab's
+   logo. It sits in the page's column, with the legend and the zoom controls in one row under it. */
+.cmap.cmap-hex{margin:0 0 22px;--lab:#ed7f61}
+.cmap.cmap-hex .cmap-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:0;background:none;border:0;border-radius:0}
+.cmap.cmap-hex .cmap-panel>*{grid-column:1/-1}
+.cmap.cmap-hex .cmap-map{order:1;aspect-ratio:5/2;background:none;border-radius:0}
+.cmap.cmap-hex .cmap-legend{order:2;grid-column:1;margin:0;gap:4px 14px}
+.cmap.cmap-hex .cmap-panel-head{order:3;grid-column:2;margin:0}
+.cmap.cmap-hex .cmap-panel-head :is(h2,h3,h4){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cmap.cmap-hex .cmap-note{order:4;margin:0}
+.cmap.cmap-hex .cmap-places-compact{order:5}
+.cmap.cmap-hex .cmap-land path{fill:#d3d9de;stroke:none}
+.cmap.cmap-hex .cmap-cities circle{fill:transparent;stroke:none}
+.cmap.cmap-hex .cmap-hexagon{fill:var(--lab);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:miter;vector-effect:non-scaling-stroke;pointer-events:none}
+.cmap.cmap-hex circle:hover+.cmap-hexagon{fill:var(--hot)}
+.cmap.cmap-hex circle:focus-visible+.cmap-hexagon{fill:var(--hot);stroke-width:3.5}
+.cmap.cmap-hex .cmap-ring{display:none!important}
+.cmap.cmap-hex .cmap-tip{border-radius:0}
+.cmap.cmap-hex .cmap-legend ul{gap:4px 14px}
+.cmap.cmap-hex .cmap-hexkey{flex:none;width:var(--d,9px);aspect-ratio:.866;background:var(--ink);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center}
+.cmap.cmap-hex .cmap-hexkey::before{content:"";width:calc(100% - 3px);height:calc(100% - 3.4px);background:var(--lab);clip-path:inherit}
+.cmap.cmap-hex .cmap-zoom{gap:0}
+.cmap.cmap-hex .cmap-zoom button{margin-inline-start:-1.5px;border:1.5px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
+.cmap.cmap-hex .cmap-zoom button:hover:not([aria-disabled="true"]){background:var(--ink);border-color:var(--ink);color:#fff}
+.cmap.cmap-hex .cmap-zoom button[aria-disabled="true"]{background:var(--page);border-color:var(--ink);color:var(--soft)}
+.cmap.cmap-hex .cmap-zoom button:focus-visible{z-index:1;position:relative}
+
 /* The page's text beside the ways to take part. */
 .map-after{display:grid;grid-template-columns:minmax(0,580px) minmax(0,420px);justify-content:space-between;gap:28px 56px;align-items:start;margin-top:40px}
 /* The page's own layout sits outside .article-layout, so its text takes the article's type here. */
@@ -149,4 +176,5 @@
   .cmap .cmap-zoom{gap:4px}
   .cmap .cmap-zoom .cmap-reset{padding:0 10px}
   .map-after{margin-top:28px}
+  .cmap.cmap-hex .cmap-panel{padding:0}
 }
