@@ -4,7 +4,7 @@
      panel holding FLoRA's tools, quick distinction and jump links. */}}
 {{/* Keep Hugo's /replication-hub/flora/page/1/ redirect stub matching the baseline section list. */}}
 {{ $_ := .Paginator }}
-{{ $body := replace (partial "doors/content" .Content) "<p><strong>How to cite:</strong>" "<p id=\"how-to-cite\"><strong>How to cite:</strong>" | safeHTML }}
+{{ $body := replace (partial "content" .Content) "<p><strong>How to cite:</strong>" "<p id=\"how-to-cite\"><strong>How to cite:</strong>" | safeHTML }}
 <div class="wrap rh-subpage rh-flora">
   <header class="page-heading rh-head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "" | relLangURL }}">Home</a> <span aria-hidden="true">/</span> <a href="{{ relref . "/replication-hub" }}">Replication Hub</a> <span aria-hidden="true">/</span> <span aria-current="page">FLoRA</span></nav>
@@ -12,9 +12,9 @@
       <div>
         <h1>{{ .Title }}</h1>
         <p class="lede">FORRT's open, crowd-sourced library tracking replication and computational reproduction attempts across the sciences and humanities.</p>
-        {{ partial "doors/page_actions" . }}
+        {{ partial "page_actions" . }}
       </div>
-      {{ with resources.Get "images/doors/area-research-bricks.webp" }}
+      {{ with resources.Get "images/area-research-bricks.webp" }}
       {{ $w := .Resize "440x webp q80" }}
       <figure class="heading-plate heading-plate-research" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></figure>
       {{ end }}

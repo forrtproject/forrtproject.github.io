@@ -6,12 +6,12 @@ subtitle: "A toolkit to encourage thoughtful citation"
 url: "/citation-politics/"
 sharing_image: "img/citation-politics-toolkit.webp"
 sharing_image_alt: "Towards Citational Justice Across the Whole Research Cycle — a wheel of citation politics tools and practices for planning, project, paper, and publication stages"
-# The wheel beside the title (layouts/partials/doors/page_hero.html).
+# The wheel beside the title (layouts/partials/page_hero.html).
 # A copy of static/img/citation-politics-toolkit.webp beside the page, so the opening shows a resized version.
 hero_image: "wheel.webp"
 hero_image_alt: "Towards Citational Justice Across the Whole Research Cycle: a wheel of citation politics tools and practices for the planning, project, paper and publication stages"
 hero_image_link: "Open the full-size wheel"
-# How to cite the toolkit, in the side card under the contents (layouts/partials/doors/reading_card.html).
+# How to cite the toolkit, in the side card under the contents (layouts/partials/reading_card.html).
 cite_as: "Sauvé, S. A., Middleton, S. L., Gellersen, H., & Azevedo, F. (2025, July 31). In Pursuit of Citational Justice: A Toolkit for Equitable Scholarship. https://doi.org/10.31222/osf.io/qjecy_v2"
 ---
 

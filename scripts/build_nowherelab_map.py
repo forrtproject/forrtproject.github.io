@@ -7,7 +7,7 @@ country, member count, latitude, longitude. The header row is skipped, so the
 survey question in the first header can be reworded freely.
 
 Hugo reads the JSON this script writes at build time through
-layouts/partials/doors/nowherelab_map_data.html for the SVG map on /nowherelab/.
+layouts/partials/nowherelab_map_data.html for the SVG map on /nowherelab/.
 If the sheet cannot be fetched or fails validation, the existing JSON is kept.
 
 Usage:

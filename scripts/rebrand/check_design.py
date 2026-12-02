@@ -2495,7 +2495,7 @@ def check_icons(root, failures):
                     if name not in known:
                         used.setdefault(name, where)
 
-    for folder in ("static/js", "assets/js/doors"):
+    for folder in ("static/js", "assets/js"):
         for name in os.listdir(os.path.join(here, "..", "..", folder)):
             if name.endswith(".js"):
                 scan(os.path.join(here, "..", "..", folder, name), folder)
@@ -2504,7 +2504,7 @@ def check_icons(root, failures):
             if name.endswith(".html"):
                 scan(os.path.join(folder, name), os.path.relpath(folder, root))
     for name, where in sorted(used.items()):
-        failures.append(f"icon {name} in {where} is missing from assets/css/doors/icons.css (build_fonts.py --icons)")
+        failures.append(f"icon {name} in {where} is missing from assets/css/icons.css (build_fonts.py --icons)")
     print(f"  {len(known)} icons in the subset, {len(used)} used but missing", flush=True)
 
 

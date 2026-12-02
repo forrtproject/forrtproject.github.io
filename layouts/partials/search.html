@@ -1,8 +1,8 @@
-{{/* Site search: a native dialog opened from the header. assets/js/doors/search.js and Fuse load
+{{/* Site search: a native dialog opened from the header. assets/js/search.js and Fuse load
      the first time a visitor searches, and the index only then. layouts/_default/index.json is the
      theme's and stays as it is. */}}
 {{ $js := hugo.Data.assets.js }}
-{{ $search := resources.Get "js/doors/search.js" | js.Build (dict "minify" true "format" "iife" "target" "es2019") | fingerprint "md5" }}
+{{ $search := resources.Get "js/search.js" | js.Build (dict "minify" true "format" "iife" "target" "es2019") | fingerprint "md5" }}
 <dialog class="search-dialog" id="searchDialog" lang="en" aria-label="Search this site"
   data-script="{{ $search.RelPermalink }}"
   data-index="{{ "index.json" | relLangURL }}"
