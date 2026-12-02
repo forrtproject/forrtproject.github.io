@@ -1,0 +1,19 @@
+{{/* The side card on glossary pages: every term in this language, with a filter. site.js runs the
+     filter and brings the current term into view inside the card. Input: dict with `page`, `labels`
+     (list_of_terms, filter_terms) and `defined_only`. */}}
+{{ $page := .page }}
+{{ $pages := where (where site.RegularPages "Type" "glossary") "File.Dir" $page.File.Dir }}
+{{ if .defined_only }}{{ $pages = where $pages "Params.definition" "!=" nil }}{{ end }}
+<section id="glossary-terms" class="article-card glossary-card" aria-label="{{ .labels.list_of_terms }}">
+  <h2>{{ .labels.list_of_terms }}</h2>
+  {{ $label := strings.TrimRight ".…" .labels.filter_terms }}
+  <label class="term-filter-label" for="glossary-search">{{ $label }}</label>
+  {{/* The filter's count, no-match line and clear button in the page's language (site.js). */}}
+  <input type="search" id="glossary-search" class="form-control" autocomplete="off" data-single="{{ .labels.filter_one | default "%d term" }}" data-many="{{ .labels.filter_many | default "%d terms" }}"{{ with .labels.filter_two }} data-two="{{ . }}"{{ end }}{{ with .labels.filter_few }} data-few="{{ . }}"{{ end }}{{ with .labels.filter_other }} data-other="{{ . }}"{{ end }} data-none="{{ .labels.filter_none | default "No matching terms." }}" data-clear="{{ .labels.clear | default "Clear" }}">
+  <nav class="term-list" aria-label="{{ .labels.list_of_terms }}">
+    <ul>
+      {{/* A term with other names carries them in data-term for the filter; the rest match on their text. */}}
+      {{ range partialCached "glossary_order" $pages $page.File.Dir (cond .defined_only "defined" "all") }}{{ $title := .Title }}<li{{ with .Params.also_known_as }} data-term="{{ delimit (slice $title | append .) " · " | plainify | replaceRE `[*\\]` "" | lower }}"{{ end }}><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ partial "term_title" (.Params.display_title | default .Title) }}</a></li>{{ end }}
+    </ul>
+  </nav>
+</section>

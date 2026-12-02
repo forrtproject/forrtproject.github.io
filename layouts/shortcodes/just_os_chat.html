@@ -1,4 +1,4 @@
-{{ $css := resources.Get "css/doors/chatbot.css" | minify | fingerprint "md5" }}
+{{ $css := resources.Get "css/chatbot.css" | minify | fingerprint "md5" }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ $active := true }}
 {{ if isset site.Params "justos_chatbot" }}

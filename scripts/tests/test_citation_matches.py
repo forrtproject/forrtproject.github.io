@@ -12,7 +12,7 @@ class CitationMatches(unittest.TestCase):
                                 text=True, capture_output=True, input=r"""
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-const source = readFileSync('./assets/js/doors/citation-matches.js');
+const source = readFileSync('./assets/js/citation-matches.js');
 const { citationMatches } = await import(`data:text/javascript;base64,${source.toString('base64')}`);
 const refs = [
   {key: 'duval', first: 'Duval', year: '2000', authors: ['Duval', 'Tweedie']},
