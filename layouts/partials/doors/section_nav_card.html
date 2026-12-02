@@ -1,0 +1,40 @@
+{{/* The side card for a reading page with nothing else to put there (no contents, dates or contact): the other
+     pages of its group in the main menu ("Governance", "Teach"), so the text does not stand alone in the middle of a
+     wide screen (DESIGN.md §7). The current page is marked, not linked; a page the text already links is left out, so
+     the card does not repeat it. Phones have the menu and leave the card out (article.css).
+     Input: dict "page" and "body" (the page's rendered text). Returns nothing for a page outside a menu group, or
+     when fewer than two other pages are left to list. */}}
+{{ $p := .page }}
+{{ $body := string .body }}
+{{ $here := strings.TrimSuffix "/" $p.RelPermalink }}
+{{ $group := "" }}{{ $entries := slice }}
+{{ range site.Menus.main }}
+  {{ $top := . }}
+  {{ range .Children }}
+    {{ if and .Params.group (eq (strings.TrimSuffix "/" (.URL | relLangURL)) $here) }}
+      {{ $group = .Params.group }}{{ $entries = $top.Children }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $items := slice }}{{ $others := 0 }}
+{{ range $entries }}
+  {{ $url := .URL | relLangURL }}
+  {{ $bare := strings.TrimSuffix "/" $url }}
+  {{/* Entries for a part of another page (Calendar) and sites elsewhere stay in the menu. */}}
+  {{ if and (eq .Params.group $group) (not (strings.Contains $url "#")) (not (strings.HasPrefix .URL "http")) }}
+    {{ $current := eq $bare $here }}
+    {{ $linked := or (strings.Contains $body (printf `href="%s"` $url)) (strings.Contains $body (printf `href="%s"` $bare)) (strings.Contains $body (printf `href="%s/"` $bare)) }}
+    {{ if or $current (not $linked) }}
+      {{ $items = $items | append (dict "name" .Name "url" $url "current" $current) }}
+      {{ if not $current }}{{ $others = add $others 1 }}{{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ if ge $others 2 }}
+<nav class="article-card section-nav" aria-label="{{ $group }} pages">
+  <h2>{{ $group }}</h2>
+  <ul>
+    {{ range $items }}<li>{{ if .current }}<span aria-current="page">{{ .name }}</span>{{ else }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</li>{{ end }}
+  </ul>
+</nav>
+{{ end }}

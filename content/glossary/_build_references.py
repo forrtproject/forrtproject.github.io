@@ -44,8 +44,8 @@ from html import escape
 script_dir = os.path.dirname(os.path.abspath(__file__))
 out_path = os.path.join(script_dir, "references", "index.md")
 
-LANGUAGES = ["english", "german", "arabic", "chinese", "turkish"]
-LANGUAGE_LABELS = {"german": "DE", "arabic": "AR", "chinese": "ZH", "turkish": "TR"}
+LANGUAGES = ["english", "german", "arabic", "chinese", "turkish", "bulgarian"]
+LANGUAGE_LABELS = {"german": "DE", "arabic": "AR", "chinese": "ZH", "turkish": "TR", "bulgarian": "BG"}
 
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 URL_RE = re.compile(r"(?<![\"'>])(https?://[^\s<>]+[^\s<>.,;)])")
@@ -72,19 +72,84 @@ def render(citation):
     return URL_RE.sub(lambda m: f'<a href="{m.group(1)}">{m.group(1)}</a>', citation)
 
 
-def collect():
-    """Map each reference string to the terms citing it, per language."""
-    cited_by = defaultdict(lambda: defaultdict(list))
+AUTHOR_YEAR_TITLE_RE = re.compile(r"\s*([^,(.]+).*?\((\d{4}|n\.d\.)[a-z]?\)\.\s*(.{8,40})")
+AUTHOR_YEAR_RE = re.compile(r"\((?:\d{4}|n\.d\.)[a-z]?\)\.\s*")
+
+
+def work_key(citation):
+    """Identify the cited work, so renderings of it from older and newer lookups merge.
+
+    Term files store formatted references, and languages regenerated at different
+    times can carry different renderings of one work (e.g. "& others." vs "et al."
+    in the author list, or an updated URL). The first author, year and title opening
+    identify the work. DOIs are not used: the central bibliography has entries for
+    different works that share one DOI. References without that pattern stay apart.
+    """
+    match = AUTHOR_YEAR_TITLE_RE.match(plain_text(citation))
+    if not match:
+        return "text:" + citation
+    return "work:" + "|".join(part.strip().casefold() for part in match.groups())
+
+
+def plain_text(citation):
+    return re.sub(r"https?://\S+", "", re.sub(r"<[^>]+>", "", MD_LINK_RE.sub(r"\1", citation)))
+
+
+def full_title(citation):
+    """The whole title (text from the year to the next full stop, less a closing bracket),
+    ignoring case and punctuation.
+
+    The work key reads only the title's opening, so two works can share it. Comparing
+    whole titles keeps a fix to one work from replacing a different one.
+    """
+    rest = AUTHOR_YEAR_RE.split(plain_text(citation), maxsplit=1)[-1]
+    title = re.sub(r"\s*\([^()]*\)$", "", rest.split(". ", 1)[0].rstrip(" ."))  # e.g. an edition, "(3rd ed.)"
+    return re.sub(r"\W+", "", title).casefold()
+
+
+def collect(current=()):
+    """Map each cited work's reference string to the terms citing it, per language.
+
+    Renderings of the same work are merged under one string: the one in the current
+    apa_lookup.json (`current`) if any, including one no term file carries yet;
+    otherwise the one cited by most terms.
+    """
+    by_string = defaultdict(lambda: defaultdict(list))
     for language in LANGUAGES:
         for path in sorted(glob.glob(os.path.join(script_dir, language, "*.md"))):
-            if os.path.basename(path).startswith("_"):
+            # Only the hand-written index is skipped: term files can start with "_"
+            # too (titles that open with a quotation mark).
+            if os.path.basename(path) == "_index.md":
                 continue
             with open(path, encoding="utf-8") as f:
                 term = json.load(f)
             slug = os.path.splitext(os.path.basename(path))[0]
             for ref in term.get("references") or []:
                 if ref and ref.strip():
-                    cited_by[ref.strip()][language].append((term["title"], f"/glossary/{language}/{slug}/"))
+                    by_string[ref.strip()][language].append((term["title"], f"/glossary/{language}/{slug}/"))
+    current = set(current)
+    # A fix in the BibTeX Doc reaches apa_lookup.json on the next run, but the term
+    # files keep the old rendering until the glossary is regenerated. Show the current
+    # rendering of the same work: the only current rendering with its work key, and
+    # with the same full title as a rendering the term files carry. Lookup keys whose
+    # renderings are identical count once, since they print the same reference.
+    current_by_work = defaultdict(list)
+    for citation in current:
+        current_by_work[work_key(citation)].append(citation)
+    groups = defaultdict(list)
+    for citation in by_string:
+        groups[work_key(citation)].append(citation)
+    cited_by = defaultdict(lambda: defaultdict(list))
+    for key, renderings in groups.items():
+        latest = current_by_work.get(key, [])
+        if (key.startswith("work:") and len(latest) == 1 and not current.intersection(renderings)
+                and full_title(latest[0]) in {full_title(c) for c in renderings}):
+            chosen = latest[0]
+        else:
+            chosen = max(renderings, key=lambda c: (c in current, sum(map(len, by_string[c].values())), c))
+        for citation in renderings:
+            for language, terms in by_string[citation].items():
+                cited_by[chosen][language].extend(t for t in terms if t not in cited_by[chosen][language])
     return cited_by
 
 
@@ -101,7 +166,8 @@ def term_links(languages):
 
 
 def main():
-    cited_by = collect()
+    with open(os.path.join(script_dir, "apa_lookup.json"), encoding="utf-8") as f:
+        cited_by = collect(json.load(f).values())
     citations = sorted(cited_by, key=sort_key)
     letters = []
     body = []

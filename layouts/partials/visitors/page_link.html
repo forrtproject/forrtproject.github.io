@@ -1,0 +1,18 @@
+{{/* A page path from Google Analytics ("/tags/", "/about/us/") as a readable title and a link. site.GetPage takes
+     content paths, which match most addresses; a page whose address differs from its content path is found by its
+     permalink. A path with no page in this build keeps the path as its title. Input: the path. */}}
+{{ $path := . | default "/" }}
+{{ $names := dict "/" "Home page" "/tags/" "Tags" }}
+{{ $title := index $names $path }}
+{{/* Without its leading slash, so relURL adds the subfolder of a preview build. */}}
+{{ $url := strings.TrimPrefix "/" $path | relURL }}
+{{ if not $title }}
+  {{ $key := strings.TrimSuffix "/" $path | default "/" }}
+  {{ $page := site.GetPage $key }}
+  {{ if not $page }}{{ range first 1 (where site.Pages "RelPermalink" $url) }}{{ $page = . }}{{ end }}{{ end }}
+  {{ with $page }}
+    {{ $title = .LinkTitle | plainify | htmlUnescape }}
+    {{ $url = .RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ return dict "title" ($title | default $path) "url" $url "path" $path }}

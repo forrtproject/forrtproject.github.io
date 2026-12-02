@@ -68,7 +68,7 @@ cards:
       - url: "https://forrt.org/flora-zotero/"
         format: "Plug-in"
         note: "Check your references for replication evidence."
-      - url: "https://forrt.org/chromium-extension/"
+      - url: "https://forrt.org/forrt-ore/"
         format: "Browser extension"
         label: "FORRT ORE"
         note: "See replication evidence, retractions, PubPeer comments and open-access copies for the papers you read."
