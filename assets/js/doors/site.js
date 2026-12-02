@@ -141,7 +141,7 @@ if (searchDialog) {
     history.replaceState(null, '', url);
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === '/' && !event.target.closest('input,textarea,select,[contenteditable]')) {
+    if (event.key === '/' && !event.target.closest('input,textarea,select,[contenteditable]') && !document.querySelector('dialog[open]')) {
       event.preventDefault();
       openSearch();
     }

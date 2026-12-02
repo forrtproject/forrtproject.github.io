@@ -8,7 +8,7 @@ function canShowModal() {
   return 'HTMLDialogElement' in window && typeof HTMLDialogElement.prototype.showModal === 'function';
 }
 
-export function openMediaDialog({ className = '', label = '', body, action = null, trigger = null, onClose = null }) {
+export function openMediaDialog({ className = '', label = '', body, actions = [], trigger = null }) {
   if (!canShowModal()) return null;
   document.querySelectorAll('dialog.media-dialog[open]').forEach((open) => open.close());
 
@@ -21,12 +21,14 @@ export function openMediaDialog({ className = '', label = '', body, action = nul
 
   const bar = document.createElement('div');
   bar.className = 'media-dialog-bar';
-  if (action) bar.append(action);
+  bar.append(...actions);
 
   const closeBtn = document.createElement('button');
-  closeBtn.className = 'btn media-dialog-close';
+  closeBtn.className = 'media-dialog-close';
   closeBtn.type = 'button';
-  closeBtn.textContent = 'Close';
+  closeBtn.setAttribute('aria-label', 'Close');
+  closeBtn.title = 'Close';
+  closeBtn.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg>';
   bar.append(closeBtn);
 
   inner.append(bar, body);
@@ -66,8 +68,7 @@ export function openMediaDialog({ className = '', label = '', body, action = nul
     if (!document.querySelector('dialog.media-dialog[open]')) {
       root.classList.remove('media-dialog-lock', 'media-dialog-gutter');
     }
-    const restoreFocus = onClose ? onClose() !== false : true;
-    if (restoreFocus && trigger?.isConnected) trigger.focus({ preventScroll: true });
+    if (trigger?.isConnected) trigger.focus({ preventScroll: true });
   });
 
   dialog.showModal();
@@ -125,42 +126,68 @@ document.addEventListener('click', (event) => {
   original.rel = 'noopener';
   original.textContent = 'Open original';
 
+  const zoom = document.createElement('button');
+  zoom.className = 'image-dialog-zoom';
+  zoom.type = 'button';
+  zoom.textContent = 'Zoom in';
+  zoom.hidden = true;
+
   const img = document.createElement('img');
   img.className = 'image-dialog-img';
   img.alt = alt;
   img.decoding = 'async';
+  const view = document.createElement('div');
+  view.className = 'image-dialog-view';
+  view.append(img);
 
-  let failed = false;
+  // The image's description is its alt text. As the dialog's name it would be read out twice.
   const dialog = openMediaDialog({
     className: 'image-dialog',
-    label: alt,
-    action: original,
-    body: img,
+    label: 'Image viewer',
+    actions: [original, zoom],
+    body: view,
     trigger: link,
-    onClose: () => !failed,
   });
-  if (!dialog) {
-    location.assign(url.href);
-    return;
-  }
 
-  const thumb = link.querySelector('img');
-  if (thumb?.naturalWidth && thumb?.naturalHeight) {
-    dialog.style.setProperty('--img-ratio', String(thumb.naturalWidth / thumb.naturalHeight));
-  }
-
-  const updateRatio = () => {
-    if (img.naturalWidth && img.naturalHeight) {
-      dialog.style.setProperty('--img-ratio', String(img.naturalWidth / img.naturalHeight));
+  const setRatio = (image) => {
+    if (image?.naturalWidth && image.naturalHeight) {
+      dialog.style.setProperty('--img-ratio', String(image.naturalWidth / image.naturalHeight));
     }
   };
-  img.addEventListener('load', updateRatio);
+  // Zoomed in, the view scrolls and the bar with Close stays in place. Very large files stop short of their own
+  // size, at which a phone would show only a corner of them.
+  const setZoom = (on) => {
+    img.style.width = on ? `${Math.min(img.naturalWidth, Math.max(img.clientWidth * 2.5, 1400))}px` : '';
+    dialog.classList.toggle('is-zoomed', on);
+    zoom.textContent = on ? 'Fit image' : 'Zoom in';
+    if (on) {
+      view.tabIndex = 0;
+      view.setAttribute('role', 'group');
+      view.setAttribute('aria-label', 'Enlarged image, scroll to move around');
+      view.scrollTo((view.scrollWidth - view.clientWidth) / 2, (view.scrollHeight - view.clientHeight) / 2);
+    } else {
+      ['tabindex', 'role', 'aria-label'].forEach((name) => view.removeAttribute(name));
+    }
+  };
+  // Offered only where zooming would show clearly more.
+  const offerZoom = () => {
+    if (!dialog.classList.contains('is-zoomed')) zoom.hidden = img.naturalWidth < img.clientWidth * 1.2;
+  };
+  zoom.addEventListener('click', () => setZoom(!dialog.classList.contains('is-zoomed')));
+  addEventListener('resize', offerZoom);
+  dialog.addEventListener('close', () => removeEventListener('resize', offerZoom));
+
+  setRatio(link.querySelector('img'));
+  img.addEventListener('load', () => {
+    setRatio(img);
+    offerZoom();
+  });
   img.addEventListener('error', () => {
-    if (!dialog.open) return;
-    failed = true;
-    dialog.close();
-    location.assign(url.href);
+    const message = document.createElement('p');
+    message.className = 'image-dialog-error';
+    message.setAttribute('role', 'alert');
+    message.textContent = 'This image couldn’t be loaded.';
+    view.replaceChildren(message);
   });
   img.src = url.href;
-  if (img.complete && img.naturalWidth) updateRatio();
 });
