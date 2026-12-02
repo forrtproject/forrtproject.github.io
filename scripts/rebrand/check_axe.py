@@ -30,8 +30,7 @@ EXTRA = {
     "syllabus": "/syllabus/",
     "lesson bank": "/neurodiversity-lessonbank/implicit_bias/",
 }
-# Datawrapper's own chart markup on this page.
-KNOWN = {("nowhere lab list", "aria-hidden-focus"), ("nowhere lab list", "nested-interactive"), ("nowhere lab list", "role-img-alt")}
+KNOWN = set()
 RUN = """async () => {
   const result = await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag21a', 'wcag22a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice']}, iframes: false});
   return result.violations.map((v) => ({id: v.id, impact: v.impact, tags: v.tags, count: v.nodes.length, sample: v.nodes[0].html.slice(0, 140)}));

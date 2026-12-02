@@ -1,2 +1,3 @@
-{{/* Usage: {{< community_map >}}. Embeds the Doors SVG community map and ranked cities (layouts/partials/doors/community_map.html), scaling fluidly to its container. */}}
-{{ partial "doors/community_map" (dict "page" .Page) }}
+{{/* Usage: {{< community_map >}} or {{< community_map dataset="nowherelab" >}}. Embeds the Doors SVG map
+     (layouts/partials/doors/community_map.html), scaling fluidly to its container. */}}
+{{ partial "doors/community_map" (dict "page" .Page "dataset" (.Get "dataset") "level" (.Get "level")) }}

@@ -87,6 +87,7 @@ Processes:
 - Contributor analysis (monthly)
 - Open Research Games Portal: `scripts/build_games_portal.py` reads the published games sheet and writes `data/open_research_games.json` for `/open-research-games-portal/`
 - Community Map: `scripts/build_community_map.py` resolves contributor ORCIDs (from `contributors_cache.csv`, the Lead Tenzing sheet, the Steering Committee sheet, and `content/authors/`) via the ORCID Public API, OpenAlex, and ROR, caching lookups in `scripts/forrt_contribs/community_map_cache.json` (restored from `build-resources`) and writing `data/community_map.json` for `/community-map/`
+- Nowhere Lab map: `scripts/build_nowherelab_map.py` reads the Nowhere Lab members-by-country Google Sheet and writes `static/data/nowherelab_members.json` for `/nowherelab/` (keeps the committed file if the sheet is unreachable)
 - Newsletter archive: new EmailOctopus issues are copied, with their images, to `static/newsletters/` and listed in `data/newsletters.json` (needs the `EMAILOCTOPUS_API_KEY` secret; earlier copies are restored from `build-resources`)
 
 **Failure Reporting:**

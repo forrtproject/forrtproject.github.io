@@ -28,7 +28,13 @@ function mountMap(root) {
   root.dataset.ready = 'true';
   const panel = root.querySelector('.cmap-map-panel');
   if (!panel) return;
-  loadShapes(root.dataset.geo).then((paths) => init(root, panel, paths), () => panel.remove());
+  loadShapes(root.dataset.geo).then(
+    (paths) => init(root, panel, paths),
+    () => {
+      if (root.classList.contains('cmap-compact')) root.classList.remove('cmap-js');
+      else panel.remove();
+    },
+  );
 }
 
 // View tabs on /community-map/ (Contributors by affiliation | Slack members by time zone).
@@ -84,9 +90,46 @@ function toPaths(geojson) {
   }).filter(Boolean);
 }
 
+// A hexagon standing on a corner, by its centre and width.
+function hexagon(cx, cy, w) {
+  const h = w / Math.sqrt(3);
+  const p = (px, py) => `${(cx + px).toFixed(2)} ${(cy + py).toFixed(2)}`;
+  return `M${p(0, -h)}L${p(w / 2, -h / 2)}L${p(w / 2, h / 2)}L${p(0, h)}L${p(-w / 2, h / 2)}L${p(-w / 2, -h / 2)}Z`;
+}
+
+// The land as one path of hexagon tiles: the countries are painted on a canvas, and a tile stands where its centre is land.
+function hexLand(paths, bounds) {
+  const canvas = document.createElement('canvas');
+  canvas.width = WIDTH;
+  canvas.height = HEIGHT;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  paths.forEach((d) => context.fill(new Path2D(d), 'evenodd'));
+  const { data } = context.getImageData(0, 0, WIDTH, HEIGHT);
+  const tile = 8.2;
+  const rowStep = (tile * Math.sqrt(3)) / 2;
+  let d = '';
+  for (let row = 0, cy = bounds.y; cy < bounds.y + bounds.h; row += 1, cy += rowStep) {
+    for (let cx = bounds.x + (row % 2 ? tile / 2 : 0); cx < bounds.x + bounds.w; cx += tile) {
+      if (data[(Math.round(cy) * WIDTH + Math.round(cx)) * 4 + 3] > 100) d += hexagon(cx, cy, tile * 0.86);
+    }
+  }
+  return d;
+}
+
 function init(root, panel, paths) {
   const cities = JSON.parse(root.querySelector('.cmap-data').textContent);
   const bins = JSON.parse(root.dataset.bins);
+  // Nowhere Lab's map: hexagons on a land of hexagon tiles. A hexagon's area follows its number of members.
+  const hex = root.classList.contains('cmap-hex');
+  const rawBounds = root.dataset.bounds ? JSON.parse(root.dataset.bounds) : null;
+  const bounds = rawBounds
+    ? {
+      x: x(rawBounds.west),
+      y: y(rawBounds.north),
+      w: x(rawBounds.east) - x(rawBounds.west),
+      h: y(rawBounds.south) - y(rawBounds.north),
+    }
+    : { x: 0, y: 0, w: WIDTH, h: HEIGHT };
   const unitSingular = root.dataset.unitSingular || 'contributor';
   const unitPlural = root.dataset.unitPlural || 'contributors';
   const placeNoun = root.dataset.placeNoun || 'cities';
@@ -99,17 +142,21 @@ function init(root, panel, paths) {
     : (count) => 1.8 + 1.45 * Math.sqrt(count);
   const step = (count) => bins.filter((low) => count >= low).length;
   const map = panel.querySelector('.cmap-map');
+  if (rawBounds) map.style.aspectRatio = `${bounds.w} / ${bounds.h}`;
   const zoomIn = panel.querySelector('.cmap-in');
   const zoomOut = panel.querySelector('.cmap-out');
   const reset = panel.querySelector('.cmap-reset');
 
   const svg = document.createElementNS(SVG, 'svg');
   svg.setAttribute('role', 'group');
-  svg.setAttribute('aria-label', `World map of FORRT's ${unitPlural} across ${cities.length} ${placeNoun}. Each circle is a location; the ranked list gives the same figures.`);
+  svg.setAttribute(
+    'aria-label',
+    root.dataset.svgLabel || `World map of FORRT's ${unitPlural} across ${cities.length} ${placeNoun}. Each circle is a location; the ranked list gives the same figures.`,
+  );
   const land = document.createElementNS(SVG, 'g');
   land.setAttribute('class', 'cmap-land');
   land.setAttribute('aria-hidden', 'true');
-  paths.forEach((d) => {
+  (hex ? [hexLand(paths, bounds)] : paths).forEach((d) => {
     const path = document.createElementNS(SVG, 'path');
     path.setAttribute('d', d);
     land.appendChild(path);
@@ -128,6 +175,8 @@ function init(root, panel, paths) {
     circle.setAttribute('aria-label', `${placeLabel(city)}: ${formatCount(city.count)}`);
     circle.dataset.city = String(i);
     dots.appendChild(circle);
+    // The circle stays the target; the hexagon drawn over it is what shows.
+    if (hex) dots.appendChild(document.createElementNS(SVG, 'path')).setAttribute('class', 'cmap-hexagon');
     return circle;
   });
   const ring = document.createElementNS(SVG, 'circle');
@@ -143,26 +192,38 @@ function init(root, panel, paths) {
 
   // The view: a viewBox shaped like the map's box, so a zoomed map fills it.
   let zoom = 1;
-  let view = { x: 0, y: 0, w: WIDTH, h: HEIGHT };
+  let view = { x: bounds.x, y: bounds.y, w: bounds.w, h: bounds.h };
   let shown = -1; // the city in the tooltip
   let pinned = -1; // the city chosen by a click, tap, Enter or the list: its tooltip returns after a hover elsewhere
   let frame = 0;
-  const aspect = () => (map.clientWidth ? map.clientHeight / map.clientWidth : HEIGHT / WIDTH);
+  const aspect = () => (map.clientWidth ? map.clientHeight / map.clientWidth : bounds.h / bounds.w);
   const fit = (cx, cy, z) => {
-    const w = WIDTH / z;
+    const w = bounds.w / z;
     const h = w * aspect();
-    const left = Math.min(Math.max(cx - w / 2, 0), WIDTH - w);
-    const top = h >= HEIGHT ? (HEIGHT - h) / 2 : Math.min(Math.max(cy - h / 2, 0), HEIGHT - h);
+    const left = Math.min(Math.max(cx - w / 2, bounds.x), bounds.x + bounds.w - w);
+    const top = h >= bounds.h
+      ? bounds.y + (bounds.h - h) / 2
+      : Math.min(Math.max(cy - h / 2, bounds.y), bounds.y + bounds.h - h);
     return { x: left, y: top, w, h };
   };
   const centre = () => [view.x + view.w / 2, view.y + view.h / 2];
-  const scale = () => (map.clientWidth || WIDTH) / view.w; // px per map unit
+  const scale = () => (map.clientWidth || bounds.w) / view.w; // px per map unit
 
+  // Widths in pixels, the same at every zoom; the legend's are set with them.
+  const hexWidth = (count) => Math.max(Math.min(Math.max(map.clientWidth / 64, 6.4), 9.2) * Math.sqrt(count), 9);
   const draw = () => {
-    zoom = WIDTH / view.w;
+    if (hex) panel.querySelectorAll('.cmap-hexkey').forEach((key) => key.style.setProperty('--d', `${hexWidth(Number(key.dataset.count)).toFixed(1)}px`));
+    zoom = bounds.w / view.w;
     svg.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.w.toFixed(2)} ${view.h.toFixed(2)}`);
-    const floor = minRadius / scale();
-    circles.forEach((circle, i) => circle.setAttribute('r', Math.max(baseRadius(cities[i].count) / Math.sqrt(zoom), floor).toFixed(2)));
+    const s = scale();
+    const floor = minRadius / s;
+    circles.forEach((circle, i) => {
+      const r = hex
+        ? hexWidth(cities[i].count) / 2 / s
+        : Math.max(baseRadius(cities[i].count) / Math.sqrt(zoom), floor);
+      circle.setAttribute('r', r.toFixed(2));
+      if (hex) circle.nextSibling.setAttribute('d', hexagon(Number(circle.getAttribute('cx')), Number(circle.getAttribute('cy')), 2 * r));
+    });
     map.dataset.zoom = String(Math.round(zoom * 100) / 100);
     // Keep zoom controls focusable via aria-disabled so keyboard users do not lose focus on reaching a limit or pressing Reset.
     zoomIn.setAttribute('aria-disabled', String(zoom >= MAX_ZOOM - 0.01));
@@ -195,7 +256,7 @@ function init(root, panel, paths) {
   const zoomBy = (factor, point, smooth = true) => {
     const z = Math.min(Math.max(zoom * factor, 1), MAX_ZOOM);
     const [px, py] = point || centre();
-    const w = WIDTH / z;
+    const w = bounds.w / z;
     const h = w * aspect();
     const cx = px + (view.x + view.w / 2 - px) * (w / view.w);
     const cy = py + (view.y + view.h / 2 - py) * (h / view.h);
@@ -364,7 +425,7 @@ function init(root, panel, paths) {
 
   zoomIn.addEventListener('click', () => { if (zoomIn.getAttribute('aria-disabled') !== 'true') zoomBy(2); });
   zoomOut.addEventListener('click', () => { if (zoomOut.getAttribute('aria-disabled') !== 'true') zoomBy(0.5); });
-  reset.addEventListener('click', () => { if (reset.getAttribute('aria-disabled') !== 'true') go(fit(WIDTH / 2, HEIGHT / 2, 1)); });
+  reset.addEventListener('click', () => { if (reset.getAttribute('aria-disabled') !== 'true') go(fit(bounds.x + bounds.w / 2, bounds.y + bounds.h / 2, 1)); });
   if (window.ResizeObserver) {
     new ResizeObserver(() => {
       if (!map.clientWidth) return;
@@ -389,7 +450,9 @@ function init(root, panel, paths) {
     button.setAttribute('aria-label', `${labelText}: show on the map`);
     name.replaceWith(button);
     buttons.push(button);
-    button.addEventListener('click', () => {
+    button.addEventListener('click', (event) => {
+      // Before the zoom: focus moves the map on its own, at the zoom it has.
+      if (root.classList.contains('cmap-compact') && event.detail === 0) circles[i].focus({ preventScroll: true });
       pin(i);
       reveal(i, Math.max(zoom, CITY_ZOOM));
       const box = map.getBoundingClientRect();
@@ -403,6 +466,6 @@ function init(root, panel, paths) {
     });
   }
 
-  view = fit(WIDTH / 2, HEIGHT / 2, 1);
+  view = fit(bounds.x + bounds.w / 2, bounds.y + bounds.h / 2, 1);
   draw();
 }
