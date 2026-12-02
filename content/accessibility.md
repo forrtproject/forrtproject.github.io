@@ -38,7 +38,7 @@ Automated checks find only some problems. Passing them does not show that a page
 
 ## Known problems
 
-- **Content from other sites.** Videos, calendars, charts and teaching activities come from other services, and we cannot change how they work. Where we can, we link to the original page as well.
+- **Content from other sites.** Videos, forms, calendars, charts and teaching activities come from other services, and we cannot change how they work. Where we can, we link to the original page as well.
 - **The chart on the NOWHERE Lab page.** Datawrapper's chart fails automated checks for screen reader labels and keyboard focus.
 - **Headings in older pages.** Some hand-written pages skip heading levels, which can make them harder to navigate with a screen reader.
 - **The booklet.** The flipbook viewer has not been tested with a keyboard or screen reader. The booklet is also available as a PDF.
