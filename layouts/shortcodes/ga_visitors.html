@@ -1,7 +1,7 @@
 {{/* /about/visitors/: Google Analytics figures for the past 30 days and, once data-processing.yml has them, the past
      year. The shortcode's inner text is the page's introduction, set beside the switch between the two periods.
      Without JavaScript both periods show one after the other, without the map and the chart.
-     Styles: assets/css/doors/visitors.css. Map, chart and switch: assets/js/doors/visitors.js. */}}
+     Styles: assets/css/visitors.css. Map, chart and switch: assets/js/visitors.js. */}}
 {{ $ga := hugo.Data.ga_data | default dict }}
 {{ $periods := slice (dict "id" "past-30-days" "label" "Past 30 days" "regions" $ga.regions "pages" $ga.top_pages "daily" $ga.daily_visitors "bins" (slice 1 10 50 100 500 1000)) }}
 {{ if or $ga.regions_yearly $ga.top_pages_yearly $ga.daily_visitors_yearly }}
@@ -25,5 +25,5 @@
   {{ range $periods }}{{ partial "visitors/period.html" . }}{{ end }}
 </div>
 <script src="{{ "vendor/assets/chart.js/4.6.1/chart.min.js" | relURL }}" defer></script>
-{{ $js := resources.Get "js/doors/visitors.js" | js.Build (dict "minify" true "format" "iife" "target" "es2019") | fingerprint "md5" }}
+{{ $js := resources.Get "js/visitors.js" | js.Build (dict "minify" true "format" "iife" "target" "es2019") | fingerprint "md5" }}
 <script src="{{ $js.RelPermalink }}" defer></script>

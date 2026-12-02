@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the castle's still image from the same bundle the home page loads.
 
-Run after a build: python3 scripts/rebrand/render_castle_still.py <public-dir> assets/images/doors/castle-still.webp
+Run after a build: python3 scripts/rebrand/render_castle_still.py <public-dir> assets/images/castle-still.webp
 
 Needs Playwright and Pillow. Renders the finished stone tower on a wide transparent canvas.
 The home page crops it with `object-fit: cover`, and the scene scales by height, so the still

@@ -33,7 +33,7 @@
 <div class="people-top">
 <div class="people-about">{{ $page.Content }}</div>
 <div class="people-finder">
-{{ partial "doors/list_filter" (dict "label" "Find a person" "placeholder" "Type a name" "noun" "people" "list" ".people-wall > :first-child" "nojump" true) }}
+{{ partial "list_filter" (dict "label" "Find a person" "placeholder" "Type a name" "noun" "people" "list" ".people-wall > :first-child" "nojump" true) }}
 <nav class="people-az" aria-label="Surnames by letter">
   {{- range $alphabet }}
   {{- if where $people "letter" . }}<a class="people-az-link" href="#letter-{{ cond (eq . "#") "other" (lower .) }}">{{ . }}</a>

@@ -2,7 +2,7 @@
 
 How pages on forrt.org should look and behave, for anyone changing a template, a style or the layout of a page, on any part of the site. The site uses the Doors design, which came out of community feedback on the earlier site and a design brief; this guide holds what still applies from both, together with the principles learnt from applying Doors across the site's templates.
 
-Styles live in `assets/css/doors/`, with colours and type defined once in `tokens.css`. Shared page parts are in `layouts/partials/doors/` and `layouts/shortcodes/`.
+Styles live in `assets/css/`, with colours and type defined once in `tokens.css`. Shared page parts are in `layouts/partials/` and `layouts/shortcodes/`.
 
 ## 1. Character
 
@@ -67,8 +67,8 @@ Every repeated device has to earn its place. In practice:
 - No italics anywhere outside references, including menus, captions, labels and quotes. A publication's venue is part of its reference, so a journal name on a publication card is italic. Emphasis is semi-bold.
 - Headings, buttons and labels are in sentence case.
 - Paragraphs keep to a measure of about 640 px (`--measure` in `article.css`), so reading lines average about 75 characters, and no rendered line reaches 100. The reading column is for prose; tables, tools, programmes and directories may use the full width.
-- On a wide page, prose never stands alone in the narrow column with an empty band beside it. When a full-width list follows, the list starts beside the prose or flows around it (Teams). Otherwise something useful sits beside the prose, such as a contents card, an image, the article's authors with their photos, the ways to take part (Nowhere Lab), or the search of a list long enough to need one (Community, §4). A date alone is not enough: on news, Educators' Corner and Pedagogies articles the card also names the authors (`doors/reading_card.html`). Nothing beside or around the prose says the same thing twice: the card names the authors so the byline beside it does not, and the section is linked by the breadcrumb and the heading of the cards at the end, not again in the card. The measure is for the length of lines, not a reason to leave half the screen empty.
-- Nor does prose stand alone in the middle of the screen on the reading layout. A page with no contents, dates or contact for its side card gets the other pages of its menu group there instead (`doors/section_nav_card.html`), without those its text already links; phones have the menu for that and leave the card out. Pages outside the menu groups (Submit, Imprint, the authors index, 404), or with fewer than two unlinked peers left to list, stand alone.
+- On a wide page, prose never stands alone in the narrow column with an empty band beside it. When a full-width list follows, the list starts beside the prose or flows around it (Teams). Otherwise something useful sits beside the prose, such as a contents card, an image, the article's authors with their photos, the ways to take part (Nowhere Lab), or the search of a list long enough to need one (Community, §4). A date alone is not enough: on news, Educators' Corner and Pedagogies articles the card also names the authors (`reading_card.html`). Nothing beside or around the prose says the same thing twice: the card names the authors so the byline beside it does not, and the section is linked by the breadcrumb and the heading of the cards at the end, not again in the card. The measure is for the length of lines, not a reason to leave half the screen empty.
+- Nor does prose stand alone in the middle of the screen on the reading layout. A page with no contents, dates or contact for its side card gets the other pages of its menu group there instead (`section_nav_card.html`), without those its text already links; phones have the menu for that and leave the card out. Pages outside the menu groups (Submit, Imprint, the authors index, 404), or with fewer than two unlinked peers left to list, stand alone.
 - Use the FORRT logo as supplied. Century Schoolbook is not a web font here.
 - On desktop, an open header menu is a card under its button, with its first column beneath the button's label, staying inside the header row. It has at most three columns; four groups sit two by two so headings align. The overview link that heads it is semi-bold.
 
@@ -78,13 +78,13 @@ Before writing a new component, check these:
 
 | Need | Use |
 |---|---|
-| A page with a lead image beside its title | `doors/page_hero.html`, through `hero_image` in front matter (AWoP, Citational Justice, AI in Metascience) |
+| A page with a lead image beside its title | `page_hero.html`, through `hero_image` in front matter (AWoP, Citational Justice, AI in Metascience) |
 | A set of actions as cards | `{{< action_cards >}}` |
 | Search and a count over a long list | `{{< list_filter >}}`, with `noun` for the count ("Showing 12 of 436 effects") |
-| Contents on a phone | `doors/toc_phone.html`: an open, labelled list; a list of more than six sections shows the first five, with a button for the rest |
-| Names with links | `doors/name_list.html` |
-| Keywords on a resource | `doors/resource_keywords.html` |
-| Previous and next | `doors/pager.html`: Previous on the left, Next on the right; at the end of an article, `doors/read_next.html` shows them with related articles as the news list's cards |
+| Contents on a phone | `toc_phone.html`: an open, labelled list; a list of more than six sections shows the first five, with a button for the rest |
+| Names with links | `name_list.html` |
+| Keywords on a resource | `resource_keywords.html` |
+| Previous and next | `pager.html`: Previous on the left, Next on the right; at the end of an article, `read_next.html` shows them with related articles as the news list's cards |
 | Information to keep but not lead with | a `details` disclosure with a plain label |
 
 Images in the first screen are not lazy-loaded.

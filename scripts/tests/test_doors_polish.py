@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class DoorsPolishContractTests(unittest.TestCase):
     def test_disciplines_doi_links_use_accessible_link_token(self):
-        css = (ROOT / "assets/css/doors/clusters.css").read_text(encoding="utf-8")
+        css = (ROOT / "assets/css/clusters.css").read_text(encoding="utf-8")
         self.assertNotIn("#1c7ed6", css, "Low-contrast #1c7ed6 should stay replaced by var(--link)")
         for selector in (".sc-description a", ".publication-item a", ".ref-doi-link", ".rl-detail-doi-link"):
             pattern = rf"{re.escape(selector)}\s*\{{[^}}]*color:\s*var\(--link\)"
@@ -31,12 +31,12 @@ class DoorsPolishContractTests(unittest.TestCase):
         self.assertIn('lang="ar" dir="rtl"', tpl)
 
     def test_article_card_pictureless_news_category_is_accessible(self):
-        tpl = (ROOT / "layouts/partials/doors/article_card.html").read_text(encoding="utf-8")
+        tpl = (ROOT / "layouts/partials/article_card.html").read_text(encoding="utf-8")
         self.assertIn('<div class="ac-thumb ac-panel ac-panel-{{ $tone | default 1 }}"><strong>', tpl)
         self.assertNotIn('ac-panel-{{ $tone | default 1 }}" aria-hidden="true"', tpl)
 
     def test_reading_card_keeps_forrt_box_and_supports_contact(self):
-        card = (ROOT / "layouts/partials/doors/reading_card.html").read_text(encoding="utf-8")
+        card = (ROOT / "layouts/partials/reading_card.html").read_text(encoding="utf-8")
         self.assertNotIn("$forrtOnly", card)
         self.assertIn("$p.Params.contact", card)
         self.assertIn("<dt>Contact</dt>", card)
@@ -48,12 +48,12 @@ class DoorsPolishContractTests(unittest.TestCase):
         self.assertIn('"Contact" %in% names(row)', ann)
 
     def test_edu_read_next_mobile_avoids_cropping_figures_without_styling_panels(self):
-        css = (ROOT / "assets/css/doors/article.css").read_text(encoding="utf-8")
+        css = (ROOT / "assets/css/article.css").read_text(encoding="utf-8")
         self.assertIn(".read-next-edu .ac-thumb:not(.ec-thumb-whole,.ac-panel){", css)
         self.assertIn(".read-next-edu .ac-thumb:not(.ec-thumb-whole,.ac-panel) img{width:100%;height:auto;min-height:0;object-fit:contain}", css)
 
     def test_crumbs_honors_explicit_label(self):
-        tpl = (ROOT / "layouts/partials/doors/crumbs.html").read_text(encoding="utf-8")
+        tpl = (ROOT / "layouts/partials/crumbs.html").read_text(encoding="utf-8")
         self.assertEqual(len(re.findall(r"if not \$\.label", tpl)), 2)
 
     def test_clusters_default_count_gates_hidden_specialist_label_on_is_filtered(self):

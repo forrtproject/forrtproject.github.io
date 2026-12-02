@@ -1,5 +1,5 @@
 # Doors theme metadata for the Academic theme's Sass variables. The design's own colours
-# are the CSS variables in assets/css/doors/tokens.css; these repeat the few it needs so
+# are the CSS variables in assets/css/tokens.css; these repeat the few it needs so
 # Bootstrap-based pages match until they are redesigned. Values from the identity guide.
 name = "doors"
 light = true

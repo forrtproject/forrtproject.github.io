@@ -1,7 +1,7 @@
 {{/* A suggested citation with a copy button. Either quote a work from the shared bibliography,
      {{< citation-card key="Asai2026OpenScholar" />}}, or write the reference inside the shortcode.
      Long author lists show three authors until the reader asks for all (citations/authors);
-     the copy button always copies the full reference (assets/js/doors/references.js). */}}
+     the copy button always copies the full reference (assets/js/references.js). */}}
 {{- if not (.Page.Store.Get "cite_us_css") -}}
 {{- .Page.Store.Set "cite_us_css" true -}}
 {{ $css := resources.Get "css/cite_us.css" }}
