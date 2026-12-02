@@ -69,7 +69,7 @@ Hard checks (exit 1 if any fails):
      their first letter.
   34. The Visitors page names its most-read pages by title, not as a path,
      whenever this build has the page.
-  35. No page renders an empty <ul class="network-icon">.
+  37. No page renders an empty <ul class="network-icon">.
 
 Report-only sections (never fail): pages with no <h1>, the
 site-wide share of images that carry both width and height, pages whose
@@ -1183,6 +1183,10 @@ def check_visitors_page_titles(public_dir, base_prefix=""):
         rel = href_path.strip("/")
         target = os.path.join(public_dir, rel, "index.html") if rel else os.path.join(public_dir, "index.html")
         if re.match(r"(?:https?://)?(?:www\.)?forrt\.org|/", text) and os.path.exists(target):
+            # Analytics still lists a renamed page's old address, which is now a redirect without a title.
+            with open(target, encoding="utf-8", errors="replace") as handle:
+                if re.search(r"http-equiv=[\"']?refresh", handle.read(2000)):
+                    continue
             failures.append("about/visitors/index.html: %s is shown as %r, not its title" % (href, text))
     return sorted(set(failures))
 
@@ -1226,7 +1230,7 @@ def main(public_dir, summaries=None):
         "32. Bulgarian glossary language metadata, headings and links": check_bulgarian_glossary(pages),
         "33. each glossary hub lists every letter once": check_glossary_hub_letters(public_dir),
         "34. the Visitors page names its most-read pages by title": check_visitors_page_titles(public_dir, base_prefix),
-        '35. no page renders an empty <ul class="network-icon">': [p.path for p in pages if p.empty_network_icons],
+        '37. no page renders an empty <ul class="network-icon">': [p.path for p in pages if p.empty_network_icons],
     }
     conditional = check_conditional_assets(pages)
     results["3. conditional highlight.js / mermaid loading"] = [
