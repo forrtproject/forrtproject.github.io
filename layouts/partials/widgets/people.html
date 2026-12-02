@@ -20,7 +20,7 @@
 <div class="people-layout">
 <div class="people-intro">
 {{ with $page.Content }}<div class="people-about">{{ . }}</div>{{ end }}
-{{ partial "doors/list_filter" (dict "label" "Find a person" "placeholder" "Type a name" "noun" "people" "list" ".people-wall") }}
+{{ partial "list_filter" (dict "label" "Find a person" "placeholder" "Type a name" "noun" "people" "list" ".people-wall") }}
 </div>
 <ul class="people-wall">
   {{ range sort $people "key" }}{{ partial "widgets/people-card.html" (dict "person" .page) }}{{ end }}

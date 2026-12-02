@@ -3,7 +3,7 @@
 
 Run: python3 scripts/rebrand/build_fonts.py <dir-with-source-ttfs> static/fonts/doors
 
-     python3 scripts/rebrand/build_fonts.py --icons <dir-with-font-awesome-files> static/fonts/doors assets/css/doors/icons.css
+     python3 scripts/rebrand/build_fonts.py --icons <dir-with-font-awesome-files> static/fonts/doors assets/css/icons.css
 
 Needs `pip install fonttools brotli`. Sources are the OFL files in github.com/google/fonts
 (ofl/newsreader, ofl/sourcesans3, ofl/notonaskharabic, ofl/notosansarabic). The Latin faces keep

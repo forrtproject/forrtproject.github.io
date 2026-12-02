@@ -26,7 +26,7 @@
     web: {{ with site.Data.disciplines_citation }}{{ .web | default "" | jsonify | safeJS }}{{ else }}""{{ end }}
   };
 
-  // The site's copy feedback (assets/js/doors/references.js): a check in the icon's place, only once copied.
+  // The site's copy feedback (assets/js/references.js): a check in the icon's place, only once copied.
   function copyDisciplinesCitation(button, key) {
     var text = disciplinesCitations[key] || '';
     if (window.forrtCopy) window.forrtCopy(button, text);

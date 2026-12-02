@@ -4,15 +4,15 @@
        carries each page's full plain text and runs to ~5 MB; these are the fields the tag browser needs, for the
        pages that actually have tags.
 
-       From the resources directory (doors/resource_index.html), for a curated resource: `y`, its material types as the
+       From the resources directory (resource_index.html), for a curated resource: `y`, its material types as the
        directory groups them; `d`, the opening of its abstract, cut again at a word to about 140 characters, so a
        visitor can tell a classroom activity from a paper; `c`, the numbers of its clusters on the clusters wheel,
        for their colour marks (the names are on /tags/ itself). Empty fields are left out.
        Tags are lower-cased so the browser matches without repeating the casing
        rules. Keys are short because they repeat on every row. */ -}}
 {{- $rows := slice -}}
-{{- $resources := (partialCached "doors/resource_index" (site.GetPage "/resources") "resources").items -}}
-{{- $clusterNum := partialCached "doors/cluster_numbers.html" "n" -}}
+{{- $resources := (partialCached "resource_index" (site.GetPage "/resources") "resources").items -}}
+{{- $clusterNum := partialCached "cluster_numbers.html" "n" -}}
 {{- range site.RegularPages -}}
   {{- $page := . -}}
   {{- $tags := partial "functions/page_tags.html" $page -}}
