@@ -1,6 +1,6 @@
 # The tower game
 
-A free-building Lego game that opens in a dialog from "Build it yourself" on the home page. `../doors/castle.js` loads it when a visitor presses that button.
+A free-building Lego game that opens in a dialog from "Build it yourself" on the home page. `../castle.js` loads it when a visitor presses that button.
 
 The site serves two prebuilt files from `static/js/tower/`, which have to stay in the same folder:
 

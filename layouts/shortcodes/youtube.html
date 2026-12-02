@@ -1,5 +1,5 @@
 {{/* A YouTube video as a poster and a link. Nothing loads from YouTube until a visitor plays it, from
-     assets/js/doors/site.js. Add each video's poster to static/img/video-thumbnails/<id>.webp; without one
+     assets/js/site.js. Add each video's poster to static/img/video-thumbnails/<id>.webp; without one
      the poster is a plain panel. Usage as Hugo's own: {{< youtube ID >}} or {{< youtube id="ID" title="..." >}}. */}}
 {{ $id := .Get "id" | default (.Get 0) }}
 {{ $title := .Get "title" | default (printf "Play video %d on this page" (add .Ordinal 1)) }}

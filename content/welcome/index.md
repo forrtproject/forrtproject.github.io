@@ -21,7 +21,7 @@ steps:
     url: "/about/get-involved/"
 
 # FORRT's projects by area, each area behind its door with the home page's illustration
-# (assets/images/doors/<image>.webp) and colour.
+# (assets/images/<image>.webp) and colour.
 areas:
   - key: edu
     title: "Education & Pedagogy"

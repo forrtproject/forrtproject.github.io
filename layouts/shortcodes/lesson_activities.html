@@ -1,7 +1,7 @@
 {{/*
   Renders the teaching activities from data/lesson_activities.json for the Doors Lesson Plans page.
   Regenerate data with: python3 scripts/build_lesson_activities.py
-  Reuses doors/list_filter (site.js) for search, cluster filtering (clusters with 2+ activities), live count and
+  Reuses list_filter (site.js) for search, cluster filtering (clusters with 2+ activities), live count and
   progressive "Show more" (12 on desktop, 6 on phones), and .clamp-desc (site.js) for link-free descriptions
   (3 lines on desktop, 4 lines on phones before "more"). Each card leads with its title (linked only when the
   resource cell starts with a bare URL and carries no explanatory text), description and one quiet line of
@@ -27,7 +27,7 @@
 
 <div class="lesson-activities" id="lesson-activities">
   <div class="lesson-activities-toolbar">
-    {{ partial "doors/list_filter" (dict
+    {{ partial "list_filter" (dict
       "label" "Search the activities"
       "placeholder" "e.g. replication, p-hacking, FAIR, seminar"
       "noun" "activities"

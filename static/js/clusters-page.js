@@ -681,7 +681,7 @@
       }
       /* Reflect the anchor in the address bar without re-scrolling (no hashchange). */
       try { window.history.replaceState(null, '', '#' + anchor); } catch (err) {}
-      /* The site's copy feedback (assets/js/doors/references.js): a check in the icon's place, only once copied;
+      /* The site's copy feedback (assets/js/references.js): a check in the icon's place, only once copied;
          if the clipboard is blocked, the link is offered to copy by hand. */
       if (window.forrtCopy) window.forrtCopy(btn, url, { said: 'Link copied.', onFail: function () { window.prompt('Copy this link:', url); } });
       else window.prompt('Copy this link:', url);

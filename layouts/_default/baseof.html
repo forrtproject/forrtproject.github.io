@@ -15,14 +15,14 @@
 <body id="top"{{ if strings.HasSuffix .RelPermalink "/glossary/references/" }} class="references-page"{{ end }}>
   <a class="skip" href="#main">Skip to content</a>
 
-  {{ if partial "doors/on_theme" . }}
+  {{ if partial "on_theme" . }}
   {{/* The theme's script still expects these on the pages that load it. */}}
   <script>const isSiteThemeDark = false;</script>
   {{ end }}
 
   {{ partial "search" . }}
 
-  {{ partial "doors/header" . }}
+  {{ partial "header" . }}
 
   <main id="main" tabindex="-1">
   {{ block "main" . }}{{ end }}

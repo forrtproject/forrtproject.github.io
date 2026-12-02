@@ -14,7 +14,7 @@
 {{- $parts := slice -}}
 {{- range $s := hugo.Data.summaries -}}
   {{- if and $s.Title (or (not $deiOnly) (in $s.Title "⌺")) -}}
-    {{- $title := partial "doors/summary_title" $s.Title -}}
+    {{- $title := partial "summary_title" $s.Title -}}
     {{- $name := $title.name | plainify -}}
     {{- $url := printf "%s#%s" $page.Permalink $s.Id -}}
     {{- $article := dict

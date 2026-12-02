@@ -18,7 +18,7 @@ menu:
 # Prev/next pager order (if `docs_section_pager` enabled in `params.toml`)
 weight: 2
 
-# Questions to start from (layouts/partials/doors/summary_questions.html, which says how to write them): a few
+# Questions to start from (layouts/partials/summary_questions.html, which says how to write them): a few
 # show, picked at random from different topics; without JavaScript, the first three (one on a phone).
 questions:
   - question: "How often did Nature's respondents report failing to reproduce others' experiments?"
