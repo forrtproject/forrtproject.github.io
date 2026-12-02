@@ -1819,20 +1819,20 @@ def check_lesson_activities(browser, base, failures):
            f"initial count matches shown cards: {page.locator('.list-filter-count').text_content()!r}")
     expect(page.evaluate("document.getElementById('lesson-activities-drawer')?.open === true"), "cluster filter drawer opens on desktop")
 
-    # Opening Details on card 1 does not stretch its neighbour in row 1, and holds no nested clamp-more toggle.
-    neighbour_before = page.evaluate("Math.round(document.querySelectorAll('.lesson-activity-card')[1].getBoundingClientRect().height)")
+    # Opening Details on card 1 does not change the height of its neighbour in row 1 or cards in row 2,
+    # and holds no nested clamp-more toggle.
+    heights_before = page.evaluate("[...document.querySelectorAll('.lesson-activity-card')].slice(0, 6).map((c) => Math.round(c.getBoundingClientRect().height))")
     page.locator(".lesson-activity-card .lesson-activity-details > summary").first.click()
     open_check = page.evaluate("""() => {
-      const cards = document.querySelectorAll('.lesson-activity-card');
+      const cards = [...document.querySelectorAll('.lesson-activity-card')].slice(0, 6);
       return {
         open: cards[0].querySelector('.lesson-activity-details')?.open === true,
-        c0: Math.round(cards[0].getBoundingClientRect().height),
-        c1: Math.round(cards[1].getBoundingClientRect().height),
+        heights: cards.map((c) => Math.round(c.getBoundingClientRect().height)),
         nestedMore: cards[0].querySelectorAll('.lesson-activity-details .clamp-more').length,
       };
     }""")
-    expect(open_check["open"] and open_check["c1"] <= neighbour_before + 4 and open_check["nestedMore"] == 0,
-           f"opening Details does not stretch its neighbour or nest a 'more' toggle: before={neighbour_before}, {open_check}")
+    expect(open_check["open"] and open_check["heights"][1:] == heights_before[1:] and open_check["nestedMore"] == 0,
+           f"opening Details leaves neighbours and other rows unchanged and nests no 'more' toggle: before={heights_before}, {open_check}")
     page.locator(".lesson-activity-card .lesson-activity-details > summary").first.click()
 
     # Show more reveals the next 12 cards and moves keyboard focus into the newly revealed card.
@@ -1842,33 +1842,69 @@ def check_lesson_activities(browser, base, failures):
     expect(page.evaluate("document.activeElement?.closest('.lesson-activity-card') !== null"),
            "Show more moves focus into the newly revealed card")
 
-    # Only clusters with 2+ activities appear as chips, and every chip's count matches the exact cards shown.
+    # Only clusters with 2+ activities appear as chips; each chip's count matches shown cards, and searching each
+    # cluster's name returns at least as many cards as its chip filter does (fields stay space-separated in the index).
     chips = page.locator(".lesson-activity-chip")
-    mismatches = []
+    mismatches, search_misses = [], []
     min_chip_count = 999
     for i in range(chips.count()):
         chip = chips.nth(i)
-        label = chip.text_content().strip()
         expected_n = int(chip.locator(".lesson-activity-chip-count").text_content().strip())
+        name = chip.evaluate("(b) => [...b.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim()")
         min_chip_count = min(min_chip_count, expected_n)
         chip.click()
         shown = page.evaluate(visible_cards)
         more_hidden = not page.locator(".lesson-activities-more").is_visible()
         if shown != expected_n or not more_hidden:
-            mismatches.append(f"{label}: expected {expected_n}, got {shown} (more_hidden={more_hidden})")
+            mismatches.append(f"{name}: expected {expected_n}, got {shown} (more_hidden={more_hidden})")
         chip.click()  # Toggle back off.
+        page.fill("#list-filter-input", name)
+        searched = page.evaluate(visible_cards)
+        if searched < expected_n:
+            search_misses.append(f"{name}: filter={expected_n}, search={searched}")
+        page.fill("#list-filter-input", "")
     expect(min_chip_count >= 2, f"singleton clusters stay out of the chip row (min count {min_chip_count})")
     expect(not mismatches, f"every cluster chip count matches the cards shown: {mismatches[:3]}")
+    expect(not search_misses, f"searching each cluster name returns at least its filter count: {search_misses[:3]}")
 
-    # Singleton-cluster activities remain findable by search; bulleted outcomes render as lists without stray hyphens.
+    # Search reaches field boundaries ("gain a clear overview" follows <dt>Learning outcomes</dt>) and singleton clusters.
+    page.fill("#list-filter-input", "gain a clear overview")
+    expect(page.evaluate(visible_cards) >= 1, "search finds 'gain a clear overview' across field boundaries")
     page.fill("#list-filter-input", "FAIR")
     expect(page.evaluate(visible_cards) >= 1, "singleton cluster 'FAIR' remains findable by search")
-    page.fill("#list-filter-input", "Optimism about the future")
-    bullet_ok = page.evaluate("""() => {
-      const card = [...document.querySelectorAll('.lesson-activity-card')].find((c) => !c.hidden);
-      return card ? card.querySelectorAll('.lesson-activity-outcomes-list li').length >= 2 : false;
+
+    # Title promotion, internal forrt.org links, unclamped linked descriptions, split multi-line titles & bullets.
+    card_checks = page.evaluate("""() => {
+      const cards = [...document.querySelectorAll('.lesson-activity-card')];
+      const byTitle = (prefix) => cards.find((c) => c.querySelector('.lesson-activity-title').textContent.trim().startsWith(prefix));
+      const explanatoryPlain = ['Open access', 'Fake preregistration', '"Prediction Markets"'].map((name) => {
+        const c = byTitle(name);
+        return c ? {
+          name,
+          hasTitleLink: Boolean(c.querySelector('.lesson-activity-title a')),
+          detailRes: c.querySelector('.lesson-activity-extra-resources dd')?.textContent.trim() || '',
+        } : {name, missing: true};
+      });
+      const internal = byTitle('Teaching the how and why of replication studies');
+      const internalLink = internal?.querySelector('.lesson-activity-title a');
+      const clampedWithLink = cards.filter((c) => c.querySelector('.lesson-activity-desc.clamp-desc a')).length;
+      const multiline = byTitle('Open science can enhance research quality and collaboration');
+      const opt = byTitle('Optimism about the future of Psychological Science');
+      return {
+        explanatoryPlain,
+        internalOk: Boolean(internalLink && !internalLink.getAttribute('target') && !internalLink.querySelector('.fa-external-link-alt')),
+        clampedWithLink,
+        multilineSingleLine: multiline ? !multiline.querySelector('.lesson-activity-title').textContent.includes('Ineke Wessel')
+          && multiline.querySelector('.lesson-activity-desc').textContent.includes('Ineke Wessel') : false,
+        bulletCount: opt ? opt.querySelectorAll('.lesson-activity-outcomes-list li').length : 0,
+      };
     }""")
-    expect(bullet_ok, "hyphen-bulleted outcomes render as a list inside Details")
+    expect(all(not x.get("missing") and not x["hasTitleLink"] and bool(x["detailRes"]) for x in card_checks["explanatoryPlain"]),
+           f"explanatory resource cells stay plain titles with original text in Details: {card_checks['explanatoryPlain']}")
+    expect(card_checks["internalOk"], "forrt.org title link stays internal with no target=_blank or external icon")
+    expect(card_checks["clampedWithLink"] == 0, f"descriptions with links are never clamped: {card_checks['clampedWithLink']}")
+    expect(card_checks["multilineSingleLine"], "multi-line title splits subtitle into the start of the description")
+    expect(card_checks["bulletCount"] >= 2, f"hyphen-bulleted outcomes render as a list inside Details ({card_checks['bulletCount']} items)")
 
     # Search with no match shows empty state; Reset restores initial subset and focuses search input.
     page.fill("#list-filter-input", "zzzzqqqq")

@@ -176,9 +176,9 @@ Browse all lesson plans | The full collection in FORRT's OSF repository | https:
 
 ## Contribute
 
-You can still contribute to the collection of Lesson Plans by adding your ideas to the [Activities tab of our Google sheet](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit#gid=0). Furthermore, if you would like your lesson plans to be included among the several others [in this OSF repository](https://osf.io/th254/), please use the [Lesson Plan's template](https://docs.google.com/document/d/1OMyhKBUUceJHvZRJ0lNSclDXBcoYpQQDCn-zJ_2teXI/edit) and contact Madeleine Pownall or Flavio Azevedo at FORRT's slack channel. Or feel free to email [info@forrt.org](mailto:info@forrt.org).
+You can contribute to the collection of Lesson Plans by adding your ideas to the [Activities tab of our Google sheet](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit#gid=0). Furthermore, if you would like your lesson plans to be included among the several others [in this OSF repository](https://osf.io/th254/), please use the [Lesson Plan's template](https://docs.google.com/document/d/1OMyhKBUUceJHvZRJ0lNSclDXBcoYpQQDCn-zJ_2teXI/edit) and contact Madeleine Pownall or Flavio Azevedo at FORRT's slack channel. Or feel free to email [info@forrt.org](mailto:info@forrt.org).
 
-We hope to keep producing more Lesson Plans, so please check this space. Our community is working on this ["Table of Activities"](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit#gid=0) to which you can add your own ideas (see how to contribute below) and help us empower educators and stakeholders with high quality and accessible lesson plans (and educational materials) to accelerate institutional change towards the integration of open and reproducible science into Higher Education curricula!
+We hope to keep producing more Lesson Plans, so please check this space. Your ideas help empower educators and stakeholders with high quality and accessible lesson plans (and educational materials) to accelerate institutional change towards the integration of open and reproducible science into Higher Education curricula!
 
 </div>
 <div class="lesson-plan-panel">
@@ -193,30 +193,14 @@ Please consider [giving us your feedback (critical or otherwise) when using thes
 </div>
 
 <div class="lesson-plan-sheet">
-<div class="lesson-plan-pair lesson-plan-sheet-head">
-<div>
 
 ## Pedagogical Activities
 
-<div class="lesson-plan-sheet-links">
-
-Suggest an activity in [FORRT's Table of Activities (Google Sheets)](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit#gid=0). We review suggestions before adding them here.
-
-</div>
-</div>
-<div class="lesson-plan-panel">
-
-### Contributorship
-
-In line with principles enshrined in FORRT, this google-sheet is an open online contributorship project. The work of all contributors is valued and formally recognized. With this, we hope to expand the scope and diversity of FORRT’s mission and its team.
-
-These resources were created as part of the Society for Improving Psychological Science (SIPS) hackathon at the 2021 Annual Conference, and we detail this collaborative process in the [article](https://doi.org/10.1037/stl0000307).
-
-</div>
-</div>
+Suggest an activity in [FORRT's Table of Activities (Google Sheets)](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit#gid=0); reviewed suggestions are added here.
 
 {{< lesson_activities >}}
 
+<div class="lesson-plan-pair lesson-plan-sheet-foot">
 <section class="lesson-plan-additional" aria-labelledby="additional-resources">
 
 ### Additional resources
@@ -228,6 +212,16 @@ These resources were created as part of the Society for Improving Psychological 
 - Journals on teaching psychology: Teaching of Psychology (Scholarly Teaching Corner), Scholarship of Teaching and Learning in Psychology, Psychology Teaching Review and Psychology Learning and Teaching
 
 </section>
+<div class="lesson-plan-panel">
+
+### Contributorship
+
+In line with principles enshrined in FORRT, this google-sheet is an open online contributorship project. The work of all contributors is valued and formally recognized. With this, we hope to expand the scope and diversity of FORRT’s mission and its team.
+
+These resources were created as part of the Society for Improving Psychological Science (SIPS) hackathon at the 2021 Annual Conference, and we detail this collaborative process in the [article](https://doi.org/10.1037/stl0000307).
+
+</div>
+</div>
 
 </div>
 

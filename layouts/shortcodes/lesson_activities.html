@@ -2,9 +2,10 @@
   Renders the teaching activities from data/lesson_activities.json for the Doors Lesson Plans page.
   Regenerate data with: python3 scripts/build_lesson_activities.py
   Reuses doors/list_filter (site.js) for search, cluster filtering (clusters with 2+ activities), live count and
-  progressive "Show more" (12 on desktop, 6 on phones), and .clamp-desc (site.js) for descriptions (3 lines on desktop,
-  4 lines on phones before "more"). Each card leads with its linked title, description and one quiet line of
-  time · delivery · medium, with outcomes, extra resources and reference in a native <details> disclosure.
+  progressive "Show more" (12 on desktop, 6 on phones), and .clamp-desc (site.js) for link-free descriptions
+  (3 lines on desktop, 4 lines on phones before "more"). Each card leads with its title (linked only when the
+  resource cell starts with a bare URL and carries no explanatory text), description and one quiet line of
+  time · delivery · medium, with outcomes, remaining/explanatory resources and reference in a native <details>.
   Without JavaScript every control stays hidden and all cards show in full.
 */}}
 {{ $data := index hugo.Data "lesson_activities" }}
@@ -56,20 +57,69 @@
   <div class="lesson-activities-results">
     <ul class="lesson-activities-list">
       {{ range $activities }}
-      {{ $title := .title }}
-      {{ $cleanTitle := replaceRE "\\s+" " " $title | strings.TrimSpace }}
-      {{ $slugs := slice }}
-      {{ range .clusters }}{{ $slugs = $slugs | append (urlize .) }}{{ end }}
-      {{ $resourceLinks := slice }}
-      {{ range .resources }}{{ if .url }}{{ $resourceLinks = $resourceLinks | append . }}{{ end }}{{ end }}
-      {{ $mainUrl := "" }}
-      {{ $extraResources := slice }}
-      {{ if gt (len $resourceLinks) 0 }}
-        {{ $mainUrl = (index $resourceLinks 0).url }}
-        {{ if gt (len $resourceLinks) 1 }}
-          {{ $extraResources = after 1 $resourceLinks }}
+      {{/* A title with a line break keeps only its first line as the heading; the rest opens the description. */}}
+      {{ $titleLines := split (replaceRE `\r\n?` "\n" .title) "\n" }}
+      {{ $headingTitle := strings.TrimSpace (index $titleLines 0) }}
+      {{ $titleRest := "" }}
+      {{ if gt (len $titleLines) 1 }}
+        {{ $restParts := slice }}
+        {{ range after 1 $titleLines }}
+          {{ $part := strings.TrimSpace . }}
+          {{ if $part }}{{ $restParts = $restParts | append $part }}{{ end }}
+        {{ end }}
+        {{ $titleRest = delimit $restParts " " }}
+        {{ if and $titleRest (not (findRE `[.!?]$` $titleRest)) }}
+          {{ $titleRest = printf "%s." $titleRest }}
         {{ end }}
       {{ end }}
+
+      {{/* Capitalise the first letter of the description (or prepended title remainder) in the template only. */}}
+      {{ $descSegments := slice }}
+      {{ if $titleRest }}
+        {{ $sub := printf "%s%s" (substr $titleRest 0 1 | upper) (substr $titleRest 1) }}
+        {{ $descSegments = $descSegments | append (dict "text" (printf "%s " $sub)) }}
+        {{ range .description }}{{ $descSegments = $descSegments | append . }}{{ end }}
+      {{ else }}
+        {{ range $i, $seg := .description }}
+          {{ if and (eq $i 0) (not $seg.url) (gt (len $seg.text) 0) }}
+            {{ $cap := printf "%s%s" (substr $seg.text 0 1 | upper) (substr $seg.text 1) }}
+            {{ $descSegments = $descSegments | append (dict "text" $cap) }}
+          {{ else }}
+            {{ $descSegments = $descSegments | append $seg }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      {{ $descHasLink := false }}
+      {{ range $descSegments }}{{ if .url }}{{ $descHasLink = true }}{{ end }}{{ end }}
+
+      {{/* Promote the first resource to the title only when the cell starts with a bare URL and has no explanatory text. */}}
+      {{ $res := .resources | default slice }}
+      {{ $hasExplanatoryRes := false }}
+      {{ range $res }}
+        {{ if not .url }}
+          {{ $sep := strings.TrimSpace .text }}
+          {{ if and $sep (not (in (slice "," ";" "/" "-" "and") $sep)) }}
+            {{ $hasExplanatoryRes = true }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      {{ $promoteTitle := and (gt (len $res) 0) (not $hasExplanatoryRes) (ne ((index $res 0).url | default "") "") }}
+      {{ $mainUrl := "" }}
+      {{ $mainInternal := false }}
+      {{ $extraResources := slice }}
+      {{ $detailResources := slice }}
+      {{ if $promoteTitle }}
+        {{ $rawMain := (index $res 0).url }}
+        {{ $u := urls.Parse $rawMain }}
+        {{ $mainInternal = in (slice "forrt.org" "www.forrt.org") (lower $u.Host) }}
+        {{ $mainUrl = cond $mainInternal ($u.RequestURI | relURL) $rawMain }}
+        {{ range after 1 $res }}{{ if .url }}{{ $extraResources = $extraResources | append . }}{{ end }}{{ end }}
+      {{ else if gt (len $res) 0 }}
+        {{ $detailResources = $res }}
+      {{ end }}
+
+      {{ $slugs := slice }}
+      {{ range .clusters }}{{ $slugs = $slugs | append (urlize .) }}{{ end }}
       {{ $facts := slice }}
       {{ range (slice .time .delivery .medium) }}
         {{ $v := . | strings.TrimSpace }}
@@ -77,18 +127,22 @@
           {{ $facts = $facts | append (printf "%s%s" (substr $v 0 1 | upper) (substr $v 1)) }}
         {{ end }}
       {{ end }}
-      {{ $hasDetails := or (gt (len .outcomes) 0) (gt (len $extraResources) 0) (gt (len .reference) 0) }}
+      {{ $hasDetails := or (gt (len .outcomes) 0) (gt (len $extraResources) 0) (gt (len $detailResources) 0) (gt (len .reference) 0) }}
       <li class="lesson-activity-card" data-facets="{{ delimit $slugs " " }}">
         <h3 class="lesson-activity-title{{ if not $mainUrl }} lesson-activity-title--plain{{ end }}">
           {{- if $mainUrl -}}
-            <a href="{{ $mainUrl }}" target="_blank" rel="noopener">{{ $title }} <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a>
+            {{- if $mainInternal -}}
+              <a href="{{ $mainUrl }}">{{ $headingTitle }}</a>
+            {{- else -}}
+              <a href="{{ $mainUrl }}" target="_blank" rel="noopener">{{ $headingTitle }} <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a>
+            {{- end -}}
           {{- else -}}
-            {{ $title }}
+            {{ $headingTitle }}
           {{- end -}}
         </h3>
-        {{ with .description }}
-        <div class="lesson-activity-desc clamp-desc" data-clamp-name="{{ $cleanTitle }}" data-clamp-above="4" data-clamp-above-phone="5">
-          <p>{{ partial "lesson_activity_text.html" . }}</p>
+        {{ if gt (len $descSegments) 0 }}
+        <div class="lesson-activity-desc{{ if not $descHasLink }} clamp-desc{{ end }}"{{ if not $descHasLink }} data-clamp-name="{{ $headingTitle }}" data-clamp-above="4" data-clamp-above-phone="5"{{ end }}>
+          <p>{{ partial "lesson_activity_text.html" $descSegments }}</p>
         </div>
         {{ end }}
         {{ with $facts }}
@@ -102,7 +156,8 @@
             <div class="lesson-activity-details-body">
               <dl>
                 {{ with .outcomes }}<div><dt>Learning outcomes</dt><dd>{{ partial "lesson_activity_outcomes.html" . }}</dd></div>{{ end }}
-                {{ if gt (len $extraResources) 0 }}<div class="lesson-activity-extra-resources"><dt>More resources</dt><dd>{{ range $i, $r := $extraResources }}{{ if $i }}, {{ end }}<a href="{{ $r.url }}" target="_blank" rel="noopener">{{ $r.text }}</a>{{ end }}</dd></div>{{ end }}
+                {{ if gt (len $detailResources) 0 }}<div class="lesson-activity-extra-resources"><dt>Supporting resources</dt><dd>{{ partial "lesson_activity_text.html" $detailResources }}</dd></div>{{ end }}
+                {{ if gt (len $extraResources) 0 }}<div class="lesson-activity-extra-resources"><dt>More resources</dt><dd>{{ range $i, $r := $extraResources }}{{ if $i }}, {{ end }}{{ $ru := urls.Parse $r.url }}{{ if in (slice "forrt.org" "www.forrt.org") (lower $ru.Host) }}<a href="{{ $ru.RequestURI | relURL }}">{{ $r.text }}</a>{{ else }}<a href="{{ $r.url }}" target="_blank" rel="noopener">{{ $r.text }}</a>{{ end }}{{ end }}</dd></div>{{ end }}
                 {{ with .reference }}<div><dt>Reference</dt><dd>{{ partial "lesson_activity_text.html" . }}</dd></div>{{ end }}
               </dl>
             </div>

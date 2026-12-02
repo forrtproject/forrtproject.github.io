@@ -1216,7 +1216,15 @@ if (listFilter) {
   // Each entry's text is read once, without its buttons (such as "and 9 more"), so controls are never searched.
   // Accents are set aside on both sides, so "Roseler" finds Röseler and "Lazic" finds Lazić.
   const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '');
-  const words_of = (item) => { const copy = item.cloneNode(true); copy.querySelectorAll('button').forEach((b) => b.remove()); return copy.textContent; };
+  const words_of = (item) => {
+    const copy = item.cloneNode(true);
+    copy.querySelectorAll('button').forEach((b) => b.remove());
+    copy.querySelectorAll('p, div, li, dt, dd, h1, h2, h3, h4, h5, h6, summary, td, th, br, .lesson-activity-cluster, .cluster-resources__type, .game-cluster').forEach((el) => {
+      el.before(' ');
+      el.after(' ');
+    });
+    return copy.textContent;
+  };
   const texts = new Map(sections.flatMap(({items}) => items.map((item) => [item, plain(words_of(item))])));
   const tokens = new Map([...texts.keys()].map((item) => [item, new Set((item.dataset.facets || '').split(' '))]));
   const total = texts.size;
