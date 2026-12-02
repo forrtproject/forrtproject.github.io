@@ -1,4 +1,4 @@
-/* The contributor analysis page: figures, charts and the network drawn by doors/network.js. */
+/* The contributor analysis page: figures, charts and the network drawn by network.js. */
 .analysis-page{padding:24px 0 56px}
 .analysis-head h1{font-size:clamp(36px,4.2vw,58px);line-height:1.06;letter-spacing:-.01em;margin:14px 0 0;text-wrap:balance}
 .analysis-standfirst{font:500 clamp(21px,1.9vw,25px)/1.4 var(--display);margin:18px 0 0;max-width:30em}
