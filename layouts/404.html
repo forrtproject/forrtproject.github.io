@@ -58,6 +58,8 @@
     { pattern: /^\/summaries(\/|$)/, target: base + '/' },
     { pattern: /^\/reversals(\/|$)/, target: base + '/' },
     { pattern: /^\/re-searchterms\/?$/, target: base + '/apps/re-searchterms.html' },
+    // /flora/ and /FLoRA/ are aliases; this catches other capitalisations.
+    { pattern: /^\/flora\/?$/i, target: base + '/replication-hub/flora/' },
 
     // Repo rename redirects (kebab-case migration). These sites live at the domain root,
     // so they take no base. Order: longer prefixes first.

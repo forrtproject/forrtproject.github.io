@@ -152,9 +152,12 @@ show_related = {docs = true, page = true, post = true, project = true, publicati
 
 # Default image for social sharing and search engines. Place image in `static/` folder and specify 'img/[image name]' here.
 # Use a 1200x630 PNG or JPG: X and LinkedIn do not render WebP previews.
-sharing_image = "img/forrt-share.png"
+# Previews often crop to the centre square, so keep the logo there (scripts/render_share_images.py).
+sharing_image = "img/forrt-share-logo.png"
 # Alt text for the sharing image (accessibility and og:image:alt). Defaults to site title if unset.
-sharing_image_alt = "FORRT - Framework for Open and Reproducible Research Training"
+sharing_image_alt = "The FORRT logo: a black tower above the word FORRT"
+# Alt text for the brick trays that pages without an image of their own share (site_head.html).
+sharing_tray_alt = "The FORRT logo on a tray of studded bricks"
 
 ############################
 ## Regional Settings
@@ -202,11 +205,11 @@ plugins_js  = []
 
 # JUST-OS chatbot.
 # Set `active = false` to display an "offline" state on the floating widget
-# and the standalone /just_os_chatbot page (e.g. while the backend is down)
+# and the standalone /just-os-chatbot page (e.g. while the backend is down)
 # instead of attempting to connect to the API.
 # Flip `active` back to true when the JUST-OS backend is healthy again.
 # `short_message` is shown in the floating-icon hover bubble.
-# `offline_message` is shown on the standalone /just_os_chatbot/ page.
+# `offline_message` is shown on the standalone /just-os-chatbot/ page.
 [justos_chatbot]
   active = true
   short_message = "Chatbot offline — we hope to bring it back soon"
@@ -309,7 +312,7 @@ plugins_js  = []
   #   1: Google Maps
   #   2: OpenStreetMap (Mapnik)
   #   3: OpenStreetMap (Mapbox)
-  engine = 2
+  engine = 0
   api_key = ""
   zoom = 15
 
@@ -338,7 +341,7 @@ plugins_js  = []
   # The 3D castle on the home page. Set to false to show only the still image.
   castle = true
   # Pages whose tables, maps, cards or lists need the full width: their paragraphs stay at reading width.
-  wide_pages = ["/about/get-involved", "/about/visitors", "/replication-hub/large-scale-replication-projects", "/citation-politics/toolkit", "/publications", "/about/partnerships", "/contributors", "/about/community", "/about/teams", "/cv", "/manuscript", "/about/booklet", "/just_os_chatbot", "/community-map", "/lesson-plans", "/ai-metascience", "/syllabus", "/neurodiversity-lessonbank", "/nowherelab", "/summaries", "/awards", "/testimonials"]
+  wide_pages = ["/about/get-involved", "/about/visitors", "/replication-hub/large-scale-replication-projects", "/citation-politics/toolkit", "/publications", "/about/partnerships", "/contributors", "/about/community", "/about/teams", "/cv", "/about/booklet", "/just-os-chatbot", "/community-map", "/lesson-plans", "/ai-metascience", "/syllabus", "/neurodiversity-lessonbank", "/nowherelab", "/summaries", "/awards", "/testimonials"]
   # Direct actions under a tool page's title (layouts/partials/doors/page_actions.html); the first is the main one.
   [[doors.page_actions]]
     path = "/awop"

@@ -63,6 +63,17 @@ Hard checks (exit 1 if any fails):
      sets it.
   31. No URL in sitemap.xml (or the sitemaps a sitemap index lists) is a page
      with robots noindex. A missing sitemap, or one that lists no URLs, fails.
+  32. Bulgarian glossary pages have Bulgarian DefinedTerm metadata, mark the
+     English part of the heading lang="en", and link only to existing internal glossary routes.
+  33. Each glossary hub lists every letter once, so terms in quotation marks file under
+     their first letter.
+  34. The Visitors page names its most-read pages by title, not as a path,
+     whenever this build has the page.
+  35. The old browser extension page redirects to FORRT ORE outside staging.
+     Staging leaves the separate extension site intact, and robots.txt drops
+     the retired extension sitemap URL.
+  36. No page embeds a Google Form that assets/gforms/ defines as the site's own form.
+  37. No page renders an empty <ul class="network-icon">.
 
 Report-only sections (never fail): pages with no <h1>, the
 site-wide share of images that carry both width and height, pages whose
@@ -130,6 +141,11 @@ class PageParser(HTMLParser):
         self._related_tag = None  # the element holding a term page's related terms (section.term-related)
         self.takeaway_links = []
         self._in_takeaways = False
+        self.anchors = []
+        self.h1_english_texts = []  # text of the elements marked lang="en" inside an <h1>
+        self._h1_english_tag = None
+        self.empty_network_icons = False
+        self._network_icon_items = None
 
     def _finish_ref_source(self):
         if self._ref_source is not None:
@@ -140,8 +156,14 @@ class PageParser(HTMLParser):
         attrs = dict(attrs)
         if tag == "li":
             self._finish_ref_source()
-        if tag == "ul" and "summary-takeaways" in (attrs.get("class") or "").split():
-            self._in_takeaways = True
+            if self._network_icon_items is not None:
+                self._network_icon_items += 1
+        if tag == "ul":
+            ul_classes = (attrs.get("class") or "").split()
+            if "summary-takeaways" in ul_classes:
+                self._in_takeaways = True
+            if "network-icon" in ul_classes:
+                self._network_icon_items = 0
         if tag == "a" and self._in_takeaways:
             self.takeaway_links.append(attrs.get("href") or "")
         if tag == "div":
@@ -182,6 +204,12 @@ class PageParser(HTMLParser):
             self._in_resource_heading = True
         if tag == "a" and self._in_resource_heading and attrs.get("href"):
             self.resource_links.append(attrs["href"])
+        # The English part of a translated term's heading: <bdi lang="en"> in Doors, <span lang="en"> on main.
+        if self._h1_depth and self._h1_english_tag is None and attrs.get("lang") == "en":
+            self._h1_english_tag = tag
+            self.h1_english_texts.append("")
+        if tag == "a" and attrs.get("href"):
+            self.anchors.append(attrs["href"])
         if tag == "h1":
             self._h1_depth += 1
         elif tag in ("script", "link"):
@@ -206,12 +234,19 @@ class PageParser(HTMLParser):
             self.code_classes.append(attrs.get("class") or "")
 
     def handle_endtag(self, tag):
+        if tag == self._h1_english_tag:
+            self.h1_english_texts[-1] = self.h1_english_texts[-1].strip()
+            self._h1_english_tag = None
         if tag in ("li", "ul"):
             self._finish_ref_source()
         if tag == "div":
             self._whole_card_picture = None
         if tag == "ul":
             self._in_takeaways = False
+            if self._network_icon_items is not None:
+                if self._network_icon_items == 0:
+                    self.empty_network_icons = True
+                self._network_icon_items = None
         if tag == "nav":
             self._in_crumbs = False
         if tag == self._related_tag:
@@ -253,6 +288,8 @@ class PageParser(HTMLParser):
             self._jsonld_buffer.append(data)
         if self._h1_depth > 0:
             self._h1_buffer.append(data)
+            if self._h1_english_tag is not None:
+                self.h1_english_texts[-1] += data
 
 
 class Page:
@@ -270,8 +307,8 @@ class Page:
                              if (m.get("name") or "").lower() == "description"]
         robots = " ".join((m.get("content") or "").lower() for m in parser.metas
                           if (m.get("name") or "").lower() == "robots")
-        refresh = any((m.get("http-equiv") or "").lower() == "refresh"
-                      for m in parser.metas)
+        self.refreshes = [m.get("content") or "" for m in parser.metas
+                          if (m.get("http-equiv") or "").lower() == "refresh"]
         url_path = "/" + os.path.dirname(path).replace(os.sep, "/")
         self.url_path = url_path.rstrip("/") + "/"
         elsewhere = (parser.canonical is not None and
@@ -279,7 +316,7 @@ class Page:
         # Redirect stubs, noindexed pages and pages canonicalised to another URL
         # never reach search results as such.
         self.noindex = "noindex" in robots
-        self.indexable = not self.noindex and not refresh and not elsewhere
+        self.indexable = not self.noindex and not self.refreshes and not elsewhere
         self.jsonld = parser.jsonld
         self.canonical = parser.canonical
         self.largest_inline_script = parser.largest_inline_script
@@ -292,6 +329,9 @@ class Page:
         self.alternates = parser.alternates
         self.related_links = parser.related_links
         self.takeaway_links = parser.takeaway_links
+        self.anchors = parser.anchors
+        self.h1_english_texts = parser.h1_english_texts
+        self.empty_network_icons = parser.empty_network_icons
 
     def loads(self, needle):
         return any(needle in url for url in self.urls)
@@ -752,6 +792,37 @@ def check_glossary_aka_filter(public_dir):
     return glossary_aka_failures(hub_html, term_pages)
 
 
+GLOSSARY_LETTERS = re.compile(r"""<nav class=["']?glossary-letters["']?[^>]*>(.*?)</nav>""", re.S)
+
+
+def glossary_letter_failures(path, hub_html):
+    """Letters a glossary hub lists more than once, or [] when it lists none (not a hub)."""
+    match = GLOSSARY_LETTERS.search(hub_html)
+    if not match:
+        return []
+    letters = [unescape(re.sub(r"<[^>]+>", "", text)).strip()
+               for text in re.findall(r"<a\b[^>]*>(.*?)</a>", match.group(1), re.S)]
+    repeated = sorted({letter for letter in letters if letters.count(letter) > 1})
+    return [f"{path} (letter {letter} listed more than once)" for letter in repeated]
+
+
+def check_glossary_hub_letters(public_dir):
+    """Each glossary hub files its terms under each letter once. Bulgarian titles in quotation marks
+    once sorted ahead of A and opened a second О, С and Ш."""
+    failures = []
+    glossary = os.path.join(public_dir, "glossary")
+    hubs = 0
+    for language in sorted(os.listdir(glossary)) if os.path.isdir(glossary) else []:
+        path = os.path.join(glossary, language, "index.html")
+        if language == "references" or not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8") as handle:
+            html_text = handle.read()
+        hubs += bool(GLOSSARY_LETTERS.search(html_text))
+        failures += glossary_letter_failures(f"glossary/{language}/index.html", html_text)
+    return failures if hubs else ["glossary/*/index.html (no glossary hub with letters found)"]
+
+
 ALT_TEXT_CARD_IMAGE = "/educators-corner/025-active-learning-open-research-phd/featured"
 ALT_TEXT_CARD_START = "Bronfenbrenner"
 
@@ -784,6 +855,58 @@ def check_sitemap_noindex(public_dir, pages):
         return ["sitemap.xml (lists no URLs)"]
     noindexed = {p.url_path for p in pages if p.noindex}
     return [p for p in listed if p in noindexed]
+
+
+def _bare_english(text):
+    """An English term name without brackets, Markdown emphasis or spacing, e.g. "[*p*-value]" -> "p-value"."""
+    return re.sub(r"[\[\]*\s]", "", text).casefold()
+
+
+def check_bulgarian_glossary(pages):
+    """Check the rendered release, including minified/unquoted HTML attributes."""
+    known_routes = {"/" + p.path.removesuffix("index.html") for p in pages}
+    failures = []
+    for p in pages:
+        if not p.path.startswith("glossary/bulgarian/") or not p.indexable:
+            continue
+        found_term = False
+        for block in p.jsonld:
+            try:
+                term = json.loads(block)
+            except ValueError:
+                continue  # A term route must still have a valid block below.
+            if not isinstance(term, dict) or term.get("@type") != "DefinedTerm":
+                continue
+            found_term = True
+            if term.get("inLanguage") != "bg":
+                failures.append(f"{p.path} (DefinedTerm language is not bg)")
+            term_set = term.get("inDefinedTermSet")
+            if not isinstance(term_set, dict):
+                failures.append(f"{p.path} (inDefinedTermSet is not an object)")
+            elif term_set.get("inLanguage") != "bg":
+                failures.append(f"{p.path} (DefinedTermSet language is not bg)")
+            # The English name: the bracketed end of the term's name, which Doors shows as a second line
+            # without brackets, or of the heading where it keeps them (main).
+            name = term.get("name") if isinstance(term.get("name"), str) else ""
+            titles = [name] if name.endswith("]") and " [" in name else p.h1_texts
+            english = {_bare_english(text) for text in p.h1_english_texts}
+            for title in titles:
+                if " [" in title and title.endswith("]"):
+                    if _bare_english(title.rsplit(" [", 1)[1]) not in english:
+                        failures.append(f"{p.path} (English heading suffix lacks lang=en)")
+        if not found_term and p.path != "glossary/bulgarian/index.html":
+            failures.append(f"{p.path} (missing valid DefinedTerm block)")
+        for href in p.anchors:
+            url = urlparse(href)
+            if url.hostname not in (None, "forrt.org", "staging.forrt.org"):
+                continue
+            path = unquote(url.path)
+            if not path.startswith("/glossary/"):
+                continue
+            route = path.removesuffix("index.html").rstrip("/") + "/"
+            if route not in known_routes:
+                failures.append(f"{p.path} (missing glossary link: {href})")
+    return failures
 
 
 def description_report(pages, home):
@@ -1038,9 +1161,96 @@ def check_cluster_link_punctuation(public_dir):
     return sorted(failures)
 
 
+VISITORS_PAGE_LINK = re.compile(r'<a href="?([^" >]+)"?[^>]*>([^<]*)</a>')
+
+
+def check_visitors_page_titles(public_dir, base_prefix=""):
+    """The Visitors page names each most-read page by its title. Its lookup once failed for every page and showed
+    "forrt.org/tags/" instead; a bare path is right only for a page this build does not have."""
+    path = os.path.join(public_dir, "about", "visitors", "index.html")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8", errors="replace") as handle:
+        html = handle.read()
+    lists = re.findall(r'(?s)<ol class="?vis-ranked vis-pages"?>(.*?)</ol>', html)
+    if not lists:
+        if "No page views reported for this period yet." in html:
+            return []
+        return ["about/visitors/index.html: no list of most-read pages (ol.vis-pages)"]
+    prefix = base_prefix.rstrip("/")
+    failures = []
+    for href, text in (link for block in lists for link in VISITORS_PAGE_LINK.findall(block)):
+        text = text.strip()
+        href_path = unquote(urlparse(href).path)
+        if prefix and (href_path == prefix or href_path.startswith(prefix + "/")):
+            href_path = href_path[len(prefix):]
+        rel = href_path.strip("/")
+        target = os.path.join(public_dir, rel, "index.html") if rel else os.path.join(public_dir, "index.html")
+        if re.match(r"(?:https?://)?(?:www\.)?forrt\.org|/", text) and os.path.exists(target):
+            # Analytics still lists a renamed page's old address, which is now a redirect without a title.
+            with open(target, encoding="utf-8", errors="replace") as handle:
+                if re.search(r"http-equiv=[\"']?refresh", handle.read(2000)):
+                    continue
+            failures.append("about/visitors/index.html: %s is shown as %r, not its title" % (href, text))
+    return sorted(set(failures))
+
+
+def check_extension_move(public_dir, pages):
+    target = "https://forrt.org/forrt-ore/"
+    old_path = "chromium-extension/index.html"
+    failures = []
+    staging = False
+    robots_path = os.path.join(public_dir, "robots.txt")
+    if not os.path.isfile(robots_path):
+        failures.append("robots.txt (missing)")
+    else:
+        retired_sitemap = "https://forrt.org/chromium-extension/sitemap.xml"
+        with open(robots_path, encoding="utf-8") as handle:
+            for line in handle:
+                directive, _, value = line.split("#", 1)[0].partition(":")
+                directive = directive.strip().lower()
+                value = value.strip()
+                if directive == "disallow" and value == "/":
+                    staging = True
+                if directive == "sitemap" and value == retired_sitemap:
+                    failures.append("robots.txt (lists the retired extension sitemap)")
+
+    if staging:
+        if os.path.exists(os.path.join(public_dir, "chromium-extension")):
+            failures.append("chromium-extension/ (staging build would replace the extension site)")
+    else:
+        redirect = next((p for p in pages if p.path == old_path), None)
+        if (redirect is None or redirect.refreshes != [f"0; url={target}"]
+                or redirect.canonical != target or target not in redirect.anchors):
+            failures.append(f"{old_path} (missing instant redirect, canonical URL or fallback link)")
+    return failures
+
+
+def check_native_google_forms(public_dir, form_ids):
+    """Forms defined in assets/gforms/ are never embedded from Google."""
+    problems = []
+    for folder, _, files in os.walk(public_dir):
+        for name in files:
+            if not name.endswith(".html"):
+                continue
+            path = os.path.join(folder, name)
+            with open(path, encoding="utf-8", errors="replace") as handle:
+                text = handle.read()
+            for form_id in form_ids:
+                if 'src="https://docs.google.com/forms/d/e/%s/' % form_id in text:
+                    problems.append("%s embeds %s" % (os.path.relpath(path, public_dir), form_id))
+    return problems
+
+
+def native_google_form_ids():
+    folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "gforms")
+    return [name[:-len(".json")] for name in sorted(os.listdir(folder)) if name.endswith(".json")]
+
+
 def main(public_dir, summaries=None):
     pages = load_pages(public_dir)
     home = next((p for p in pages if p.path == "index.html"), None)
+    base_prefix = urlparse(home.canonical).path.rstrip("/") if home and home.canonical else ""
     print("Checked %d pages under %s" % (len(pages), public_dir))
 
     results = {
@@ -1073,6 +1283,13 @@ def main(public_dir, summaries=None):
         "29. cluster links carry no trailing sentence punctuation": check_cluster_link_punctuation(public_dir),
         "30. list cards use image.alt_text": check_card_alt_text(pages),
         "31. no noindexed page is listed in the sitemap": check_sitemap_noindex(public_dir, pages),
+        "32. Bulgarian glossary language metadata, headings and links": check_bulgarian_glossary(pages),
+        "33. each glossary hub lists every letter once": check_glossary_hub_letters(public_dir),
+        "34. the Visitors page names its most-read pages by title": check_visitors_page_titles(public_dir, base_prefix),
+        "35. old extension page redirects to FORRT ORE": check_extension_move(public_dir, pages),
+        "36. Google Forms in assets/gforms are native, not embedded": check_native_google_forms(
+            public_dir, native_google_form_ids()),
+        '37. no page renders an empty <ul class="network-icon">': [p.path for p in pages if p.empty_network_icons],
     }
     conditional = check_conditional_assets(pages)
     results["3. conditional highlight.js / mermaid loading"] = [

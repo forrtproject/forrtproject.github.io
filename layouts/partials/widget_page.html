@@ -40,9 +40,14 @@
 {{ $hasCallouts = and $hasCallouts (not $wide) }}
 {{ $card := "" }}
 {{ if $hasCard }}{{ $card = partial "doors/toc_card" $toc }}{{ end }}
+{{/* With no contents to list, the side card holds the other pages of the page's menu group. */}}
+{{ if and (not $hasCard) (not $wide) }}
+  {{ $text := "" }}{{ range $rendered }}{{ $text = printf "%s%s" $text .body }}{{ end }}
+  {{ $card = partial "doors/section_nav_card" (dict "page" . "body" $text) | strings.TrimSpace | safeHTML }}
+{{ end }}
 
 <div class="wrap">
-  <div class="article-layout{{ if $hasCallouts }} article-layout-callouts{{ else if not $hasCard }} article-layout-single{{ end }}{{ if $wide }} article-layout-wide{{ end }}{{ with .Params.page_class }} {{ . }}{{ end }}">
+  <div class="article-layout{{ if $hasCallouts }} article-layout-callouts{{ else if not $card }} article-layout-single{{ end }}{{ if $wide }} article-layout-wide{{ end }}{{ with .Params.page_class }} {{ . }}{{ end }}">
     {{ with .Params.hero_image }}
       {{ $head := partial "doors/page_head" (dict "page" $page "h1" $h1 "lede" $lede) }}
       {{ partial "doors/page_hero" (dict "page" $page "head" $head) }}
