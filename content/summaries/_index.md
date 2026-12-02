@@ -26,7 +26,7 @@ menu:
 
 {{< summary_collections >}}
 
-<!-- Layout (assets/css/doors/article.css, "Summaries overview"): on a wide screen the overview and the folded
+<!-- Layout (assets/css/article.css, "Summaries overview"): on a wide screen the overview and the folded
      background are on the left, and the two asks, "Join and help us" and Feedback, beside them; on a phone the asks
      follow the overview. Each ask appears once: feedback in the Feedback section, joining in "Join and help us". -->
 <div class="sm-layout">

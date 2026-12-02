@@ -63,7 +63,7 @@ In a nutshell, FORRT is a ***F***ramework for ***O***pen and ***R***eproducible 
 
 {{< youtube XlL54egjSoA >}}
 
-<!-- The three next steps: beside the opening on wide screens, after the video on narrower ones (assets/css/doors/sections.css). -->
+<!-- The three next steps: beside the opening on wide screens, after the video on narrower ones (assets/css/sections.css). -->
 <aside class="callout callout-rail" aria-label="Next steps">
 
 {{< action_cards >}}

@@ -1,7 +1,7 @@
 {{/* A Google Form rendered as the site's own form, from a definition in assets/gforms/.
      Nothing loads from Google. Pressing Submit posts the answers to the form's response address
      (static/js/google-form.js); without JavaScript the browser posts them and lands on Google's
-     confirmation page. Styles: assets/css/doors/gform.css. */}}
+     confirmation page. Styles: assets/css/gform.css. */}}
 {{ $form := .form }}
 {{ $prefix := printf "gform-%s" (substr $form.id -8) }}
 <form class="gform" action="https://docs.google.com/forms/d/e/{{ $form.id }}/formResponse" method="post"

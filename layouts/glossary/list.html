@@ -11,7 +11,7 @@
   "bulgarian" (dict "view" "Изглед" "cards" "Карти" "list" "Списък" "language" "Език" "clear" "Изчистване" "search" "Търсене в %d термина" "placeholder" "Въведете термин" "about" "За речника и как да го цитирате" "letters" "Термини по букви" "none" "Няма съвпадащ термин.")
   "chinese" (dict "view" "显示方式" "cards" "卡片" "list" "列表" "language" "语言" "clear" "清除" "search" "搜索 %d 个术语" "placeholder" "输入术语" "about" "关于本术语表及引用方式" "letters" "按字母排列的术语" "none" "没有匹配的术语。") }}
 {{ $l := index $labels $lang | default (index $labels "english") }}
-{{ $pages := partial "doors/glossary_order" (where (where site.RegularPages "Type" "glossary") "File.Dir" .File.Dir) }}
+{{ $pages := partial "glossary_order" (where (where site.RegularPages "Type" "glossary") "File.Dir" .File.Dir) }}
 {{/* Hugo's sort already collates Ä with A. German also files them under one letter (DIN 5007); other languages keep
      their own letters: in Turkish, Ç, Ö and Ü are letters of their own. */}}
 {{ $groups := slice }}{{ $current := "" }}{{ $items := slice }}
@@ -41,7 +41,7 @@
   <div class="article-layout article-layout-single article-layout-wide glossary-layout glossary-hub">
     <article class="reading">
       <header class="article-head">
-        {{ partial "doors/crumbs" (dict "page" .) }}
+        {{ partial "crumbs" (dict "page" .) }}
         <h1>{{ .Title }}</h1>
         {{/* The lede lives here, not in the _index.md pages: data-processing.yml ships content/glossary/ from main,
              so an edit there would not reach the site. */}}
@@ -59,7 +59,7 @@
       {{/* The project's introduction, history and citation, closed under the heading so the terms come soon. */}}
       <details class="glossary-about" id="about-the-glossary">
         <summary>{{ $l.about }}</summary>
-        <div class="article-style">{{ partial "doors/content" .Content }}</div>
+        <div class="article-style">{{ partial "content" .Content }}</div>
       </details>
       {{/* The search, its count and the letters stay at the top while the terms scroll by. */}}
       <div class="glossary-tools">
@@ -82,7 +82,7 @@
             {{/* The filter matches a term's name and its other names (also_known_as). */}}
             {{ $names := slice .Title }}{{ with .Params.also_known_as }}{{ $names = $names | append . }}{{ end }}
             <li data-term="{{ delimit $names " · " | plainify | replaceRE `[*\\]` "" | lower }}">
-              <a href="{{ .RelPermalink }}">{{ partial "doors/term_title" (.Params.display_title | default .Title) }}</a>
+              <a href="{{ .RelPermalink }}">{{ partial "term_title" (.Params.display_title | default .Title) }}</a>
               {{ with .Params.definition }}<p>{{ . | markdownify | plainify | htmlUnescape | replaceRE `\*\*|__` "" | truncate 150 }}</p>{{ end }}
             </li>
             {{ end }}

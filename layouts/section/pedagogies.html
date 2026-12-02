@@ -8,10 +8,10 @@
 {{ $pages := .Data.Pages.ByDate.Reverse }}
 <div class="wrap news-page ec-page ped-page">
   <header class="article-head ped-head">
-    {{ partial "doors/crumbs" (dict "page" .) }}
+    {{ partial "crumbs" (dict "page" .) }}
     <h1>{{ .Title }}</h1>
     {{ with .Params.subtitle }}<p class="standfirst">{{ . | markdownify | emojify }}</p>{{ end }}
-    {{ with resources.Get "images/doors/area-education-bricks.webp" }}
+    {{ with resources.Get "images/area-education-bricks.webp" }}
       {{ $w := .Resize "440x webp q80" }}
       <figure class="topic-plate-head ped-plate" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></figure>
     {{ end }}
@@ -25,14 +25,14 @@
       <li>
         <article class="announcement-card ped-card">
           {{ with $img }}
-            {{ partial "doors/card_picture" (dict "img" . "large" false "lazy" (ge $i 4) "alt" $p.Params.image.alt_text "figures" true "whole" true) }}
+            {{ partial "card_picture" (dict "img" . "large" false "lazy" (ge $i 4) "alt" $p.Params.image.alt_text "figures" true "whole" true) }}
           {{ else }}
             <div class="ac-thumb ac-panel ac-panel-edu ac-panel-door" aria-hidden="true"></div>
           {{ end }}
           <div class="ac-body">
             <h2><a class="ac-link" href="{{ $link }}"{{ $target | safeHTMLAttr }}>{{ $p.Title }}</a></h2>
             {{ with $p.Params.subtitle }}<p class="ped-subtitle">{{ . | markdownify | emojify }}</p>{{ end }}
-            <p class="ec-meta">{{ with $p.Params.authors }}<span class="ec-authors">{{ partial "doors/author_links" . }}</span>{{ end }}{{ if $p.Params.date }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "January 2006" }}</time>{{ end }}</p>
+            <p class="ec-meta">{{ with $p.Params.authors }}<span class="ec-authors">{{ partial "author_links" . }}</span>{{ end }}{{ if $p.Params.date }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "January 2006" }}</time>{{ end }}</p>
             <p class="ped-summary">{{ if $p.Params.summary }}{{ $p.Params.summary | plainify | emojify }}{{ else if $p.Params.abstract }}{{ $p.Params.abstract | plainify | emojify }}{{ else }}{{ $p.Summary | plainify | emojify }}{{ end }}</p>
             {{ with $p.Params.links }}
               <div class="ped-materials">
@@ -59,7 +59,7 @@
   <section class="ped-about" aria-labelledby="ped-about-h">
     <div class="ped-about-prose">
       <h2 id="ped-about-h">About FORRT Pedagogies</h2>
-      <div class="article-style">{{ partial "doors/content" . }}</div>
+      <div class="article-style">{{ partial "content" . }}</div>
     </div>
     <aside class="ped-contribute" aria-label="Share your pedagogy">
       <div class="ec-write-card">

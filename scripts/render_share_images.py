@@ -6,7 +6,7 @@
 Writes
 - static/img/forrt-share-logo.png: the site default (`sharing_image` in config/_default/params.toml),
   used where no page is involved (JSON-LD, the static apps under static/);
-- assets/images/doors/share/tray-00.webp … tray-47.webp: "brick trays", the share image of every page
+- assets/images/share/tray-00.webp … tray-47.webp: "brick trays", the share image of every page
   without one of its own. site_head.html picks a tray from a hash of the page's path, so a page always
   shows the same tray and pages shared together look different. The build turns them into PNGs.
 
@@ -120,9 +120,9 @@ def tray(number, logo):
 def main():
     default_image(schola_path()).save(ROOT / "static/img/forrt-share-logo.png", optimize=True)
 
-    row = Image.open(ROOT / "assets/images/doors/logo-row.webp").convert("RGBA")
+    row = Image.open(ROOT / "assets/images/logo-row.webp").convert("RGBA")
     logo = row.resize((512, round(512 * row.height / row.width)), L)
-    out = ROOT / "assets/images/doors/share"
+    out = ROOT / "assets/images/share"
     out.mkdir(exist_ok=True)
     for old in out.glob("*.webp"):
         old.unlink()

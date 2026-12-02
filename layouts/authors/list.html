@@ -55,7 +55,7 @@
       </header>
       <div class="article-style">
         {{ with $page.Params.bio }}<p>{{ . | markdownify | emojify }}</p>{{ end }}
-        {{ partial "doors/content" $page.Content }}
+        {{ partial "content" $page.Content }}
 
         {{/* Interests, dropping the Wowchemy template placeholders ("Interest 1"). */}}
         {{ $interests := slice }}
@@ -87,10 +87,10 @@
   <div class="article-layout article-layout-single">
     <article class="reading">
       <header class="article-head">
-        {{ partial "doors/crumbs" (dict "page" $page) }}
+        {{ partial "crumbs" (dict "page" $page) }}
         <h1>{{ $page.Title | default "Authors" }}</h1>
       </header>
-      {{ with $page.Content }}<div class="article-style">{{ partial "doors/content" . }}</div>{{ end }}
+      {{ with $page.Content }}<div class="article-style">{{ partial "content" . }}</div>{{ end }}
       <ul class="plain-list authors-index">
         {{ range $page.Pages.ByParam "name" }}
           {{ if partial "authors/is-substantive.html" . }}
