@@ -19,7 +19,7 @@ We have not appointed a data protection officer.
 ## Summary
 
 - Google Analytics runs only if you allow it.
-- Videos, calendars, teaching activities and a few forms load only if you click to load them. Other forms are part of our pages and send your answers to Google only when you press Submit.
+- Videos, calendars and teaching activities load only if you click to load them. Our forms are part of our pages or open on Google’s site, and those on our pages send your answers to Google only when you press Submit.
 - The newsletter form contacts EmailOctopus and Google reCAPTCHA only when you press **Subscribe**.
 - Our host receives your IP address and other technical data each time you open a page, and so do the services listed below on the few pages that use them.
 
@@ -65,11 +65,11 @@ If you decline or do not choose, Google Analytics does not load.
 
 ## Embedded content {#embedded-content}
 
-Other services, some of them in the USA, host our videos, calendars and some of our forms and teaching activities. Each one shows a placeholder until you select **Load**, or a thumbnail until you press play. Your click is your consent for that item on that page view (Art. 6(1)(a) GDPR). Once it loads, the provider receives your IP address and browser data, may set cookies, and handles the data under its own privacy policy.
+Other services, some of them in the USA, host our videos, calendars and some teaching activities. Each one shows a placeholder until you select **Load**, or a thumbnail until you press play. Your click is your consent for that item on that page view (Art. 6(1)(a) GDPR). Once it loads, the provider receives your IP address and browser data, may set cookies, and handles the data under its own privacy policy.
 
 | Provider | Content |
 |---|---|
-| Google (YouTube, Forms, Calendar, Sheets), [privacy policy](https://policies.google.com/privacy) | Videos, forms, calendars, spreadsheets |
+| Google (YouTube, Calendar, Sheets), [privacy policy](https://policies.google.com/privacy) | Videos, calendars, spreadsheets |
 | LearningApps, Padlet, Rebus Press, NeuroQueer | Teaching activities and pages in the neurodiversity lesson bank |
 
 Videos use the `youtube-nocookie.com` player.

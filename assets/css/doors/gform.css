@@ -31,3 +31,7 @@ form.gform.gform p.gform-status.is-error{color:var(--urgent)}
 .gform-status:focus:not(:focus-visible){outline:none}
 @media(pointer:coarse){form.gform.gform .gform-option{padding:10px 0}form.gform.gform .gform-clear{min-height:44px}}
 @media(max-width:760px){form.gform.gform{padding:18px 16px}}
+/* A survey readers copy for their own use (Educators' Corner 007): credit, copy button and its questions. */
+.article-layout .article-style .survey-template{margin:24px 0;padding:20px 22px;background:var(--surface);border-radius:var(--r-large)}
+.article-layout .article-style .survey-template>:first-child{margin-top:0}
+.article-layout .article-style .survey-template>:last-child{margin-bottom:0}
