@@ -126,7 +126,7 @@
 
 [[main]]
   name = "Cite us"
-  url = "about/cite_us/"
+  url = "about/cite-us/"
   weight = 25
   parent = "about"
   [main.params]
