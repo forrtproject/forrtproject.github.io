@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Rebuild the self-hosted WOFF2 fonts in static/fonts/doors/ from Google's sources.
+"""Rebuild the self-hosted WOFF2 fonts in static/fonts/ from Google's sources.
 
-Run: python3 scripts/rebrand/build_fonts.py <dir-with-source-ttfs> static/fonts/doors
+Run: python3 scripts/rebrand/build_fonts.py <dir-with-source-ttfs> static/fonts
 
-     python3 scripts/rebrand/build_fonts.py --icons <dir-with-font-awesome-files> static/fonts/doors assets/css/icons.css
+     python3 scripts/rebrand/build_fonts.py --icons <dir-with-font-awesome-files> static/fonts assets/css/icons.css
 
 Needs `pip install fonttools brotli`. Sources are the OFL files in github.com/google/fonts
 (ofl/newsreader, ofl/sourcesans3, ofl/notonaskharabic, ofl/notosansarabic). The Latin faces keep
@@ -90,7 +90,7 @@ def build_icons(source, output, css_path):
         font.flavor = "woff2"
         font.save(os.path.join(output, f"icons-{style}.woff2"))
         selector, weight = ICON_STYLES[style]
-        lines.append(f"@font-face{{font-family:'Doors Icons {style}';src:url(../fonts/doors/icons-{style}.woff2) format('woff2');font-weight:{weight};font-display:block}}")
+        lines.append(f"@font-face{{font-family:'Doors Icons {style}';src:url(../fonts/icons-{style}.woff2) format('woff2');font-weight:{weight};font-display:block}}")
         lines.append(f"{selector}{{font-family:'Doors Icons {style}';font-weight:{weight}}}")
         bases.append(selector)
     lines.append(f"{','.join(bases)}{{display:inline-block;line-height:1;-webkit-font-smoothing:antialiased;text-rendering:auto}}")
