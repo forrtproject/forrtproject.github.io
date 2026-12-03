@@ -1,41 +1,43 @@
 {{/* Teams: grouped under FORRT's four Strategic Focus Areas, each with its area's Doors illustration and colour
-     (DESIGN.md §6). Each team card shows its icon clearly on a solid area-coloured disc (the team SVGs are white),
+     (DESIGN.md §6), then the teams that run FORRT itself. The grouping follows the main focus area in "2025_Mapping of
+     FORRT's Teams & Initiatives into Focus Areas" (Google Drive); Curations, undecided there, is with Education. Each team card shows its icon clearly on a solid area-coloured disc (the team SVGs are white),
      its name, full description and button to join its Slack channel or ask in #forrt-community. */}}
 {{ $page := .page }}
 {{ $areaMap := dict
-  "Team Ambassador Program" "edu"
   "Team Curations" "edu"
   "Team Curriculum" "edu"
-  "Team Feedback" "edu"
-  "Team Glossary" "edu"
-  "Team Glossary | Phase 2 | Translation" "edu"
   "Team Lesson Plans" "edu"
   "Team Lesson Plans | Phase 2 | Expansion" "edu"
   "Team Pedagogies" "edu"
   "Team Summaries" "edu"
-  "Team JUST-OS" "edu"
+  "Team Glossary" "res"
+  "Team Glossary | Phase 2 | Translation" "res"
   "Team Impact" "res"
+  "Team JUST-OS" "res"
   "Team Landscape" "res"
-  "Team Manuscript" "res"
+  "Team Mapping Open Science Communities" "res"
   "Team Replication Hub" "res"
   "Team Reversals and Replication" "res"
   "Team Citation Politics" "jus"
-  "Team Ethics" "jus"
   "Team Neurodiversity" "jus"
-  "Team Open Science in Developing Countries" "jus"
   "Team Wheel of Privilege" "jus"
+  "Team Ambassador Program" "com"
   "Team Cohesion" "com"
   "Team Credit" "com"
-  "Team Ideas" "com"
-  "Team Mapping Open Science Communities" "com"
-  "Team Outreach and Impact" "com"
-  "Team Website" "com"
+  "Team Feedback" "com"
+  "Team Manuscript" "com"
+  "Team Open Science in Developing Countries" "com"
+  "Team Ethics" "org"
+  "Team Ideas" "org"
+  "Team Outreach and Impact" "org"
+  "Team Website" "org"
 }}
 {{ $groups := slice
-  (dict "key" "edu" "title" "Education & Pedagogy" "img" "images/area-education-bricks.webp" "blurb" "Teaching materials, glossary definitions, lesson plans, summaries and curricula.")
-  (dict "key" "res" "title" "Meta-Science & Research" "img" "images/area-research-bricks.webp" "blurb" "Replications, reversals, literature mapping, impact synthesis and open-research tools.")
-  (dict "key" "jus" "title" "Social Justice & DEIA" "img" "images/area-justice-bricks.webp" "blurb" "Equity, neurodiversity, citational justice, ethics and global inclusion in open scholarship.")
-  (dict "key" "com" "title" "Community & Sustainability" "img" "images/area-community-bricks.webp" "blurb" "Cohesion, contributor credit, outreach, new ideas and FORRT's web infrastructure.")
+  (dict "key" "edu" "title" "Education & Pedagogy" "img" "images/area-education-bricks.webp" "blurb" "Teaching materials, lesson plans, summaries, pedagogies and curricula.")
+  (dict "key" "res" "title" "Meta-Science & Research" "img" "images/area-research-bricks.webp" "blurb" "Replications and reversals, the glossary, JUST-OS, mapping and synthesis.")
+  (dict "key" "jus" "title" "Social Justice & DEIA" "img" "images/area-justice-bricks.webp" "blurb" "Neurodiversity, citational justice and privilege in academia.")
+  (dict "key" "com" "title" "Community & Sustainability" "img" "images/area-community-bricks.webp" "blurb" "Cohesion, contributor credit, ambassadors, feedback and global participation.")
+  (dict "key" "org" "title" "Running FORRT" "img" "" "blurb" "Ethics, new ideas, outreach and the website.")
   (dict "key" "other" "title" "Other teams" "img" "" "blurb" "Cross-cutting and newly added FORRT teams.")
 }}
 {{ $buckets := newScratch }}
@@ -60,10 +62,7 @@
   </nav>
 
   <div class="team-top">
-    <details class="list-about team-about">
-      <summary>About FORRT teams</summary>
-      <div class="team-intro">{{ $page.Content }}</div>
-    </details>
+    <div class="team-intro">{{ $page.Content }}</div>
     <aside class="team-join-panel" aria-label="Joining a FORRT team">
       <h2>How to join a team</h2>
       <p>Join FORRT's Slack workspace first, then use any team's button below to open its channel.</p>
@@ -73,7 +72,6 @@
       </p>
     </aside>
   </div>
-  <script>(function(){var d=document.querySelector('.team-about');if(!d)return;var mq=window.matchMedia('(min-width: 761px)');function sync(){if(mq.matches)d.open=true;}sync();if(mq.addEventListener)mq.addEventListener('change',sync);else if(mq.addListener)mq.addListener(sync);})();</script>
 
   {{ range $groups }}
     {{ $items := $buckets.Get .key | default slice }}
