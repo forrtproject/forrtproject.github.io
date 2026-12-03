@@ -30,7 +30,7 @@
 @media(min-width:1001px){.team-top{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px}}
 .team-intro>:first-child{margin-top:0}
 .team-intro>:last-child{margin-bottom:0}
-.team-join-panel{padding:20px 22px;background:var(--surface);border-inline-start:4px solid var(--link);border-radius:var(--r-large)}
+.team-join-panel{padding:20px 22px;background:var(--surface);border-radius:var(--r-large)}
 .article-layout .article-style .team-join-panel h2{margin:0 0 6px;font-size:22px;line-height:1.2}
 .article-layout .article-style .team-join-panel p{margin:0 0 12px;font-size:17px;line-height:1.5}
 .article-layout .article-style .team-join-panel .team-join-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0}

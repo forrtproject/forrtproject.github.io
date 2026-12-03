@@ -52,7 +52,7 @@
 {{ end }}
 
 <div class="team-page team-layout">
-  <nav class="team-area-nav" aria-label="Jump to teams by area">
+  <nav class="team-area-nav" aria-label="Jump to a group of teams">
     {{ range $groups }}
       {{ $items := $buckets.Get .key | default slice }}
       {{ if gt (len $items) 0 }}
@@ -65,7 +65,7 @@
     <div class="team-intro">{{ $page.Content }}</div>
     <aside class="team-join-panel" aria-label="Joining a FORRT team">
       <h2>How to join a team</h2>
-      <p>Join FORRT's Slack workspace first, then use any team's button below to open its channel.</p>
+      <p>Join FORRT's Slack workspace first, then use a team's button to open its channel or ask in #forrt-community.</p>
       <p class="team-join-cta">
         <a href="https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ" class="btn btn-primary" target="_blank" rel="noopener">Join FORRT's Slack<span class="visually-hidden"> (opens in a new tab)</span></a>
         <a href="{{ relref $page "/about/get-involved" }}" class="team-more-link">See ongoing projects</a>
