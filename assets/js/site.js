@@ -1281,6 +1281,21 @@ if (listFilter) {
   input.dispatchEvent(new Event('input'));
 }
 
+// Community: the surname letters follow the search, so a letter with nobody left is plain text rather than a link
+// (sections.css). On a phone the letters are one row that fades at its right edge until scrolled to its end.
+const peopleAz = document.querySelector('.people-az');
+if (peopleAz) {
+  const letters = [...peopleAz.querySelectorAll('a[href^="#letter-"]')]
+    .map((link) => [link, link.getAttribute('href'), document.getElementById(link.getAttribute('href').slice(1))]);
+  listFilter?.querySelector('input')?.addEventListener('input', () => letters.forEach(([link, href, heading]) => {
+    if (heading?.hidden) link.removeAttribute('href'); else link.setAttribute('href', href);
+  }));
+  const edge = () => peopleAz.classList.toggle('is-at-end', peopleAz.scrollLeft + peopleAz.clientWidth >= peopleAz.scrollWidth - 4);
+  peopleAz.addEventListener('scroll', edge, {passive: true});
+  addEventListener('resize', edge);
+  edge();
+}
+
 // /reversals/: the search and Go to controls are a toolbar that stays at the top of the screen while the effects
 // scroll under it (on a phone only the search row stays), and each effect shows the start of its description, with a
 // "more" button for the rest.
