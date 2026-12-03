@@ -155,12 +155,15 @@ _TRAY_ALT = "The FORRT logo on a tray of studded bricks"
 def _without_default_images(before, after):
     """Drop the default share images and their alt texts where main's default became a tray, and nothing else."""
     def drop(tags, pattern, alt):
-        keys = ("og:image", "twitter:image")
-        images = {tag for tag in tags for key in keys if tag.startswith(key + "=") and pattern.fullmatch(tag[len(key) + 1:])}
-        alts = {f"{key}:alt={alt}" for key in keys}
-        if len(images) != len(keys) or not alts <= set(tags):
-            return None
-        return [tag for tag in tags if tag not in images | alts]
+        dropped = []
+        for key in ("og:image", "twitter:image"):
+            images = [tag for tag in tags if tag.startswith(key + "=")]
+            alts = [tag for tag in tags if tag.startswith(key + ":alt=")]
+            # Duplicate tags are left for the ordinary comparison.
+            if len(images) != 1 or not pattern.fullmatch(images[0][len(key) + 1:]) or alts != [f"{key}:alt={alt}"]:
+                return None
+            dropped += images + alts
+        return [tag for tag in tags if tag not in dropped]
 
     old, new = drop(before, _OLD_DEFAULT_IMAGE, _OLD_DEFAULT_ALT), drop(after, _TRAY_IMAGE, _TRAY_ALT)
     return (before, after) if old is None or new is None else (old, new)
