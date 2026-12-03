@@ -42,5 +42,5 @@ python3 scripts/rebrand/capture_pages.py /tmp/public-main --out /tmp/baseline-sh
 - `check_design.py` checks the designed screens in a browser, on a build or the preview, in Chromium by default and with `--browser firefox` or `--browser webkit` in the others: overflow, also on the sample pages, italics, line length, one `h1`, hidden buttons, and the resources directory's filters, address, search and pages. On a build it also sweeps the reading layout's pages, including for empty space beside the text, and scans for icons and theme assets.
 - `screenshot_pages.py <public-dir | address> --out <dir>` shoots the sample pages, or `--paths`, at phone (390 px) and desktop (1440 px) size for design review, with the cookie banner answered, and cuts each page into tiles about two screens tall so text stays legible. `manifest.json` lists the tiles.
 - `capture_pages.py` also weighs and screenshots a preview build with `--base /rebrand-doors/`.
-- `build_fonts.py` rebuilds `static/fonts/doors/`, and with `--icons` the subset of Font Awesome and `assets/css/icons.css`. Add a new icon to its `ICONS` list.
+- `build_fonts.py` rebuilds `static/fonts/`, and with `--icons` the subset of Font Awesome and `assets/css/icons.css`. Add a new icon to its `ICONS` list.
 - `render_castle_still.py` rerenders the home page's still image.
