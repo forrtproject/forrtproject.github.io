@@ -7,7 +7,8 @@ against the PR git diff — stdlib-only, no GitHub API calls required.
 Rules (advisory — flagged in the PR comment/summary without failing the check):
   1. Images: flags added/modified .png/.jpg/.jpeg files and non-URL references
      to them in changed text files, honoring
-     scripts/webp_conversion/image_ignore_list.txt.
+     scripts/webp_conversion/image_ignore_list.txt. Generated and third-party
+     images are left alone.
   2. Publisher URLs with embedded DOIs: flags newly added direct publisher URLs
      containing a DOI (e.g. science.org/doi/10.1126/..., pnas.org/doi/...,
      medrxiv.org/content/10.1101/..., ?doi=10....) in hand-maintained files
@@ -31,6 +32,9 @@ IGNORE_LIST_FILE = Path("scripts/webp_conversion/image_ignore_list.txt")
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg")
 TEXT_EXTENSIONS = (".md", ".html", ".txt", ".toml", ".yaml", ".yml")
 IMAGE_REF_RE = re.compile(r"([^\s\"'<>()]+\.(?:png|jpg|jpeg))", re.IGNORECASE)
+
+# Images that come from a generator or a third-party library, so a contributor cannot convert them here.
+UNCHECKED_IMAGE_PREFIXES = ("content/post/", "content/contributor-analysis/", "static/lib/")
 
 # Hand-maintained content paths checked for newly added publisher-DOI URLs.
 # Generated directories (rebuilt from Google Sheets/Docs) are excluded so
@@ -209,7 +213,7 @@ def check_images(
             continue
         lower = rel_path.lower()
         if lower.endswith(IMAGE_EXTENSIONS):
-            if rel_path not in ignored:
+            if rel_path not in ignored and not rel_path.startswith(UNCHECKED_IMAGE_PREFIXES):
                 images_found.append(rel_path)
         elif lower.endswith(TEXT_EXTENSIONS):
             full = repo_root / rel_path
@@ -279,8 +283,8 @@ def format_comment(
     if images_found or references_found:
         parts.append("### :warning: Image files/references in png/jpg format detected\n")
         parts.append(
-            "Note that we generally rely on WebP format for this webpage, so please consider "
-            "converting these images to WebP format and updating references accordingly.\n"
+            "Images shown on pages are WebP, so please convert these and update the references. "
+            "Share images and generated files can stay: see AGENTS.md.\n"
         )
         if images_found:
             parts.append("**Image files:**")

@@ -12,7 +12,7 @@ Much of the site is generated from Google Sheets and Docs, and the generated fil
 
 - Styles: edit `assets/css/`; `layouts/partials/assets.html` bundles them. No page loads the old theme's SCSS (`assets/scss/`).
 - Design principles for pages and components are in `DESIGN.md`; follow them when changing layouts or styles.
-- Images are WebP. The PR image check flags PNG and JPG files and references.
+- Images shown on pages are WebP. Share images are PNG or JPEG, because X and LinkedIn show no preview for WebP: the build converts a WebP share image, and the site's default one is a PNG. The PR image check flags other PNG and JPG files and references, outside generated files; exceptions go in `scripts/webp_conversion/image_ignore_list.txt`.
 - Staging: staging.forrt.org shows all open, conflict-free, non-draft PRs merged together. To stage a single PR, dispatch `staging-aggregate.yaml` with `single_pr`.
 
 ## Checks

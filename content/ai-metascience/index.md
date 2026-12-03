@@ -9,7 +9,7 @@ summary: "Programme and recordings of the FORRT AI in Metascience Online Confere
 sharing_description: "Watch the talks from the FORRT AI in Metascience Online Conference, 28–30 September 2026."
 sharing_image_alt: "FORRT AI in Metascience Conference — online, 28–30 September 2026"
 # The banner beside the title (layouts/partials/doors/page_hero.html).
-hero_image: "featured.png"
+hero_image: "featured.webp"
 hero_image_alt: "FORRT AI in Metascience Conference — online, 28–30 September 2026"
 image:
   placement: 1

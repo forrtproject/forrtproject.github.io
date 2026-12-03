@@ -127,6 +127,12 @@ class TestCheckImagesAndFormatting(unittest.TestCase):
             self.assertEqual(imgs, ["static/img/foo.png"])
             self.assertEqual(refs, ["content/page.md: images/local.jpg"])
 
+    def test_check_images_leaves_generated_and_third_party_images_alone(self):
+        changed = [("A", "content/post/2026-01-news/featured.jpg"), ("M", "content/contributor-analysis/roles-plot-1.png"),
+                   ("A", "static/lib/viewer/texture.jpg"), ("A", "content/awards/photo.jpg")]
+        imgs, refs = check_images(changed, ignore_list=set())
+        self.assertEqual((imgs, refs), (["content/awards/photo.jpg"], []))
+
     def test_format_comment_clean_and_failing(self):
         ok = format_comment([], [], [])
         self.assertIn(COMMENT_MARKER, ok)
