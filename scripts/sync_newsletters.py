@@ -286,9 +286,9 @@ def tidy_page(page):
 # main landmark around the email, set in the site's fonts (DESIGN.md §7, §12).
 ARCHIVE_STYLE = (
     '<style id="forrt-archive">'
-    '@font-face{font-family:"Source Sans 3";src:url(/fonts/doors/source-sans-3-var.woff2) format("woff2");'
+    '@font-face{font-family:"Source Sans 3";src:url(/fonts/source-sans-3-var.woff2) format("woff2");'
     "font-weight:200 900;font-display:swap}"
-    '@font-face{font-family:Newsreader;src:url(/fonts/doors/newsreader-var.woff2) format("woff2");'
+    '@font-face{font-family:Newsreader;src:url(/fonts/newsreader-var.woff2) format("woff2");'
     "font-weight:200 800;font-display:swap}"
     'body :is(p,li,td,div,span,a,strong,em,b,i):not(:is(h1,h2,h3,h4) *){font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif,'
     '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"!important}'
