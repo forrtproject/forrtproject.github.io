@@ -1,3 +1,9 @@
+{{- /* Staging has a separately deployed extension site at this path, including
+       the translation preview. The main staging build must leave its folder free. */ -}}
+{{- if and .IsHome (not (in (slice (getenv "HUGO_ENV") hugo.Environment) "staging")) -}}
+  {{- $redirect := partial "redirect_page.html" (dict "Permalink" "https://forrt.org/forrt-ore/") -}}
+  {{- (resources.FromString "chromium-extension/index.html" $redirect).Publish -}}
+{{- end -}}
 <!DOCTYPE html>
 {{- /* Not always the site locale: glossary terms are written in five languages
        and declare their own. See `functions/page_language.html`. */ -}}
@@ -9,14 +15,14 @@
 <body id="top"{{ if strings.HasSuffix .RelPermalink "/glossary/references/" }} class="references-page"{{ end }}>
   <a class="skip" href="#main">Skip to content</a>
 
-  {{ if partial "doors/on_theme" . }}
+  {{ if partial "on_theme" . }}
   {{/* The theme's script still expects these on the pages that load it. */}}
   <script>const isSiteThemeDark = false;</script>
   {{ end }}
 
   {{ partial "search" . }}
 
-  {{ partial "doors/header" . }}
+  {{ partial "header" . }}
 
   <main id="main" tabindex="-1">
   {{ block "main" . }}{{ end }}

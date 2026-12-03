@@ -16,6 +16,9 @@ subtitle = "*Embedding open, rigorous, and inclusive scholarship in research and
   show_all = true
   user_groups = []
 
+  # Shown with the search, right before the list of people.
+  people_note = "These are just some members of our community. Many more people have [contributed to FORRT projects](/contributors/)."
+
 [design]
   # Show user's social networking links? (true/false)
   show_social = false
@@ -58,5 +61,5 @@ We value diversity across age, culture, disability, ethnicity, gender identity a
 
 We also champion epistemological and methodological pluralism. Welcoming diverse approaches to knowledge strengthens Open Scholarship. It broadens the questions we ask, helps challenge assumptions, and contributes to more open, rigorous, inclusive, and equitable higher education.
 
-We are comprised of 1,500+ Slack members, 647 contributors across 100+ projects, 1,200+ newsletter subscribers, and 2,000+ followers on Bluesky (1,000+ on LinkedIn)—and below you find the profiles of our community members.
-For more information on the leadership of the community, please visit the [Steering Committee ](/about/steering-committee/).
+We are comprised of 1,500+ Slack members, 630+ contributors across 100+ projects, 1,200+ newsletter subscribers, and 2,000+ followers on Bluesky (1,000+ on LinkedIn)—and below you find the profiles of our community members.
+For more information on the leadership of the community, please visit the [Steering Committee](/about/steering-committee/).

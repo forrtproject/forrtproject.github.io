@@ -1,15 +1,108 @@
-{{/* Teams: a short intro, then one row per team with its picture, description and link. */}}
+{{/* Teams: grouped under FORRT's four Strategic Focus Areas, each with its area's Doors illustration and colour
+     (DESIGN.md §6), then the teams that run FORRT itself. The grouping follows the main focus area in "2025_Mapping of
+     FORRT's Teams & Initiatives into Focus Areas" (Google Drive); Curations, undecided there, is with Education. Each team card shows its icon clearly on a solid area-coloured disc (the team SVGs are white),
+     its name, full description and button to join its Slack channel or ask in #forrt-community. */}}
 {{ $page := .page }}
-{{ $page.Content }}
-<ul class="feature-rows">
-  {{ range $page.Params.featurealt }}
-  <li>
-    {{ if .img }}{{ $dims := partial "functions/static_img_dims" .img }}<img src="{{ (printf "img/%s" .img) | relURL }}" {{ $dims }} alt="{{ .imgalttext }}">{{ end }}
-    <div>
-      <h3>{{ .name | markdownify | emojify }}</h3>
-      {{ with .description }}<p>{{ . | markdownify | emojify }}</p>{{ end }}
-      {{ with .buttonurl }}<a href="{{ . }}" class="btn btn-outline-primary btn-sm">{{ end }}{{ with .buttondescr }}{{ . | markdownify | emojify }}{{ end }}{{ if .buttonurl }}</a>{{ end }}
-    </div>
-  </li>
+{{ $areaMap := dict
+  "Team Curations" "edu"
+  "Team Curriculum" "edu"
+  "Team Lesson Plans" "edu"
+  "Team Lesson Plans | Phase 2 | Expansion" "edu"
+  "Team Pedagogies" "edu"
+  "Team Summaries" "edu"
+  "Team Glossary" "res"
+  "Team Glossary | Phase 2 | Translation" "res"
+  "Team Impact" "res"
+  "Team JUST-OS" "res"
+  "Team Landscape" "res"
+  "Team Mapping Open Science Communities" "res"
+  "Team Replication Hub" "res"
+  "Team Reversals and Replication" "res"
+  "Team Citation Politics" "jus"
+  "Team Neurodiversity" "jus"
+  "Team Wheel of Privilege" "jus"
+  "Team Ambassador Program" "com"
+  "Team Cohesion" "com"
+  "Team Credit" "com"
+  "Team Feedback" "com"
+  "Team Manuscript" "com"
+  "Team Open Science in Developing Countries" "com"
+  "Team Ethics" "org"
+  "Team Ideas" "org"
+  "Team Outreach and Impact" "org"
+  "Team Website" "org"
+}}
+{{ $groups := slice
+  (dict "key" "edu" "title" "Education & Pedagogy" "img" "images/area-education-bricks.webp" "blurb" "Teaching materials, lesson plans, summaries, pedagogies and curricula.")
+  (dict "key" "res" "title" "Meta-Science & Research" "img" "images/area-research-bricks.webp" "blurb" "Replications and reversals, the glossary, JUST-OS, mapping and synthesis.")
+  (dict "key" "jus" "title" "Social Justice & DEIA" "img" "images/area-justice-bricks.webp" "blurb" "Neurodiversity, citational justice and privilege in academia.")
+  (dict "key" "com" "title" "Community & Sustainability" "img" "images/area-community-bricks.webp" "blurb" "Cohesion, contributor credit, ambassadors, feedback and global participation.")
+  (dict "key" "org" "title" "Running FORRT" "img" "" "blurb" "Ethics, new ideas, outreach and the website.")
+  (dict "key" "other" "title" "Other teams" "img" "" "blurb" "Cross-cutting and newly added FORRT teams.")
+}}
+{{ $buckets := newScratch }}
+{{ range sort $page.Params.featurealt "name" }}
+  {{ $teamName := .name | plainify | strings.TrimSpace }}
+  {{ $key := index $areaMap $teamName }}
+  {{ if not $key }}
+    {{ warnf "featurette_team: unmapped team %q — add it to $areaMap in layouts/partials/widgets/featurette_team.html" $teamName }}
+    {{ $key = "other" }}
   {{ end }}
-</ul>
+  {{ $buckets.Add $key (slice .) }}
+{{ end }}
+
+<div class="team-page team-layout">
+  <nav class="team-area-nav" aria-label="Jump to a group of teams">
+    {{ range $groups }}
+      {{ $items := $buckets.Get .key | default slice }}
+      {{ if gt (len $items) 0 }}
+      <a class="team-area-jump" data-area="{{ .key }}" href="#teams-{{ .key }}"><span class="team-area-dot" aria-hidden="true"></span><span class="team-area-label">{{ .title }}</span> <span class="team-area-count">({{ len $items }})</span></a>
+      {{ end }}
+    {{ end }}
+  </nav>
+
+  <div class="team-top">
+    <div class="team-intro">{{ $page.Content }}</div>
+    <aside class="team-join-panel" aria-label="Joining a FORRT team">
+      <h2>How to join a team</h2>
+      <p>Join FORRT's Slack workspace first, then use a team's button to open its channel or ask in #forrt-community.</p>
+      <p class="team-join-cta">
+        <a href="https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ" class="btn btn-primary" target="_blank" rel="noopener">Join FORRT's Slack<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="{{ relref $page "/about/get-involved" }}" class="team-more-link">See ongoing projects</a>
+      </p>
+    </aside>
+  </div>
+
+  {{ range $groups }}
+    {{ $items := $buckets.Get .key | default slice }}
+    {{ if gt (len $items) 0 }}
+    {{ $plate := "" }}{{ with .img }}{{ $plate = resources.Get . }}{{ end }}
+    <section class="team-area-group" id="teams-{{ .key }}" data-area="{{ .key }}" aria-labelledby="teams-h-{{ .key }}">
+      <header class="team-area-head">
+        {{ with $plate }}{{ $w := .Resize "160x webp q80" }}<span class="team-area-plate" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></span>{{ end }}
+        <div>
+          <h2 id="teams-h-{{ .key }}">{{ .title }}</h2>
+          <p>{{ .blurb }}</p>
+        </div>
+      </header>
+      <ul class="team-cards" role="list">
+        {{ range $items }}
+        {{ $team := .name | plainify }}
+        <li class="team-card">
+          <div class="team-card-head">
+            {{ if .img }}<span class="team-icon" aria-hidden="true"><img src="{{ (printf "img/%s" .img) | relURL }}" width="26" height="26" alt=""></span>{{ end }}
+            <h3>{{ .name | markdownify | emojify }}</h3>
+          </div>
+          {{ with .description }}<p class="clamp-desc" data-clamp-name="{{ $team }}">{{ . | markdownify | emojify }}</p>{{ end }}
+          {{ $url := "https://forrt.slack.com/archives/CM6344P5E" }}{{ $label := "Ask in #forrt-community" }}
+          {{ with .buttonurl }}
+            {{ if in . "slack.com/archives/" }}{{ $url = . }}{{ $label = "Join the team's Slack channel" }}{{ else if not (in . "join.slack.com") }}{{ $url = . }}{{ $label = "Join the team" }}{{ end }}
+          {{ end }}
+          <p class="team-join"><a href="{{ $url }}" class="btn btn-sm dir-btn" target="_blank" rel="noopener">{{ $label }}<span class="sr-only">: {{ $team }} (opens in a new tab)</span></a></p>
+        </li>
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+  {{ end }}
+</div>

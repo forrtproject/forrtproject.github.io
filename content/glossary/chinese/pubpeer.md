@@ -8,8 +8,7 @@
         "Open Peer Review"
     ],
     "references": [
-        "PubPeer. (n.d.). <i>PubPeer—Search publications and join the conversation</i>. Pubpeer. https://www.pubpeer.com/",
-        "[www.pubpeer.com](http://www.pubpeer.com)"
+        "PubPeer. (n.d.). <i>PubPeer—Search publications and join the conversation</i>. Pubpeer. https://www.pubpeer.com/"
     ],
     "drafted_by": [
         "Ali H. Al-Hoorie"
@@ -29,5 +28,6 @@
         "Liangjie Chen",
         "Ruoting Liu",
         "Shuxian Jin"
-    ]
+    ],
+    "lastmod": "2026-11-29"
 }

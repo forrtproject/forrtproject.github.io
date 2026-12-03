@@ -1,0 +1,50 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from seo_checks import extension_move  # noqa: E402
+from seo_checks._site import load_site  # noqa: E402
+
+
+MOVED = ("<link rel='canonical' href='https://forrt.org/forrt-ore/'>"
+         "<meta http-equiv='refresh' content='0; url=https://forrt.org/forrt-ore/'>"
+         "<a href='https://forrt.org/forrt-ore/'>Continue</a>")
+
+
+def move_failures(page=MOVED, robots="User-agent: *\nAllow: /\n"):
+    """The check on a build with this old extension page and robots.txt (None: no file)."""
+    with tempfile.TemporaryDirectory() as public:
+        if page is not None:
+            path = Path(public) / "chromium-extension" / "index.html"
+            path.parent.mkdir()
+            path.write_text(page, encoding="utf-8")
+        if robots is not None:
+            (Path(public) / "robots.txt").write_text(robots, encoding="utf-8")
+        return extension_move.check(load_site(public))
+
+
+class ExtensionMoveCheck(unittest.TestCase):
+    def test_redirect_passes(self):
+        self.assertEqual(move_failures(), [])
+
+    def test_missing_or_incomplete_redirect_fails(self):
+        self.assertIn("missing instant redirect", move_failures(page=None)[0])
+        for part in MOVED.split("><"):
+            with self.subTest(part):
+                self.assertIn("missing instant redirect", move_failures(MOVED.replace(part, "br"))[0])
+
+    def test_staging_must_not_replace_the_extension_site(self):
+        robots = "User-agent: *\nDisallow: /\n"
+        self.assertIn("staging build", move_failures(robots=robots)[0])
+        self.assertEqual(move_failures(page=None, robots=robots), [])
+
+    def test_missing_robots_or_retired_sitemap_fails(self):
+        self.assertEqual(move_failures(robots=None), ["robots.txt (missing)"])
+        self.assertEqual(move_failures(robots="Sitemap: https://forrt.org/chromium-extension/sitemap.xml\n"),
+                         ["robots.txt (lists the retired extension sitemap)"])
+
+
+if __name__ == "__main__":
+    unittest.main()

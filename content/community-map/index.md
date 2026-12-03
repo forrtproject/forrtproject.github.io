@@ -1,25 +1,8 @@
 ---
 title: FORRT Community Map
 summary: An interactive map illustrating the global reach and diversity of the FORRT community.
+# Contributors by affiliation: data/community_map.json (generated daily by scripts/build_community_map.py).
+# Slack members by time zone: assets/data/community_map_slack.csv (manual Slack snapshot with corrected hub coordinates).
+slack_snapshot: September 2026
 ---
-The FORRT Community Map is a visualization tool that illustrates the global reach and
- diversity of the Framework for Open and Reproducible Research Training (FORRT) community.
- As of September 2026, this map provides a snapshot of FORRT's members worldwide, 
- highlighting FORRT's extensive international collaboration and
-  its commitment to fostering open and reproducible research practices across various regions. 
- The map underscores FORRT's dedication to inclusivity and its efforts to build a 
- diverse network of scholars, educators, and researchers united in advancing open science principles.
-
-{{< community_map 600 >}}
-
-
-<!-- FORRT Community Map iframe temporarily disabled. The code below represents the planned future rendering of the map. -->
-
-<!--
-<iframe
-  src="https://forrt.org/map-community/"
-  title="FORRT Community Map"
-  style="width: 100%; height: 600px; border: 0;"
-  loading="lazy">
-</iframe>
--->
+The FORRT Community Map shows the international reach of the Framework for Open and Reproducible Research Training (FORRT) community, highlighting the scholars, educators, and researchers collaborating across institutions and regions to advance open and reproducible scholarship.

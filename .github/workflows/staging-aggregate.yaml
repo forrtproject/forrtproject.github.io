@@ -39,6 +39,11 @@ on:
         required: false
         type: boolean
         default: false
+      data_branch:
+        description: 'Use the data artifact from this branch instead of main (to stage a data-processing change; run data-processing.yml on that branch first)'
+        required: false
+        type: string
+        default: ''
 
 # Workflow-level concurrency to queue staging builds (wait instead of cancel)
 concurrency:
@@ -280,11 +285,14 @@ jobs:
         continue-on-error: true
         with:
           workflow: data-processing.yml
-          name: data-artifact
+          # Branch runs of data-processing.yml upload data-artifact-preview (#1030)
+          name: ${{ (github.event.inputs.data_branch != '' && github.event.inputs.data_branch != 'main') && 'data-artifact-preview' || 'data-artifact' }}
           path: .staging-data-artifact
           github_token: ${{ secrets.GITHUB_TOKEN }}
           search_artifacts: true
-          if_no_artifact_found: warn
+          # main's runs only, unless a manual run names a branch to stage its data (#960)
+          branch: ${{ github.event.inputs.data_branch || 'main' }}
+          if_no_artifact_found: fail  # continue-on-error is set; failure triggers the fallback below
 
       - name: Select newer committed or artifact data
         if: steps.download-artifact.outcome == 'success'
@@ -295,9 +303,17 @@ jobs:
       # =======================
       # Data Processing (Fallback)
       # =======================
+      - name: Stop if the requested branch's data artifact is missing
+        if: steps.download-artifact.outcome == 'failure' && github.event.inputs.data_branch != '' && github.event.inputs.data_branch != 'main'
+        env:
+          DATA_BRANCH: ${{ github.event.inputs.data_branch }}  # via env, never interpolated into the script
+        run: |
+          echo "::error::No data artifact from branch \"$DATA_BRANCH\". Run data-processing.yml on that branch first; staging won't substitute main's data."
+          exit 1
+
       - name: Run data processing if artifact missing
         id: data-processing
-        if: steps.download-artifact.outcome == 'failure'
+        if: steps.download-artifact.outcome == 'failure' && (github.event.inputs.data_branch == '' || github.event.inputs.data_branch == 'main')
         env:
           GITHUB_TOKEN: ${{ secrets.FORRT_PAT }}
         run: |
@@ -310,14 +326,14 @@ jobs:
             exit 0
           fi
 
-          # Determine branch ref to dispatch (must be a branch or tag)
-          REF="${GITHUB_REF#refs/heads/}"
-          if [ -z "$REF" ]; then
-            REF="main"
-          fi
+          # Always regenerate from main: deploys use main's data only (#960)
+          REF="main"
 
+          # The run this job dispatches is the first one newer than any that exists now
+          RUNS_URL="https://api.github.com/repos/${{ github.repository }}/actions/workflows/data-processing.yml/runs?event=workflow_dispatch&branch=$REF&per_page=100"
+          BEFORE=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" "$RUNS_URL" | jq '[.workflow_runs[].id] | max // 0')
           echo "🚀 Dispatching data-processing workflow for ref: $REF because artifact was missing"
-          curl -s -X POST \
+          curl -sSf -X POST \
             -H "Authorization: Bearer $GITHUB_TOKEN" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/data-processing.yml/dispatches" \
@@ -336,9 +352,9 @@ jobs:
           sleep 10
 
           while [ $attempts -lt $max_attempts ]; do
-            # Get the latest run triggered by workflow_dispatch
+            # The first run created after the dispatch is ours
             runs_json=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/data-processing.yml/runs?event=workflow_dispatch&branch=$REF&per_page=1")
+              "$RUNS_URL" | jq --argjson before "$BEFORE" '{workflow_runs: [.workflow_runs[] | select(.id > $before)] | sort_by(.id)}')
             
             run_id=$(echo "$runs_json" | jq -r '.workflow_runs[0].id')
             status=$(echo "$runs_json" | jq -r '.workflow_runs[0].status')
@@ -426,6 +442,11 @@ jobs:
         if: steps.aggregate.outputs.has_prs == 'true' || env.FORCE_BUILD == 'true'
         run: |
           hugo --gc --minify --cleanDestinationDir --destination public --baseURL https://staging.forrt.org
+          # A folder here would replace the separately deployed translation preview.
+          if [ -e public/chromium-extension ]; then
+            echo "::error::The staging build must leave /chromium-extension/ to the extension site."
+            exit 1
+          fi
         env:
           HUGO_ENV: staging
 
@@ -542,6 +563,42 @@ jobs:
             echo "- ✅ Conflicting PRs skipped"
             echo "- ✅ Shows combined state of all compatible PRs"
           } >> deployment-summary.md
+
+      # Other FORRT repositories deploy their own sites into sub-folders of the
+      # staging branch (e.g. /flora-explorer/), each marked with a `.staging-subsite`
+      # file. The deploy below replaces the whole branch, so copy every marked
+      # folder into the new build first. Only marked folders are kept: pages from
+      # closed website PRs still disappear. A website path always wins over a
+      # sub-site with the same name.
+      - name: Preserve sub-sites deployed by other repositories
+        if: needs.build.result == 'success' && needs.build.outputs.site-built == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.STAGING_GITHUB_TOKEN }}
+          DEST: ${{ github.repository }}/forrt-website
+        run: |
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          CURRENT="$RUNNER_TEMP/staging-current"
+          # Blobless, no checkout: only the marked folders are downloaded.
+          git -c http.extraHeader="$AUTH" clone --quiet --depth 1 --filter=blob:none \
+            --no-checkout --branch staging \
+            https://github.com/forrtproject/webpage-staging.git "$CURRENT"
+          mapfile -t SLUGS < <(git -C "$CURRENT" ls-tree --name-only -r HEAD \
+            | sed -n 's#^\([^/]*\)/\.staging-subsite$#\1#p')
+          if [ ${#SLUGS[@]} -eq 0 ]; then
+            echo "No sub-sites to preserve."
+            exit 0
+          fi
+          # Anchored, so same-named folders nested elsewhere are not downloaded.
+          printf '/%s/\n' "${SLUGS[@]}" | git -C "$CURRENT" sparse-checkout set --no-cone --stdin
+          git -C "$CURRENT" -c http.extraHeader="$AUTH" checkout --quiet
+          for slug in "${SLUGS[@]}"; do
+            if [ -e "$DEST/$slug" ]; then
+              echo "::warning::Not preserving sub-site '$slug': the website build already has /$slug/."
+              continue
+            fi
+            cp -r "$CURRENT/$slug" "$DEST/$slug"
+            echo "Preserved sub-site /$slug/"
+          done
 
       - name: Deploy - GitHub Pages
         if: needs.build.result == 'success' && needs.build.outputs.site-built == 'true'

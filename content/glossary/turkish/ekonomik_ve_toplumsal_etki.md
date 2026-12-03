@@ -8,7 +8,7 @@
         "Academic Impact"
     ],
     "references": [
-        "Economic, & Council, S. R. (n.d.). <i>What is impact?</i> Retrieved 8 July 2021. https://esrc.ukri.org/research/impact-toolkit/what-is-impact/"
+        "Economic and Social Research Council. (n.d.). <i>Defining impact</i>. UK Research and Innovation. https://www.ukri.org/councils/esrc/impact-toolkit-for-economic-and-social-sciences/defining-impact/"
     ],
     "drafted_by": [
         "Adam Parker"
@@ -27,5 +27,6 @@
     ],
     "translation_reviewed_by": [
         "Ege Emek"
-    ]
+    ],
+    "lastmod": "2026-11-29"
 }

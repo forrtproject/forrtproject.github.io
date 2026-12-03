@@ -13,7 +13,7 @@
     ],
     "references": [
         "Opensource.Com. (n.d.). <i>What is open education?</i> Retrieved 9 July 2021. https://opensource.com/resources/what-open-education",
-        "UNESCO. (2017). <i>Open Educational Resources (OER)</i>. https://en.unesco.org/themes/building-knowledge-societies/oer"
+        "UNESCO. (2017). <i>Open Educational Resources (OER)</i>. https://www.unesco.org/en/open-educational-resources"
     ],
     "drafted_by": [
         "Aleksandra Lazić"
@@ -34,5 +34,6 @@
     "translation_reviewed_by": [
         "Susanne Vogel",
         "Jennifer Mattschey"
-    ]
+    ],
+    "lastmod": "2026-11-29"
 }

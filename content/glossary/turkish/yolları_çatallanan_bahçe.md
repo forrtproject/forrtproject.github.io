@@ -13,7 +13,7 @@
         "Specification Curve Analysis"
     ],
     "references": [
-        "Gelman, A., & Loken, E. (n.d.). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. Retrieved from http://www.stat.columbia.edu/"
+        "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. Unpublished manuscript, Department of Statistics, Columbia University. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf"
     ],
     "drafted_by": [
         "Flávio Azevedo; Mahmoud Elsherif"
@@ -33,5 +33,6 @@
     ],
     "translation_reviewed_by": [
         "Ege Emek"
-    ]
+    ],
+    "lastmod": "2026-11-29"
 }

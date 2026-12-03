@@ -1,0 +1,147 @@
+/* Bridge for pages not redesigned yet: the theme's components in Doors colours and type,
+   so they sit inside the new shell. Each page group replaces this in its own phase. */
+.btn-primary{background:var(--link);border-color:var(--link);color:#fff}
+.btn-primary:hover,.btn-primary:focus{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-outline-primary{color:var(--link);border-color:var(--link);background:transparent}
+.btn-outline-primary:hover{background:var(--link);border-color:var(--link);color:#fff}
+.home-section,.docs-content,.article,.universal-wrapper{background:transparent}
+/* The theme fixes this at 1000 px from a 1001 px screen, wider than its padded parent. */
+.universal-wrapper{max-width:100%}
+/* The theme's sidebar, contents and article columns add up to 13 of 12, so the article takes what is left. */
+@media(min-width:1200px){.docs-sidebar~.docs-content{flex:1 1 0;max-width:none;min-width:0}}
+code,pre,kbd,samp{font-style:normal}
+
+/* Cookie banner: same library and wording, in Doors colours. */
+.cc-window.cc-window{max-height:100vh;overflow-y:auto;background:var(--ink);color:var(--page);font-family:var(--text);font-size:16px;line-height:1.5}
+.cc-window .cc-link,.cc-window .cc-link:hover,.cc-window .cc-link:visited{color:var(--page);opacity:1}
+.cc-window.cc-window .cc-btn,.cc-window.cc-window .cc-btn:focus{background:var(--hot);color:var(--ink);border:0;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+.cc-window.cc-window .cc-btn:hover{background:var(--page);color:var(--ink);text-decoration:none}
+
+/* An embed from another site, loaded when a visitor asks (layouts/partials/click_to_load.html). */
+.click-to-load{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:12rem;margin:0 0 18px;padding:24px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-small);text-align:center}
+.click-to-load p{max-width:34rem;margin:0;font-size:16px;line-height:1.45}
+.click-to-load-link{font-size:16px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+/* A lesson activity in a small frame on a phone is too small to use, so there it opens on the provider's site. */
+@media(max-width:760px){
+  .click-to-load[style*="absolute"]:not([data-embed-src*="youtube"]) button{display:none}
+  .click-to-load[style*="absolute"]:not([data-embed-src*="youtube"]) .click-to-load-link{padding:8px 18px;background:var(--link);border-radius:999px;color:#fff;font-weight:600;text-decoration:none}
+}
+/* The flipbook's page count, in its own toolbar. */
+label[for=df_book_page_number]{color:var(--ink)!important;opacity:1!important}
+/* Lesson activities sit in a fixed-ratio box meant for the frame. Until it loads, the panel sets its own height. */
+.click-to-load[style*="absolute"]{position:static!important;width:auto!important;height:auto!important}
+:has(>.click-to-load[style*="absolute"]){height:auto!important;padding:0!important;overflow:visible!important}
+
+/* Author card and its social links. The card's name is an h2 under the article and elsewhere. */
+.author-card{display:flex;align-items:flex-start;gap:14px;margin:0 0 20px}
+.author-card .avatar{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0}
+.author-card .avatar-square{border-radius:var(--r-small)}
+.author-card .media-body{min-width:0}
+.author-card .card-title{font-size:21px;line-height:1.2;margin:0 0 4px}
+.author-card .card-title a{color:inherit}
+ul.network-icon{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0 0;padding:0;list-style:none}
+ul.network-icon li{margin:0}
+ul.network-icon a{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;font-size:18px;color:var(--link)}
+ul.network-icon a:hover{color:var(--ink)}
+/* Academicons' Google Scholar glyph is drawn narrower and thinner than Font Awesome's icons; scale and weight it to match. */
+ul.network-icon .ai-google-scholar{font-size:1.24em;line-height:1;-webkit-text-stroke:.35px currentColor}
+.cite-dialog{width:min(640px,calc(100% - 32px));padding:22px;border:0;border-radius:var(--r-large);background:var(--page);color:var(--ink)}
+.cite-dialog::backdrop{background:rgba(38,45,53,.55)}
+.cite-dialog h2{font-size:26px}
+/* Full-size video and image dialogs (media-dialog.js). The bar keeps Close reachable without scrolling. */
+html.media-dialog-lock{overflow:hidden}
+html.media-dialog-gutter{scrollbar-gutter:stable}
+.media-dialog{padding:0;border:0;border-radius:var(--r-large);background:var(--page);color:var(--ink);box-shadow:0 18px 60px rgba(38,45,53,.35)}
+.media-dialog::backdrop{background:rgba(38,45,53,.7)}
+.media-dialog-inner{display:flex;flex-direction:column;gap:10px;padding:12px 16px 16px}
+.media-dialog-bar{position:sticky;top:0;z-index:1;background:var(--page);display:flex;align-items:center;gap:8px 20px;flex:none}
+.media-dialog-close{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin-block:-6px;margin-inline:auto -10px;padding:0;background:none;border:0;border-radius:50%;color:var(--ink);cursor:pointer}
+@media(hover:hover){.media-dialog-close:hover{background:var(--surface)}}
+.media-dialog-close:focus-visible{outline:2px solid var(--ink);outline-offset:-6px}
+.video-dialog{width:min(960px,calc(100% - 32px))}
+.video-dialog .video-frame{margin:0}
+.image-dialog{--viewer-chrome:102px;--viewer-pad:32px;width:fit-content;max-width:min(calc(100% - 32px),max(280px,calc((100dvh - var(--viewer-chrome)) * var(--img-ratio,100) + var(--viewer-pad))));max-height:calc(100dvh - 32px);overflow:hidden}
+.image-dialog .media-dialog-inner{max-height:calc(100dvh - 32px)}
+:is(.image-dialog-original,.image-dialog-zoom){display:inline-flex;align-items:center;min-height:44px;margin-block:-6px;padding:0;background:none;border:0;cursor:pointer;color:var(--link);font:600 16px/1.35 var(--text);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+.image-dialog-zoom[hidden]{display:none}
+:is(.image-dialog-original,.image-dialog-zoom):is(:hover,:focus-visible){color:var(--ink);text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
+.image-dialog-view{display:flex;flex-direction:column;min-height:0}
+.image-dialog-img{display:block;flex:0 1 auto;align-self:center;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - var(--viewer-chrome));min-height:0;object-fit:contain;background:#fff;overflow-wrap:break-word}
+.image-dialog-error{margin:8px 0}
+.image-dialog.is-zoomed{width:calc(100% - 32px);max-width:none}
+.image-dialog.is-zoomed .image-dialog-view{display:block;overflow:auto;overscroll-behavior:contain}
+.image-dialog.is-zoomed .image-dialog-view:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.image-dialog.is-zoomed .image-dialog-img{max-width:none;max-height:none;margin-inline:auto}
+.cite-dialog pre{max-height:50vh;overflow:auto;padding:12px;background:var(--surface);border-radius:var(--r-small)}
+
+/* Forced colours drop backgrounds, so filled buttons need an edge, and the dark logo needs a light plate. */
+@media (forced-colors:active){
+  .head-join,.cc-window.cc-window .cc-btn,.newsletter-submit,.btn,.tower-entry,.motion-toggle{border:2px solid ButtonText!important}
+  .media-dialog,.media-dialog-close{border:2px solid CanvasText}
+  .brand img{background:#fff;padding:2px;border-radius:4px;forced-color-adjust:none}
+}
+/* On a phone the consent banner is compact: tighter padding and its two buttons side by side. The wording stays. */
+@media(max-width:760px){
+  .cc-window.cc-window{padding:12px 16px;font-size:15px;line-height:1.4}
+  .cc-window.cc-window .cc-message{margin-bottom:10px}
+  .cc-window.cc-window .cc-compliance{display:flex;gap:8px}
+  /* The plug-in's second-button margin and the 140 px minimum would overflow a 320 px screen. */
+  .cc-window.cc-window .cc-compliance .cc-btn{flex:1 1 0;min-width:0;margin:0;padding:9px 12px}
+  .media-dialog-inner{gap:8px;padding:10px 12px 12px}
+  .image-dialog{--viewer-chrome:78px;--viewer-pad:24px;max-width:min(calc(100% - 16px),max(260px,calc((100dvh - var(--viewer-chrome)) * var(--img-ratio,100) + var(--viewer-pad))));max-height:calc(100dvh - 16px)}
+  .image-dialog .media-dialog-inner{max-height:calc(100dvh - 16px)}
+  .image-dialog.is-zoomed{width:calc(100% - 16px);max-width:none}
+}
+
+/* 404 page (layouts/404.html): castle hero with site search and four area doors. */
+.nf-page{padding:36px 0 56px}
+.nf-hero{display:grid;grid-template-columns:minmax(0,580px) minmax(260px,340px);gap:14px 56px;align-items:start;margin:0 0 40px}
+.nf-hero-head{display:contents}
+.nf-hero h1{grid-column:1;margin:0;font-size:clamp(40px,4.8vw,62px);line-height:1.04}
+.nf-lede{grid-column:1;max-width:34em;margin:0;font-size:19px;line-height:1.5;color:var(--soft)}
+.nf-hero-actions{grid-column:1;margin-top:4px}
+.nf-castle{grid-column:2;grid-row:1/span 3;align-self:start;margin:0;padding:22px 24px 10px;background:var(--edu-bg);border-radius:999px 999px var(--r-large) var(--r-large)}
+.nf-castle img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;margin:0 auto}
+.nf-search{max-width:540px;margin:0 0 14px;padding:18px 20px;background:var(--surface);border-radius:var(--r-large)}
+.nf-search label{display:block;margin:0 0 8px;font:700 16px/1.3 var(--text);color:var(--ink)}
+.nf-search-row{display:flex;gap:10px;align-items:center}
+.nf-search-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:8px 16px;background:#fff;border:1.5px solid var(--ink);border-radius:999px;font:400 17px/1.3 var(--text);color:var(--ink)}
+.nf-search-row .btn{flex:none;min-height:44px;padding:8px 20px;border-radius:999px;font-weight:700}
+.nf-home-row{margin:0}
+.nf-home-row .btn{display:inline-flex;align-items:center;min-height:44px}
+.nf-doors h2{margin:0 0 18px;font:var(--display-weight) clamp(26px,2.4vw,32px)/1.15 var(--display)}
+.nf-mobile-areas{display:none}
+.nf-area-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.nf-area,.nf-area-edu{--tone:var(--edu);--bg:var(--edu-bg)}
+.nf-area{padding:20px 20px 22px;background:var(--bg);border-top:4px solid var(--tone);border-radius:var(--r-large)}
+.nf-area-res{--tone:var(--res);--bg:var(--res-bg)}
+.nf-area-jus{--tone:var(--jus);--bg:var(--jus-bg)}
+.nf-area-com{--tone:var(--com);--bg:var(--com-bg)}
+.nf-area-plate{display:inline-flex;align-items:flex-end;justify-content:center;width:64px;height:56px;margin:0 0 10px}
+.nf-area-plate img{display:block;width:100%;height:100%;object-fit:contain}
+.nf-area h3{margin:0 0 10px;font:var(--display-weight) 22px/1.2 var(--display);color:var(--tone)}
+.nf-area ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.nf-area li{margin:0}
+.nf-area a{display:inline-flex;align-items:center;min-height:38px;color:var(--tone);font:600 16px/1.35 var(--text);text-decoration:none}
+.nf-area a:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
+.nf-report{margin:32px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:16px;line-height:1.5;color:var(--soft)}
+.nf-report a{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1080px){.nf-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .nf-page{padding:20px 0 36px}
+  .nf-hero{display:block;margin-bottom:24px}
+  .nf-hero-head{display:block;margin-bottom:16px}
+  .nf-hero-head h1{margin:0 0 8px;font-size:36px}
+  .nf-castle{display:none}
+  .nf-lede{font-size:17px}
+  .nf-search{padding:14px 16px}
+  .nf-search-row{flex-wrap:wrap}
+  .nf-search-row .btn{width:100%}
+  .nf-doors h2{margin:0 0 12px;font-size:22px}
+  .nf-area-grid{display:none}
+  .nf-mobile-areas{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+  .nf-mobile-areas a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 16px;background:var(--bg);border-inline-start:4px solid var(--tone);border-radius:var(--r-small);color:var(--ink);font:600 17px/1.3 var(--text);text-decoration:none}
+  .nf-mobile-areas a:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
+  .nf-mobile-areas .nf-arrow{color:var(--tone);font-weight:700}
+  .nf-report{margin-top:24px}
+}

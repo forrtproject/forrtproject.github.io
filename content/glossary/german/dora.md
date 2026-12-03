@@ -10,7 +10,7 @@
         "Open Science"
     ],
     "references": [
-        "Health Research Board. (n.d.). <i>Declaration on Research Assessment</i>. Retrieved from https://www.hrb.ie/funding/funding-schemes/before-you-apply/how-we-assess-applications/declaration-on-research-assessment/",
+        "Health Research Board. (n.d.). <i>Declaration on Research Assessment</i>. Retrieved from https://www.hrb.ie/funding/responsible-research-assessment/",
         "<i>San Francisco Declaration on Research Assessment (DORA)</i>. (n.d.). https://sfdora.org/"
     ],
     "drafted_by": [
@@ -30,5 +30,6 @@
     "translation_reviewed_by": [
         "Susanne Vogel",
         "Jennifer Mattschey"
-    ]
+    ],
+    "lastmod": "2026-11-29"
 }

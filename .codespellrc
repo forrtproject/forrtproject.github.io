@@ -1,6 +1,6 @@
 [codespell]
-# Skip these files and directories
-skip = .git,assets/three,assets/three/*,*.png,*.jpg,*.jpeg,*.gif,*.svg,*.ico,*.woff,*.woff2,*.ttf,*.eot,*.min.js,*.bundle.js,*.min.css,themes,node_modules,public,resources,static/admin,*.lock,package-lock.json,.hugo_build.lock,go.sum,*.json,*.css,*.scss,*.toml,content/glossary/german,content/glossary/portuguese,content/glossary/arabic,content/glossary/spanish,content/glossary/french,content/glossary/turkish,data,*.pdf,content/glossary/english/open_material.md
+# Skip these files and directories. The two layouts hold short interface texts in several languages
+skip = .git,assets/three,assets/three/*,*.png,*.jpg,*.jpeg,*.gif,*.svg,*.ico,*.woff,*.woff2,*.ttf,*.eot,*.min.js,*.bundle.js,*.min.css,themes,static/partials/network-graph.html,layouts/partials/citations/authors.html,layouts/partials/glossary_feedback_form.html,node_modules,public,resources,static/admin,static/newsletters,*.lock,package-lock.json,.hugo_build.lock,go.sum,*.json,*.css,*.scss,*.toml,content/glossary/german,content/glossary/portuguese,content/glossary/arabic,content/glossary/spanish,content/glossary/french,content/glossary/turkish,data,*.pdf,content/glossary/english/open_material.md
 
 # Ignore these words (project-specific terms and proper nouns)
 ignore-words = .codespell-ignore.txt
@@ -11,5 +11,5 @@ check-filenames =
 # Check hidden files
 check-hidden =
 
-# Exclude certain patterns in files
-ignore-regex = (https?://|www\.|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}|<!--.*?-->)
+# Exclude certain patterns in files: DOIs, and the \n and \t written out in quoted strings, which hide the start of a word
+ignore-regex = (10\.[0-9]{4,9}/[^\s"')>]+|\\[nt]|https?://|www\.|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}|<!--.*?-->)

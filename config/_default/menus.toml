@@ -1,12 +1,13 @@
-# Main and footer menus, drawn by layouts/partials/doors/header.html and footer.html.
+# Main and footer menus, drawn by layouts/partials/header.html and site_footer.html.
 # `group` sets the column in the opened menu; columns keep the order of their first entry.
 # An entry with no group goes in a final "More" column, so nothing can drop out of the menu.
+# `lead = true` marks a menu's overview link, which is set semi-bold.
 # Menu labels are unchanged from the previous site for now.
 # URLs have no leading slash, so that Hugo resolves them against the base URL.
 
 [[main]]
   name = "About FORRT"
-  url = ""
+  url = "about/us"
   weight = 10
   identifier = "about"
 
@@ -17,6 +18,7 @@
   parent = "about"
   [main.params]
     group = "Who we are"
+    lead = true
 
 [[main]]
   name = "Mission & Advocacy"
@@ -83,7 +85,7 @@
     group = "Who we are"
 
 [[main]]
-  name = "Get Involved"
+  name = "Get involved"
   url = "about/get-involved"
   weight = 20
   parent = "about"
@@ -124,14 +126,14 @@
 
 [[main]]
   name = "Cite us"
-  url = "about/cite_us/"
+  url = "about/cite-us/"
   weight = 25
   parent = "about"
   [main.params]
     group = "Governance"
 
 [[main]]
-  name = "Curriculum Vitae"
+  name = "CV template"
   url = "cv"
   weight = 26
   parent = "about"
@@ -187,7 +189,7 @@
     group = "Stay in touch"
 
 [[main]]
-  name = "Educational NEXUS"
+  name = "Educational Nexus"
   url = "nexus"
   weight = 30
   identifier = "nexus"
@@ -199,6 +201,7 @@
   parent = "nexus"
   [main.params]
     group = "Teach"
+    lead = true
 
 [[main]]
   name = "Lesson Plans"
@@ -225,8 +228,8 @@
     group = "Teach"
 
 [[main]]
-  name = "Teaching OS"
-  url = "teaching_os"
+  name = "Teaching Open Science"
+  url = "teaching-os"
   weight = 35
   parent = "nexus"
   [main.params]
@@ -297,7 +300,7 @@
     group = "Learn"
 
 [[main]]
-  name = "Impact of OS on students"
+  name = "Impact of Open Science on students"
   url = "impact"
   weight = 44
   parent = "nexus"
@@ -314,7 +317,7 @@
 
 [[main]]
   name = "JUST-OS Chatbot"
-  url = "just_os_chatbot"
+  url = "just-os-chatbot"
   weight = 46
   parent = "nexus"
   [main.params]
@@ -329,7 +332,7 @@
     group = "Justice & Equity"
 
 [[main]]
-  name = "Equity in Open Science"
+  name = "Equity in Open Scholarship"
   url = "equityinos"
   weight = 48
   parent = "nexus"
@@ -337,7 +340,7 @@
     group = "Justice & Equity"
 
 [[main]]
-  name = "Developing Countries & OS"
+  name = "Developing Countries & Open Science"
   url = "os-developing-world"
   weight = 49
   parent = "nexus"
@@ -345,7 +348,7 @@
     group = "Justice & Equity"
 
 [[main]]
-  name = "Neurodiversity Team"
+  name = "Team Neurodiversity"
   url = "neurodiversity"
   weight = 50
   parent = "nexus"
@@ -369,8 +372,8 @@
     group = "Justice & Equity"
 
 [[main]]
-  name = "Mapping OS Communities"
-  url = "mapping_os"
+  name = "Mapping Open Science Communities"
+  url = "mapping-os"
   weight = 53
   parent = "nexus"
   [main.params]
@@ -397,11 +400,20 @@
   parent = "replications"
   [main.params]
     group = "Track"
+    lead = true
 
 [[main]]
   name = "Submit a replication to FLoRA"
   url = "replication-hub/submit"
   weight = 62
+  parent = "replications"
+  [main.params]
+    group = "Track"
+
+[[main]]
+  name = "FLoRA"
+  url = "replication-hub/flora/"
+  weight = 61.5
   parent = "replications"
   [main.params]
     group = "Track"
@@ -439,8 +451,8 @@
     group = "Explore"
 
 [[main]]
-  name = "FORRT ORE browser extension"
-  url = "https://forrt.org/chromium-extension/"
+  name = "Browser Extension"
+  url = "https://forrt.org/forrt-ore/"
   weight = 67
   parent = "replications"
   [main.params]
@@ -539,7 +551,7 @@
   parent = "discover"
 
 [[footer]]
-  name = "Educational NEXUS"
+  name = "Educational Nexus"
   url = "nexus/"
   weight = 1
   parent = "explore"
