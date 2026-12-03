@@ -1283,7 +1283,7 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .article-layout .article-style a.img-full:hover img{filter:brightness(.94)}
 .article-layout .article-style a.img-full:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 /* On a wide screen a figure runs past the text into the empty band on its right, to the page's edge. */
-@media(min-width:1241px){.article-layout:has(>.article-card):not(.article-layout-callouts,.article-layout-wide) .article-style p.img-row{width:min(calc(50vw + 130px),818px);max-width:none;gap:16px}
+@media(min-width:1241px){.article-layout:has(>.article-card):not(.article-layout-callouts,.article-layout-wide) .article-style p.img-row:not(.img-row-text){width:min(calc(50vw + 130px),818px);max-width:none;gap:16px}
 }
 @media(max-width:560px){.article-layout .article-style p.img-row{flex-direction:column}
 .article-layout .article-style .img-pair-item{flex:none;max-width:100%}
@@ -1293,7 +1293,7 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .article-layout .article-style .editors-note{max-width:calc(28.4em * 18 / 17);margin:0 0 16px;font-size:17px;line-height:1.55}
 .article-layout .article-style hr:has(+ .editors-note,+ br + .editors-note){width:96px;margin:36px 0 18px;border:0;border-top:3px solid var(--edu)}
 
-/* An education article by one author with a photo (article_header): on a phone or tablet the byline is a band
+/* An Educators' Corner article by one author with a photo (article_header): on a phone or tablet the byline is a band
    on education's pale ground, in place of the side card at the end; on a wide screen the card has photo and name. */
 .article-layout .byline-portrait :is(.byline-photo,.network-icon,.byline-role,.byline-bio){display:none}
 @media(max-width:1000px){.article-layout .byline-portrait{display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 16px;align-items:center;margin-top:20px;padding:22px 18px 16px;background:var(--edu-bg);border-radius:var(--r-large);box-shadow:inset 0 6px 0 var(--edu)}
@@ -1313,9 +1313,5 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .article-layout .article-card-edu .card-authors>li:has(>.card-author-portrait)>div>*{grid-column:1}
 .article-layout .article-card-edu .card-authors>li:has(>.card-author-portrait) .card-author-name{font-size:22px}
 
-/* An Educators' Corner essay's short opening paragraph is a step larger, as its lead (reading), and its
-   standfirst keeps to the text's width. */
-.article-type-educators-corner .article-style p.lead{max-width:25.6em;font-size:20px;line-height:1.55}
+/* An Educators' Corner essay's standfirst keeps to the text's width. */
 .article-type-educators-corner .standfirst{max-width:22.2em}
-@media(max-width:760px){.article-type-educators-corner .article-style p.lead{font-size:19px}
-}

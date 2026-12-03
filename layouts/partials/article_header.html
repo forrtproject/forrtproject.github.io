@@ -29,11 +29,11 @@
   {{ $heading := .Params.heading_title | default .Title }}
   {{ if .Params.hide_title }}<h1 class="sr-only">{{ $heading }}</h1>{{ else }}<h1>{{ $heading }}</h1>{{ end }}
   {{ with .Params.subtitle }}<p class="standfirst">{{ . | markdownify | emojify }}</p>{{ end }}
-  {{/* An education article by one author with a photo: on a phone or tablet the byline is a band on education's pale
+  {{/* An Educators' Corner article by one author with a photo: on a phone or tablet the byline is a band on education's pale
        ground with the photo, name, links and date, and the side card, which has them on a wide screen, is left out
        there (article.css). */}}
   {{ $profile := false }}{{ $photo := false }}
-  {{ if and (eq (len (.Params.authors | default slice)) 1) (in (slice "educators-corner" "pedagogies") .Type) }}
+  {{ if and (eq (len (.Params.authors | default slice)) 1) (eq .Type "educators-corner") }}
     {{ with partialCached "author_profile" (index .Params.authors 0) (index .Params.authors 0) }}{{ $profile = . }}{{ if ne (lower (.Params.name | default "")) "forrt" }}{{ $photo = (.Resources.ByType "image").GetMatch "*avatar*" }}{{ end }}{{ end }}
   {{ end }}
   <div class="byline{{ if $photo }} byline-portrait{{ end }}">

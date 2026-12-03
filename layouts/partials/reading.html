@@ -35,14 +35,10 @@
       {{ $link := cond (gt (int (index . 2)) $column) (printf `<a class="img-full" href="%s">%s<span class="sr-only"> (full size)</span></a>` (index . 1) $img) $img }}
       {{ $figure = replace $figure $img (printf `<span class="img-pair-item" style="--w:%s;--h:%s">%s</span>` (index . 2) (index . 3) $link) }}
     {{ end }}
-    {{ $body = replace $body . (replace $figure "<p>" `<p class="img-row">`) | safeHTML }}
-  {{ end }}
-  {{/* An Educators' Corner essay that opens with a short paragraph, one or two sentences, sets it a step larger as its
-       lead (article.css); a long opening paragraph stays body text. */}}
-  {{ if eq .Type "educators-corner" }}
-    {{ with findRESubmatch `^\s*(?:<br>\s*)*<p>([\s\S]*?)</p>` $body 1 }}
-      {{ if le (len (plainify (index (index . 0) 1))) 200 }}{{ $body = replaceRE `<p>` `<p class="lead">` $body 1 | safeHTML }}{{ end }}
-    {{ end }}
+    {{/* A picture an article names in `text_width_figures`, such as a screenshot of a tweet, stays at the text's width. */}}
+    {{ $class := "img-row" }}
+    {{ range $.Params.text_width_figures }}{{ if in $figure . }}{{ $class = "img-row img-row-text" }}{{ end }}{{ end }}
+    {{ $body = replace $body . (replace $figure "<p>" (printf `<p class="%s">` $class)) | safeHTML }}
   {{ end }}
   {{/* An editor's note set wholly in emphasis read as one bold block: its label stays bold, the note itself is
        body text (Educators' Corner 001, 007, 012). */}}
