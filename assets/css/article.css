@@ -37,7 +37,7 @@
 /* Wide pages keep the reading width for their prose, and give the rest of the page to tables and charts. */
 .article-layout-wide .article-style p,.article-layout-wide .article-style li{max-width:var(--measure)}
 .article-layout .article-style p{margin:0 0 16px;max-width:var(--measure)}
-/* Under the line-length limit (checked by check_design.py). Plain lists and reference lists keep to the text's
+/* Under the line-length limit. Plain lists and reference lists keep to the text's
    measure plus their indent. */
 .article-layout:not(.article-layout-wide) .article-style :is(ul:not([class]),ol:not([class]),.references-list){max-width:calc(var(--measure) + 1.4em)}
 /* Old pages put <br> on its own line between blocks to add space under the previous theme. Between

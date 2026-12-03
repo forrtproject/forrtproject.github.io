@@ -306,7 +306,7 @@ def is_share_format(url):
     return url.split("?")[0].lower().endswith(SHARE_IMAGE_EXTS)
 
 
-# A preview build serves the site under a prefix (e.g. /rebrand-doors/); glossary URLs are compared from /glossary/ on.
+# A build may serve the site under a prefix; glossary URLs are compared from /glossary/ on.
 GLOSSARY_URL_PATH = re.compile(r"/glossary/.*$")
 
 

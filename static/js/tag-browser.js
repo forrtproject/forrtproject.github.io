@@ -151,7 +151,7 @@
   "use strict";
 
   // The site's root as this script was loaded from it, so root-relative paths in the page's metadata also work when the
-  // site is served from a subfolder (the preview at /rebrand-doors/ rewrites links and sources, not meta content).
+  // site is served from a subfolder.
   var root = document.currentScript ? new URL("../", document.currentScript.src).pathname : "/";
   function fromRoot(path) { return path.charAt(0) === "/" ? root + path.slice(1) : path; }
 

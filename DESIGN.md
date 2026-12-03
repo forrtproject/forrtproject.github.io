@@ -119,12 +119,12 @@ Images in the first screen are not lazy-loaded.
 - Images, canvases and text never collide at any width, including the breakpoints either side of 760, 1000, 1240 and 1320 px, with the fonts loaded.
 - No script errors and no broken images.
 
-`scripts/rebrand/check_design.py` and `scripts/rebrand/check_axe.py` test most of this on every push; `scripts/rebrand/README.md` lists what each check covers.
+No check tests this automatically, so look at changed pages at 390 and 1440 px, and run an accessibility checker such as axe on them.
 
 ## Proposing a design change
 
-1. Branch from the branch you are changing (`rebrand-doors` until launch, then `main`). Put each change that someone would judge on its own in its own PR.
+1. Branch from `rebrand-doors` until the launch, then from `main`. Put each change that someone would judge on its own in its own PR.
 2. Open the PR description with what changes for visitors. Then show, for each change, a before-and-after crop of the affected part at 390 px and at 1440 px, with one line above it saying what changed. Full-page screenshots side by side are too hard to compare.
 3. List the choices that a reviewer may want to reverse under **Decisions to review**, including any place where the change departs from this guide, with the reason. When the same departure comes up a second time, change the guide instead.
-4. Run the checks above and say which passed. A change to a page's description needs an entry in `scripts/rebrand/allowed_changes.txt`.
+4. Run the checks in `AGENTS.md`, look at the changed pages and run an accessibility checker as §12 says, and say which passed.
 5. For a larger review, have people or models rate a handful of representative pages from screenshots at both widths, and also try the live build to find problems that screenshots hide. Treat their suggestions as input: record which you accept and why, and judge them against this guide.

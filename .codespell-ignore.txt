@@ -9,6 +9,12 @@ OSF
 
 # Research/Academic terms
 aer
+EHR
+FPR
+loafing
+ORE
+SEMs
+STARD
 metascience
 preregistration
 preregistrations
@@ -53,6 +59,7 @@ hugo
 netlify
 VSCode
 yaml
+tabEl
 
 # Common acceptable variations
 behaviour
@@ -70,8 +77,11 @@ organise
 organised
 practise
 recognise
+re-usable
 re-use
 re-used
+re-uses
+re-using
 theses
 visualisation
 

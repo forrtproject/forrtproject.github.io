@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make shadowless copies of the area plates: assets/images/area-<area>-bricks.webp.
 
-    python3 scripts/rebrand/area_plate_bricks.py
+    python3 scripts/area_plate_bricks.py
 
 Re-run it whenever a plate changes. The ground shadow in each plate is pure black at up to 18% opacity
 (a Three.js ShadowMaterial), drawn under the bricks. This subtracts it: pure shadow pixels become
@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 DOORS = ROOT / "assets/images"
 AREAS = ("education", "research", "justice", "community")
 REACH = 3  # px: how far a brick edge looks for the shadow behind it

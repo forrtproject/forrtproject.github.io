@@ -46,7 +46,7 @@ CSV_URLS = (
 )
 
 # Sheet column -> JSON key. Headers are matched after lower-casing and dropping
-# everything but letters and digits, so "Acces(only_link)" and "Access" both match.
+# everything but letters and digits, so "Acces(only_link)" and "Access" both match.  codespell:ignore acces
 COLUMNS = {
     "gameid": "id", "uniqueid": "id",
     "title": "title",
@@ -110,7 +110,7 @@ TOPICS = (
 )
 GAMEPLAY = ("Cooperative/Collaborative", "Competitive", "Solo", "Team-Based Competition")
 GAMEPLAY_VARIANTS = {
-    "competative": ["Competitive"],
+    "competative": ["Competitive"],  # As written in the sheet. codespell:ignore competative
     "solo/cooperative": ["Solo", "Cooperative/Collaborative"],
 }
 TONES = ("Lighthearted/Playful", "Balanced", "Learning-intensive")

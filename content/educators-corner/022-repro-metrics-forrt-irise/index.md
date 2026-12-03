@@ -48,7 +48,7 @@ To explore the question of **how reproducibility is and should be measured**, iR
 
 Following a preregistered protocol [3], the team identified **49 large-scale replication projects** and **97 methodological papers**. A total of **50 reproducibility metrics** were extracted from the included records. These ranged from statistical formulas and models (74%) to graphical representations (6%), algorithms (6%), frameworks (6%), and studies and questionnaires (8%). All metrics are summarised in Table 4 of our paper. An extended and interactive version of the table was also integrated in a small static website (<http://rachelhey.github.io/reproducibility_metrics/>) which allows for easy searches and filtering of the table.
 
-[![Screenshot of the Table in the interactive app](reprometrics_app.png)](http://rachelhey.github.io/reproducibility_metrics/)
+[![Screenshot of the Table in the interactive app](reprometrics_app.webp)](http://rachelhey.github.io/reproducibility_metrics/)
 
 ### What we learned
 

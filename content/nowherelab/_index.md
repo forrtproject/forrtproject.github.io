@@ -5,8 +5,8 @@ subtitle: An online lab community for those without a lab
 summary: "We are Nowhere Lab. Anyone from any field is welcome to join who doesn't have a lab but would like the lab meeting experience: new faculty who have no one in their lab yet, ex-academics who now work in industry, freelance sci-commers and consultants, people in a toxic lab, people between jobs and keen undergrads."
 date: 2026-04-28
 phone_toc: false  # A contents box would push the map and the introduction down a screen
-sharing_image: "img/nowherelab-logo.png"
-header_logo: "img/nowherelab-logo.png"
+sharing_image: "img/nowherelab-logo.webp"
+header_logo: "img/nowherelab-logo.webp"
 sharing_image_alt: "Nowhere Lab logo"
 ---
 

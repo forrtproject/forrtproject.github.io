@@ -24,7 +24,7 @@ def check(site):
         if "No page views reported for this period yet." in html:
             return []
         return ["about/visitors/index.html: no list of most-read pages (ol.vis-pages)"]
-    # A preview build serves the site under a prefix (e.g. /rebrand-doors/).
+    # A build may serve the site under a prefix.
     prefix = urlparse(site.home.canonical).path.rstrip("/") if site.home and site.home.canonical else ""
     failures = []
     for href, text in (link for block in lists for link in VISITORS_PAGE_LINK.findall(block)):

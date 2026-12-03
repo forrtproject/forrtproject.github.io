@@ -782,12 +782,6 @@ if (canvas) {
     });
   });
 
-  // For scripts/rebrand/check_design.py, which has to point at a node it can only see as pixels.
-  root.networkPosition = (name) => {
-    const item = [...people, ...projects].find((candidate) => candidate.name === name);
-    return item && { x: screenX(item.x), y: screenY(item.y) };
-  };
-
   panel.hidden = false;
   showPanelText();
   new ResizeObserver(resize).observe(stage);

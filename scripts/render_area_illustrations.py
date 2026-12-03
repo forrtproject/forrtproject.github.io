@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the education, research and community area plates (assets/images/area-*.webp).
 
-    python3 scripts/rebrand/render_area_illustrations.py [education research community]
+    python3 scripts/render_area_illustrations.py [education research community]
 
 Loads each plate's renderer in headless Chromium through assets/js/castle/illustrations-harness.html,
 with Three.js served from assets/three/: assets/js/castle/education-render.js for the book stack, and
@@ -9,7 +9,7 @@ assets/js/castle/illustrations-render.js for the notebook and table. Each plate 
 and its shadow and set 640 px wide. The justice plate comes from the castle (assets/js/castle/README.md)
 and is not rendered here.
 
-Afterwards run scripts/rebrand/area_plate_bricks.py for the shadowless copies the area doors show.
+Afterwards run scripts/area_plate_bricks.py for the shadowless copies the area doors show.
 
 Needs Pillow and Playwright for Python with its Chromium (`python3 -m playwright install chromium`).
 """
@@ -23,7 +23,7 @@ from urllib.parse import urlsplit
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 CASTLE = ROOT / "assets/js/castle"
 # area plate: (renderer in assets/js/castle/, kind)
 PLATES = {

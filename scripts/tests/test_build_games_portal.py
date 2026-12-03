@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import build_games_portal as games
 
-HEADER = ["Game ID", "Title", "Creators", "Description", "Acces(only_link)", "Access_additional",
+HEADER = ["Game ID", "Title", "Creators", "Description", "Acces(only_link)", "Access_additional",  # codespell:ignore acces
           "Delivery format", "Game type", "Gameplay style", "Tone", "Topic area", "FORRT clusters",
           "Testimonials", "Entry ID"]
 
@@ -68,7 +68,7 @@ class Facets(unittest.TestCase):
                          ["Open Access", "Open Peer Review"])
 
     def test_gameplay_variants(self):
-        self.assertEqual(games.gameplay("• Competative\n• Solo/Cooperative"),
+        self.assertEqual(games.gameplay("• Competative\n• Solo/Cooperative"),  # codespell:ignore competative
                          ["Cooperative/Collaborative", "Competitive", "Solo"])
 
     def test_tone_drops_explanation(self):

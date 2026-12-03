@@ -1,5 +1,5 @@
 /* The education area plate: a stack of brick books under a mortarboard (assets/images/area-education.webp).
-   Rendered offline by scripts/rebrand/render_area_illustrations.py; never part of the site's bundle.
+   Rendered offline by scripts/render_area_illustrations.py; never part of the site's bundle.
    Unlike illustrations-render.js, it takes its lights, shadow, materials, stud profile, brick pitch and course
    height from castle-scene.js and castle-geometry.js, and keeps the castle's camera scale. */
 import * as T from 'three';
