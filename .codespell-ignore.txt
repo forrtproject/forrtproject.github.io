@@ -110,8 +110,10 @@ sie
 tru
 ublication
 doubleclick
+pre-selected
 
 # German glossary label
 Referenz
-pre-selected
+
+# Key of the Social Justice area
 jus

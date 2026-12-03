@@ -749,7 +749,7 @@
       var cards = [];
       if (container) {
         container.querySelectorAll('.fc-card, .fr-card').forEach(function (card) {
-          var title = (card.querySelector('.fc-title') || card.querySelector('.fr-title') || {}).textContent || '';
+          var title = ((card.querySelector('.fc-title') || card.querySelector('.fr-title') || {}).textContent || '').replace(/ \(opens in a new tab\)\s*$/, '');
           var summary = (card.querySelector('.fc-summary') || card.querySelector('.fr-summary') || {}).textContent || '';
           cards.push({
             el: card,

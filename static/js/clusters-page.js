@@ -268,7 +268,7 @@
         var cardText = card.textContent.replace(/\s+/g, ' ').trim();
         if (!cardText || !matchesAllTokens(cardText, tokens)) return;
         var titleEl = card.querySelector('.fc-title');
-        var cardTitle = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '';
+        var cardTitle = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').replace(/ \(opens in a new tab\)\s*$/, '').trim() : '';
         var paneEl = card.closest('.acc-section, .tab-pane');
         var paneId = paneEl ? paneEl.id : '';
         var tabId = paneEl ? (paneEl.getAttribute('aria-labelledby') || '') : '';

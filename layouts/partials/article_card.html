@@ -8,7 +8,7 @@
 {{ $issue := and (eq $p.Type "post") $tone (eq (lower $cat) "newsletter") }}
 <article class="announcement-card{{ if $issue }} ac-issue{{ end }}">
   {{ if and $img (not $tone) }}
-    {{ partial "card_picture" (dict "img" $img "lazy" true "alt" $p.Params.image.alt_text "figures" (eq $p.Type "educators-corner")) }}
+    {{ partial "card_picture" (dict "img" $img "lazy" true "alt" $p.Params.image.alt_text "figures" (in (slice "educators-corner" "pedagogies") $p.Type) "whole" (eq $p.Type "pedagogies")) }}
   {{ else if $issue }}
     {{/* Newsletter brick: names the issue once as the card's linked title, matching section/post.html. */}}
     <div class="ac-thumb ac-panel ac-panel-{{ $tone }}">

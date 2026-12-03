@@ -24,7 +24,7 @@ subtitle = ""
 <article class="story-card story-card-warm" id="andrea-kis" aria-labelledby="story-andrea-h">
   <div class="story-person">
     <div class="story-portrait">
-      <img src="testimonials/DrAndreaKis.webp" alt="Portrait of Dr. Andrea Kis" width="168" height="168" loading="lazy">
+      <img src="testimonials/DrAndreaKis.webp" alt="" width="168" height="168" loading="lazy">
     </div>
     <div class="story-identity">
       <p class="story-author">Dr. Andrea Kis</p>

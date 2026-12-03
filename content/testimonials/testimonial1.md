@@ -24,7 +24,7 @@ subtitle = ""
 <article class="story-card story-card-warm" id="roksana-sobolak" aria-labelledby="story-roksana-h">
   <div class="story-person">
     <div class="story-portrait">
-      <img src="testimonials/Roksana.webp" alt="Portrait of Roksana Sobolak" width="168" height="168">
+      <img src="testimonials/Roksana.webp" alt="" width="168" height="168">
     </div>
     <div class="story-identity">
       <p class="story-author">Roksana Sobolak</p>

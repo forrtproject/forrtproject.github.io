@@ -21,11 +21,11 @@
     {{ end }}
   </ol>
   {{ if lt $dated (int .total_citations) }}<p class="cite-note">{{ lang.FormatNumber 0 $dated }} of these are listed by year.</p>{{ end }}
-  <figcaption><a href="{{ $profile }}">Details on Google Scholar</a></figcaption>
+  <figcaption><a href="{{ $profile }}" target="_blank" rel="noopener">Details on Google Scholar<span class="visually-hidden"> (opens in a new tab)</span></a></figcaption>
 </figure>
 {{ else }}
 <figure class="citation-container {{ $place }}">
   <img src="citation_chart.webp" alt="Bar chart of citations to FORRT's work per year, with its total citations, h-index and i10-index, from Google Scholar">
-  <figcaption><a href="{{ $profile }}">Details on Google Scholar</a></figcaption>
+  <figcaption><a href="{{ $profile }}" target="_blank" rel="noopener">Details on Google Scholar<span class="visually-hidden"> (opens in a new tab)</span></a></figcaption>
 </figure>
 {{ end }}
