@@ -1,5 +1,5 @@
 {{/* An area plate without its ground shadow, so the bricks centre in their door.
-     Context: dict "image" (name in assets/images/), "alt", optional "lazy".
+     Context: dict "image" (base name in assets/images/, such as "area-education", which needs a -bricks copy), "alt", optional "lazy".
      The -bricks copies come from scripts/area_plate_bricks.py. */}}
-{{ $image := resources.Get (printf "images/%s-bricks.webp" .image) }}
-<div class="area-plate"><img src="{{ $image.RelPermalink }}" alt="{{ .alt }}" width="{{ $image.Width }}" height="{{ $image.Height }}"{{ if .lazy }} loading="lazy"{{ end }}></div>
+{{ $alt := .alt }}{{ $lazy := .lazy }}{{ $name := .image }}
+{{ with resources.Get (printf "images/%s-bricks.webp" .image) }}<div class="area-plate"><img src="{{ .RelPermalink }}" alt="{{ $alt }}" width="{{ .Width }}" height="{{ .Height }}"{{ if $lazy }} loading="lazy"{{ end }}></div>{{ else }}{{ errorf "area_plate: no images/%s-bricks.webp" $name }}{{ end }}
