@@ -5,6 +5,6 @@
 {{ $named := replace $demoted `<input checked="" disabled="" type="checkbox">` `<input checked="" disabled="" type="checkbox" aria-label="Done">` }}
 {{ $named = replace $named `<input disabled="" type="checkbox">` `<input disabled="" type="checkbox" aria-label="Not done yet">` }}
 {{/* A Markdown link around a block gets wrapped in a paragraph, which browsers split, leaving an empty link. */}}
-{{ $named = replaceRE `(?s)<p>\s*(<a [^>]*>\s*<center>.*?</center>\s*</a>)\s*</p>` "$1" $named }}
+{{ $named = replaceRE `(?s)<p>\s*(<a [^>]*>\s*<center>(?:[^<]|<[^/]|</[^p])*?</center>\s*</a>)\s*</p>` "$1" $named }}
 {{ $out := $named | safeHTML }}
 {{ return $out }}

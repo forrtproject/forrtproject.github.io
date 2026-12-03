@@ -26,6 +26,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          persist-credentials: false  # The next step runs the PR's own script.
 
       - name: Set up Python
         uses: actions/setup-python@v6

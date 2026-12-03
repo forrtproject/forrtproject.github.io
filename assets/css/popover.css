@@ -10,7 +10,7 @@
 .doors-popover :is(em,i){font-style:italic!important;font-weight:400}
 /* Citation popover (Option B): compact APA body, quiet OA header row, surface footer toolbar. */
 .doors-popover--citation{padding:0;border-radius:10px;box-shadow:0 10px 26px rgba(38,45,53,.16);overflow:hidden}
-.cite-pop{display:flex;flex-direction:column;max-height:inherit}
+.cite-pop{display:flex;flex-direction:column;max-height:calc(100vh - 34px)}
 .cite-pop-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px 0 14px}
 .cite-oa{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;line-height:1.3}
 .cite-oa-icon{width:14px;height:14px;flex-shrink:0}

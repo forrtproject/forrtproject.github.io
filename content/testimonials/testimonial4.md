@@ -24,7 +24,7 @@ subtitle = ""
 <article class="story-card story-card-calm" id="richard-dushime" aria-labelledby="story-richard-h">
   <div class="story-person">
     <div class="story-portrait">
-      <img src="testimonials/RichardDushime.webp" alt="Portrait of Richard Dushime" width="168" height="168" loading="lazy">
+      <img src="testimonials/RichardDushime.webp" alt="" width="168" height="168" loading="lazy">
     </div>
     <div class="story-identity">
       <p class="story-author">Richard Dushime</p>

@@ -24,7 +24,7 @@ subtitle = ""
 <article class="story-card story-card-calm" id="max-korbmacher" aria-labelledby="story-max-h">
   <div class="story-person">
     <div class="story-portrait">
-      <img src="testimonials/MaxKorbmacher.webp" alt="Portrait of Max Korbmacher" width="168" height="168" loading="lazy">
+      <img src="testimonials/MaxKorbmacher.webp" alt="" width="168" height="168" loading="lazy">
     </div>
     <div class="story-identity">
       <p class="story-author">Max Korbmacher</p>

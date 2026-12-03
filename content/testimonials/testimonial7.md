@@ -24,7 +24,7 @@ subtitle = ""
 <article class="story-card story-card-warm" id="ana-carolina-marinho" aria-labelledby="story-ana-h">
   <div class="story-person">
     <div class="story-portrait">
-      <img src="testimonials/AnaCarolinaMarinho.webp" alt="Portrait of Ana Carolina Marinho" width="168" height="168" loading="lazy">
+      <img src="testimonials/AnaCarolinaMarinho.webp" alt="" width="168" height="168" loading="lazy">
     </div>
     <div class="story-identity">
       <p class="story-author">Ana Carolina Marinho</p>

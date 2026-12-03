@@ -24,7 +24,7 @@ subtitle = ""
 <article class="story-card story-card-calm" id="adira-daniel" aria-labelledby="story-adira-h">
   <div class="story-person">
     <div class="story-portrait">
-      <img src="/authors/adira-daniel/avatar.webp" alt="Portrait of Adira Daniel" width="168" height="168" loading="lazy">
+      <img src="/authors/adira-daniel/avatar.webp" alt="" width="168" height="168" loading="lazy">
     </div>
     <div class="story-identity">
       <p class="story-author">Adira Daniel</p>

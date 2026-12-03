@@ -4,7 +4,7 @@ type = "widget_page"
 headless = false
 url = "/booklet"
 phone_toc = false  # Two short sections; a contents list on phones would push the flipbook off the first screen
-summary = "Learn more about FORRT in the interactive flipbook below: If you prefer, you can also download the PDF directly."
+summary = "A 20-page introduction to FORRT: what it is, projects from each of its four areas, and its vision for FORRT’s future."
 
 # The booklet's pages on each area, from its table of contents, shown beside the flipbook
 # (layouts/shortcodes/booklet_contents.html). A page with a `url` links to its page on this site; `page` is the

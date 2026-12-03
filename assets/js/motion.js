@@ -32,11 +32,11 @@ function changed() {
   listeners.forEach((listener) => listener());
 }
 
-reduced.addEventListener('change', changed);
+reduced.addEventListener?.('change', changed);
 
 document.querySelectorAll('.motion-toggle').forEach((button) => {
   button.hidden = reduced.matches;
-  reduced.addEventListener('change', () => {
+  reduced.addEventListener?.('change', () => {
     button.hidden = reduced.matches || button.dataset.unusable === 'true';
   });
   button.addEventListener('click', () => {

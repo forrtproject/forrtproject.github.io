@@ -18,10 +18,10 @@ exclude = [
   "127\\.0\\.0\\.1",
 
   # Social media sites that block automated requests
-  "://(?:[^/]*\\.)?facebook\\.com(?:/|$)",
+  "://(?:[^/?#]*\\.)?facebook\\.com(?:[/?#]|$)",
   "linkedin\\.com",
   "twitter\\.com",
-  "://(?:[^/]*\\.)?x\\.com(?:/|$)",
+  "://(?:[^/?#]*\\.)?x\\.com(?:[/?#]|$)",
 
   # Slack workspace & invite links — always return 403 to unauthenticated
   # automated HTTP requests (verified separately; cannot be checked in CI)

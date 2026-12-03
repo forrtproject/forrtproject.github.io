@@ -24,7 +24,7 @@ subtitle = ""
 <article class="story-card story-card-warm" id="leonie-dudda" aria-labelledby="story-leonie-h">
   <div class="story-person">
     <div class="story-portrait">
-      <img src="testimonials/leonie.webp" alt="Portrait of Leonie A. Dudda" width="168" height="168" loading="lazy">
+      <img src="testimonials/leonie.webp" alt="" width="168" height="168" loading="lazy">
     </div>
     <div class="story-identity">
       <p class="story-author">Leonie A. Dudda</p>

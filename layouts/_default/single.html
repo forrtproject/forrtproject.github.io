@@ -3,14 +3,13 @@
      something to put in it. */}}
 {{- define "main" -}}
 {{ if eq .Path "/about/steering-committee" }}
-{{/* Generated with its own stylesheet, heading and Google Fonts link; scripts/generate_sc_profiles.py is the source. */}}
+{{/* Generated with its own stylesheet and heading; scripts/generate_sc_profiles.py is the source. */}}
 <div class="wrap sc-page">
   <header class="article-head">
     {{ partial "crumbs" (dict "page" .) }}
     <h1>{{ .Title }}</h1>
   </header>
   {{ $body := partial "content" .Content }}
-  {{ $body = replaceRE `<link href="https://fonts\.googleapis[^>]*>` "" $body }}
   {{ $body = replaceRE `(?s)<h2 class="sc-page-title">.*?</h2>` "" $body }}
   {{/* Each section's title heads its part of the page, so the outline is sections, teams, people, with or without JavaScript. */}}
   {{ $body = replaceRE `(?s)<div class="sc-section-title">(.*?)</div>` `<h2 class="sc-section-title">$1</h2>` $body }}

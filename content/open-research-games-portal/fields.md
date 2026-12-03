@@ -1,7 +1,7 @@
 ---
 title: fields
 ---
-This guide explains what information you'll find for each game in the Portal and how it was collected.
+This guide explains what information you'll find for each game in the Portal.
 
 **Basic information**
 
@@ -10,7 +10,7 @@ This guide explains what information you'll find for each game in the Portal and
 - **Description**: an overview of the game's content and purpose, typically using the official description provided by the creators.
 - **Where to get it**: where to find or purchase the game, including links to open-source versions when available.
 - **Last updated**: the year the game was most recently updated (helps assess whether content might be outdated).
-- **Language**: languages in which the game is available (English, French, German, Spanish, Portuguese, and others).
+- **Language**: languages in which the game is available (English, French, German, Chinese, Welsh, and others).
 - **Licence**: the game's licensing terms (e.g., Creative Commons, commercial license, or unknown status).
 
 **Game characteristics**

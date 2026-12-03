@@ -1,7 +1,8 @@
 {{- define "main" -}}
 {{/* A taxonomy term: an earlier FORRT cluster (/forrt_clusters/<term>/, its resources grouped by the current clusters,
      topic_resources.html) or a news category (/category/<term>/, the news list's cards, category_term.html).
-     Any other term is the simple list. Numbered pages stay where they were (decision D17). */}}
+     Any other term is the simple list, with numbered pages; a cluster term has none (decision D17: the 404 page sends
+     old links to the term). */}}
 {{ $kind := lower .Type }}
 {{ if eq $kind "categories" }}
   {{ partial "category_term.html" . }}
