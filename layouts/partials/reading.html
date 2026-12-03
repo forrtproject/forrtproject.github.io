@@ -14,8 +14,8 @@
   {{ end }}
 {{ end }}
 {{/* A news post's one call to action, a paragraph that is nothing but a link ("Try the chatbot"), is a brick; only
-     the first, so the post keeps one main action (DESIGN.md §3). A newsletter's says what it does rather than repeating
-     the title's month, and is a white button inside the issue's own brick (newsletter_post). */}}
+     the first, so the post keeps one main action (DESIGN.md §3). A newsletter's brick takes the colour the news list
+     gives that issue (post_panels) and says what it does rather than repeating the title's month. */}}
 {{ if and (eq .Type "post") .IsPage }}
   {{ $link := `<p>\s*<a href="([^"]+)"([^>]*)>([^<]+)</a>\s*</p>` }}
   {{ $tone := index (partialCached "post_panels" site "post-panels") .RelPermalink | default 1 }}
@@ -62,10 +62,6 @@
 {{ $hasCallouts := and (not $wide) (strings.Contains $body `<aside class="callout`) }}
 {{ $card := "" }}
 {{ if $hasCard }}{{ $card = partial "reading_card" (dict "page" . "hasDates" $hasDates "headings" $headings "contents" $contents "written" $written) }}{{ end }}
-{{/* A newsletter post is the issue's own brick, with the issues around it (newsletter_post). */}}
-{{ if and .IsPage (eq .Type "post") (in (.Params.categories | default slice) "Newsletter") }}
-{{ partial "newsletter_post" (dict "page" . "body" $body) }}
-{{ else }}
 <div class="wrap">
   <div class="article-layout article-type-{{ .Type | urlize }}{{ if $hasCallouts }} article-layout-callouts{{ else if not (or $hasCard $nav) }} article-layout-single{{ end }}{{ if $wide }} article-layout-wide{{ end }}">
     {{/* A page whose picture is the thing itself opens with it beside the heading (page_hero). */}}
@@ -98,4 +94,3 @@
   </div>
   {{ partial "read_next" . }}
 </div>
-{{ end }}
