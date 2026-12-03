@@ -29,7 +29,7 @@
 {{ if and .IsPage (in (slice "post" "educators-corner" "pedagogies") .Type) }}
   {{ range findRE `<p>\s*(?:<img [^>]*>\s*)+</p>` $body }}
     {{ $figure := . }}
-    {{ $column := div 512 (len (findRE `<img ` .)) }}
+    {{ $column := div 640 (len (findRE `<img ` .)) }}
     {{ range findRESubmatch `<img src="(/[^"]+)"[^>]*? width="(\d+)" height="(\d+)"[^>]*>` . }}
       {{ $img := index . 0 }}
       {{ $link := cond (gt (int (index . 2)) $column) (printf `<a class="img-full" href="%s">%s<span class="sr-only"> (full size)</span></a>` (index . 1) $img) $img }}

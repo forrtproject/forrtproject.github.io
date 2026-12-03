@@ -1276,7 +1276,7 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 /* A paragraph of nothing but pictures in an article (reading): as wide as the text, a pair side by side
    at one height, each no wider than its file. A picture wider than its share of the text links to its full size. Square corners,
    so a frame drawn in the picture is not clipped. On a phone the pictures stack. */
-.article-layout .article-style p.img-row{display:flex;gap:12px;align-items:flex-start;max-width:28.4em;margin:28px 0}
+.article-layout .article-style p.img-row{display:flex;gap:12px;align-items:flex-start;max-width:var(--measure);margin:28px 0}
 .article-layout .article-style .img-pair-item{flex:calc(var(--w) / var(--h)) 1 0;min-width:0;max-width:calc(var(--w) * 1px)}
 .article-layout .article-style .img-row img{display:block;width:100%;height:auto}
 .article-layout .article-style a.img-full{display:block;cursor:zoom-in}
@@ -1290,7 +1290,7 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 }
 
 /* An editor's note after an article: its label bold and the note at body weight, a size down, under a short rule. */
-.article-layout .article-style .editors-note{max-width:calc(28.4em * 18 / 17);margin:0 0 16px;font-size:17px;line-height:1.55}
+.article-layout .article-style .editors-note{max-width:calc(var(--measure) * 18 / 17);margin:0 0 16px;font-size:17px;line-height:1.55}
 .article-layout .article-style hr:has(+ .editors-note,+ br + .editors-note){width:96px;margin:36px 0 18px;border:0;border-top:3px solid var(--edu)}
 
 /* An Educators' Corner article by one author with a photo (article_header): on a phone or tablet the byline is a band
@@ -1312,6 +1312,3 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .article-layout .article-card-edu .card-authors>li>img.card-author-portrait{grid-row:auto;width:100%;height:auto;aspect-ratio:184/220;margin:0 0 12px;border-radius:var(--r-small);object-fit:cover}
 .article-layout .article-card-edu .card-authors>li:has(>.card-author-portrait)>div>*{grid-column:1}
 .article-layout .article-card-edu .card-authors>li:has(>.card-author-portrait) .card-author-name{font-size:22px}
-
-/* An Educators' Corner essay's standfirst keeps to the text's width. */
-.article-type-educators-corner .standfirst{max-width:22.2em}
