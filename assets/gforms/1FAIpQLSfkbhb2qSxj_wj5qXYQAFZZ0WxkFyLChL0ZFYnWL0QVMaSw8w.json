@@ -46,7 +46,7 @@
         "Revising application materials for academic positions",
         "Revising grant/funding proposals for academic positions/research",
         "Revising application materials for transitioning out of academia to industry",
-        "I have a research project in my area that I would onboard a underprivileged/underrepresented early-career research (specify details below)",
+        "I have a research project in my area that I would onboard an underprivileged/underrepresented early-career researcher (specify details below)",
         "Providing feedback on a manuscript (wherein underrepresented minority is the writer/first author)",
         "Provide feedback on research idea/development",
         "Provide help with statistical analyses",
@@ -59,7 +59,7 @@
     {
       "type": "paragraph",
       "entry": "283543367",
-      "title": "If you chosen provide remote mentorship above, please describe as best as you can the topics you would be willing to be a mentor. We will always consult with the Mentor when we found a potential match before contacting the mentee.",
+      "title": "If you have chosen to provide remote mentorship above, please describe as best as you can the topics on which you would be willing to be a mentor. We will always consult with the Mentor when we have found a potential match before contacting the mentee.",
       "help": "",
       "required": false
     },
