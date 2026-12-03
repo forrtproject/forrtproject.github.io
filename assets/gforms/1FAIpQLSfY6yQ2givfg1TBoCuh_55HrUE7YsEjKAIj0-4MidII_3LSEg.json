@@ -1,7 +1,7 @@
 {
   "id": "1FAIpQLSfY6yQ2givfg1TBoCuh_55HrUE7YsEjKAIj0-4MidII_3LSEg",
   "title": "Mentee sign-up form",
-  "description": "In this form, we aim to collect information about mentees (i.e., those seeking help in one of the categories below) as part of FORRT's \"Support for underprivileged and underrepresented ERCs\" as well as FORRT's \" Remote Mentorship program.\"  <br><br>Please note you will only be contacted in case there is a possible match, which you can accept or not.",
+  "description": "In this form, we aim to collect information about mentees (i.e., those seeking help in one of the categories below) as part of FORRT's \"Support for underprivileged and underrepresented ERCs\" as well as FORRT's \"Remote Mentorship program.\"  <br><br>Please note you will only be contacted in case there is a possible match, which you can accept or not.",
   "confirmation": "Thank you for submitting your response. We have received your data and should soon come back to you.",
   "collect_email": true,
   "items": [
@@ -70,7 +70,7 @@
       "options": [
         "student/ERC from underprivileged and underrepresented background",
         "non-WEIRD background (Western, educated, and from industrialized, rich, and democratic countries)",
-        "studying/working in a institution without local \"Open and Reproducible Science\" friendly personnel",
+        "studying/working in an institution without local \"Open and Reproducible Science\" friendly personnel",
         "None of the above"
       ]
     },
