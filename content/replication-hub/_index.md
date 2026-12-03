@@ -52,7 +52,7 @@ cards:
       - text: "Zotero Replication Checker"
         url: "/flora-zotero/"
       - text: "Browser Extension"
-        url: "/chromium-extension/"
+        url: "https://forrt.org/forrt-ore/"
 
   - key: conduct
     title: Conduct

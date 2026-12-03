@@ -888,7 +888,7 @@
   }
 </style>
 
-{{ if ne .RelPermalink "/just_os_chatbot/" }}
+{{ if ne .RelPermalink "/just-os-chatbot/" }}
 <div id="just-os-widget"{{ if not $active }} class="is-offline"{{ end }}>
 
   <!-- Dismiss Button -->
@@ -928,7 +928,7 @@
   </div>
   {{ else }}
   <!-- Inactive state: icon links to the standalone page where the full offline notice lives -->
-  <a id="just-os-btn" href="/just_os_chatbot/" aria-label="JUST-OS chatbot is offline — open status page">
+  <a id="just-os-btn" href="/just-os-chatbot/" aria-label="JUST-OS chatbot is offline — open status page">
     <img id="just-os-img" src="/img/just_os_icon.webp" {{ partial "functions/static_img_dims" "just_os_icon.webp" }} alt="JUST-OS chatbot (offline)">
     <span id="just-os-offline-badge" aria-hidden="true" title="Chatbot offline">
       <!-- Unplugged plug icon -->
