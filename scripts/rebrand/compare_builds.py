@@ -5,7 +5,8 @@ Run: python3 scripts/rebrand/compare_builds.py <reference-dir> <candidate-dir>
 
 Fails if an address changes (a page, feed, sitemap or data file appears or goes),
 if a structured-data count falls, or if a page's SEO tags change (except same-image
-WebP-to-PNG/JPEG social derivatives and their size/type tags). New assets such as
+WebP-to-PNG/JPEG social derivatives and their size/type tags, and main's default share
+image becoming a brick tray). New assets such as
 fonts and bundles are listed and allowed. Agreed exceptions go in allowed_changes.txt
 beside this script, one normalised path or glob per line, with a comment saying why. A glob
 suits a collection whose size changes with the data, such as numbered pages.
@@ -143,6 +144,35 @@ def _equivalent_descriptions(before, after):
     return before, after
 
 
+# The share image of a page without one of its own: main's single default, or one of the Doors brick trays, which
+# site_head.html picks by a hash of the page's path. Each with its own alt text.
+_OLD_DEFAULT_IMAGE = re.compile(r".*/img/forrt-share\.png")
+_OLD_DEFAULT_ALT = "FORRT - Framework for Open and Reproducible Research Training"
+_TRAY_IMAGE = re.compile(r".*/images/share/tray-[0-9]{2}_hu_?[0-9a-f]{8,}\.png")
+_TRAY_ALT = "The FORRT logo on a tray of studded bricks"
+
+
+def _without_default_images(before, after):
+    """Drop the default share images and their alt texts where main's default became a tray, and nothing else."""
+    def drop(tags, pattern, alt):
+        keys = ("og:image", "twitter:image")
+        images = {tag for tag in tags for key in keys if tag.startswith(key + "=") and pattern.fullmatch(tag[len(key) + 1:])}
+        alts = {f"{key}:alt={alt}" for key in keys}
+        if len(images) != len(keys) or not alts <= set(tags):
+            return None
+        return [tag for tag in tags if tag not in images | alts]
+
+    old, new = drop(before, _OLD_DEFAULT_IMAGE, _OLD_DEFAULT_ALT), drop(after, _TRAY_IMAGE, _TRAY_ALT)
+    return (before, after) if old is None or new is None else (old, new)
+
+
+def _with_new_organization_image(tags):
+    """The organisation's structured data on the home page carries the site's default image, which has a new file."""
+    old, new = '/img/forrt-share.png"', '/img/forrt-share-logo.png"'
+    return sorted(re.sub(r'("image":"[^"]*)' + re.escape(old), lambda m: m.group(1) + new, tag)
+                  if '"@type":"EducationalOrganization"' in tag else tag for tag in tags)
+
+
 def compare_heads(reference, candidate, allowed=frozenset()):
     """Return {path: (only_before, only_after)} for pages whose SEO tags differ."""
     changes = {}
@@ -154,6 +184,8 @@ def compare_heads(reference, candidate, allowed=frozenset()):
         after = _without_edit_date(candidate[path])
         before, after = _equivalent_social_images(before, after)
         before, after = _equivalent_descriptions(before, after)
+        before, after = _without_default_images(before, after)
+        before, after = _with_new_organization_image(before), sorted(after)
         if before != after:
             before, after = set(before), set(after)
             changes[path] = (sorted(before - after), sorted(after - before))

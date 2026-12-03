@@ -52,6 +52,10 @@ glossary/arabic/مقياس_المساهمة_البحثي_ة_نشر/index.html  #
 glossary/arabic/p_مقياس_المساهمة_البحثي_ة_نشر/index.html  # #1085: the same Arabic page under the older slug that the content committed on this branch still uses
 glossary/chinese/研究贡献指标_p_/index.html  # #1085: glossary titles render their Markdown, so the <title>, og:title and JSON-LD name read "(p)" instead of "(*p*)"
 glossary/turkish/bilimsel_katkı_olcutu_p_/index.html  # #1085: glossary titles render their Markdown, so the <title>, og:title and JSON-LD name read "(p)" instead of "(*p*)"
+glossary/arabic/مقياس_المساهمة_البحثي_ة/index.html  # #1085: the same title change, under the slug the data artifact now uses
+glossary/chinese/研究贡献指标_p/index.html  # #1085: the same title change, under the slug the data artifact now uses
+glossary/english/research_contribution_metric__p/index.html  # #1085: the same title change, under the slug the data artifact now uses
+glossary/turkish/bilimsel_katkı_olcutu_p/index.html  # #1085: the same title change, under the slug the data artifact now uses
 about/charity/gep/index.html  # #973: redirect from the address printed in the GEP PDF to /about/charity/, not a page
 data/glossary-terms.*.json  # Build-time English glossary lookup, fetched on first term interaction (#227); not a page
 cv/index.html  # Retitled as a CV template in the content review (#1079). Exempts all its SEO tags: remove once main has the new title
@@ -131,3 +135,8 @@ about/cite-us/index.html    # Hyphenated URL replacing /about/cite_us/ (old URL 
 about/cite_us/index.html    # Now a Hugo alias redirect to /about/cite-us/, so it moves out of the plain-page structured-data count
 talk/openday22/index.html   # Hugo alias redirecting retired /talk/openday22/ links to /about/us/
 data/nowherelab_members.json  # Nowhere Lab member counts by country (static/data/nowherelab_members.json, built by scripts/build_nowherelab_map.py); remove once main has it
+vendor/assets/leaflet/1.5.1/images/layers-2x.png  # Served the Leaflet map on /about/visitors/, which is now an SVG map (#1325)
+vendor/assets/leaflet/1.5.1/images/layers.png  # Served the Leaflet map on /about/visitors/, which is now an SVG map (#1325)
+vendor/assets/leaflet/1.5.1/images/marker-icon.png  # Served the Leaflet map on /about/visitors/, which is now an SVG map (#1325)
+vendor/assets/leaflet/1.5.1/leaflet.css  # Served the Leaflet map on /about/visitors/, which is now an SVG map (#1325)
+vendor/assets/leaflet/1.5.1/leaflet.js  # Served the Leaflet map on /about/visitors/, which is now an SVG map (#1325)
