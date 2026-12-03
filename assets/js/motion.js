@@ -27,16 +27,22 @@ function showState() {
   });
 }
 
+// Safari before 14 has only addListener.
+function onReducedChange(listener) {
+  if (reduced.addEventListener) reduced.addEventListener('change', listener);
+  else reduced.addListener(listener);
+}
+
 function changed() {
   showState();
   listeners.forEach((listener) => listener());
 }
 
-reduced.addEventListener?.('change', changed);
+onReducedChange(changed);
 
 document.querySelectorAll('.motion-toggle').forEach((button) => {
   button.hidden = reduced.matches;
-  reduced.addEventListener?.('change', () => {
+  onReducedChange(() => {
     button.hidden = reduced.matches || button.dataset.unusable === 'true';
   });
   button.addEventListener('click', () => {
