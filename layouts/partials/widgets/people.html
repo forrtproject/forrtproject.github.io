@@ -29,9 +29,11 @@
 {{ $people = sort $people "key" }}
 {{ $alphabet := split "ABCDEFGHIJKLMNOPQRSTUVWXYZ#" "" }}
 {{/* On a wide screen the introduction and "Find a person" share the top band, and the people take the full width
-     below. On a phone the search and the letters come first, then the people, then the introduction (sections.css). */}}
+     below. On a phone the introduction comes first, cut after its second paragraph with a "Read more" button, then the
+     search and the letters, then the people (sections.css). Without JavaScript the introduction shows in full. */}}
 <div class="people-top">
-<div class="people-about">{{ $page.Content }}</div>
+<div class="people-about" id="people-about">{{ $page.Content }}</div>
+<script>(function(){var box=document.getElementById('people-about');if(!box||box.children.length<4)return;var more=document.createElement('button');more.type='button';more.className='clamp-more';more.setAttribute('aria-controls','people-about');function set(open){box.classList.toggle('is-short',!open);more.setAttribute('aria-expanded',String(open));more.textContent=open?'Read less':'Read more';}more.addEventListener('click',function(){set(box.classList.contains('is-short'));});set(false);box.append(more);})();</script>
 <div class="people-finder">
 {{ partial "list_filter" (dict "label" "Find a person" "placeholder" "Type a name" "noun" "people" "list" ".people-wall > :first-child" "nojump" true) }}
 <nav class="people-az" aria-label="Surnames by letter">
@@ -40,6 +42,7 @@
   {{- else if ne . "#" }}<span class="people-az-none">{{ . }}</span>{{ end }}
   {{- end }}
 </nav>
+{{ with $page.Params.content.people_note }}<p class="people-note">{{ . | markdownify }}</p>{{ end }}
 </div>
 </div>
 <div class="people-wall">

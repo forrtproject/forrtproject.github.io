@@ -1181,12 +1181,11 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
    letters) share the top band on the Community area's pale ground, so the prose has the search beside it (DESIGN.md
    §7). Then one row per surname letter, a hairline between rows: the letter in an arched tile on the left, its people
    in a grid of equal columns beside it, so every row of people lines up whatever the length of a role. */
-.people-top{display:grid;grid-template-columns:minmax(0,29em) minmax(0,600px);justify-content:space-between;gap:28px 48px;align-items:start;margin:0 0 32px}
+.people-top{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(0,560px);justify-content:space-between;gap:28px 48px;align-items:start;margin:0 0 32px}
 .people-about>:first-child{margin-top:0}
 .people-about>:last-child{margin-bottom:0}
-.people-values{margin:0 0 16px}
-.people-values>summary{min-height:44px;padding:10px 0;box-sizing:border-box;font-weight:600;cursor:pointer}
-.people-values[open]>summary{margin-bottom:6px}
+.people-about>.clamp-more{display:none}
+.article-layout .article-style .people-note{max-width:none;margin:18px 0 0;line-height:1.5}
 .people-finder{padding:22px 24px 24px;background:var(--com-bg);border-radius:var(--r-large)}
 .article-layout .article-style .people-finder .list-filter{max-width:none;margin:0 0 16px;padding:0;background:none;border-radius:0}
 .people-finder .list-filter-search{display:flex;flex-direction:column}
@@ -1229,7 +1228,7 @@ html:has(.people-az){scroll-padding-top:16px}
   .people-az{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
 }
 @media(max-width:900px){.article-layout .article-style ul.people-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* Phones: the search and the letters first, then the people, then the introduction (DESIGN.md §2). The letters are
+/* Phones: the introduction, two paragraphs of it until "Read more", then the search, the letters and the people. The letters are
    one row that stays on screen while the list scrolls, scrolling sideways and fading at the right edge until scrolled
    to its end (site.js), as on Contributors (§9). */
 @media(max-width:760px){
@@ -1248,7 +1247,11 @@ html:has(.people-az){scroll-padding-top:16px}
      search has none above it. */
   .people-wall{border-bottom:0}
   .article-layout .article-style :is(.people-letter,ul.people-group){border-top:0;border-bottom:1px solid var(--line)}
-  .people-about{order:3;margin-top:32px}
+  .people-about{margin-bottom:20px}
+  .people-about.is-short>p:nth-of-type(n+3){display:none}
+  .people-about.is-short>p:nth-of-type(2){margin-bottom:0}
+  .people-about>.clamp-more{display:inline-flex}
+  .article-layout .article-style .people-note{order:1;margin:12px 0 0}
   .article-layout .article-style .people-letter{padding:16px 0;font-size:30px}
   .people-letter span{width:44px;height:54px;padding-bottom:8px}
   .article-layout .article-style ul.people-group{padding:16px 0 16px 8px;gap:14px 20px}
