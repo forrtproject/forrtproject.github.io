@@ -30,6 +30,8 @@
    covers no longer push the text below the first screen, and small images are not blown up. Phones cap it lower (below). */
 .article-layout .article-image img{display:block;width:auto;max-width:100%;height:auto;max-height:480px;border-radius:var(--r-small)}
 .article-layout figcaption{margin-top:10px;font-size:15px;text-align:center}
+.article-layout .article-image figcaption a{text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset)}
+.article-layout .article-image figcaption a:is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .article-layout .article-style{font-size:18px;line-height:1.6;color:var(--ink);text-align:start;overflow-wrap:break-word}
 .article-layout .article-style p,.article-layout .article-style li{font-size:inherit;line-height:inherit}
 /* Wide pages keep the reading width for their prose, and give the rest of the page to tables and charts. */
