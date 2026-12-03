@@ -337,6 +337,9 @@ class CompareTests(unittest.TestCase):
                            (tray.replace("_hu_0123456789abcdef", ""), new_alt)):
             with self.subTest(image=image, alt=alt):
                 self.assertIn("a", compare_heads({"a": before}, {"a": self.default_tags(image, alt)}))
+        for extra in ("og:image=" + tray, "twitter:image=https://forrt.org/other.png", "og:image:alt=" + new_alt):
+            with self.subTest(extra=extra):
+                self.assertIn("a", compare_heads({"a": before}, {"a": sorted(after + [extra])}))
         # A page that had an image of its own must keep it, and nothing else may change along with the default.
         own = self.default_tags("https://forrt.org/rebrand-doors/img/own.png", old_alt)
         self.assertIn("a", compare_heads({"a": own}, {"a": after}))
