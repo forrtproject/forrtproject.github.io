@@ -1275,7 +1275,7 @@ html:has(.people-az){scroll-padding-top:16px}
 @media(min-width:1001px){
   .community-page .doc-section#about{display:grid;grid-template-columns:minmax(0,29em) minmax(0,1fr);column-gap:56px;align-items:start}
   .community-page .doc-section#about>h2{grid-column:1/-1}
-  .article-layout .article-style .doc-section#about>:is(p,ul){margin:0}
+  .community-page .article-style .doc-section#about>:is(p,ul){margin:0}
 }
 @media(max-width:1240px){
   .article-layout .article-style ul.people-group{grid-template-columns:repeat(3,minmax(0,1fr))}

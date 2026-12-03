@@ -6,18 +6,25 @@
 {{ $data := index hugo.Data "get_involved_projects" }}
 {{ $all := $data.projects }}
 
-{{/* Group ongoing projects by FORRT's real Strategic Focus Areas (DESIGN.md §6) and separate teams running FORRT. */}}
+{{/* Group ongoing projects by FORRT's Strategic Focus Areas (DESIGN.md §6), and those that run FORRT itself apart. The
+     grouping follows the main focus area in "2025_Mapping of FORRT's Teams & Initiatives into Focus Areas" (Google
+     Drive); Re-SearchTerms, not listed there, goes with the Glossary. */}}
 {{ $areaOf := dict
   "FLoRA"           "res"
   "Lighthouse"      "res"
   "Best-Practice"   "res"
+  "Re-SearchTerms"  "res"
+  "JUST-OS"         "res"
+  "Mapping Open"    "res"
   "Clusters"        "edu"
   "OS Games"        "edu"
-  "Re-SearchTerms"  "edu"
-  "JUST-OS"         "edu"
+  "Team Curriculum" "edu"
   "Nowhere Lab"     "com"
-  "Mapping Open"    "com"
-  "Storytelling"    "com"
+  "Team Credit"     "com"
+  "Feedback"        "com"
+  "Team Outreach"   "org"
+  "Team Website"    "org"
+  "Storytelling"    "org"
 }}
 {{ $areaGroups := slice
   (dict "key" "res" "title" "Meta-Science & Research" "img" "images/area-research-bricks.webp")
@@ -26,23 +33,19 @@
   (dict "key" "other" "title" "Other initiatives" "img" "")
 }}
 {{ $buckets := newScratch }}
-{{ $teams := slice }}
 {{ range $all }}
-  {{ if or (hasPrefix .name "Team ") (eq .name "Feedback") }}
-    {{ $teams = $teams | append . }}
-  {{ else }}
-    {{ $area := "" }}
-    {{ $name := .name }}
-    {{ range $prefix, $k := $areaOf }}
-      {{ if in $name $prefix }}{{ $area = $k }}{{ end }}
-    {{ end }}
-    {{ if not $area }}
-      {{ warnf "get_involved_projects: unmapped project %q — add it to $areaOf in layouts/shortcodes/get_involved_projects.html" $name }}
-      {{ $area = "other" }}
-    {{ end }}
-    {{ $buckets.Add $area (slice .) }}
+  {{ $area := "" }}
+  {{ $name := .name }}
+  {{ range $prefix, $k := $areaOf }}
+    {{ if in $name $prefix }}{{ $area = $k }}{{ end }}
   {{ end }}
+  {{ if not $area }}
+    {{ warnf "get_involved_projects: unmapped project %q — add it to $areaOf in layouts/shortcodes/get_involved_projects.html" $name }}
+    {{ $area = "other" }}
+  {{ end }}
+  {{ $buckets.Add $area (slice .) }}
 {{ end }}
+{{ $teams := $buckets.Get "org" | default slice }}
 
 <div class="gi-areas" id="gi-projects">
   {{ range $areaGroups }}
@@ -80,8 +83,8 @@
 
 <div class="gi-group gi-group--teams" id="gi-teams">
   <div class="gi-group-head">
-    <h3>Teams running FORRT</h3>
-    <p>Teams maintaining FORRT's website, credit, outreach, curriculum and feedback resources. <a href="{{ relref . "/about/teams" }}">See all FORRT teams</a>.</p>
+    <h3>Running FORRT</h3>
+    <p>FORRT's outreach, storytelling and website. <a href="{{ relref . "/about/teams" }}">See all FORRT teams</a>.</p>
   </div>
   <div class="get-involved-projects get-involved-projects--teams get-involved-projects--count-{{ len $teams }}">
     {{ range $teams }}
