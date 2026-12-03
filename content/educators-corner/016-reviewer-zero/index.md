@@ -20,6 +20,9 @@ image:
   focal_point: "Center"
   preview_only: false
 
+# Pictures that stay at the width of the text on wide screens.
+text_width_figures: ["tweet_rz.webp"]
+
 # Projects (optional).
 #   Associate this post with one or more of your projects.
 #   Simply enter your project's folder or file name without extension.
