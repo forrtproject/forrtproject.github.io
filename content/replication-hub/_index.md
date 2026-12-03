@@ -51,8 +51,8 @@ cards:
         url: "/flora-replication-atlas/"
       - text: "Zotero Replication Checker"
         url: "/flora-zotero/"
-      - text: "FORRT ORE browser extension"
-        url: "/chromium-extension/"
+      - text: "Browser Extension"
+        url: "https://forrt.org/forrt-ore/"
 
   - key: conduct
     title: Conduct

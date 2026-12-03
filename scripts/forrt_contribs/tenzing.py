@@ -1,3 +1,17 @@
+"""Build the FORRT contributors page (content/contributors/tenzing.md) from Tenzing sheets.
+
+Sources: the private index sheet "TENZING SHEETS SOURCE" (INDEX_SPREADSHEET_ID), which
+lists one Tenzing contributor sheet per project, plus the published extra-roles and
+column-mapping sheets below. Reading the index needs GSHEET_CREDENTIALS; without them
+the script falls back to contributors_cache.csv, which credentialed runs rewrite.
+
+Writes scripts/forrt_contribs/tenzing.md from tenzing_template.md. data-processing.yml
+moves it to content/contributors/tenzing.md and ships it in `data-artifact`, so a hand
+edit to that page is overwritten on the next daily run. Fix the Tenzing sheet instead.
+
+Usage:
+    python3 scripts/forrt_contribs/tenzing.py
+"""
 import pandas as pd
 import os
 import re
@@ -177,6 +191,23 @@ def fetch_all_contributor_data(df_index):
     return merged_data, failed_sheets
 
 
+# FORRT's own organisational ORCID iD. Rows with it (or named "FORRT FORRT") record FORRT
+# as a consortium author in a Tenzing sheet; they are not a person to list or network.
+FORRT_ORG_ORCID = '0000-0002-7562-5342'
+
+
+def drop_organisation_rows(df):
+    """Remove rows that credit FORRT itself rather than an individual contributor."""
+    # Sheets give some iDs as full orcid.org URLs; compare the bare iD.
+    orcid = df['ORCID iD'].astype(str).str.strip().str.split('/').str[-1]
+    first = df['First name'].astype(str).str.strip().str.upper()
+    surname = df['Surname'].astype(str).str.strip().str.upper()
+    is_org = (orcid == FORRT_ORG_ORCID) | ((first == 'FORRT') & (surname == 'FORRT'))
+    if is_org.any():
+        print(f"✓ Dropped {int(is_org.sum())} organisational FORRT row(s)")
+    return df[~is_org].copy()
+
+
 # =============================================================================
 # MAIN DATA LOADING LOGIC
 # =============================================================================
@@ -198,6 +229,7 @@ if gsheet_client:
 
     # Fetch all contributor data from individual sheets (public URLs)
     merged_data, failed_sheets = fetch_all_contributor_data(df_index)
+    merged_data = drop_organisation_rows(merged_data)
     successful_projects = total_projects - len(failed_sheets)
 
     # Save cache for local development (only essential columns, no sensitive data)
@@ -242,6 +274,7 @@ else:
         false_values=["FALSE", "False", "false", ""],
     )
     print(f"✓ Loaded {len(merged_data)} rows from cache")
+    merged_data = drop_organisation_rows(merged_data)
 
 # Load extra roles (always public)
 try:
@@ -384,6 +417,9 @@ def concatenate_contributions(group):
     group = group.sort_values(by=['special_role', 'Project Name'], ascending=[False, True])
 
     orcid_id = group.iloc[0]['ORCID iD']
+    # NaN is truthy, so a missing iD stored as NaN would otherwise become an orcid.org/nan link.
+    if not (isinstance(orcid_id, str) and orcid_id.strip()):
+        orcid_id = None
 
     # Build name HTML
     if orcid_id:

@@ -13,7 +13,7 @@
     ],
     "references": [
         "Budapest Open Access Initiative. (2002). <i>Read the Budapest open access initiative</i>. Retrieved from https://www.budapestopenaccessinitiative.org/read",
-        "Suber, P. (2015). <i>Open Access Overview</i>. http://legacy.earlham.edu/~peters/fos/overview.htm"
+        "Suber, P. (2015). <i>Open Access Overview</i>. https://web.archive.org/web/20261021054003/https://legacy.earlham.edu/~peters/fos/overview.htm"
     ],
     "drafted_by": [
         "Mahmoud Elsherif"
@@ -36,5 +36,6 @@
     "translation_reviewed_by": [
         "Susanne Vogel",
         "Jennifer Mattschey"
-    ]
+    ],
+    "lastmod": "2026-11-29"
 }

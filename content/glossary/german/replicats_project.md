@@ -9,7 +9,7 @@
         "Trustworthiness"
     ],
     "references": [
-        "Fraser, H., Bush, M., Wintle, B., Mody, F., Smith, E., Hanea, A., & others. (2021). <i>Predicting reliability through structured expert elicitation with repliCATS (Collaborative Assessments for Trustworthy Science)</i>.",
+        "Fraser, H., Bush, M., Wintle, B., Mody, F., Smith, E. T., Hanea, A., Gould, E., Hemming, V., Hamilton, D. G., Rumpff, L., Wilkinson, D. P., Pearson, R., Singleton Thorn, F., Ashton, R., Willcox, A., Gray, C. T., Head, A., Ross, M., Groenewegen, R., … Fidler, F. (2021). <i>Predicting reliability through structured expert elicitation with repliCATS (Collaborative Assessments for Trustworthy Science)</i>. MetaArXiv. https://doi.org/10.31222/osf.io/2pczv",
         "RepliCATS project. (2020). <i>Collaborative Assessment for Trustworthy Science</i>. The University of Melbourne. https://replicats.research.unimelb.edu.au/"
     ],
     "drafted_by": [
@@ -32,5 +32,6 @@
     "translation_reviewed_by": [
         "Susanne Vogel",
         "Jennifer Mattschey"
-    ]
+    ],
+    "lastmod": "2026-11-29"
 }

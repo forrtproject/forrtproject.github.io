@@ -10,7 +10,7 @@
         "Research ethics"
     ],
     "references": [
-        "Open Aire. (n.d.). <i>Amnesia Anonymization Tool—Data anonymization made easy</i>. https://amnesia.openaire.eu/"
+        "OpenAIRE. (n.d.). <i>Amnesia Anonymization Tool—Data anonymization made easy</i>. https://amnesia.openaire.eu/"
     ],
     "drafted_by": [
         "Norbert Vanek"
@@ -29,5 +29,6 @@
     ],
     "translation_reviewed_by": [
         "Elif Baştan"
-    ]
+    ],
+    "lastmod": "2026-11-29"
 }

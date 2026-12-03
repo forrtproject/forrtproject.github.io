@@ -12,8 +12,7 @@
         "Preprint"
     ],
     "references": [
-        "Zenodo. (n.d.). <i>Zenodo—Research. Shared.</i> https://www.zenodo.org/",
-        "[www.zenodo.org](http://www.zenodo.org)"
+        "Zenodo. (n.d.). <i>Zenodo—Research. Shared.</i> https://www.zenodo.org/"
     ],
     "drafted_by": [
         "Ali H. Al-Hoorie"
@@ -32,5 +31,6 @@
         "Ruoting Liu",
         "Xiujuan Wen",
         "Shuxian Jin"
-    ]
+    ],
+    "lastmod": "2026-11-29"
 }
