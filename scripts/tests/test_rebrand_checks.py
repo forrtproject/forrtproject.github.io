@@ -322,6 +322,38 @@ class CompareTests(unittest.TestCase):
                 with self.subTest(suffix=suffix):
                     self.assertIn("a", compare_heads({"a": before}, {"a": after}))
 
+    def default_tags(self, image, alt):
+        return sorted([tag for tag in self.social_tags(image, "image/png") if ":alt=" not in tag]
+                      + ["og:image:alt=" + alt, "twitter:image:alt=" + alt])
+
+    def test_the_default_share_image_may_become_a_brick_tray(self):
+        old_alt = "FORRT - Framework for Open and Reproducible Research Training"
+        new_alt = "The FORRT logo on a tray of studded bricks"
+        before = self.default_tags("https://forrt.org/rebrand-doors/img/forrt-share.png", old_alt)
+        tray = "https://forrt.org/rebrand-doors/images/share/tray-07_hu_0123456789abcdef.png"
+        after = self.default_tags(tray, new_alt)
+        self.assertEqual(compare_heads({"a": before}, {"a": after}), {})
+        for image, alt in ((tray.replace("tray-07", "logo"), new_alt), (tray, "Another text"),
+                           (tray.replace("_hu_0123456789abcdef", ""), new_alt)):
+            with self.subTest(image=image, alt=alt):
+                self.assertIn("a", compare_heads({"a": before}, {"a": self.default_tags(image, alt)}))
+        # A page that had an image of its own must keep it, and nothing else may change along with the default.
+        own = self.default_tags("https://forrt.org/rebrand-doors/img/own.png", old_alt)
+        self.assertIn("a", compare_heads({"a": own}, {"a": after}))
+        for tag in ("title=Page", "og:image:width=100"):
+            with self.subTest(tag=tag):
+                changed = sorted(tag + "0" if other == tag else other for other in after)
+                self.assertIn("a", compare_heads({"a": before}, {"a": changed}))
+
+    def test_the_organization_image_may_become_the_new_default(self):
+        tag = '{"@type":"%s","image":"https://forrt.org/img/%s.png","name":"%s"}'
+        before = [tag % ("EducationalOrganization", "forrt-share", "FORRT")]
+        self.assertEqual(compare_heads({"a": before}, {"a": [tag % ("EducationalOrganization", "forrt-share-logo", "FORRT")]}), {})
+        self.assertIn("a", compare_heads({"a": before}, {"a": [tag % ("EducationalOrganization", "forrt-share-logo", "Other")]}))
+        self.assertIn("a", compare_heads({"a": before}, {"a": [tag % ("EducationalOrganization", "other", "FORRT")]}))
+        article = [tag % ("Article", "forrt-share", "FORRT")]
+        self.assertIn("a", compare_heads({"a": article}, {"a": [tag % ("Article", "forrt-share-logo", "FORRT")]}))
+
     def test_duplicate_image_tags_are_not_normalized(self):
         original = "https://example.org/img/source.webp"
         before = sorted(self.social_tags(original) + ["og:image=" + original])
