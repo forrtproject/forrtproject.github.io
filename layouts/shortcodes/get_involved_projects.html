@@ -4,42 +4,104 @@
   Regenerate with: python scripts/build_get_involved.py
 */}}
 {{ $data := index hugo.Data "get_involved_projects" }}
-{{ $projects := $data.projects }}
+{{ $all := $data.projects }}
 
-<div class="get-involved-projects" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;">
-  {{ range $projects }}
-    <div class="get-involved-card" style="background: #FEFDF6; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); border: 1px solid rgba(0, 0, 0, 0.1); padding: 1.25rem;">
-      <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0 0 0.5rem 0; line-height: 1.35;">
-        {{ if .link }}
-          <a href="{{ .link }}" style="color: inherit; text-decoration: none;">{{ .name }}</a>
-        {{ else }}
-          {{ .name }}
-        {{ end }}
-      </h3>
-      <div style="font-size: 0.95rem; color: #495057; line-height: 1.6; margin-bottom: 0.9rem;">
-        {{ .description | markdownify }}
+{{/* Group ongoing projects by FORRT's Strategic Focus Areas (DESIGN.md §6), and those that run FORRT itself apart. The
+     grouping follows the main focus area in "2025_Mapping of FORRT's Teams & Initiatives into Focus Areas" (Google
+     Drive); Re-SearchTerms, not listed there, goes with the Glossary. */}}
+{{ $areaOf := dict
+  "FLoRA"           "res"
+  "Lighthouse"      "res"
+  "Best-Practice"   "res"
+  "Re-SearchTerms"  "res"
+  "JUST-OS"         "res"
+  "Mapping Open"    "res"
+  "Clusters"        "edu"
+  "OS Games"        "edu"
+  "Team Curriculum" "edu"
+  "Nowhere Lab"     "com"
+  "Team Credit"     "com"
+  "Feedback"        "com"
+  "Team Outreach"   "org"
+  "Team Website"    "org"
+  "Storytelling"    "org"
+}}
+{{ $areaGroups := slice
+  (dict "key" "res" "title" "Meta-Science & Research" "img" "images/area-research-bricks.webp")
+  (dict "key" "edu" "title" "Education & Pedagogy" "img" "images/area-education-bricks.webp")
+  (dict "key" "com" "title" "Community & Sustainability" "img" "images/area-community-bricks.webp")
+  (dict "key" "other" "title" "Other initiatives" "img" "")
+}}
+{{ $buckets := newScratch }}
+{{ range $all }}
+  {{ $area := "" }}
+  {{ $name := .name }}
+  {{ range $prefix, $k := $areaOf }}
+    {{ if in $name $prefix }}{{ $area = $k }}{{ end }}
+  {{ end }}
+  {{ if not $area }}
+    {{ warnf "get_involved_projects: unmapped project %q — add it to $areaOf in layouts/shortcodes/get_involved_projects.html" $name }}
+    {{ $area = "other" }}
+  {{ end }}
+  {{ $buckets.Add $area (slice .) }}
+{{ end }}
+{{ $teams := $buckets.Get "org" | default slice }}
+
+<div class="gi-areas" id="gi-projects">
+  {{ range $areaGroups }}
+    {{ $area := .key }}
+    {{ $items := $buckets.Get $area | default slice }}
+    {{ if gt (len $items) 0 }}
+    {{ $plate := "" }}{{ with .img }}{{ $plate = resources.Get . }}{{ end }}
+    <div class="gi-area-block" data-area="{{ $area }}">
+      <div class="gi-area-head">
+        {{ with $plate }}{{ $w := .Resize "200x webp q82" }}<span class="gi-area-plate" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></span>{{ end }}
+        <h3>{{ .title }}</h3>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding-top: 0.6rem; border-top: 1px solid #f1f3f5;">
-        {{ if .link }}
-          <a href="{{ .link }}" class="btn btn-outline-primary btn-sm">
-            <i class="fas fa-external-link-alt"></i> Visit project
-          </a>
-        {{ end }}
-        {{ if .slack }}
-          <a href="{{ .slack }}" target="_blank" rel="noopener" class="btn btn-outline-info btn-sm">
-            <i class="fab fa-slack"></i> Slack
-          </a>
-        {{ end }}
-        {{ if .contact_email }}
-          <a href="mailto:{{ .contact_email }}" class="btn btn-outline-success btn-sm">
-            <i class="fas fa-envelope"></i> Email {{ .contact_name }}
-          </a>
-        {{ else if .contact_name }}
-          <span style="font-size: 0.85rem; color: #495057;">
-            <i class="fas fa-user"></i> Contact: {{ .contact_name }} (reach out via Slack)
-          </span>
+      <div class="get-involved-projects get-involved-projects--count-{{ len $items }}">
+        {{ range $items }}
+        <article class="get-involved-card get-involved-card--area" data-area="{{ $area }}">
+          <h4>{{ if .link }}<a href="{{ .link | relURL }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h4>
+          <div class="clamp-desc" data-clamp-name="{{ .name }}">
+            {{ .description | markdownify }}
+          </div>
+          <div class="get-involved-actions">
+            {{ if .contact_email }}
+              <a href="mailto:{{ .contact_email }}" class="btn btn-sm dir-btn">Email {{ .contact_name | default "the team" }}</a>
+            {{ else if .contact_name }}
+              <a href="https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ" target="_blank" rel="noopener" class="btn btn-sm dir-btn">Join Slack to ask {{ .contact_name }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+            {{ end }}
+            {{ if .slack }}<a href="{{ .slack }}" target="_blank" rel="noopener" class="get-involved-link">Slack channel<span class="visually-hidden"> for {{ .name }} (opens in a new tab)</span></a>{{ end }}
+          </div>
+        </article>
         {{ end }}
       </div>
     </div>
+    {{ end }}
   {{ end }}
+</div>
+
+<div class="gi-group gi-group--teams" id="gi-teams">
+  <div class="gi-group-head">
+    <h3>Running FORRT</h3>
+    <p>FORRT's outreach, storytelling and website. <a href="{{ relref . "/about/teams" }}">See all FORRT teams</a>.</p>
+  </div>
+  <div class="get-involved-projects get-involved-projects--teams get-involved-projects--count-{{ len $teams }}">
+    {{ range $teams }}
+      <article class="get-involved-card get-involved-card--team">
+        <h4>{{ if .link }}<a href="{{ .link | relURL }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h4>
+        <div class="clamp-desc" data-clamp-name="{{ .name }}">
+          {{ .description | markdownify }}
+        </div>
+        <div class="get-involved-actions">
+          {{ if .contact_email }}
+            <a href="mailto:{{ .contact_email }}" class="btn btn-sm dir-btn">Email {{ .contact_name | default "the team" }}</a>
+          {{ else if .contact_name }}
+            <a href="https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ" target="_blank" rel="noopener" class="btn btn-sm dir-btn">Join Slack to ask {{ .contact_name }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+          {{ end }}
+          {{ if .slack }}<a href="{{ .slack }}" target="_blank" rel="noopener" class="get-involved-link">Slack channel<span class="visually-hidden"> for {{ .name }} (opens in a new tab)</span></a>{{ end }}
+        </div>
+      </article>
+    {{ end }}
+  </div>
 </div>

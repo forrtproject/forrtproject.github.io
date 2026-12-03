@@ -1,0 +1,29 @@
+{{- /* Renders learning outcomes inside a card's Details panel.
+     If the text starts with a sheet bullet ("- " or "-"), strips the stray hyphen and renders
+     multi-bullet entries as a short <ul> list; plain text and any linked segments pass through unchanged. */ -}}
+{{- $hasLink := false -}}
+{{- range . -}}{{ if .url }}{{ $hasLink = true }}{{ end }}{{- end -}}
+{{- if $hasLink -}}
+  {{- partial "lesson_activity_text.html" . -}}
+{{- else -}}
+  {{- $raw := "" -}}
+  {{- range . -}}{{ $raw = printf "%s%s" $raw .text }}{{- end -}}
+  {{- $text := strings.TrimSpace $raw -}}
+  {{- if hasPrefix $text "-" -}}
+    {{- $stripped := replaceRE `^-\s*` "" $text -}}
+    {{- $norm := replaceRE `\r\n?` "\n" $stripped -}}
+    {{- $norm = replaceRE `(?:\n+\s*-\s*|\s+-\s+)` "\n" $norm -}}
+    {{- $items := slice -}}
+    {{- range split $norm "\n" -}}
+      {{- $item := strings.TrimSpace . -}}
+      {{- if $item -}}{{ $items = $items | append $item }}{{- end -}}
+    {{- end -}}
+    {{- if gt (len $items) 1 -}}
+      <ul class="lesson-activity-outcomes-list">{{ range $items }}<li>{{ . }}</li>{{ end }}</ul>
+    {{- else if eq (len $items) 1 -}}
+      {{- index $items 0 -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $text -}}
+  {{- end -}}
+{{- end -}}
