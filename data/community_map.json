@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "summary": {
-    "total_contributors": 662,
-    "contributors_with_orcid": 530,
-    "mapped_contributors": 510,
+    "total_contributors": 669,
+    "contributors_with_orcid": 536,
+    "mapped_contributors": 516,
     "country_only_contributors": 4,
     "unresolved_orcid_contributors": 16,
     "coverage_pct": 77,
     "orcid_coverage_pct": 96,
-    "cities": 255,
+    "cities": 256,
     "countries": 56,
     "city_countries": 56,
     "continents": 6,
     "sources": {
-      "orcid_current": 425,
+      "orcid_current": 431,
       "openalex": 78,
       "orcid_past": 7
     }
@@ -200,6 +200,15 @@
       "lon": 6.95
     },
     {
+      "city": "Ottawa",
+      "country": "Canada",
+      "country_code": "CA",
+      "label": "Ottawa, Canada",
+      "count": 5,
+      "lat": 45.40613,
+      "lon": -75.68171
+    },
+    {
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "country_code": "SA",
@@ -236,13 +245,13 @@
       "lon": 15.44197
     },
     {
-      "city": "Ottawa",
-      "country": "Canada",
-      "country_code": "CA",
-      "label": "Ottawa, Canada",
+      "city": "Marburg",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Marburg, Germany",
       "count": 4,
-      "lat": 45.40487,
-      "lon": -75.67761
+      "lat": 50.80904,
+      "lon": 8.77069
     },
     {
       "city": "York",
@@ -695,15 +704,6 @@
       "lon": -3.70256
     },
     {
-      "city": "Marburg",
-      "country": "Germany",
-      "country_code": "DE",
-      "label": "Marburg, Germany",
-      "count": 2,
-      "lat": 50.80904,
-      "lon": 8.77069
-    },
-    {
       "city": "Medford",
       "country": "United States",
       "country_code": "US",
@@ -792,6 +792,24 @@
       "count": 2,
       "lat": 49.23262,
       "lon": 7.00982
+    },
+    {
+      "city": "St Louis",
+      "country": "United States",
+      "country_code": "US",
+      "label": "St Louis, United States",
+      "count": 2,
+      "lat": 38.62727,
+      "lon": -90.19789
+    },
+    {
+      "city": "Stanford",
+      "country": "United States",
+      "country_code": "US",
+      "label": "Stanford, United States",
+      "count": 2,
+      "lat": 37.42411,
+      "lon": -122.16608
     },
     {
       "city": "The Hague",
@@ -2072,22 +2090,13 @@
       "lon": 23.32415
     },
     {
-      "city": "St Louis",
-      "country": "United States",
-      "country_code": "US",
-      "label": "St Louis, United States",
+      "city": "Suzhou",
+      "country": "China",
+      "country_code": "CN",
+      "label": "Suzhou, China",
       "count": 1,
-      "lat": 38.62727,
-      "lon": -90.19789
-    },
-    {
-      "city": "Stanford",
-      "country": "United States",
-      "country_code": "US",
-      "label": "Stanford, United States",
-      "count": 1,
-      "lat": 37.42411,
-      "lon": -122.16608
+      "lat": 31.30408,
+      "lon": 120.59538
     },
     {
       "city": "Swarthmore",

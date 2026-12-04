@@ -5213,6 +5213,66 @@
       "lat": 51.96236,
       "lon": 7.62571,
       "checked": "2026-12-03"
+    },
+    "0000-0001-5375-2335": {
+      "status": "city",
+      "source": "orcid_current_employment",
+      "city": "Stanford",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 37.42411,
+      "lon": -122.16608,
+      "checked": "2026-12-04"
+    },
+    "0000-0002-4776-9138": {
+      "status": "city",
+      "source": "orcid_current_employment",
+      "city": "Marburg",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 50.80904,
+      "lon": 8.77069,
+      "checked": "2026-12-04"
+    },
+    "0000-0002-9558-4648": {
+      "status": "city",
+      "source": "orcid_current_employment",
+      "city": "Marburg",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 50.80904,
+      "lon": 8.77069,
+      "checked": "2026-12-04"
+    },
+    "0000-0003-0216-7050": {
+      "status": "city",
+      "source": "orcid_current_employment",
+      "city": "Ottawa",
+      "country": "Canada",
+      "country_code": "CA",
+      "lat": 45.41117,
+      "lon": -75.69812,
+      "checked": "2026-12-04"
+    },
+    "0009-0006-1671-3904": {
+      "status": "city",
+      "source": "orcid_current_employment",
+      "city": "St Louis",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 38.62727,
+      "lon": -90.19789,
+      "checked": "2026-12-04"
+    },
+    "0009-0007-2586-1834": {
+      "status": "city",
+      "source": "orcid_current_employment",
+      "city": "Suzhou",
+      "country": "China",
+      "country_code": "CN",
+      "lat": 31.30408,
+      "lon": 120.59538,
+      "checked": "2026-12-04"
     }
   },
   "geo": {
@@ -7834,6 +7894,27 @@
         "country_code": "GE",
         "lat": 41.69411,
         "lon": 44.83368
+      },
+      "https://ror.org/01yc7t268": {
+        "city": "St Louis",
+        "country": "United States",
+        "country_code": "US",
+        "lat": 38.62727,
+        "lon": -90.19789
+      },
+      "https://ror.org/03c4mmv16": {
+        "city": "Ottawa",
+        "country": "Canada",
+        "country_code": "CA",
+        "lat": 45.41117,
+        "lon": -75.69812
+      },
+      "https://ror.org/03zmrmn05": {
+        "city": "Suzhou",
+        "country": "China",
+        "country_code": "CN",
+        "lat": 31.30408,
+        "lon": 120.59538
       }
     },
     "grid": {
