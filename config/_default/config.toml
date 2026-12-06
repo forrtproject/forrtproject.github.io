@@ -92,7 +92,10 @@ ignoreFiles = [
   # (an alias in content/publications/index.md).
   # `author = "authors"` taxonomy disabled: it collided with the content/authors/
   # section. Author profiles render as section pages at /authors/<slug>/ instead.
-  cluster = "FORRT_clusters"
+  # `cluster = "FORRT_clusters"` taxonomy disabled: those 7 earlier clusters were
+  # superseded by the 11 current clusters (/clusters/, `forrt_clusters_new`).
+  # Legacy `/forrt_clusters/` URLs redirect to `/clusters/` and the closest
+  # `/clusters/cluster-N/` pages via publish_legacy_cluster_redirects.html.
 
 # Related content.
 [related]

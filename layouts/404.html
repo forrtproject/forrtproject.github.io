@@ -24,16 +24,28 @@
     return;
   }
 
-  // Old taxonomy index URL (resource tag list root) → main clusters taxonomy page
-  if (/^\/forrt_clusters\/?$/i.test(path)) {
+  // Retired `FORRT_clusters` taxonomy: send paginated, differently cased, or unknown
+  // `/forrt_clusters/...` paths straight to the matching current cluster or `/clusters/`.
+  if (/^\/forrt_clusters(?:\/page\/\d+)?\/?$/i.test(path)) {
     window.location.replace(base + '/clusters/');
     return;
   }
-
-  // Retired paginated list pages (decision D17): back to the cluster's page. /curated_resources/ is below.
-  var clusterPage = path.match(/^\/forrt_clusters\/([^/]+)\/page\/\d+\/?$/i);
-  if (clusterPage) {
-    window.location.replace(base + '/forrt_clusters/' + clusterPage[1] + '/');
+  var oldClusterTargets = {
+    'reproducibility-and-replicability-knowledge': '/clusters/cluster-1/',
+    'conceptual-and-statistical-knowledge': '/clusters/cluster-2/',
+    'preregistration': '/clusters/cluster-4/',
+    'reproducible-analyses': '/clusters/cluster-5/',
+    'open-data-and-materials': '/clusters/cluster-6/',
+    'replication-research': '/clusters/cluster-8/',
+    'academic-life-and-culture': '/clusters/cluster-9/'
+  };
+  var oldClusterMatch = path.match(/^\/forrt_clusters\/([^/]+)(?:\/.*)?$/i);
+  if (oldClusterMatch) {
+    var oldSlug = oldClusterMatch[1].toLowerCase();
+    var target = Object.prototype.hasOwnProperty.call(oldClusterTargets, oldSlug)
+      ? oldClusterTargets[oldSlug]
+      : '/clusters/';
+    window.location.replace(base + target);
     return;
   }
 

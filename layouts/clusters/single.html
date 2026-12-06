@@ -1,6 +1,7 @@
 {{/* layouts/clusters/single.html - Main layout for clusters page (same H1/SEO split as list.html) */}}
 {{ define "main" }}
 
+  {{ partial "publish_legacy_cluster_redirects.html" . }}
   {{ partial "clusters/seo_jsonld.html" . }}
   <div class="wrap clusters-head">
     {{ partial "crumbs" (dict "page" .) }}
