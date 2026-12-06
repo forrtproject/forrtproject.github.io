@@ -76,7 +76,7 @@ class EarlierClustersRetiredCheck(unittest.TestCase):
             '<?xml version="1.0" encoding="utf-8"?>'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             '<url><loc>https://forrt.org/forrt_clusters/</loc></url>'
-            '<url><loc>https://staging.forrt.org/preview/forrt_clusters/preregistration/</loc></url>'
+            '<url><loc>https://staging.forrt.org/preview/FORRT_Clusters/preregistration/</loc></url>'
             '</urlset>'
         )
         with tempfile.TemporaryDirectory() as public:
@@ -89,7 +89,7 @@ class EarlierClustersRetiredCheck(unittest.TestCase):
             self.assertIn("forrt_clusters/index.xml (retired taxonomy feed still generated)", failures)
             self.assertIn("forrt_clusters/preregistration/index.xml (retired taxonomy feed still generated)", failures)
             self.assertIn("sitemap.xml (lists retired path /forrt_clusters/)", failures)
-            self.assertIn("sitemap.xml (lists retired path /preview/forrt_clusters/preregistration/)", failures)
+            self.assertIn("sitemap.xml (lists retired path /preview/FORRT_Clusters/preregistration/)", failures)
 
 
 if __name__ == "__main__":

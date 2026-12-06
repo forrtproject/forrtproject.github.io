@@ -42,7 +42,10 @@
   var oldClusterMatch = path.match(/^\/forrt_clusters\/([^/]+)(?:\/.*)?$/i);
   if (oldClusterMatch) {
     var oldSlug = oldClusterMatch[1].toLowerCase();
-    window.location.replace(base + (oldClusterTargets[oldSlug] || '/clusters/'));
+    var target = Object.prototype.hasOwnProperty.call(oldClusterTargets, oldSlug)
+      ? oldClusterTargets[oldSlug]
+      : '/clusters/';
+    window.location.replace(base + target);
     return;
   }
 

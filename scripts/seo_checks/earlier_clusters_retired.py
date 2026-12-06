@@ -72,7 +72,7 @@ def check(site):
     else:
         for path in listed:
             normalized = path.rstrip("/") + "/"
-            if "/forrt_clusters/" in normalized:
+            if "/forrt_clusters/" in normalized.lower():
                 failures.append(f"sitemap.xml (lists retired path {path})")
 
     return failures
