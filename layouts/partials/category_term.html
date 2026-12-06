@@ -13,7 +13,7 @@
   "milestone" "Awards, partnerships, and milestones from FORRT."
   "newsletter" (printf `Issues of the FORRT newsletter. Each one is also in the <a href="%s">newsletter archive</a>.` (relref . "/newsletters"))
   "opportunity" "Calls for submissions and opportunities to get involved."
-  "resource" "New and updated resources and tools from FORRT."
+  "resource" "New and updated resources, tools, and pages from FORRT."
 }}
 {{ $plural := dict "event" "Events" "milestone" "Milestones" "newsletter" "Newsletter issues" "opportunity" "Opportunities" "resource" "Resources" }}
 {{ $news := site.GetPage "/post" }}

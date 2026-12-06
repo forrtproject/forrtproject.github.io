@@ -1,7 +1,7 @@
 ---
 title: "FORRT Replication Hub"
 heading_title: "Replication Hub"
-description: "Tools and guidance for finding, running, and publishing reproduction and replication studies."
+description: "Tools and guidance for finding, planning, running, and publishing reproduction and replication studies."
 type: replication_hub
 image: "replication_hub.webp"
 image_alt: "FORRT Replication Hub diagram showing four areas: Track, Explore, Conduct, Disseminate"
