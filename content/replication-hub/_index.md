@@ -19,7 +19,7 @@ start:
     url: "replication-hub/submit/"
   - title: "Look up a study"
     stage: explore  # the diagram's circle this step belongs to
-    text: "See recorded replications in the Replication Atlas"
+    text: "See recorded reproductions and replications in the Replication Atlas"
     url: "https://forrt.org/flora-replication-atlas/"
   - title: "Plan a replication"
     stage: conduct  # the diagram's circle this step belongs to
@@ -57,7 +57,7 @@ cards:
       - url: "annotator/"
         format: "Earlier tool"
         label: "FLoRA Annotator"
-        note: "Check the references in a paper against FLoRA (superseded by Replication Atlas)."
+        note: "Check the references in a paper for reproduction and replication attempts in FLoRA (superseded by Replication Atlas)."
       - url: "explorer/"
         format: "Web app"
         note: "Find replication evidence in the FORRT Replication Database."
