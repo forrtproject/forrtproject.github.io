@@ -93,7 +93,7 @@ class DeterministicFilterLists(unittest.TestCase):
         self.assertEqual(rest, ["<li>5</li>"])
         self.assertEqual(extra, 1)
 
-    def test_template_preserves_url_hash(self):
+    def test_template_omits_legacy_hash_stripper(self):
         template = (TENZING_DIR / "tenzing_template.md").read_text(encoding="utf-8")
         self.assertNotIn("history.replaceState(null, null, ' ')", template)
 
@@ -307,7 +307,26 @@ function runScenario(urlStr, action) {
   c1.append('Summaries');
   cList1.append(c1);
   rowNoOrcid.append(hNoOrcid, cList1);
-  ulA.append(rowNoOrcid);
+
+  const rowPrefix = makeNode('li', { class: 'contributor-group' });
+  const hPrefix = makeNode('h3', { class: 'contributor-name' });
+  hPrefix.append('Stephanie L. Chan');
+  const cListP = makeNode('ul', { class: 'contributions-list' });
+  const cP = makeNode('li', { class: 'contribution', 'data-projects': 'summaries', 'data-roles': 'writing' });
+  cP.append('Summaries');
+  cListP.append(cP);
+  rowPrefix.append(hPrefix, cListP);
+
+  const rowSuper = makeNode('li', { class: 'contributor-group' });
+  const hSuper = makeNode('h3', { class: 'contributor-name' });
+  hSuper.append('Stephanie L. Chang');
+  const cListS = makeNode('ul', { class: 'contributions-list' });
+  const cS = makeNode('li', { class: 'contribution', 'data-projects': 'glossary', 'data-roles': 'writing' });
+  cS.append('Glossary');
+  cListS.append(cS);
+  rowSuper.append(hSuper, cListS);
+
+  ulA.append(rowNoOrcid, rowPrefix, rowSuper);
   secA.append(ulA);
 
   const secW = makeNode('section', { class: 'contributor-letter', id: 'contributors-w' });
@@ -347,9 +366,14 @@ function runScenario(urlStr, action) {
     get search() { return currentUrl.search; },
     get hash() { return currentUrl.hash; }
   };
+  const timers = [];
   const history = {
-    pushState(_s, _t, url) { currentUrl = new URL(url, currentUrl.origin); },
-    replaceState(_s, _t, url) { currentUrl = new URL(url, currentUrl.origin); }
+    pushState(_s, _t, url) {
+      currentUrl = url === ' ' ? new URL(currentUrl.pathname + currentUrl.search, currentUrl.origin) : new URL(url, currentUrl.origin);
+    },
+    replaceState(_s, _t, url) {
+      currentUrl = url === ' ' ? new URL(currentUrl.pathname + currentUrl.search, currentUrl.origin) : new URL(url, currentUrl.origin);
+    }
   };
   const document = {
     documentElement: { style: { setProperty() {} } },
@@ -386,7 +410,7 @@ function runScenario(urlStr, action) {
     history,
     URLSearchParams,
     Node: { ELEMENT_NODE: 1, TEXT_NODE: 3 },
-    setTimeout: () => 0,
+    setTimeout: (fn, ms) => { timers.push({ fn, ms: ms || 0 }); return timers.length; },
     clearTimeout: () => {}
   });
   for (const fn of docListeners.get('DOMContentLoaded') || []) fn();
@@ -400,12 +424,21 @@ function runScenario(urlStr, action) {
   } else if (action === 'clear') {
     const clearBtn = root.querySelector('.contributor-result-clear');
     if (clearBtn) clearBtn.dispatch('click');
+  } else if (action === 'legacy-strip') {
+    // Simulate legacy tenzing.md inline script stripping hash at 1000 ms, then run the 1150 ms restore timer.
+    history.replaceState(null, null, ' ');
+    timers.sort((a, b) => a.ms - b.ms).forEach(t => t.fn());
   }
 
   const resHeading = root.querySelector('#contributor-results h2');
-  const shownRows = [rowNoOrcid, rowOrcid]
-    .filter(r => r.style.display !== 'none' && !r.classList.contains('is-name-hidden'))
-    .map(r => r.id || 'no-orcid');
+  const shownRows = [
+    ['no-orcid', rowNoOrcid],
+    ['chan', rowPrefix],
+    ['chang', rowSuper],
+    [rowOrcid.id, rowOrcid]
+  ]
+    .filter(([, r]) => r.style.display !== 'none' && !r.classList.contains('is-name-hidden'))
+    .map(([id]) => id);
   return {
     url: currentUrl.pathname + currentUrl.search + currentUrl.hash,
     shownRows,
@@ -450,6 +483,9 @@ class ContributorAuthorSharingTests(unittest.TestCase):
             {"url": "/contributors/", "action": "copy-both"},
             {"url": "/contributors/#0000-0000-0000-0000"},
             {"url": "/contributors/#contributors-a"},
+            {"url": "/contributors/?name=Stephanie+L.+Chan"},
+            {"url": "/contributors/?name=Stephanie+L.+Chan&exact=1"},
+            {"url": "/contributors/#0000-0002-6446-1901", "action": "legacy-strip"},
         ])
 
         # 1. #<orcid> filters to that contributor, expands collapsed projects, hides board, keeps hash.
@@ -476,7 +512,7 @@ class ContributorAuthorSharingTests(unittest.TestCase):
 
         # 5. Clicking "Show all contributors" restores the full list, project board, and clean URL.
         r_clear = results[4]
-        self.assertEqual(r_clear["shownRows"], ["no-orcid", "0000-0002-6446-1901"])
+        self.assertEqual(r_clear["shownRows"], ["no-orcid", "chan", "chang", "0000-0002-6446-1901"])
         self.assertIsNone(r_clear["heading"])
         self.assertFalse(r_clear["boardHidden"])
         self.assertFalse(r_clear["moreOpen"])
@@ -487,13 +523,13 @@ class ContributorAuthorSharingTests(unittest.TestCase):
         self.assertEqual(r_type["shownRows"], ["no-orcid"])
         self.assertEqual(r_type["url"], "/contributors/?name=Luz")
 
-        # 7. Per-row copy-link buttons copy #<orcid> when present and ?name= when absent.
+        # 7. Per-row copy-link buttons copy #<orcid> when present and ?name=...&exact=1 when absent.
         r_copy = results[6]
         self.assertEqual(
             [c["text"] for c in r_copy["copied"]],
             [
                 "https://forrt.org/contributors/#0000-0002-6446-1901",
-                "https://forrt.org/contributors/?name=Luz%20Acera",
+                "https://forrt.org/contributors/?name=Luz%20Acera&exact=1",
             ],
         )
 
@@ -504,9 +540,17 @@ class ContributorAuthorSharingTests(unittest.TestCase):
 
         # 9. Letter anchor hashes like #contributors-a do not trigger ORCID filtering.
         r_letter = results[8]
-        self.assertEqual(r_letter["shownRows"], ["no-orcid", "0000-0002-6446-1901"])
+        self.assertEqual(r_letter["shownRows"], ["no-orcid", "chan", "chang", "0000-0002-6446-1901"])
         self.assertIsNone(r_letter["heading"])
         self.assertFalse(r_letter["boardHidden"])
+
+        # 10 & 11. Substring ?name= matches both Chan and Chang; exact=1 resolves to Chan only.
+        self.assertEqual(results[9]["shownRows"], ["chan", "chang"])
+        self.assertEqual(results[10]["shownRows"], ["chan"])
+        self.assertEqual(results[10]["heading"], "Contributions by Stephanie L. Chan")
+
+        # 12. Legacy inline script wiping hash at 1000 ms is undone by the 1150 ms restore guard.
+        self.assertEqual(results[11]["url"], "/contributors/#0000-0002-6446-1901")
 
 
 if __name__ == "__main__":

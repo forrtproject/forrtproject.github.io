@@ -494,9 +494,9 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
    with the extra height invisible, so a linked name sits exactly where an unlinked one does. */
 .article-layout .article-style .contributor-name a{display:inline-block;padding:10px 0 10px;margin:-10px 0 -10px;color:var(--link)}
 /* Per-row copy-link button (contributor-filter.js): quiet chain icon in var(--soft) (6.5:1 on --page) that turns to
-   an animated check via window.forrtCopy; expanded vertical hit area without overlapping the ORCID link on its left. */
-.contributor-copy-link{position:relative;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;margin:0 0 0 4px;border:0;border-radius:999px;background:none;color:var(--soft);vertical-align:-5px;cursor:pointer}
-.contributor-copy-link::before{content:"";position:absolute;inset:-8px -8px -8px -2px}
+   an animated check via window.forrtCopy; 44x44 px invisible hit area while staying clear of the ORCID link on its left. */
+.contributor-copy-link{position:relative;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;margin:0 0 0 6px;border:0;border-radius:999px;background:none;color:var(--soft);vertical-align:-5px;cursor:pointer}
+.contributor-copy-link::before{content:"";position:absolute;inset:-8px -12px -8px -4px}
 .contributor-copy-link svg{width:15px;height:15px;display:block}
 .contributor-copy-link:hover{color:var(--link);background:rgb(0 90 135/.08)}
 .contributor-copy-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px;color:var(--link)}

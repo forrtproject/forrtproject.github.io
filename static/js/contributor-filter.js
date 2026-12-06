@@ -74,6 +74,8 @@
             });
         });
         const rawName = params.has('name') ? params.get('name') : params.get('author');
+        const rawExact = (params.get('exact') || '').toLowerCase();
+        const exactName = Boolean(rawName && rawName.trim() && (rawExact === '1' || rawExact === 'true'));
         const queryOrcid = normalizeOrcid(params.get('orcid'));
         const hashStr = window.location.hash || fallbackHash || '';
         let rawHash = '';
@@ -87,6 +89,7 @@
             project: rawProject ? normalize(rawProject) : '',
             roles: roleValues,
             name: rawName ? rawName.trim() : '',
+            exactName,
             orcid,
             orcidViaHash: Boolean(!queryOrcid && hashOrcid),
             collapseFilter: params.has('collapse-filter')
@@ -231,7 +234,7 @@
                     const base = window.location.origin + window.location.pathname;
                     const url = entry.anchorId
                         ? `${base}#${entry.anchorId}`
-                        : `${base}?name=${encodeURIComponent(entry.rawName)}`;
+                        : `${base}?name=${encodeURIComponent(entry.rawName)}&exact=1`;
                     const fallback = () => window.prompt('Copy this link:', url);
                     if (window.forrtCopy) {
                         window.forrtCopy(copyBtn, url, { said: `Link to ${entry.rawName} copied.`, onFail: fallback });
@@ -287,6 +290,7 @@
             project: initialParams.project,
             roles: initialParams.roles.slice(),
             nameQuery: initialParams.name,
+            exactName: initialParams.exactName,
             orcid: initialParams.orcid,
             orcidViaHash: initialParams.orcidViaHash,
             collapseFilter: initialParams.collapseFilter
@@ -338,7 +342,7 @@
 
             groups.forEach(entry => {
                 if (state.orcid && entry.orcid !== state.orcid) return;
-                if (nameQ && !entry.name.includes(nameQ)) return;
+                if (nameQ && !(state.exactName ? entry.name === nameQ : entry.name.includes(nameQ))) return;
                 const seenProjects = new Set();
                 const seenRoles = new Set();
                 entry.items.forEach(item => {
@@ -365,11 +369,15 @@
             params.delete('role');
             params.delete('name');
             params.delete('author');
+            params.delete('exact');
             params.delete('orcid');
             if (state.project) params.set('project', state.project);
             if (state.roles.length) params.set('role', state.roles.join(','));
             const trimmedName = state.nameQuery.trim();
-            if (trimmedName) params.set('name', trimmedName);
+            if (trimmedName) {
+                params.set('name', trimmedName);
+                if (state.exactName) params.set('exact', '1');
+            }
             if (state.orcid && !state.orcidViaHash) params.set('orcid', state.orcid);
             const query = params.toString();
             const matchedOrcid = state.orcid ? orcidMap.get(state.orcid) : null;
@@ -604,6 +612,7 @@
             if (hasName) {
                 addChip(`Name: ${trimmedName}`, `Remove name filter: ${trimmedName}`, () => {
                     state.nameQuery = '';
+                    state.exactName = false;
                     if (nameInput) nameInput.value = '';
                     writeURL(true);
                     applyAll();
@@ -641,6 +650,7 @@
             state.project = '';
             state.roles = [];
             state.nameQuery = '';
+            state.exactName = false;
             state.orcid = '';
             state.orcidViaHash = false;
             if (nameInput) nameInput.value = '';
@@ -945,6 +955,7 @@
                 if (state.nameQuery) nameInput.value = state.nameQuery;
                 nameInput.addEventListener('input', () => {
                     state.nameQuery = nameInput.value;
+                    state.exactName = false;
                     if (state.orcid && nameInput.value.trim()) {
                         state.orcid = '';
                         state.orcidViaHash = false;
@@ -978,6 +989,7 @@
             state.project = params.project;
             state.roles = params.roles;
             state.nameQuery = params.name;
+            state.exactName = params.exactName;
             state.orcid = params.orcid;
             state.orcidViaHash = params.orcidViaHash;
             if (nameInput) nameInput.value = state.nameQuery;
@@ -1047,7 +1059,7 @@
 
                 const matchesFacets = visibleContribs > 0;
                 const matchesOrcid = !hasOrcid || entry.orcid === state.orcid;
-                const matchesName = !hasNameQuery || entry.name.includes(nameQ);
+                const matchesName = !hasNameQuery || (state.exactName ? entry.name === nameQ : entry.name.includes(nameQ));
                 const isShown = matchesFacets && matchesOrcid && matchesName;
                 if (matchesFacets) facetMatches++;
 
@@ -1173,6 +1185,8 @@
                             headingText = `Contributions by ${singleVisibleEntry.rawName}${facetSuffix}`;
                         } else if (visibleMatches > 0) {
                             headingText = `${peopleText(visibleMatches)} matching \u201c${trimmedName}\u201d${facetSuffix}`;
+                        } else if (state.exactName) {
+                            headingText = `No contributor named \u201c${trimmedName}\u201d${facetSuffix}`;
                         } else {
                             headingText = `No contributor\u2019s name contains \u201c${trimmedName}\u201d${facetSuffix}`;
                         }
