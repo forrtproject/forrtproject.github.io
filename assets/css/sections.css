@@ -493,6 +493,18 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 /* A name is a link to its ORCID record, a tap target of its own beside the project links: 44 px tall (DESIGN.md §9),
    with the extra height invisible, so a linked name sits exactly where an unlinked one does. */
 .article-layout .article-style .contributor-name a{display:inline-block;padding:10px 0 10px;margin:-10px 0 -10px;color:var(--link)}
+/* Per-row copy-link button (contributor-filter.js): quiet chain icon in var(--soft) (6.5:1 on --page) that turns to
+   an animated check via window.forrtCopy; 44x44 px invisible hit area while staying clear of the ORCID link on its left. */
+.contributor-copy-link{position:relative;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;margin:0 0 0 6px;border:0;border-radius:999px;background:none;color:var(--soft);vertical-align:-5px;cursor:pointer}
+.contributor-copy-link::before{content:"";position:absolute;inset:-8px -12px -8px -4px}
+.contributor-copy-link svg{width:15px;height:15px;display:block}
+.contributor-copy-link:hover{color:var(--link);background:rgb(0 90 135/.08)}
+.contributor-copy-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px;color:var(--link)}
+.contributor-copy-link.is-copied{color:var(--ink)}
+/* When filtered to a single contributor (#<orcid>, ?orcid=, or exact ?name=), drop the lone A–Z letter heading and
+   give the row a clean top rule under the "Contributions by ..." bar. */
+#contributor-list.is-single-contributor .contributor-letter-heading{display:none}
+#contributor-list.is-single-contributor .contributor-rows>.contributor-group{border-top:2px solid var(--ink);padding-top:12px}
 .article-layout .article-style .contributor-rows .contributions-list{max-width:none;margin:0;padding:0;list-style:none}
 .article-layout .article-style .contributor-rows .contributions-list[hidden]{display:none}
 .article-layout .article-style .contributor-rows .contributions-list[hidden]+.contributions-more{margin-top:0}
@@ -525,8 +537,10 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 @media(max-width:760px){
   .article-layout .article-style .contributor-rows>.contributor-group{grid-template-columns:minmax(0,1fr);padding:8px 0}
   .article-layout .article-style .contributor-rows>.contributor-group>:not(.contributor-name){grid-column:1}
-  .article-layout .article-style .contributor-name{grid-row:auto;margin:0 0 2px;font-size:18px;line-height:1.25}
+  .article-layout .article-style .contributor-name{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-row:auto;margin:0 0 2px;font-size:18px;line-height:1.25}
   .article-layout .article-style .contributor-name a{padding:11px 0 11px;margin:-11px 0 -11px}
+  .contributor-copy-link{flex:none;width:44px;height:44px;margin:-10px -8px -10px 0;vertical-align:0}
+  .contributor-copy-link::before{content:none}
   /* A project's roles take a line of their own under its title, so a wrapped line never starts with a role. */
   .article-layout .article-style .contributor-rows .contribution{margin-bottom:5px;font-size:17px;line-height:1.35}
   .contributor-rows .contribution-roles{display:block;font-size:15px;line-height:1.35}
