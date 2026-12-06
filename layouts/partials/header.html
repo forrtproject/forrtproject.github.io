@@ -1,6 +1,7 @@
 {{/* Doors site header. Top-level entries with children open a mega menu; its columns come
      from each child's `group` param in config/_default/menus.toml, and any entry with no
-     group lands in a final "More" column so nothing can drop out of the menu.
+     group lands in a final "More" column so nothing can drop out of the menu. Children
+     marked `lead = true` sit in a top bar above the columns instead of inside one.
 
      The id is still `navbar-main` because academic.js measures that element for its
      anchor offset, and it runs on every page until the theme's script is removed. */}}
@@ -14,18 +15,28 @@
       {{ range site.Menus.main }}
         {{ if .HasChildren }}
           {{ $id := printf "menu-%s" .Identifier }}
+          {{ $leads := slice }}
           {{ $groups := slice }}
           {{ $ungrouped := false }}
           {{ range .Children }}
-            {{ with .Params.group }}
-              {{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}
+            {{ if .Params.lead }}
+              {{ $leads = $leads | append . }}
             {{ else }}
-              {{ $ungrouped = true }}
+              {{ with .Params.group }}
+                {{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}
+              {{ else }}
+                {{ $ungrouped = true }}
+              {{ end }}
             {{ end }}
           {{ end }}
           {{ if $ungrouped }}{{ $groups = $groups | append "More" }}{{ end }}
           <button class="nav-button" type="button" aria-expanded="false" aria-controls="{{ $id }}">{{ .Name }}</button>
           <div class="mega" id="{{ $id }}" hidden>
+            {{ with $leads }}
+              <div class="mega-top">
+                {{ range . }}{{ partial "menu_link" (dict "entry" . "page" $page) }}{{ end }}
+              </div>
+            {{ end }}
             {{/* At most three columns on desktop: four groups sit two by two, so headings line up in rows. */}}
             <div class="mega-inner" data-groups="{{ len $groups }}" style="--mega-columns:{{ if eq (len $groups) 4 }}2{{ else }}{{ len $groups }}{{ end }}">
               {{ $children := .Children }}
@@ -34,7 +45,7 @@
                 <div>
                   <p class="mega-title">{{ $group }}</p>
                   {{ range $children }}
-                    {{ if eq (.Params.group | default "More") $group }}
+                    {{ if and (not .Params.lead) (eq (.Params.group | default "More") $group) }}
                       {{ partial "menu_link" (dict "entry" . "page" $page) }}
                     {{ end }}
                   {{ end }}
