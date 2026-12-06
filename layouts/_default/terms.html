@@ -11,7 +11,7 @@
         {{ partial "crumbs" (dict "page" .) }}
         <h1>{{ .Title }}</h1>
         {{ with .Params.subtitle }}<p class="standfirst">{{ . | markdownify | emojify }}</p>{{ end }}
-        {{ if eq $kind "categories" }}<p class="standfirst">Categories in <a href="{{ relref . "/post" }}">news and announcements</a>.</p>{{ end }}
+        {{ if eq $kind "categories" }}<p class="standfirst">Each post in <a href="{{ relref . "/post" }}">news and announcements</a> has one of these {{ len .Data.Terms }} categories.</p>{{ end }}
         {{/* The directory's illustration beside the title, as these are resources from the same collection. */}}
         {{ if $topic }}{{ with resources.Get "images/area-education-bricks.webp" }}<figure class="topic-plate-head"><img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}"></figure>{{ end }}{{ end }}
         {{ if $topic }}<p class="topic-index__actions"><a class="btn btn-primary" href="{{ relref . "/clusters" }}">Browse the {{ with hugo.Data.clusters_v4 }}{{ len .clusters }}{{ else }}11{{ end }} current clusters</a> <a class="btn btn-outline-primary" href="{{ relref . "/resources" }}">Search all resources</a></p>{{ end }}
