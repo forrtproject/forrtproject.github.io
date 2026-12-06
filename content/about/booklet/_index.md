@@ -1,10 +1,11 @@
 +++
 title = "FORRT Booklet"
+subtitle = "An Introduction to FORRT"
 type = "widget_page"
 headless = false
 url = "/booklet"
 phone_toc = false  # Two short sections; a contents list on phones would push the flipbook off the first screen
-summary = "A 20-page introduction to FORRT: what it is, projects from each of its four areas, and its vision for FORRT’s future."
+summary = "A 20-page introduction to FORRT and its projects."
 
 # The booklet's pages on each area, from its table of contents, shown beside the flipbook
 # (layouts/shortcodes/booklet_contents.html). A page with a `url` links to its page on this site; `page` is the
@@ -47,10 +48,8 @@ summary = "A 20-page introduction to FORRT: what it is, projects from each of it
   ]
 +++
 
-<!-- The introduction, the flipbook across the column and then the booklet's contents, whose page numbers turn it
+<!-- The flipbook across the column and then the booklet's contents, whose page numbers turn it
      (assets/css/sections.css, "The booklet"). -->
-
-A 20-page introduction to FORRT: what it is, projects from each of its four areas, and its vision for FORRT's future.
 
 {{< dearflip id="forrt-booklet" pdf="/files/FORRT_Booklet(A5).pdf" contents="#inside-the-booklet" contents_label="Inside the booklet" >}}
 

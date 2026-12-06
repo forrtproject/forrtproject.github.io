@@ -1,14 +1,14 @@
 ---
 title: "FORRT Replication Hub"
 heading_title: "Replication Hub"
-description: "Tools and guidance for reproduction and replication studies: find earlier attempts, plan and run a study, and publish it."
+description: "Tools and guidance for finding, planning, running, and publishing reproduction and replication studies."
 type: replication_hub
 image: "replication_hub.webp"
 image_alt: "FORRT Replication Hub diagram showing four areas: Track, Explore, Conduct, Disseminate"
 sharing_image_resource: "replication_hub.webp"
 sharing_image_alt: "FORRT Replication Hub diagram showing four areas: Track, Explore, Conduct, Disseminate"
 
-lede: "Evidence worth building on. Tools and guidance for reproduction and replication studies."
+lede: "Tools and Guidance for Reproduction and Replication Studies"
 
 # A link with no `label` takes its name from the main menu, so renaming a menu entry renames it here.
 # Four common starting points, shown under the introduction, in the order of the stages (hub.css colours them).
