@@ -1,0 +1,27 @@
+{{/* Writes static redirect pages for the retired `FORRT_clusters` taxonomy
+     (`/forrt_clusters/` and the 7 earlier cluster slugs), pointing at `/clusters/`
+     and the closest current `/clusters/cluster-N/` pages.
+
+     Published as resources via `redirect_page.html` (same pattern as
+     `publish_legacy_tag_redirects.html`), which keeps them out of `sitemap.xml`
+     and independent of generated `content/clusters/cluster-N/index.md` files.
+
+     Call once per build (`layouts/clusters/single.html` does). */}}
+
+{{ $clustersURL := "clusters/" | absURL }}
+{{ (resources.FromString "forrt_clusters/index.html" (partial "redirect_page.html" (dict "Permalink" $clustersURL))).Publish }}
+
+{{ $redirects := dict
+  "reproducibility-and-replicability-knowledge" "clusters/cluster-1/"
+  "conceptual-and-statistical-knowledge" "clusters/cluster-2/"
+  "preregistration" "clusters/cluster-4/"
+  "reproducible-analyses" "clusters/cluster-5/"
+  "open-data-and-materials" "clusters/cluster-6/"
+  "replication-research" "clusters/cluster-8/"
+  "academic-life-and-culture" "clusters/cluster-9/"
+}}
+{{ range $slug, $target := $redirects }}
+  {{ $url := $target | absURL }}
+  {{ $html := partial "redirect_page.html" (dict "Permalink" $url) }}
+  {{ (resources.FromString (printf "forrt_clusters/%s/index.html" $slug) $html).Publish }}
+{{ end }}
