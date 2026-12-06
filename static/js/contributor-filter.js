@@ -5,6 +5,21 @@
     // before collapse-filter mode takes the panel away, so that page keeps its old behaviour in both modes.
     let olderPage = false;
 
+    // Capture the hash at script parse time, before any legacy inline script can clear it after 1 s.
+    const initialHashAtLoad = window.location.hash || '';
+
+    const ORCID_RE = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/;
+    const LINK_ICON_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1-1a3 3 0 014.25 4.25l-1 1M9 11.5l-1 1a3 3 0 01-4.25-4.25l1-1"/></svg>';
+
+    function normalizeOrcid(raw) {
+        if (!raw) return '';
+        let val = String(raw).trim();
+        val = val.replace(/^https?:\/\/orcid\.org\//i, '').replace(/^#/, '').trim();
+        if (!val) return '';
+        const upper = val.toUpperCase();
+        return ORCID_RE.test(upper) ? upper : '';
+    }
+
     const FOLD_LETTERS = { 'ø': 'o', 'æ': 'ae', 'œ': 'oe', 'ß': 'ss', 'ł': 'l', 'đ': 'd', 'ð': 'd', 'þ': 'th', 'ı': 'i' };
 
     // Fold accents, case and non-decomposing Latin letters for search matching.
@@ -47,8 +62,8 @@
         return div.innerHTML;
     }
 
-    // Parse URL parameters (supports single ?role=a, comma-separated ?role=a,b, and repeated ?role=a&role=b).
-    function getURLParams() {
+    // Parse URL parameters and ORCID hash fragments (supports ?role=a, ?role=a,b, ?role=a&role=b, ?name=, ?author=, ?orcid=, and #<orcid>).
+    function getURLParams(fallbackHash) {
         const params = new URLSearchParams(window.location.search);
         const rawProject = params.get('project');
         const roleValues = [];
@@ -58,9 +73,22 @@
                 if (norm && !roleValues.includes(norm)) roleValues.push(norm);
             });
         });
+        const rawName = params.has('name') ? params.get('name') : params.get('author');
+        const queryOrcid = normalizeOrcid(params.get('orcid'));
+        const hashStr = window.location.hash || fallbackHash || '';
+        let rawHash = '';
+        if (hashStr) {
+            try { rawHash = decodeURIComponent(hashStr.slice(1)); }
+            catch { rawHash = hashStr.slice(1); }
+        }
+        const hashOrcid = normalizeOrcid(rawHash);
+        const orcid = queryOrcid || hashOrcid;
         return {
             project: rawProject ? normalize(rawProject) : '',
             roles: roleValues,
+            name: rawName ? rawName.trim() : '',
+            orcid,
+            orcidViaHash: Boolean(!queryOrcid && hashOrcid),
             collapseFilter: params.has('collapse-filter')
         };
     }
@@ -114,7 +142,7 @@
         // Ranked board of the largest projects.
         const board = document.querySelector('.project-board');
         const tiles = board && board.querySelector('.project-tiles');
-        const initialParams = getURLParams();
+        const initialParams = getURLParams(initialHashAtLoad);
         if (tiles) {
             const items = [...tiles.children];
             items.forEach((item, i) => item.style.setProperty('--i', i));
@@ -149,7 +177,10 @@
         // Index all contributor groups and contributions once for fast live filtering and counts.
         const groups = [...contributorList.querySelectorAll('.contributor-group')].map(group => {
             const nameEl = group.querySelector('.contributor-name') || group.querySelector('strong');
-            const nameText = nameEl ? nameEl.textContent : '';
+            const rawName = (nameEl ? nameEl.textContent : '').replace(/\s+/g, ' ').trim();
+            const orcidLink = nameEl ? nameEl.querySelector('a[href*="orcid.org/"]') : null;
+            const orcid = normalizeOrcid(group.id || (orcidLink ? orcidLink.getAttribute('href') : ''));
+            const anchorId = normalizeOrcid(group.id) ? group.id : orcid;
             const items = [...group.querySelectorAll('.contribution')].map(el => {
                 // Wrap bare text project names so hiding/restoring them in single-project view is symmetric.
                 const projectNodes = [];
@@ -174,15 +205,57 @@
             const moreSummary = more ? more.querySelector('summary') : null;
             const moreItems = more ? items.filter(item => more.contains(item.el)) : [];
             const topList = group.querySelector(':scope > .contributions-list');
-            return {
+            const entry = {
                 group,
-                name: plain(nameText),
+                rawName,
+                name: plain(rawName),
+                orcid,
+                anchorId,
                 items,
                 more,
                 moreSummary,
                 moreItems,
                 topList
             };
+
+            // Add a per-row copy-link button so contributors can share a direct link (e.g. on a CV).
+            if (nameEl && rawName && !group.querySelector('.contributor-copy-link')) {
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'contributor-copy-link';
+                const copyLabel = `Copy link to ${rawName}\u2019s contributions`;
+                copyBtn.setAttribute('aria-label', copyLabel);
+                copyBtn.title = copyLabel;
+                copyBtn.innerHTML = LINK_ICON_SVG;
+                copyBtn.addEventListener('click', () => {
+                    const base = window.location.origin + window.location.pathname;
+                    const url = entry.anchorId
+                        ? `${base}#${entry.anchorId}`
+                        : `${base}?name=${encodeURIComponent(entry.rawName)}`;
+                    const fallback = () => window.prompt('Copy this link:', url);
+                    if (window.forrtCopy) {
+                        window.forrtCopy(copyBtn, url, { said: `Link to ${entry.rawName} copied.`, onFail: fallback });
+                    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(url).catch(fallback);
+                    } else {
+                        fallback();
+                    }
+                });
+                if (nameEl.classList.contains('contributor-name')) {
+                    nameEl.append(' ', copyBtn);
+                } else {
+                    nameEl.after(' ', copyBtn);
+                }
+            }
+
+            return entry;
+        });
+
+        const orcidMap = new Map();
+        groups.forEach(entry => {
+            if (entry.orcid && !orcidMap.has(entry.orcid)) {
+                orcidMap.set(entry.orcid, entry);
+            }
         });
 
         const letterSections = [...contributorList.querySelectorAll('.contributor-letter')].map(section => ({
@@ -213,7 +286,9 @@
         const state = {
             project: initialParams.project,
             roles: initialParams.roles.slice(),
-            nameQuery: '',
+            nameQuery: initialParams.name,
+            orcid: initialParams.orcid,
+            orcidViaHash: initialParams.orcidViaHash,
             collapseFilter: initialParams.collapseFilter
         };
 
@@ -223,7 +298,10 @@
             if (filterMenu) {
                 const collapsedView = document.createElement('div');
                 collapsedView.id = 'filter-collapsed';
-                collapsedView.innerHTML = `<a href="${escapeHtml(window.location.pathname)}">\u2190 Show contributions to all projects</a>`;
+                const backLabel = (state.orcid || state.nameQuery) && !state.project && !state.roles.length
+                    ? '\u2190 Show all contributors'
+                    : '\u2190 Show contributions to all projects';
+                collapsedView.innerHTML = `<a href="${escapeHtml(window.location.pathname)}">${backLabel}</a>`;
                 filterMenu.parentNode.replaceChild(collapsedView, filterMenu);
             }
             if (board) board.hidden = true;
@@ -249,16 +327,17 @@
         let countEl = null;
         let liveStatusEl = null;
         let activeFiltersEl = null;
-        let wasFacetFiltered = false;
+        let wasExpandedMore = false;
         let initialized = false;
 
-        // Compute live contributor counts for projects (given active roles + name) and roles (given active project + name).
+        // Compute live contributor counts for projects (given active roles + author/name) and roles (given active project + author/name).
         function computeCounts() {
             const nameQ = plain(state.nameQuery);
             const projectCounts = new Map();
             const roleCounts = new Map();
 
             groups.forEach(entry => {
+                if (state.orcid && entry.orcid !== state.orcid) return;
                 if (nameQ && !entry.name.includes(nameQ)) return;
                 const seenProjects = new Set();
                 const seenRoles = new Set();
@@ -284,11 +363,21 @@
             const params = new URLSearchParams(window.location.search);
             params.delete('project');
             params.delete('role');
+            params.delete('name');
+            params.delete('author');
+            params.delete('orcid');
             if (state.project) params.set('project', state.project);
             if (state.roles.length) params.set('role', state.roles.join(','));
+            const trimmedName = state.nameQuery.trim();
+            if (trimmedName) params.set('name', trimmedName);
+            if (state.orcid && !state.orcidViaHash) params.set('orcid', state.orcid);
             const query = params.toString();
-            const url = query ? `${window.location.pathname}?${query}` : window.location.pathname;
-            if (url === window.location.pathname + window.location.search) return;
+            const matchedOrcid = state.orcid ? orcidMap.get(state.orcid) : null;
+            const hashId = matchedOrcid ? matchedOrcid.anchorId : state.orcid;
+            const hash = state.orcid && state.orcidViaHash ? `#${hashId}` : '';
+            const url = (query ? `${window.location.pathname}?${query}` : window.location.pathname) + hash;
+            const current = window.location.pathname + window.location.search + window.location.hash;
+            if (url === current) return;
             if (push) {
                 history.pushState(null, '', url);
             } else {
@@ -482,7 +571,10 @@
             }
             const hasProject = Boolean(state.project);
             const hasRoles = state.roles.length > 0;
-            if (!hasProject && !hasRoles) {
+            const hasOrcid = Boolean(state.orcid);
+            const trimmedName = state.nameQuery.trim();
+            const hasName = Boolean(trimmedName);
+            if (!hasProject && !hasRoles && !hasOrcid && !hasName) {
                 activeFiltersEl.hidden = true;
                 return;
             }
@@ -498,6 +590,26 @@
                 activeFiltersEl.append(btn);
             };
 
+            if (hasOrcid) {
+                const matched = orcidMap.get(state.orcid);
+                const oLabel = matched ? matched.rawName : `ORCID ${state.orcid}`;
+                addChip(oLabel, `Remove contributor filter: ${oLabel}`, () => {
+                    state.orcid = '';
+                    state.orcidViaHash = false;
+                    writeURL(true);
+                    applyAll();
+                    if (nameInput) nameInput.focus();
+                });
+            }
+            if (hasName) {
+                addChip(`Name: ${trimmedName}`, `Remove name filter: ${trimmedName}`, () => {
+                    state.nameQuery = '';
+                    if (nameInput) nameInput.value = '';
+                    writeURL(true);
+                    applyAll();
+                    if (nameInput) nameInput.focus();
+                });
+            }
             if (hasProject) {
                 const pLabel = labelFor('projects', state.project);
                 addChip(pLabel, `Remove project filter: ${pLabel}`, () => {
@@ -514,7 +626,8 @@
                     if (roleTrigger) roleTrigger.focus();
                 });
             });
-            if ((hasProject ? 1 : 0) + state.roles.length >= 2) {
+            const chipCount = (hasOrcid ? 1 : 0) + (hasName ? 1 : 0) + (hasProject ? 1 : 0) + state.roles.length;
+            if (chipCount >= 2) {
                 const clearAll = document.createElement('button');
                 clearAll.type = 'button';
                 clearAll.className = 'contributor-clear-all';
@@ -528,6 +641,8 @@
             state.project = '';
             state.roles = [];
             state.nameQuery = '';
+            state.orcid = '';
+            state.orcidViaHash = false;
             if (nameInput) nameInput.value = '';
             if (projectInput) projectInput.value = '';
             closeProjectListbox(false);
@@ -827,8 +942,14 @@
             if (nameInput) {
                 const nameField = nameInput.closest('.filter-field');
                 if (nameField) nameField.hidden = false;
+                if (state.nameQuery) nameInput.value = state.nameQuery;
                 nameInput.addEventListener('input', () => {
                     state.nameQuery = nameInput.value;
+                    if (state.orcid && nameInput.value.trim()) {
+                        state.orcid = '';
+                        state.orcidViaHash = false;
+                    }
+                    writeURL(false);
                     applyAll();
                 });
             }
@@ -851,21 +972,43 @@
             });
         }
 
-        // Browser Back / Forward navigation keeps filters synced with the URL.
-        window.addEventListener('popstate', () => {
+        // Browser Back / Forward navigation and manual #<orcid> edits keep filters synced with the URL.
+        function syncFromLocation() {
             const params = getURLParams();
             state.project = params.project;
             state.roles = params.roles;
+            state.nameQuery = params.name;
+            state.orcid = params.orcid;
+            state.orcidViaHash = params.orcidViaHash;
+            if (nameInput) nameInput.value = state.nameQuery;
             applyAll();
+        }
+        window.addEventListener('popstate', syncFromLocation);
+        window.addEventListener('hashchange', () => {
+            const params = getURLParams();
+            if (params.orcid !== state.orcid || params.orcidViaHash !== state.orcidViaHash) {
+                syncFromLocation();
+                if (state.orcid) {
+                    const target = document.getElementById('contributor-results') || document.getElementById('filter-menu');
+                    if (target) target.scrollIntoView({ block: 'start' });
+                }
+            }
         });
 
-        // Apply all active filters (project, roles, name) and update rows, board, A–Z bar, heading, and counts.
+        // Apply all active filters (project, roles, name, ORCID) and update rows, board, A–Z bar, heading, and counts.
         function applyAll() {
             const hasProject = Boolean(state.project);
             const hasRoles = state.roles.length > 0;
             const hasFacetFilter = hasProject || hasRoles;
+            const hasOrcid = Boolean(state.orcid);
             const nameQ = plain(state.nameQuery);
             const hasNameQuery = Boolean(nameQ);
+            const matchedOrcidEntry = hasOrcid ? (orcidMap.get(state.orcid) || null) : null;
+
+            // Hide the project board when focused on an individual contributor or live name search so results sit in view.
+            if (board && !state.collapseFilter) {
+                board.hidden = hasOrcid || hasNameQuery;
+            }
 
             // Sync project board active tile state.
             document.querySelectorAll('.project-tiles a[data-project]').forEach(tile => {
@@ -881,6 +1024,7 @@
 
             let facetMatches = 0;
             let visibleMatches = 0;
+            let singleVisibleEntry = null;
 
             groups.forEach(entry => {
                 let visibleContribs = 0;
@@ -902,24 +1046,35 @@
                 });
 
                 const matchesFacets = visibleContribs > 0;
+                const matchesOrcid = !hasOrcid || entry.orcid === state.orcid;
                 const matchesName = !hasNameQuery || entry.name.includes(nameQ);
+                const isShown = matchesFacets && matchesOrcid && matchesName;
                 if (matchesFacets) facetMatches++;
 
-                entry.group.style.display = matchesFacets ? '' : 'none';
-                entry.group.classList.toggle('is-name-hidden', matchesFacets && !matchesName);
-                if (matchesFacets && matchesName) visibleMatches++;
+                entry.group.style.display = matchesFacets && matchesOrcid ? '' : 'none';
+                entry.group.classList.toggle('is-name-hidden', matchesFacets && matchesOrcid && !matchesName);
+                if (isShown) {
+                    visibleMatches++;
+                    singleVisibleEntry = entry;
+                }
+            });
 
+            const singleContributorView = !olderPage && (hasOrcid || (hasNameQuery && visibleMatches === 1));
+            contributorList.classList.toggle('is-single-contributor', singleContributorView);
+            const expandMore = hasFacetFilter || hasOrcid || (hasNameQuery && visibleMatches === 1);
+
+            groups.forEach(entry => {
                 // Manage "+N more projects" disclosures symmetrically without collapsing user-opened rows on name typing.
                 if (entry.more) {
                     const moreList = entry.more.querySelector('.contributions-list');
-                    if (hasFacetFilter) {
+                    if (expandMore) {
                         const moreVisible = entry.moreItems.filter(item => item.el.style.display !== 'none').length;
                         const hasVisibleMore = moreVisible > 0;
                         entry.more.open = hasVisibleMore;
                         if (entry.moreSummary) entry.moreSummary.hidden = true;
                         entry.more.hidden = !hasVisibleMore;
                         if (moreList) moreList.classList.toggle('is-single-visible', moreVisible === 1);
-                    } else if (wasFacetFiltered) {
+                    } else if (wasExpandedMore) {
                         entry.more.hidden = false;
                         if (entry.moreSummary) entry.moreSummary.hidden = false;
                         entry.more.open = false;
@@ -947,10 +1102,11 @@
             });
 
             if (letterIndex) {
-                const showAz = (!hasFacetFilter && !hasNameQuery) || (visibleMatches > 20 && visibleLetters.size > 1);
+                const hasAnyFilter = hasFacetFilter || hasNameQuery || hasOrcid;
+                const showAz = !hasAnyFilter || (visibleMatches > 20 && visibleLetters.size > 1);
                 letterIndex.hidden = !showAz;
                 azLinks.forEach(({ link, targetId }) => {
-                    link.hidden = (hasFacetFilter || hasNameQuery) && !visibleLetters.has(targetId);
+                    link.hidden = hasAnyFilter && !visibleLetters.has(targetId);
                 });
                 markAzEnd();
             }
@@ -965,31 +1121,37 @@
             }
 
             const peopleText = n => `${n} contributor${n === 1 ? '' : 's'}`;
+            const roleLabels = state.roles.map(r => labelFor('roles', r));
+            const facetSuffix = (hasProject ? ` to ${labelFor('projects', state.project)}` : '')
+                + (roleLabels.length ? ` as ${formatListOr(roleLabels)}` : '');
+            const trimmedName = state.nameQuery.trim();
 
             // Older generated page uses #filter-results / #filter-info inside #filter-menu.
             const filterResults = document.getElementById('filter-results');
             const filterInfo = document.getElementById('filter-info');
             if (olderPage && filterResults && filterInfo) {
-                if (!hasFacetFilter) {
+                if (!hasFacetFilter && !hasOrcid && !hasNameQuery) {
                     filterResults.style.display = 'none';
                     filterInfo.innerHTML = '';
                 } else {
                     filterResults.style.display = 'block';
                     const lines = [];
-                    if (hasProject) lines.push(`<strong>Project:</strong> ${escapeHtml(labelFor('projects', state.project))}`);
-                    if (hasRoles) {
-                        const rLabels = state.roles.map(r => labelFor('roles', r));
-                        lines.push(`<strong>Role${rLabels.length > 1 ? 's' : ''}:</strong> ${escapeHtml(rLabels.join(', '))}`);
+                    if (hasOrcid) {
+                        const who = matchedOrcidEntry ? matchedOrcidEntry.rawName : state.orcid;
+                        lines.push(`<strong>Contributor:</strong> ${escapeHtml(who)}`);
                     }
+                    if (hasNameQuery) lines.push(`<strong>Name:</strong> ${escapeHtml(trimmedName)}`);
+                    if (hasProject) lines.push(`<strong>Project:</strong> ${escapeHtml(labelFor('projects', state.project))}`);
+                    if (hasRoles) lines.push(`<strong>Role${roleLabels.length > 1 ? 's' : ''}:</strong> ${escapeHtml(roleLabels.join(', '))}`);
                     lines.push(`<strong>Matches:</strong> ${peopleText(visibleMatches)}`);
                     filterInfo.innerHTML = lines.join('<br>');
                 }
             }
 
-            // Newer generated page shows #contributor-results heading above the list when filtered by project or role.
+            // Newer generated page shows #contributor-results heading above the list when filtered.
             let resultEl = document.getElementById('contributor-results');
             if (!olderPage) {
-                if (hasFacetFilter) {
+                if (hasFacetFilter || hasOrcid || hasNameQuery) {
                     if (!resultEl) {
                         resultEl = document.createElement('div');
                         resultEl.className = 'contributor-result';
@@ -997,10 +1159,26 @@
                         const before = letterIndex || contributorList;
                         before.parentNode.insertBefore(resultEl, before);
                     }
-                    const roleLabels = state.roles.map(r => labelFor('roles', r));
-                    const headingText = peopleText(visibleMatches)
-                        + (hasProject ? ` to ${labelFor('projects', state.project)}` : '')
-                        + (roleLabels.length ? ` as ${formatListOr(roleLabels)}` : '');
+                    let headingText;
+                    if (hasOrcid) {
+                        if (matchedOrcidEntry && visibleMatches > 0) {
+                            headingText = `Contributions by ${matchedOrcidEntry.rawName}${facetSuffix}`;
+                        } else if (matchedOrcidEntry) {
+                            headingText = `No matching contributions by ${matchedOrcidEntry.rawName}${facetSuffix}`;
+                        } else {
+                            headingText = `No contributor found for ORCID ${state.orcid}`;
+                        }
+                    } else if (hasNameQuery) {
+                        if (visibleMatches === 1 && singleVisibleEntry && singleVisibleEntry.name === nameQ) {
+                            headingText = `Contributions by ${singleVisibleEntry.rawName}${facetSuffix}`;
+                        } else if (visibleMatches > 0) {
+                            headingText = `${peopleText(visibleMatches)} matching \u201c${trimmedName}\u201d${facetSuffix}`;
+                        } else {
+                            headingText = `No contributor\u2019s name contains \u201c${trimmedName}\u201d${facetSuffix}`;
+                        }
+                    } else {
+                        headingText = peopleText(visibleMatches) + facetSuffix;
+                    }
                     resultEl.innerHTML = '';
                     const h2 = document.createElement('h2');
                     h2.textContent = headingText;
@@ -1009,7 +1187,7 @@
                         const clearBtn = document.createElement('button');
                         clearBtn.type = 'button';
                         clearBtn.className = 'contributor-result-clear';
-                        clearBtn.textContent = 'Clear filter';
+                        clearBtn.textContent = (hasOrcid || hasNameQuery) && !hasFacetFilter ? 'Show all contributors' : 'Clear filter';
                         clearBtn.addEventListener('click', () => clearAllFilters(true));
                         resultEl.append(clearBtn);
                     }
@@ -1019,17 +1197,17 @@
             }
 
             // Visual count line under the filters and always-mounted screen-reader status announcement.
-            const trimmedName = state.nameQuery.trim();
             let statusText;
-            if (!hasNameQuery) {
-                if (hasFacetFilter) {
-                    const roleLabels = state.roles.map(r => labelFor('roles', r));
-                    statusText = peopleText(visibleMatches)
-                        + (hasProject ? ` to ${labelFor('projects', state.project)}` : '')
-                        + (roleLabels.length ? ` as ${formatListOr(roleLabels)}` : '');
+            if (hasOrcid) {
+                if (matchedOrcidEntry && visibleMatches > 0) {
+                    statusText = `Showing contributions by ${matchedOrcidEntry.rawName}${facetSuffix}`;
+                } else if (matchedOrcidEntry) {
+                    statusText = `No matching contributions by ${matchedOrcidEntry.rawName}${facetSuffix}`;
                 } else {
-                    statusText = peopleText(facetMatches);
+                    statusText = `No contributor found for ORCID ${state.orcid}`;
                 }
+            } else if (!hasNameQuery) {
+                statusText = hasFacetFilter ? peopleText(visibleMatches) + facetSuffix : peopleText(facetMatches);
             } else if (visibleMatches) {
                 statusText = `${visibleMatches} of ${peopleText(facetMatches)} match \u201c${trimmedName}\u201d`;
             } else {
@@ -1037,21 +1215,34 @@
             }
 
             if (countEl) {
-                countEl.hidden = hasFacetFilter && !hasNameQuery && Boolean(document.getElementById('contributor-results'));
-                countEl.textContent = !hasNameQuery
+                const hasResultHeading = Boolean(document.getElementById('contributor-results'));
+                countEl.hidden = (hasFacetFilter || hasOrcid) && !hasNameQuery && hasResultHeading;
+                countEl.textContent = !hasNameQuery && !hasOrcid
                     ? `${peopleText(facetMatches)}${hasFacetFilter ? ' match the filter' : ''}`
                     : statusText;
             }
             if (liveStatusEl && initialized) {
                 liveStatusEl.textContent = statusText;
             }
-            wasFacetFiltered = hasFacetFilter;
+            wasExpandedMore = expandMore;
             initialized = true;
         }
 
         applyAll();
 
-        if (window.location.hash === '#contributor-results') {
+        // Guard against an older generated tenzing.md inline script wiping #<orcid> after 1 s.
+        if (initialParams.orcidViaHash) {
+            setTimeout(() => {
+                if (state.orcid && state.orcidViaHash && !window.location.hash) {
+                    writeURL(false);
+                }
+            }, 1150);
+        }
+
+        if (initialParams.orcid || initialParams.name) {
+            const target = document.getElementById('contributor-results') || document.getElementById('filter-menu');
+            if (target) target.scrollIntoView({ block: 'start' });
+        } else if (window.location.hash === '#contributor-results') {
             const resultEl = document.getElementById('contributor-results');
             if (resultEl) resultEl.scrollIntoView();
         }
