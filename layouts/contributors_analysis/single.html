@@ -13,7 +13,7 @@
   <header class="analysis-head">
     {{ partial "crumbs" (dict "page" .) }}
     <h1>{{ .Title }}</h1>
-    <p class="analysis-standfirst">How many people contribute to FORRT, where they work and what they do, and how shared projects connect them.</p>
+    <p class="analysis-standfirst">Contributor numbers, roles, and project networks across FORRT.</p>
   </header>
   {{ if $data }}
   {{ $asOf := time.Format "2 January 2006" (time.AsTime $data.as_of) }}

@@ -1,6 +1,6 @@
 ---
 title: "Welcome to FORRT"
-subtitle: "Your Gateway to Open and Reproducible Research"
+subtitle: "An introduction to FORRT for new members."
 type: welcome
 
 # The welcome page for new members (layouts/welcome/single.html).

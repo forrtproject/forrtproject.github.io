@@ -3,7 +3,7 @@ title: "FORRT AI in Metascience Online Conference"
 crumb_parent: "About FORRT"
 type: plain_page
 url: "/ai-metascience/"
-subtitle: "Programme and recordings of three days of talks and workshops, held online on 28–30 September 2026."
+subtitle: "Programme and recordings from the online conference (28–30 September 2026)."
 hide_date: true
 summary: "Programme and recordings of the FORRT AI in Metascience Online Conference, 28–30 September 2026: 35+ talks and workshops over 3 days, most of them on YouTube."
 sharing_description: "Watch the talks from the FORRT AI in Metascience Online Conference, 28–30 September 2026."

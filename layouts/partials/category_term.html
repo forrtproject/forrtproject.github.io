@@ -10,10 +10,10 @@
 {{ $key := lower .Title }}
 {{ $about := dict
   "event" "Conferences, workshops and other events that FORRT runs or takes part in."
-  "milestone" "Awards, new partners and other steps in FORRT’s growth."
+  "milestone" "Awards, partnerships, and milestones from FORRT."
   "newsletter" (printf `Issues of the FORRT newsletter. Each one is also in the <a href="%s">newsletter archive</a>.` (relref . "/newsletters"))
-  "opportunity" "Calls for submissions and other chances to take part in FORRT’s work."
-  "resource" "Resources, tools and pages from FORRT that are new or newly updated."
+  "opportunity" "Calls for submissions and opportunities to get involved."
+  "resource" "New and updated resources and tools from FORRT."
 }}
 {{ $plural := dict "event" "Events" "milestone" "Milestones" "newsletter" "Newsletter issues" "opportunity" "Opportunities" "resource" "Resources" }}
 {{ $news := site.GetPage "/post" }}
