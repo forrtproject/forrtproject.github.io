@@ -17,10 +17,10 @@ start:
     stage: track  # the diagram's circle this step belongs to
     text: "Add your study to FLoRA"
     url: "replication-hub/submit/"
-  - title: "Check a paper"
+  - title: "Look up a study"
     stage: explore  # the diagram's circle this step belongs to
-    text: "Find replications of the studies a paper cites"
-    url: "annotator/"
+    text: "See recorded replications in the Replication Atlas"
+    url: "https://forrt.org/flora-replication-atlas/"
   - title: "Plan a replication"
     stage: conduct  # the diagram's circle this step belongs to
     text: "The handbook for reproductions and replications"
@@ -55,9 +55,9 @@ cards:
         label: "FLoRA Explorer"
         note: "Browse FLoRA by study, year, discipline and citation impact."
       - url: "annotator/"
-        format: "Web app"
+        format: "Earlier tool"
         label: "FLoRA Annotator"
-        note: "Check the references in a paper for reproduction and replication attempts recorded in FLoRA."
+        note: "Check the references in a paper against FLoRA (superseded by Replication Atlas)."
       - url: "explorer/"
         format: "Web app"
         note: "Find replication evidence in the FORRT Replication Database."

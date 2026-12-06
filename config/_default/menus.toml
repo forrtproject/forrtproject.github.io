@@ -403,17 +403,17 @@
     lead = true
 
 [[main]]
-  name = "Submit a replication to FLoRA"
-  url = "replication-hub/submit"
+  name = "FLoRA"
+  url = "replication-hub/flora/"
   weight = 62
   parent = "replications"
   [main.params]
     group = "Track"
 
 [[main]]
-  name = "FLoRA"
-  url = "replication-hub/flora/"
-  weight = 61.5
+  name = "Submit a replication to FLoRA"
+  url = "replication-hub/submit"
+  weight = 63
   parent = "replications"
   [main.params]
     group = "Track"
@@ -421,7 +421,15 @@
 [[main]]
   name = "Replication Atlas"
   url = "https://forrt.org/flora-replication-atlas/"
-  weight = 63
+  weight = 64
+  parent = "replications"
+  [main.params]
+    group = "Explore"
+
+[[main]]
+  name = "FLoRA Explorer"
+  url = "https://forrt.org/flora-explorer/"
+  weight = 65
   parent = "replications"
   [main.params]
     group = "Explore"
@@ -429,7 +437,7 @@
 [[main]]
   name = "FReD Explorer"
   url = "explorer/"
-  weight = 64
+  weight = 66
   parent = "replications"
   [main.params]
     group = "Explore"
@@ -437,7 +445,7 @@
 [[main]]
   name = "FReD R-Package"
   url = "https://forrt.org/fred/index.html"
-  weight = 65
+  weight = 67
   parent = "replications"
   [main.params]
     group = "Explore"
@@ -445,7 +453,7 @@
 [[main]]
   name = "Zotero Replication Checker"
   url = "https://forrt.org/flora-zotero/"
-  weight = 66
+  weight = 68
   parent = "replications"
   [main.params]
     group = "Explore"
@@ -453,7 +461,7 @@
 [[main]]
   name = "Browser Extension"
   url = "https://forrt.org/forrt-ore/"
-  weight = 67
+  weight = 69
   parent = "replications"
   [main.params]
     group = "Explore"
@@ -461,7 +469,7 @@
 [[main]]
   name = "Handbook for Reproductions and Replications"
   url = "https://forrt.org/replication-handbook/"
-  weight = 68
+  weight = 70
   parent = "replications"
   [main.params]
     group = "Conduct"
@@ -469,7 +477,7 @@
 [[main]]
   name = "Replication Manuscript Templates"
   url = "https://osf.io/brxtd/"
-  weight = 69
+  weight = 71
   parent = "replications"
   [main.params]
     group = "Conduct"
@@ -477,7 +485,7 @@
 [[main]]
   name = "Large-Scale Replication Projects"
   url = "replication-hub/large-scale-replication-projects"
-  weight = 70
+  weight = 72
   parent = "replications"
   [main.params]
     group = "Conduct"
@@ -485,7 +493,23 @@
 [[main]]
   name = "Replication Research Journal"
   url = "https://replicationresearch.org"
-  weight = 71
+  weight = 73
+  parent = "replications"
+  [main.params]
+    group = "Disseminate"
+
+[[main]]
+  name = "R2 Mentorship Program"
+  url = "https://ejournals.uni-muenster.de/replicationresearch/mentorshipprogram"
+  weight = 74
+  parent = "replications"
+  [main.params]
+    group = "Disseminate"
+
+[[main]]
+  name = "Replication Journal Federation"
+  url = "https://forrt.org/rjf/"
+  weight = 75
   parent = "replications"
   [main.params]
     group = "Disseminate"
@@ -493,7 +517,7 @@
 [[main]]
   name = "Replications & Reversals"
   url = "reversals"
-  weight = 72
+  weight = 76
   parent = "replications"
   [main.params]
     group = "Disseminate"
@@ -501,7 +525,7 @@
 [[main]]
   name = "Positive Changes from the Replication Crisis"
   url = "positive-changes-replication-crisis"
-  weight = 73
+  weight = 77
   parent = "replications"
   [main.params]
     group = "Disseminate"
