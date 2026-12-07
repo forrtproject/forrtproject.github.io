@@ -28,11 +28,11 @@
     "tags": [
         "Data Management"
     ],
-    "forrt_clusters_new": "",
+    "forrt_clusters_new": "FAIR data and materials",
     "forrt_sub_clusters": "",
     "doi": "",
     "in-clusters": false,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2026-09-15"
+    "lastmod": "2026-12-07"
 }

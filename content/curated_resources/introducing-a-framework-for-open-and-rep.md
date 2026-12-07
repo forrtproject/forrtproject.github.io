@@ -65,11 +65,11 @@
         "Research Training",
         "Open Educational Resources (OER)"
     ],
-    "forrt_clusters_new": "",
+    "forrt_clusters_new": "Replication Crisis and Credibility Revolution, Academic Structures and Institutions",
     "forrt_sub_clusters": "Proposed science improvement initiatives on statistics, measurement, teaching, data sharing, code sharing, pre-registration, & replication",
     "doi": "10.31219/osf.io/bnh7p",
     "in-clusters": true,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2026-10-29"
+    "lastmod": "2026-12-07"
 }

@@ -29,11 +29,11 @@
     "tags": [
         "Data visualisation"
     ],
-    "forrt_clusters_new": "",
+    "forrt_clusters_new": "Transparency and reproducibility in computation and analysis",
     "forrt_sub_clusters": "",
     "doi": "",
     "in-clusters": false,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2020-12-05"
+    "lastmod": "2026-12-07"
 }

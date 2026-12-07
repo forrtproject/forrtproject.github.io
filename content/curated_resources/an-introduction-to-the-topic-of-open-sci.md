@@ -39,11 +39,11 @@
         "Open Code",
         "Teaching Material"
     ],
-    "forrt_clusters_new": "",
+    "forrt_clusters_new": "Replication Crisis and Credibility Revolution, FAIR data and materials, Publication Sharing",
     "forrt_sub_clusters": "",
     "doi": "",
     "in-clusters": "",
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2026-05-12"
+    "lastmod": "2026-12-07"
 }
