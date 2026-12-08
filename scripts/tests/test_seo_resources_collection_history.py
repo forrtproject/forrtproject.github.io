@@ -23,8 +23,8 @@ class ResourcesCollectionHistoryCheck(unittest.TestCase):
     def test_history_before_heading_passes(self):
         self.assertEqual(self.failures(HISTORY + HEADING), [])
 
-    def test_history_under_heading_or_missing_fails(self):
-        for body in (HEADING + HISTORY, HEADING):
+    def test_history_under_heading_or_either_missing_fails(self):
+        for body in (HEADING + HISTORY, HEADING, HISTORY):
             self.assertEqual(self.failures(body), ["resources/index.html"], body)
 
     def test_no_directory_passes(self):

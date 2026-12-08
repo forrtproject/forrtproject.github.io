@@ -15,6 +15,6 @@ def check(site):
     with open(path, encoding="utf-8", errors="replace") as handle:
         html = handle.read()
     history, heading = html.find('class="collection-about collection-history"'), html.find('id="collection-h"')
-    if history < 0 or (heading >= 0 and history > heading):
+    if history < 0 or heading < 0 or history > heading:
         return ["resources/index.html"]
     return []
