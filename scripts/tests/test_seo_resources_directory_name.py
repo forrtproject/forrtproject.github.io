@@ -12,7 +12,7 @@ def directory(title="Curated Resources", og="Curated Resources", h1="Curated Res
               lede="1,486 open scholarship resources for teaching and learning."):
     return (f'<title>{title} | FORRT</title><meta property="og:title" content="{og} | FORRT">'
             f'<nav class="crumbs"><a href="/">Home</a> / <span aria-current="page">{crumb}</span></nav><h1>{h1}</h1>'
-            f'<p class="lede">{lede}</p>')
+            + (f'<p class="lede">{lede}</p>' if lede is not None else ""))
 
 
 def home(heading="Resources by topic"):
@@ -25,6 +25,7 @@ def resource(back="Curated Resources"):
 
 class ResourcesDirectoryNameCheck(unittest.TestCase):
     def failures(self, pages):
+        pages = {"index.html": home(), **pages}
         with tempfile.TemporaryDirectory() as public:
             for path, body in pages.items():
                 page = Path(public) / path
@@ -57,10 +58,14 @@ class ResourcesDirectoryNameCheck(unittest.TestCase):
         lede = "A curated collection of 1,486 open scholarship resources for teaching."
         self.assertEqual(self.failures({"resources/index.html": directory(lede=lede)}), ["resources/index.html"])
 
+    def test_missing_lede_fails(self):
+        self.assertEqual(self.failures({"resources/index.html": directory(lede=None)}), ["resources/index.html"])
+
     def test_home_topics_heading(self):
-        self.assertEqual(self.failures({"index.html": home(), "resources/index.html": directory()}), [])
-        self.assertEqual(self.failures({"index.html": home("Teaching resources by topic"),
-                                        "resources/index.html": directory()}), ["index.html"])
+        self.assertEqual(self.failures({"resources/index.html": directory()}), [])
+        for page in (home("Teaching resources by topic"), "<h1>FORRT</h1>"):
+            self.assertEqual(self.failures({"index.html": page, "resources/index.html": directory()}),
+                             ["index.html"], page)
 
     def test_no_directory_passes(self):
         self.assertEqual(self.failures({}), [])

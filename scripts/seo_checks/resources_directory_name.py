@@ -43,23 +43,25 @@ def _crumbs(page):
 
 def _teaching_only(text):
     """True when text describes the collection as for teaching but not learning."""
-    words = (text or "").lower()
+    words = text.lower()
     return "teaching" in words and "learning" not in words
 
 
 def check(site):
-    failures = []
-    home = os.path.join(site.public_dir, "index.html")
-    if os.path.exists(home) and _teaching_only(_text(TOPICS, _read(home))):
-        failures.append("index.html")
     directory = os.path.join(site.public_dir, "resources", "index.html")
     if not os.path.exists(directory):
-        return failures  # Small fixtures have no directory.
+        return []  # Small fixtures have no directory.
     page = _read(directory)
     name = _text(H1, page)
     names = {name, _text(TITLE, page), _text(OG_TITLE, page), _text(CURRENT, _crumbs(page))}
-    if None in names or len(names) != 1 or _teaching_only(_text(LEDE, page)):
+    lede = _text(LEDE, page)
+    failures = []
+    if None in names or len(names) != 1 or lede is None or _teaching_only(lede):
         failures.append("resources/index.html")
+    home = os.path.join(site.public_dir, "index.html")
+    topics = _text(TOPICS, _read(home)) if os.path.exists(home) else None
+    if topics is None or _teaching_only(topics):
+        failures.append("index.html")
     for path in sorted(glob.glob(os.path.join(site.public_dir, "curated_resources", "*", "index.html"))):
         back = _text(BACK, _crumbs(_read(path)))
         if back != name:
