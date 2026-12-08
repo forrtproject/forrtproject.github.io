@@ -61,6 +61,10 @@ class BuildAlsoKnownAs(unittest.TestCase):
             "Type I error": ["Alpha error"],
         })
 
+    def test_target_takes_the_entry_title_case(self):
+        linking = [{"name": "Crowdsourced science", "term": "citizen science", "show_as_aka": "TRUE"}]
+        self.assertEqual(build_also_known_as(linking, TITLES), {"Citizen Science": ["Crowdsourced science"]})
+
 
 if __name__ == "__main__":
     unittest.main()

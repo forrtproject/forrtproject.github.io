@@ -54,12 +54,12 @@ def build_related(related_rows, linking_rows, titles):
 
 
 def build_also_known_as(linking_rows, titles):
-    """Return {EN_title: [other names]} for linking rows ticked `show_as_aka`."""
-    titles = set(titles)
+    """Return {EN_title: [other names]} for linking rows ticked `show_as_aka`, matching titles ignoring case."""
+    by_title = {t.lower(): t for t in titles}
     aka = {}
     for row in linking_rows:
-        name, term = _clean(row.get("name")), _clean(row.get("term"))
-        if name and term in titles and _is_true(row.get("show_as_aka")):
+        name, term = _clean(row.get("name")), by_title.get(_clean(row.get("term")).lower())
+        if name and term and _is_true(row.get("show_as_aka")):
             names = aka.setdefault(term, [])
             if name.lower() not in (n.lower() for n in names):
                 names.append(name)
