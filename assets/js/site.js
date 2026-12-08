@@ -5,6 +5,7 @@ import './citations.js';
 import { copyWithFeedback } from './references.js';
 import './glossary.js';
 import { openMediaDialog } from './media-dialog.js';
+import './summary-fit.js';
 
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('nav.primary');
