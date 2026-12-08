@@ -6,7 +6,7 @@ type = "resources"
 outputs = ["HTML"]  # No feed: the section gained no RSS when it became a list page.
 
 heading = "Curated Resources"
-lede = "A curated collection of %s open scholarship resources for teaching."
+lede = "%s open scholarship resources for teaching and learning."
 form_url = "https://docs.google.com/forms/d/e/1FAIpQLSfPceN5opEeauCBSvapoB-ADpH0IoT24XOLfQGaVEF0EJGFOA/viewform"
 
 # Clusters come from `forrt_clusters_new`, comma-separated. A new one not named here still gets

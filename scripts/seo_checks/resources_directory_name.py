@@ -1,9 +1,13 @@
-"""The resources directory goes by one name.
+"""The resources directory goes by one name, for learning as well as teaching.
 
 The menu said "Curated Resources", the directory's heading and every
 resource's breadcrumb "Teaching resources", and the browser tab "Resources".
 The directory's <title>, share title, <h1> and breadcrumb, and the link back to
 it from each resource page's breadcrumb, now give the same name.
+
+The collection holds learning resources too, so neither the directory's lede
+nor the home page's topics heading calls it a collection for teaching alone
+(they said "for teaching" and "Teaching resources by topic").
 """
 
 import glob
@@ -18,6 +22,8 @@ CRUMBS = re.compile(r'<nav class="crumbs"[^>]*>(.*?)</nav>', re.S)
 CURRENT = re.compile(r'aria-current="page">(.*?)</span>', re.S)
 BACK = re.compile(r'<a href="[^"]*/resources/?">(.*?)</a>', re.S)
 SUFFIX = re.compile(r"\s+\|\s+FORRT$")
+LEDE = re.compile(r'<p class="lede">(.*?)</p>', re.S)
+TOPICS = re.compile(r'<h2 id="topics-h">(.*?)</h2>', re.S)
 
 
 def _text(pattern, page):
@@ -35,14 +41,25 @@ def _crumbs(page):
     return match.group(1) if match else ""
 
 
+def _teaching_only(text):
+    """True when text describes the collection as for teaching but not learning."""
+    words = (text or "").lower()
+    return "teaching" in words and "learning" not in words
+
+
 def check(site):
+    failures = []
+    home = os.path.join(site.public_dir, "index.html")
+    if os.path.exists(home) and _teaching_only(_text(TOPICS, _read(home))):
+        failures.append("index.html")
     directory = os.path.join(site.public_dir, "resources", "index.html")
     if not os.path.exists(directory):
-        return []  # Small fixtures have no directory.
+        return failures  # Small fixtures have no directory.
     page = _read(directory)
     name = _text(H1, page)
     names = {name, _text(TITLE, page), _text(OG_TITLE, page), _text(CURRENT, _crumbs(page))}
-    failures = [] if None not in names and len(names) == 1 else ["resources/index.html"]
+    if None in names or len(names) != 1 or _teaching_only(_text(LEDE, page)):
+        failures.append("resources/index.html")
     for path in sorted(glob.glob(os.path.join(site.public_dir, "curated_resources", "*", "index.html"))):
         back = _text(BACK, _crumbs(_read(path)))
         if back != name:

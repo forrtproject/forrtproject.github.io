@@ -8,9 +8,15 @@ from seo_checks import resources_directory_name  # noqa: E402
 from seo_checks._site import Site  # noqa: E402
 
 
-def directory(title="Curated Resources", og="Curated Resources", h1="Curated Resources", crumb="Curated Resources"):
+def directory(title="Curated Resources", og="Curated Resources", h1="Curated Resources", crumb="Curated Resources",
+              lede="1,486 open scholarship resources for teaching and learning."):
     return (f'<title>{title} | FORRT</title><meta property="og:title" content="{og} | FORRT">'
-            f'<nav class="crumbs"><a href="/">Home</a> / <span aria-current="page">{crumb}</span></nav><h1>{h1}</h1>')
+            f'<nav class="crumbs"><a href="/">Home</a> / <span aria-current="page">{crumb}</span></nav><h1>{h1}</h1>'
+            f'<p class="lede">{lede}</p>')
+
+
+def home(heading="Resources by topic"):
+    return f'<h1>FORRT</h1><section><h2 id="topics-h">{heading}</h2></section>'
 
 
 def resource(back="Curated Resources"):
@@ -22,7 +28,7 @@ class ResourcesDirectoryNameCheck(unittest.TestCase):
         with tempfile.TemporaryDirectory() as public:
             for path, body in pages.items():
                 page = Path(public) / path
-                page.parent.mkdir(parents=True)
+                page.parent.mkdir(parents=True, exist_ok=True)
                 page.write_text(body, encoding="utf-8")
             return resources_directory_name.check(Site(public, []))
 
@@ -46,6 +52,15 @@ class ResourcesDirectoryNameCheck(unittest.TestCase):
         self.assertEqual(self.failures({"resources/index.html": directory(),
                                         "curated_resources/a/index.html": page}),
                          ["curated_resources/a/index.html"])
+
+    def test_lede_for_teaching_alone_fails(self):
+        lede = "A curated collection of 1,486 open scholarship resources for teaching."
+        self.assertEqual(self.failures({"resources/index.html": directory(lede=lede)}), ["resources/index.html"])
+
+    def test_home_topics_heading(self):
+        self.assertEqual(self.failures({"index.html": home(), "resources/index.html": directory()}), [])
+        self.assertEqual(self.failures({"index.html": home("Teaching resources by topic"),
+                                        "resources/index.html": directory()}), ["index.html"])
 
     def test_no_directory_passes(self):
         self.assertEqual(self.failures({}), [])
