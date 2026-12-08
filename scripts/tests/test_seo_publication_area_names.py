@@ -23,7 +23,8 @@ def run_check(html):
 
 class PublicationAreaNamesCheck(unittest.TestCase):
     def test_area_names_pass(self):
-        html = (BUTTON % (RES, "res", RES) + BUTTON % ("all", "", "All areas")
+        html = (BUTTON % ("all", "", "All areas") + BUTTON % (RES, "res", RES)
+                + BUTTON % ("Education &amp; Pedagogy", "edu", "Education &amp; Pedagogy")
                 + CARD % ("jus", "Social Justice &amp; DEIA", "Social Justice &amp; DEIA")
                 + CARD % ("com", "Community &amp; Sustainability", "Community &amp; Sustainability"))
         self.assertEqual(run_check(html), [])
