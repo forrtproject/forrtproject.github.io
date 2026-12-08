@@ -37,9 +37,10 @@ def entry(status, close=True):
 FILTER = '<div class="list-filter" hidden></div>'
 ENTRIES = "<h2>Social</h2><ul>%s%s%s</ul><h2>Cognitive</h2><ul>%s</ul>" % (
     entry("not replicated"), entry("replicated (but smaller)"), entry("mixed"), entry(""))
-# A spoiler outside the lists, and lists of links without spoilers, are not entries.
+# A spoiler outside the lists, lists of links without spoilers and numbered lists are not entries.
 EXTRA = ('<details class="spoiler"><summary>About this project</summary><div class="spoiler-body"><ul>'
-         '<li>Status: reversed</li></ul></div></details><ul><li><a href="#">Further literature</a></li></ul>')
+         '<li>Status: reversed</li></ul></div></details><ul><li><a href="#">Further literature</a></li></ul>'
+         '<ol>%s</ol>' % entry("reversed"))  # site.js counts items of <ul> only
 
 
 class ReversalsBoardCheck(unittest.TestCase):

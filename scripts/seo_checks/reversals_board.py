@@ -74,9 +74,10 @@ class _Scan(HTMLParser):
                 self._pop()
             self.stack.append({"tag": "li", "text": []})
         elif tag == "details" and "spoiler" in classes:
-            # An entry: a spoiler straight inside an item of a list that is not itself inside an item.
+            # An entry: a spoiler straight inside an item of a <ul> that is not itself inside an item (site.js
+            # looks at .list-filter ~ ul > li).
             depth = [f["tag"] for f in self.stack]
-            entry = self.after_filter and len(depth) == 2 and depth[0] in LISTS and depth[1] == "li"
+            entry = self.after_filter and depth == ["ul", "li"]
             self.stack.append({"tag": "details", "entry": entry, "status": None})
 
     def handle_endtag(self, tag):
