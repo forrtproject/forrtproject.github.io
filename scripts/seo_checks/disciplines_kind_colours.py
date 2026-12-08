@@ -4,7 +4,8 @@ DESIGN.md §6 keeps --edu, --res, --jus and --com for FORRT's four areas. On
 /disciplines/ the key's swatches, the bars of kinds and the resources' labels colour
 kinds of resource (disciplines/colors.html), so none of them may use an area colour.
 Reports each kind colour that does. A custom property such as var(--kind-data) is
-resolved through the built stylesheets, so a token defined as an area colour fails too.
+resolved through the built stylesheets, so a token defined as an area colour, by name or
+by value, fails too.
 """
 
 import os
@@ -64,7 +65,14 @@ def area_colours(text, definitions=None):
     parser = _KindColours()
     parser.feed(text)
     parser.close()
-    return sorted({c for c in parser.colours if AREA.search(resolve(c, definitions or {}))})
+    definitions = definitions or {}
+    area_values = {definitions[a].lower() for a in ("--edu", "--res", "--jus", "--com") if a in definitions}
+
+    def is_area(colour):
+        resolved = resolve(colour, definitions)
+        return bool(AREA.search(resolved)) or resolved.strip().lower() in area_values
+
+    return sorted({c for c in parser.colours if is_area(c)})
 
 
 def check(site):

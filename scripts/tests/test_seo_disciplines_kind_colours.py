@@ -41,6 +41,12 @@ class DisciplinesKindColoursCheck(unittest.TestCase):
         self.assertEqual(run_check(SWATCH % "var(--kind-data)", css), ["disciplines/index.html (var(--kind-data))"])
         self.assertEqual(run_check(SWATCH % "var(--kind-methods)", css), [])
 
+    def test_kind_token_with_an_area_colour_value_fails(self):
+        css = ":root{--res:#005a87;--kind-data:#005A87;--kind-methods:#7a5600}"
+        self.assertEqual(run_check(BAR % "var(--kind-data)", css), ["disciplines/index.html (var(--kind-data))"])
+        self.assertEqual(run_check(BAR % "#005a87", css), ["disciplines/index.html (#005a87)"])
+        self.assertEqual(run_check(BAR % "var(--kind-methods)", css), [])
+
     def test_minified_markup_fails(self):
         html = ('<span class=disc-key style=--k:var(--res)>Open Data</span><i style=--k:var(--edu);flex:3></i>'
                 '<span class="badge disciplines-category-badge" style=background:var(--jus);color:#fff>Open Data</span>')
