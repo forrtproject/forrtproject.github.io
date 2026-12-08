@@ -209,7 +209,7 @@ layout: single
     <span class="sc-title-label">Team</span>
     <h3 class="sc-title-text">Ethics and Inclusion</h3>
     <span class="sc-cbar"></span>
-</div><button type="button" class="sc-card" onclick="openModal('john-shaw')" aria-haspopup="dialog" aria-controls="modal-john-shaw" style="--team-color:#be123c;--bar-extend:0px">
+</div><button type="button" class="sc-card" onclick="openModal('john-shaw')" aria-haspopup="dialog" aria-controls="modal-john-shaw" style="--team-color:#be123c;--bar-extend:calc(1rem + 1px)">
     <span class="sc-card-photo">
         <img src="/authors/john-shaw/avatar.webp" alt="" class="sc-card-img" />
         <span class="sc-card-overlay" aria-hidden="true"></span>
@@ -217,6 +217,16 @@ layout: single
     <span class="sc-card-content">
         <span class="sc-card-name">Dr John Shaw</span>
         <span class="sc-card-role">Director</span>
+    </span>
+    <span class="sc-cbar" aria-hidden="true"></span>
+</button><button type="button" class="sc-card" onclick="openModal('thomas-rhys-evans')" aria-haspopup="dialog" aria-controls="modal-thomas-rhys-evans" style="--team-color:#be123c;--bar-extend:0px">
+    <span class="sc-card-photo">
+        <img src="/authors/thomas-rhys-evans/avatar.webp" alt="" class="sc-card-img" />
+        <span class="sc-card-overlay" aria-hidden="true"></span>
+    </span>
+    <span class="sc-card-content">
+        <span class="sc-card-name">Thomas Rhys Evans</span>
+        <span class="sc-card-role">Advisor</span>
     </span>
     <span class="sc-cbar" aria-hidden="true"></span>
 </button><div class="sc-title-card" style="--team-color:#b45309;--bar-extend:calc(1rem + 1px)">
@@ -440,7 +450,7 @@ layout: single
         <span class="sc-card-name">Jonas Zaman (Assist. Prof)</span>
         <span class="sc-card-role">Confidential Advisor</span>
     </span>
-</button><button type="button" class="sc-card" onclick="openModal('thomas-rhys-evans')" aria-haspopup="dialog" aria-controls="modal-thomas-rhys-evans">
+</button><button type="button" class="sc-card" onclick="openModal('thomas-rhys-evans-2')" aria-haspopup="dialog" aria-controls="modal-thomas-rhys-evans-2">
     <span class="sc-card-photo">
         <img src="/authors/thomas-rhys-evans/avatar.webp" alt="" class="sc-card-img" />
         <span class="sc-card-overlay" aria-hidden="true"></span>
@@ -830,6 +840,30 @@ In FORRT, she has been involved in co-leading Team Citation Politics and is very
                     <h3 id="modal-john-shaw-name" class="sc-modal-name">Dr John Shaw</h3>
                     <p class="sc-modal-role">Director (Ethics and Inclusion)</p>
                     <div class="sc-modal-bio">John J. Shaw (he/him) is a Senior Lecturer in Psychology at Edge Hill University and a Chartered Psychologist with the British Psychological Society. His research sits in cognitive and developmental psychology, with one consistent theme: sleep. He studies how sleep supports learning, memory, and cognitive performance, including how sleeping soon after learning can strengthen understanding of newly taught mathematical concepts. He also works on how social media use in preadolescents relates to sleep and wellbeing, at a stage where many children are online before traditional “minimum age” guidelines. Beyond sleep, he has collaborated on work examining how autistic children understand ownership and how neurodiversity is treated within academia. Alongside his academic role, he is active in open research and reproducibility work, contributing to the Framework for Open and Reproducible Research Training (FORRT), an international initiative focused on research transparency and accessible training for early-career researchers.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div><div id="modal-thomas-rhys-evans" class="sc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-thomas-rhys-evans-name">
+    <div class="sc-modal-content">
+        <div class="sc-modal-header">
+            <button type="button" onclick="closeModal('thomas-rhys-evans')" class="sc-close-btn" aria-label="Close profile">
+                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 18 12"/></svg>
+            </button>
+        </div>
+        <div class="sc-modal-body">
+            <div class="sc-modal-layout">
+                <div class="sc-modal-sidebar">
+                    <div class="sc-modal-img">
+                        <img src="/authors/thomas-rhys-evans/avatar.webp" alt="" />
+                    </div>
+                    <div class="sc-social-links">
+                        <a href="https://www.gre.ac.uk/people/rep/faculty-of-education-and-health/thomas-rhys-evans" target="_blank" rel="noopener noreferrer" aria-label="Website" class="text-slate-400 hover:text-slate-800 transition-colors"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+                    </div>
+                </div>
+                <div class="sc-modal-main">
+                    <h3 id="modal-thomas-rhys-evans-name" class="sc-modal-name">Thomas Rhys Evans</h3>
+                    <p class="sc-modal-role">Advisor (Ethics and Inclusion)</p>
                 </div>
             </div>
         </div>
@@ -1286,10 +1320,10 @@ He leads the PRISM research lab at Hasselt University and coordinates the Genera
             </div>
         </div>
     </div>
-</div><div id="modal-thomas-rhys-evans" class="sc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-thomas-rhys-evans-name">
+</div><div id="modal-thomas-rhys-evans-2" class="sc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-thomas-rhys-evans-2-name">
     <div class="sc-modal-content">
         <div class="sc-modal-header">
-            <button type="button" onclick="closeModal('thomas-rhys-evans')" class="sc-close-btn" aria-label="Close profile">
+            <button type="button" onclick="closeModal('thomas-rhys-evans-2')" class="sc-close-btn" aria-label="Close profile">
                 <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 18 12"/></svg>
             </button>
         </div>
@@ -1304,7 +1338,7 @@ He leads the PRISM research lab at Hasselt University and coordinates the Genera
                     </div>
                 </div>
                 <div class="sc-modal-main">
-                    <h3 id="modal-thomas-rhys-evans-name" class="sc-modal-name">Thomas Rhys Evans</h3>
+                    <h3 id="modal-thomas-rhys-evans-2-name" class="sc-modal-name">Thomas Rhys Evans</h3>
                     <p class="sc-modal-role">Ombuds</p>
                 </div>
             </div>
