@@ -66,7 +66,7 @@ layout: single
     <span class="sc-cbar" aria-hidden="true"></span>
 </button><div class="sc-title-card" style="--team-color:#7c3aed;--bar-extend:calc(1rem + 1px)">
     <span class="sc-title-label">Team</span>
-    <h3 class="sc-title-text">Meta-science & Research</h3>
+    <h3 class="sc-title-text">Metascience & Research</h3>
     <span class="sc-cbar"></span>
 </div><button type="button" class="sc-card" onclick="openModal('rachel-heyard')" aria-haspopup="dialog" aria-controls="modal-rachel-heyard" style="--team-color:#7c3aed;--bar-extend:calc(1rem + 1px)">
     <span class="sc-card-photo">
@@ -563,7 +563,7 @@ In FORRT, she has been involved in co-leading Team Citation Politics and is very
                 </div>
                 <div class="sc-modal-main">
                     <h3 id="modal-rachel-heyard-name" class="sc-modal-name">Dr Rachel Heyard</h3>
-                    <p class="sc-modal-role">Director (Meta-science &amp; Research)</p>
+                    <p class="sc-modal-role">Director (Metascience &amp; Research)</p>
                     <div class="sc-modal-bio">I am senior researcher and metaresearcher at the Center for Reproducible Science at the University of Zurich, Switzerland. After my PhD in Biostatistics at University of Zurich, I left academia to join the data team of the Swiss National Science Foundation as a statistician, where I worked on diverse data and statistics projects informing science policy. I returned to academia, after having developed a new passion for metaresearch - the interdisciplinary study of research itself. Now, my research interests include developing and testing new approaches for allocating research funding, statistical methods in research, and improving reproducibility and the uptake of Open Science. Also, I love teaching!</div>
                 </div>
             </div>
@@ -588,7 +588,7 @@ In FORRT, she has been involved in co-leading Team Citation Politics and is very
                 </div>
                 <div class="sc-modal-main">
                     <h3 id="modal-tom-heyman-name" class="sc-modal-name">Dr Tom Heyman</h3>
-                    <p class="sc-modal-role">Deputy-Director (Meta-science &amp; Research)</p>
+                    <p class="sc-modal-role">Deputy-Director (Metascience &amp; Research)</p>
                     <div class="sc-modal-bio">Cognitive psychologist turned meta-scientist. PhD obtained at KU Leuven (Belgium), and currently working as an assistant professor at Leiden University (The Netherlands) in the Methods &amp; Statistics unit of the Institute of Psychology. Research interests include the potential and risks of using Large Language Models in (meta-)science, the pedagogy of responsible research practices, evaluating the robustness of scientific findings, and examining evidence accumulation, correction mechanisms as well as the adoption of responsible research practices through the lens of metascience. Teaching introduction to statistics, research methodology, and responsible research practices.</div>
                 </div>
             </div>
@@ -613,7 +613,7 @@ In FORRT, she has been involved in co-leading Team Citation Politics and is very
                 </div>
                 <div class="sc-modal-main">
                     <h3 id="modal-berit-t-barthelmes-msc-name" class="sc-modal-name">Berit T. Barthelmes, M.Sc.</h3>
-                    <p class="sc-modal-role">Project Manager (Meta-science &amp; Research)</p>
+                    <p class="sc-modal-role">Project Manager (Metascience &amp; Research)</p>
                     <div class="sc-modal-bio">Berit T. Barthelmes is a PhD student in Psychology at the University of Illinois Chicago, working with Dr. Christine Coughlin in the Future Learning and Memory (FLAME) Lab. Her research focuses on the development of episodic memory and spontaneous future thinking in children, examining how these abilities support learning, imagination, and self-projection across time. She also investigates how mind-wandering relates to the emergence of future-oriented cognition. Before beginning her PhD, Berit earned an M.Sc. in Psychology: Development, Neuroscience, and Cognition at the University of Zurich, where her master’s work sparked a broader interest in the theoretical foundations of psychology and metascientific questions. She is excited about advancing open, transparent, and conceptually grounded approaches to developmental and cognitive science.</div>
                 </div>
             </div>
