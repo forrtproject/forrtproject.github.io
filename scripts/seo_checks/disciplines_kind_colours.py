@@ -3,7 +3,8 @@
 DESIGN.md §6 keeps --edu, --res, --jus and --com for FORRT's four areas. On
 /disciplines/ the key's swatches, the bars of kinds and the resources' labels colour
 kinds of resource (disciplines/colors.html), so none of them may use an area colour.
-Reports each kind colour that does.
+Reports each kind colour that does. A custom property such as var(--kind-data) is
+resolved through the built stylesheets, so a token defined as an area colour fails too.
 """
 
 import os
@@ -12,6 +13,8 @@ from html.parser import HTMLParser
 
 PAGE = os.path.join("disciplines", "index.html")
 AREA = re.compile(r"var\(--(edu|res|jus|com)\)")
+DEFINITION = re.compile(r"(--[\w-]+)\s*:\s*([^;}]+)")
+VAR = re.compile(r"var\((--[\w-]+)\)")
 
 
 class _KindColours(HTMLParser):
@@ -33,11 +36,35 @@ class _KindColours(HTMLParser):
                 self.colours.append(value.strip())
 
 
-def area_colours(text):
+def css_definitions(public_dir):
+    """Each custom property defined in the built stylesheets (css/*.css), with its value."""
+    found = {}
+    folder = os.path.join(public_dir, "css")
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if name.endswith(".css"):
+            with open(os.path.join(folder, name), encoding="utf-8") as handle:
+                for prop, value in DEFINITION.findall(handle.read()):
+                    found.setdefault(prop, value.strip())
+    return found
+
+
+def resolve(colour, definitions, depth=5):
+    """The colour with each var(--x) that is not an area colour replaced by its definition."""
+    for _ in range(depth):
+        if AREA.search(colour):
+            break
+        expanded = VAR.sub(lambda m: definitions.get(m.group(1), m.group(0)), colour)
+        if expanded == colour:
+            break
+        colour = expanded
+    return colour
+
+
+def area_colours(text, definitions=None):
     parser = _KindColours()
     parser.feed(text)
     parser.close()
-    return sorted({c for c in parser.colours if AREA.search(c)})
+    return sorted({c for c in parser.colours if AREA.search(resolve(c, definitions or {}))})
 
 
 def check(site):
@@ -45,4 +72,5 @@ def check(site):
     if not os.path.exists(path):
         return []
     with open(path, encoding="utf-8") as handle:
-        return ["%s (%s)" % (PAGE, c) for c in area_colours(handle.read())]
+        text = handle.read()
+    return ["%s (%s)" % (PAGE, c) for c in area_colours(text, css_definitions(site.public_dir))]

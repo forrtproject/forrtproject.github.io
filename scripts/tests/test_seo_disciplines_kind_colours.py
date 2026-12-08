@@ -12,8 +12,11 @@ BAR = '<i style="--k:%s;flex:3"></i>'
 BADGE = '<span class="badge disciplines-category-badge" style="background:%s;color:#fff;">Open Data</span>'
 
 
-def run_check(html):
+def run_check(html, css=None):
     with tempfile.TemporaryDirectory() as public:
+        if css:
+            (Path(public) / "css").mkdir()
+            (Path(public) / "css" / "doors.min.css").write_text(css, encoding="utf-8")
         (Path(public) / "disciplines").mkdir()
         (Path(public) / "disciplines" / "index.html").write_text(html, encoding="utf-8")
         return disciplines_kind_colours.check(Site(public, []))
@@ -27,15 +30,22 @@ class DisciplinesKindColoursCheck(unittest.TestCase):
         self.assertEqual(run_check(SWATCH % "var(--res)"), ["disciplines/index.html (var(--res))"])
 
     def test_area_colour_on_bar_fails(self):
-        self.assertEqual(len(run_check(BAR % "var(--edu)")), 1)
+        self.assertEqual(run_check(BAR % "var(--edu)"), ["disciplines/index.html (var(--edu))"])
 
     def test_area_colour_on_badge_fails(self):
-        self.assertEqual(len(run_check(BADGE % "var(--jus)")), 1)
+        self.assertEqual(run_check(BADGE % "var(--jus)"), ["disciplines/index.html (var(--jus))"])
+        self.assertEqual(run_check(BADGE % "var(--com)"), ["disciplines/index.html (var(--com))"])
+
+    def test_kind_token_aliasing_an_area_colour_fails(self):
+        css = ":root{--kind-data:var(--kind-x);--kind-x:var(--res);--kind-methods:#7a5600}"
+        self.assertEqual(run_check(SWATCH % "var(--kind-data)", css), ["disciplines/index.html (var(--kind-data))"])
+        self.assertEqual(run_check(SWATCH % "var(--kind-methods)", css), [])
 
     def test_minified_markup_fails(self):
         html = ('<span class=disc-key style=--k:var(--res)>Open Data</span><i style=--k:var(--edu);flex:3></i>'
                 '<span class="badge disciplines-category-badge" style=background:var(--jus);color:#fff>Open Data</span>')
-        self.assertEqual(len(run_check(html)), 3)
+        self.assertEqual(run_check(html), ["disciplines/index.html (var(--edu))", "disciplines/index.html (var(--jus))",
+                                           "disciplines/index.html (var(--res))"])
 
     def test_missing_page_passes(self):
         with tempfile.TemporaryDirectory() as public:
