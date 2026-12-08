@@ -3,7 +3,7 @@
     {
       "number": 1,
       "name": "Replication Crisis and Credibility Revolution",
-      "description": "Attainment of foundational knowledge on the importance of reproducible and open research (i.e., grounding the motivations and theoretical underpinnings of Open and Reproducible Science). Integration with field specific content (i.e., grounded in the history of replicability). The sub-clusters aim to further parse the learning and teaching process:",
+      "description": "Attainment of foundational knowledge on the importance of reproducible and open research (i.e., grounding the motivations and theoretical underpinnings of Open and Reproducible Science). Integration with field specific content (i.e., grounded in the history of replicability). The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "History of the replication crisis & credibility revolution",
@@ -787,7 +787,7 @@
     {
       "number": 2,
       "name": "Conceptual and Statistical Knowledge",
-      "description": "Attainment of a grounding in fundamental statistics, measurement, and its implications encompassing conceptual knowledge, application, interpretation and communication of statistical analyses. The sub-clusters aim to further parse the learning and teaching process:",
+      "description": "Attainment of a grounding in fundamental statistics, measurement, and its implications encompassing conceptual knowledge, application, interpretation and communication of statistical analyses. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Effect sizes, statistical power, simulations, & confidence intervals.",
@@ -1246,7 +1246,7 @@
     {
       "number": 3,
       "name": "Ways of Working",
-      "description": "Attainment of an understanding of how research is conducted, managed and disseminated. The sub-clusters aim to further parse the learning and teaching process:",
+      "description": "Attainment of an understanding of how research is conducted, managed and disseminated. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Qualitative research",
@@ -1900,7 +1900,7 @@
     {
       "number": 4,
       "name": "Pre-analysis Planning",
-      "description": "Pre-analysis planning entails laying out a complete methodology and analysis before a study has been undertaken. This facilitates transparency and removes several potential QRPs. When teaching, students should attain knowledge regarding what a pre-registration entails, why it is important to remove potential QRPs and how to address deviations from preregistered plans. The sub-clusters aim to further parse the learning and teaching process:",
+      "description": "Pre-analysis planning entails laying out a complete methodology and analysis before a study has been undertaken. This facilitates transparency and removes several potential QRPs. When teaching, students should attain knowledge regarding what a pre-registration entails, why it is important to remove potential QRPs and how to address deviations from preregistered plans. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Preregistration",
@@ -2142,7 +2142,7 @@
     {
       "number": 5,
       "name": "Transparency and Reproducibility in Computation and Analysis",
-      "description": "Attainment of the how-to basics of reproducible reports and analyses. It requires students to move towards transparent and scripted analysis practices in quantitative research. The sub-clusters aim to further parse the learning and teaching process:",
+      "description": "Attainment of the how-to basics of reproducible reports and analyses. It requires students to move towards transparent and scripted analysis practices in quantitative research. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Analysis and reporting in qualitative research",
@@ -2454,7 +2454,7 @@
     {
       "number": 6,
       "name": "FAIR Data and Materials",
-      "description": "Students will learn about FAIR data (and education/research materials) principles that address Findability, Accessibility, Interoperability, and Reusability; engage with reasons to share data, the initiatives designed to increase scientific openness; as well as possible privacy and security considerations together with anonymization procedures. The sub-clusters aim to further parse the learning and teaching process:",
+      "description": "Students will learn about FAIR data (and education/research materials) principles that address Findability, Accessibility, Interoperability, and Reusability; engage with reasons to share data, the initiatives designed to increase scientific openness; as well as possible privacy and security considerations together with anonymization procedures. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Reasons to share data and materials",
@@ -2913,7 +2913,7 @@
     {
       "number": 7,
       "name": "Publication Sharing",
-      "description": "",
+      "description": "Attainment of an understanding of why and how research is shared openly, from the routes and shades of open access to preprints, open peer review and authors' rights. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Why open access?",
@@ -3211,7 +3211,7 @@
     {
       "number": 8,
       "name": "Replication and Meta-Research",
-      "description": "Attainment of a grounding in 'replication research', which takes a variety of forms, each with a different purpose and contribution. Replicable science requires replication research. When teaching, students should understand the purpose and need of replications in its variety of forms and be able to conduct (and join) replication projects. The sub-clusters aim to further parse the learning and teaching process:",
+      "description": "Attainment of a grounding in 'replication research', which takes a variety of forms, each with a different purpose and contribution. Replicable science requires replication research. When teaching, students should understand the purpose and need of replications in its variety of forms and be able to conduct (and join) replication projects. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Conducting replication studies; challenges, limitations, and comparisons with the original study",
@@ -3665,7 +3665,7 @@
     {
       "number": 9,
       "name": "Academic Structures and Institutions",
-      "description": "Attainment of a grounding in topics related to academia and academics. Students should understand how individuals, teams, institutions, and academic culture work together to promote (or hinder) openness, inclusion, diversity, equity, and transparency. Gathering perspectives on navigating scientific and academic life. Learning the challenges and rewards in the academic setting, the “hidden curriculum” in academic life. The sub-clusters aim to further parse the learning and teaching process:",
+      "description": "Attainment of a grounding in topics related to academia and academics. Students should understand how individuals, teams, institutions, and academic culture work together to promote (or hinder) openness, inclusion, diversity, equity, and transparency. Gathering perspectives on navigating scientific and academic life. Learning the challenges and rewards in the academic setting, the “hidden curriculum” in academic life. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Accessibility",
@@ -5311,7 +5311,7 @@
     {
       "number": 10,
       "name": "Qualitative Research",
-      "description": "Qualitative research refers to research conducted with non-numeric data, such as interviews, focus groups, ethnographies, photovoice, and others. The sub-clusters can help readers understand open science from a qualitative perspective:",
+      "description": "Qualitative research refers to research conducted with non-numeric data, such as interviews, focus groups, ethnographies, photovoice, and others. The sub-clusters can help readers understand open science from a qualitative perspective.",
       "sub_clusters": [
         {
           "name": "FAIR Data and Materials: Choosing to share data",
