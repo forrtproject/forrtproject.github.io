@@ -48,12 +48,12 @@ Publications are managed in the **`/data/publications.yaml`** file. This file co
 
 Publications can be classified into one or more of these research areas. While the field currently only supports a single value, the classification helps readers filter publications:
 
-- **"Meta-Research & Scientific Reform"** - For work on replication, reproducibility, research methods, scientific reform, open science infrastructure
-- **"Equity, Diversity & Social Justice"** - For work on neurodiversity, inclusion, accessibility, citational justice, DEI in academia
-- **"Community, Governance & Sustainability"** - For work on community building, governance, sustainability, open science communities
+- **"Metascience & Research"** - For work on replication, reproducibility, research methods, scientific reform, open science infrastructure
+- **"Social Justice & DEIA"** - For work on neurodiversity, inclusion, accessibility, citational justice, DEI in academia
+- **"Community & Sustainability"** - For work on community building, governance, sustainability, open science communities
 - **"Education & Pedagogy"** - For work on teaching, learning, pedagogical methods, educational resources
 
-The website shows each of these under the name of the FORRT area it belongs to, in that area's colour: Metascience & Research, Social Justice & DEIA, Community & Sustainability, and Education & Pedagogy (`layouts/partials/functions/publication_areas.html`).
+These are the names of FORRT's four areas. The website shows each in its area's colour and filters on the exact value, so copy it as written here (`layouts/partials/functions/publication_areas.html` lists them).
 
 **Note:** Choose the most appropriate single category. If multiple categories apply, select the primary focus.
 
@@ -112,7 +112,7 @@ If you want to host a PDF in this repository:
     postprint: "https://osf.io/preprints/metaarxiv/abc123"
     project: "/open-science-toolkit"
   altmetric_doi: "10.1038/example"
-  focus_area: "Meta-Research & Scientific Reform"
+  focus_area: "Metascience & Research"
 ```
 
 ### Important Notes
