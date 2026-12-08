@@ -1510,18 +1510,21 @@ const clamps = [...document.querySelectorAll('.clamp-desc')].map((wrap) => {
   watchFit(text);
   return {wrap, text, more};
 });
-const measureClamps = () => clamps.forEach(({wrap, text, more}) => {
-  if (more.getAttribute('aria-expanded') === 'true' || !text.getClientRects().length) return;
-  unfit(text);
-  text.classList.remove('is-clamped');
-  const line = parseFloat(getComputedStyle(text).lineHeight) || 24;
-  const above = Number(wrap.dataset.clampAbove) || CLAMP_ABOVE;
-  const abovePhone = Number(wrap.dataset.clampAbovePhone) || CLAMP_ABOVE_PHONE;
-  const long = text.scrollHeight > line * (phoneClamp.matches ? abovePhone : above) + 2;
-  text.classList.toggle('is-clamped', long);
-  more.hidden = !long;
-  refit(text);
-});
+const measureClamps = () => {
+  const shut = clamps.filter(({text, more}) => more.getAttribute('aria-expanded') !== 'true' && text.getClientRects().length);
+  shut.forEach(({text}) => unfit(text));
+  shut.forEach(({wrap, text, more}) => {
+    text.classList.remove('is-clamped');
+    const line = parseFloat(getComputedStyle(text).lineHeight) || 24;
+    const above = Number(wrap.dataset.clampAbove) || CLAMP_ABOVE;
+    const abovePhone = Number(wrap.dataset.clampAbovePhone) || CLAMP_ABOVE_PHONE;
+    const long = text.scrollHeight > line * (phoneClamp.matches ? abovePhone : above) + 2;
+    text.classList.toggle('is-clamped', long);
+    more.hidden = !long;
+  });
+  // Fitted together, so a page of many descriptions costs one batch.
+  refit(...shut.map(({text}) => text));
+};
 if (clamps.length) {
   refreshClamps = measureClamps;
   measureClamps();

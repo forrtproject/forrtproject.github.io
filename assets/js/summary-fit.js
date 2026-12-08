@@ -22,7 +22,7 @@ const FITTED = [
 // Left to the CSS clamp: a text with a link or other control in it, so nothing focusable hides in the shortened copy,
 // and one of several paragraphs, where the "…" would not follow the last line.
 const LEFT = 'a[href],button,input,select,textarea,[tabindex],:scope > p,:scope > ul,:scope > ol,:scope > div';
-const ENDING = /[\s.,;:!?…—–\-，。、；：！？،؛]+$/;
+const ENDING = /[\s.,;:!?…—–\-，。、；：！？،؛؟]+$/;
 // An abbreviation keeps its last full stop ("e.g.…", not "e.g…").
 const ABBREVIATION = /(^|[^\p{L}])\p{L}(\.\p{L})+$/u;
 // Words end at ordinary spaces only, so a non-breaking space ("Round 3") still holds its words together. Chinese and
