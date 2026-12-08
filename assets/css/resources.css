@@ -104,7 +104,7 @@
 .collection-about>summary{cursor:pointer;color:var(--link);font-weight:600;text-decoration:none;margin:8px 0}
 .collection-about>summary:is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 /* On a phone the label is a 44 px tap target (DESIGN.md §9); the padding stands in for the margin. */
-@media(max-width:760px){.collection-about>summary{padding-block:9px;margin-block:0}}
+@media(max-width:760px){.collection-about>summary{padding-block:9px;margin-block:0;min-height:44px;box-sizing:border-box}}
 /* Sort order and page size: two menus in the search box's style, beside it; on a phone, below it, side by side.
    The search keeps at least 18em, so with enlarged text or a narrow column the menus wrap below it. */
 .search-row{display:flex;flex-wrap:wrap;gap:10px}

@@ -15,6 +15,7 @@ def check(site):
     with open(path, encoding="utf-8", errors="replace") as handle:
         html = handle.read()
     about, heading = html.find('<div class="games-about">'), html.find('id="games-add"')
-    if about < 0 or heading < 0 or about > heading or "<summary>About the portal</summary>" not in html[about:heading]:
+    summaries = ("<summary>About the portal</summary>", "<summary>What each field means</summary>")
+    if about < 0 or heading < 0 or about > heading or any(s not in html[about:heading] for s in summaries):
         return ["open-research-games-portal/index.html"]
     return []

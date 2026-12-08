@@ -7,10 +7,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from seo_checks import games_portal_about  # noqa: E402
 from seo_checks._site import Site  # noqa: E402
 
-ABOUT = '<div class="games-about"><details class="collection-about"><summary>About the portal</summary></details></div>'
+ABOUT_D = '<details class="collection-about"><summary>About the portal</summary></details>'
+FIELDS_D = '<details class="collection-about"><summary>What each field means</summary></details>'
+ABOUT = '<div class="games-about">' + ABOUT_D + FIELDS_D + '</div>'
+ONLY_ABOUT = '<div class="games-about">' + ABOUT_D + '</div>'
 HEADING = '<section class="collection-note games-note"><h2 id="games-add">Add a game or tell us about one</h2></section>'
 OLD = ('<section class="collection-note games-note"><h2 id="games-add">Add a game or tell us about one</h2>'
-       '<details class="collection-about"><summary>About the portal</summary></details></section>')
+       + ABOUT_D + FIELDS_D + '</section>')
+FIELDS_LEFT_BEHIND = (ONLY_ABOUT + '<section class="collection-note games-note"><h2 id="games-add">Add a game or tell us about one</h2>'
+                      + FIELDS_D + '</section>')
 
 
 class GamesPortalAboutCheck(unittest.TestCase):
@@ -26,7 +31,7 @@ class GamesPortalAboutCheck(unittest.TestCase):
         self.assertEqual(self.failures(ABOUT + HEADING), [])
 
     def test_about_under_heading_or_either_missing_fails(self):
-        for body in (OLD, HEADING + ABOUT, HEADING, ABOUT, '<div class="games-about"></div>' + OLD):
+        for body in (OLD, HEADING + ABOUT, HEADING, ABOUT, '<div class="games-about"></div>' + OLD, FIELDS_LEFT_BEHIND):
             self.assertEqual(self.failures(body), ["open-research-games-portal/index.html"], body)
 
     def test_no_portal_passes(self):
