@@ -143,8 +143,9 @@ def make_short_ref(apa: str) -> str:
     if amp_count == 0:
         surname = authors_part.split(",")[0].strip()
         return f"{surname} ({year})"
-    elif amp_count == 1 and len(authors_part) < 60:
-        parts = re.split(r"\s*&\s*", authors_part)
+    parts = re.split(r"\s*&\s*", authors_part)
+    # Two authors only when one "Surname, X." comes before the "&"; three or more get "et al.".
+    if amp_count == 1 and parts[0].rstrip(", ").count(",") <= 1:
         s1 = parts[0].split(",")[0].strip()
         s2 = parts[1].split(",")[0].strip()
         return f"{s1} & {s2} ({year})"

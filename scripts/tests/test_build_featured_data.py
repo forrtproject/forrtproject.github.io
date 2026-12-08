@@ -53,6 +53,15 @@ class FeaturedReferences(unittest.TestCase):
             "Open Science Collaboration (2015)",
         )
 
+    def test_short_ref_names_two_authors_and_shortens_three_or_more(self):
+        cases = {
+            "Lakens, D., & Lieck, R. (2022). Title.": "Lakens & Lieck (2022)",
+            "Nelson, L. D., Simmons, J., & Simonsohn, U. (2018). Title.": "Nelson et al. (2018)",
+            "Allison, D. B., Brown, A. W., George, B. J., & Kaiser, K. A. (2016). Title.": "Allison et al. (2016)",
+        }
+        for apa, short in cases.items():
+            self.assertEqual(featured.make_short_ref(apa), short)
+
     def test_et_al_keeps_its_full_stop(self):
         self.assertEqual(featured.make_short_ref("Doe et al. (2020). Title."), "Doe et al. (2020)")
 
