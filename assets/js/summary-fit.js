@@ -22,7 +22,9 @@ const FITTED = [
 // Left to the CSS clamp: a text with a link or other control in it, so nothing focusable hides in the shortened copy,
 // and one of several paragraphs, where the "…" would not follow the last line.
 const LEFT = 'a[href],button,input,select,textarea,[tabindex],:scope > p,:scope > ul,:scope > ol,:scope > div';
-const ENDING = /[\s.,;:!?…—–\-，。、；：！？]+$/;
+const ENDING = /[\s.,;:!?…—–\-，。、；：！？،؛]+$/;
+// An abbreviation keeps its last full stop ("e.g.…", not "e.g…").
+const ABBREVIATION = /(^|[^\p{L}])\p{L}(\.\p{L})+$/u;
 // Words end at ordinary spaces only, so a non-breaking space ("Round 3") still holds its words together. Chinese and
 // Japanese, written without spaces, may end after any character.
 const CJK = '\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef';
@@ -52,7 +54,8 @@ function shortened(whole, starts, end) {
   range.setEnd(copy, copy.childNodes.length);
   range.deleteContents();
   for (let j = i; j >= 0; j -= 1) {
-    nodes[j].data = nodes[j].data.replace(ENDING, '');
+    const kept = nodes[j].data.replace(ENDING, '');
+    nodes[j].data = kept + (ABBREVIATION.test(kept) && nodes[j].data[kept.length] === '.' ? '.' : '');
     if (nodes[j].data) break;
   }
   copy.append('…');
