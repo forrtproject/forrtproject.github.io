@@ -2680,8 +2680,9 @@ summary.clusters-overview__heading::before{content:"";width:0;height:0;border-le
    counts and sidebar entries, the filter toggle, and the strip of downloads inside a sub-cluster. */
 .lp-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--edu);margin-left:8px;vertical-align:.08em;flex-shrink:0}
 .cluster-stats .lp-dot,.cluster-hero__counts .lp-dot{margin-left:0}
-/* Sidebar sub-cluster: the dot keeps to the right edge, in line with the clusters' dots. */
-.cluster-nav-subs .badge .lp-dot{margin:0;vertical-align:.05em}
+/* Sidebar sub-cluster: the badge holds only the dot, which keeps to the right edge under its cluster's dot. */
+.cluster-nav-subs .badge{padding:0}
+.cluster-nav-subs .badge .lp-dot{margin:0 -2px 0 0;vertical-align:.05em}
 .lp-filter-toggle .lp-dot{margin:0 6px 0 0}
 /* A cluster heading in the sidebar: the dot keeps to the right edge, beside the sub-clusters' counts, however the name wraps. */
 .cluster-nav-heading .lp-dot{margin-left:auto}
