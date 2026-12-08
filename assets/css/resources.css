@@ -55,7 +55,7 @@
 .collection-note{margin-top:64px;max-width:44em}
 .collection-note h2{font-size:clamp(28px,2.6vw,36px);margin:0 0 10px}
 .collection-note p{margin:0 0 12px}
-.collection-history{margin-top:32px;max-width:44em}
+.collection-history{margin-top:32px;padding-inline:12px;max-width:44em}
 .collection-about p{font-size:16px;line-height:1.55;margin-top:16px}
 .collection-about a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 
