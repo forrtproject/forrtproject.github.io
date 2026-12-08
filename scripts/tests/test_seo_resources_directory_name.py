@@ -1,0 +1,49 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from seo_checks import resources_directory_name  # noqa: E402
+from seo_checks._site import Site  # noqa: E402
+
+
+def directory(title="Curated Resources", og="Curated Resources", h1="Curated Resources", crumb="Curated Resources"):
+    return (f'<title>{title} | FORRT</title><meta property="og:title" content="{og} | FORRT">'
+            f'<nav class="crumbs"><a href="/">Home</a> / <span aria-current="page">{crumb}</span></nav><h1>{h1}</h1>')
+
+
+def resource(back="Curated Resources"):
+    return f'<nav class="crumbs"><a href="/">Home</a> / <a href="/resources/">{back}</a></nav><h1>A resource</h1>'
+
+
+class ResourcesDirectoryNameCheck(unittest.TestCase):
+    def failures(self, pages):
+        with tempfile.TemporaryDirectory() as public:
+            for path, body in pages.items():
+                page = Path(public) / path
+                page.parent.mkdir(parents=True)
+                page.write_text(body, encoding="utf-8")
+            return resources_directory_name.check(Site(public, []))
+
+    def test_one_name_passes(self):
+        self.assertEqual(self.failures({"resources/index.html": directory(),
+                                        "curated_resources/a/index.html": resource()}), [])
+
+    def test_any_other_name_on_the_directory_fails(self):
+        for changed in ({"title": "Resources"}, {"og": "Resources"}, {"h1": "Teaching resources"},
+                        {"crumb": "Teaching resources"}):
+            self.assertEqual(self.failures({"resources/index.html": directory(**changed)}),
+                             ["resources/index.html"], changed)
+
+    def test_resource_breadcrumb_with_another_name_fails(self):
+        self.assertEqual(self.failures({"resources/index.html": directory(),
+                                        "curated_resources/a/index.html": resource("Teaching resources")}),
+                         ["curated_resources/a/index.html"])
+
+    def test_no_directory_passes(self):
+        self.assertEqual(self.failures({}), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
