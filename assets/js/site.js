@@ -5,7 +5,7 @@ import './citations.js';
 import { copyWithFeedback } from './references.js';
 import './glossary.js';
 import { openMediaDialog } from './media-dialog.js';
-import './summary-fit.js';
+import { refit, unfit, watch as watchFit } from './summary-fit.js';
 
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('nav.primary');
@@ -1486,7 +1486,8 @@ document.querySelectorAll('.toc-phone:not(.toc-phone--closed)').forEach((box) =>
 // Long descriptions in the About directories (Teams, Partnerships, Get involved projects): a description that runs
 // past six lines shows four, with a "more" button for the rest; on a phone, past eight lines shows six. Shorter ones
 // show in full, so "more" never hides a line or two. Without JavaScript the full text shows. A description that is one paragraph is clamped itself, not its
-// wrapper. Lengths are measured again once the web font has loaded and when the width changes.
+// wrapper. Lengths are measured again once the web font has loaded and when the width changes. A cut description ends
+// at a whole word (summary-fit.js), so its whole text is put back before it is measured.
 const CLAMP_ABOVE = 6, CLAMP_ABOVE_PHONE = 8;
 const phoneClamp = matchMedia('(max-width: 760px)');
 const clamps = [...document.querySelectorAll('.clamp-desc')].map((wrap) => {
@@ -1501,14 +1502,17 @@ const clamps = [...document.querySelectorAll('.clamp-desc')].map((wrap) => {
   label('more');
   more.addEventListener('click', () => {
     const open = text.classList.toggle('is-clamped') === false;
+    refit(text);
     more.setAttribute('aria-expanded', String(open));
     label(open ? 'less' : 'more');
   });
   wrap.after(more);
+  watchFit(text);
   return {wrap, text, more};
 });
 const measureClamps = () => clamps.forEach(({wrap, text, more}) => {
   if (more.getAttribute('aria-expanded') === 'true' || !text.getClientRects().length) return;
+  unfit(text);
   text.classList.remove('is-clamped');
   const line = parseFloat(getComputedStyle(text).lineHeight) || 24;
   const above = Number(wrap.dataset.clampAbove) || CLAMP_ABOVE;
@@ -1516,6 +1520,7 @@ const measureClamps = () => clamps.forEach(({wrap, text, more}) => {
   const long = text.scrollHeight > line * (phoneClamp.matches ? abovePhone : above) + 2;
   text.classList.toggle('is-clamped', long);
   more.hidden = !long;
+  refit(text);
 });
 if (clamps.length) {
   refreshClamps = measureClamps;

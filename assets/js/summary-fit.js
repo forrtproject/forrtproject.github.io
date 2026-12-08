@@ -1,62 +1,170 @@
-/* Card summaries (.ac-summary: the news list, Educators' Corner, category pages and the cards at the end of an
-   article) are clamped to a few lines in CSS, and the browser's own ellipsis cuts the last word ("interactiv…").
-   This shortens a clamped summary to the last whole word that fits, followed by "…", so the browser's ellipsis
-   never shows. Screen readers still get the whole summary. Without JavaScript the CSS clamp applies as before.
-   A summary is fitted again when its width changes, which also covers a card the news filter shows again, and
-   once the web fonts have loaded. */
-const ENDING = /[\s.,;:!?…—–-]+$/;
+/* Texts clamped to a few lines in CSS (FITTED lists them, and site.js adds the About directories' long descriptions,
+   which have a "more" button) would end in the browser's own ellipsis, which cuts the last word ("interactiv…").
+   This shortens a clamped text to the last whole word that fits, followed by "…", so the browser's ellipsis never
+   shows. Highlights in the text (search matches) are kept, and screen readers still get the whole text. Without
+   JavaScript the CSS clamp applies as before. A text with a link or other control in it is left to the CSS clamp, so
+   nothing focusable hides in the shortened copy.
+   A text is fitted as it comes near the screen, so a page of hundreds of cards costs little, and again when its box
+   changes size (a new width, a card a filter shows again, a view with fewer lines), once the web fonts have loaded,
+   and when a script adds it (search results, the resources directory's filters, the tags page). */
+const FITTED = [
+  '.ac-summary', // news, Educators' Corner, category pages, read-next cards
+  '.res-desc', // resources directory, resource rows on cluster pages, the tags page
+  '.term-group li p', // glossary: the terms of a language
+  '.term-cards p', // glossary: related terms on a term's page
+  '.post-nav-def', // glossary: previous and next term
+  '.search-hits p', // site search
+  '.notice-list p', // home page: the noticeboard
+  '.game-desc', // open research games, once the search is shown
+  '.clusters-overview__desc', // clusters: the list of clusters
+  '.fc-summary', // cluster pages: featured resources
+  '.cluster-nav-name', // cluster pages: long sub-cluster names in the side list
+].join(',');
+const CONTROLS = 'a[href],button,input,select,textarea,[tabindex]';
+const ENDING = /[\s.,;:!?…—–\-，。、；：！？]+$/;
+// Words end at ordinary spaces only, so a non-breaking space ("Round 3") still holds its words together. Chinese and
+// Japanese, written without spaces, may end after any character.
+const CJK = '\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef';
+const WORD = new RegExp(`[${CJK}]|[^ \\t\\n\\r\\f${CJK}]+`, 'g');
 const state = new WeakMap();
+const copies = new WeakSet();
 
-function overflows(el) {
-  return el.scrollHeight > el.clientHeight + 1;
+const overflows = (el) => el.scrollHeight > el.clientHeight + 1;
+
+function textNodes(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  return nodes;
+}
+
+// A copy of the whole text, cut after the word that ends at `end` (an offset into its text, whose text nodes start
+// at `starts`), with "…" after it and any space or punctuation before that dropped.
+function shortened(whole, starts, end) {
+  const copy = document.createElement('span');
+  copy.append(...[...whole.childNodes].map((node) => node.cloneNode(true)));
+  const nodes = textNodes(copy);
+  let i = starts.length - 1;
+  while (i > 0 && starts[i] >= end) i -= 1;
+  const range = document.createRange();
+  range.setStart(nodes[i], end - starts[i]);
+  range.setEnd(copy, copy.childNodes.length);
+  range.deleteContents();
+  for (let j = i; j >= 0; j -= 1) {
+    nodes[j].data = nodes[j].data.replace(ENDING, '');
+    if (nodes[j].data) break;
+  }
+  copy.append('…');
+  return copy.childNodes;
+}
+
+// Puts the whole text back, as it was before fitting (site.js measures it so).
+export function unfit(el) {
+  const s = state.get(el);
+  if (!s?.shown) return;
+  // Unless a script has since replaced what fit() put there.
+  if (el.childNodes.length === 2 && el.firstChild === s.shown && el.lastChild === s.whole) {
+    el.replaceChildren(...s.whole.childNodes);
+  }
+  s.shown = null;
+  s.whole = null;
 }
 
 function fit(el) {
   let s = state.get(el);
   if (!s) {
-    s = { full: el.textContent.trim(), width: -1, shown: null };
+    s = { width: -1, height: -1, shown: null, whole: null };
     state.set(el, s);
   }
-  // Hidden (a filtered-out card): fit it when it shows and its width changes.
-  if (!el.getClientRects().length) return;
+  unfit(el);
+  // Hidden (a filtered-out card, a closed disclosure): fit it when it shows and its size changes.
+  if (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length) {
+    s.width = -1;
+    return;
+  }
+  if (overflows(el) && !el.querySelector(CONTROLS)) {
+    const shown = document.createElement('span');
+    shown.setAttribute('aria-hidden', 'true');
+    copies.add(shown);
+    const whole = document.createElement('span');
+    whole.className = 'visually-hidden';
+    whole.append(...el.childNodes);
+    el.append(shown, whole);
+    const starts = [];
+    let text = '';
+    textNodes(whole).forEach((node) => {
+      starts.push(text.length);
+      text += node.data;
+    });
+    const ends = [...text.matchAll(WORD)].map((m) => m.index + m[0].length);
+    // The most words that fit: at least one, at most all but one (all of them overflowed).
+    const show = (n) => shown.replaceChildren(...shortened(whole, starts, ends[n - 1]));
+    let lo = 1;
+    let hi = ends.length - 1;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      show(mid);
+      if (overflows(el)) hi = mid - 1;
+      else lo = mid;
+    }
+    if (ends.length) show(lo);
+    s.shown = shown;
+    s.whole = whole;
+    // Not even one word fits (a long address): the CSS clamp is the better cut.
+    if (overflows(el)) unfit(el);
+  }
   s.width = el.clientWidth;
-  // Start from the whole text, as plain text, to see whether it needs shortening at this width.
-  if (s.shown) {
-    el.textContent = s.full;
-    s.shown = null;
-  }
-  if (!overflows(el)) return;
-  // Split at ordinary spaces only, so a non-breaking space ("Round 3") still holds its words together.
-  const words = s.full.split(/[ \t\n\r\f]+/);
-  const shown = document.createElement('span');
-  shown.setAttribute('aria-hidden', 'true');
-  const whole = document.createElement('span');
-  whole.className = 'visually-hidden';
-  whole.textContent = s.full;
-  el.textContent = '';
-  el.append(shown, whole);
-  const text = (n) => `${words.slice(0, n).join(' ').replace(ENDING, '')}…`;
-  // The most words that fit: at least one, at most all but one (all of them overflowed).
-  let lo = 1;
-  let hi = words.length - 1;
-  while (lo < hi) {
-    const mid = Math.ceil((lo + hi) / 2);
-    shown.textContent = text(mid);
-    if (overflows(el)) hi = mid - 1;
-    else lo = mid;
-  }
-  shown.textContent = text(lo);
-  s.shown = shown;
+  s.height = el.clientHeight;
 }
 
-const summaries = document.querySelectorAll('.ac-summary');
-if (summaries.length && 'ResizeObserver' in window) {
-  const observer = new ResizeObserver((entries) => {
-    entries.forEach(({ target }) => {
-      const s = state.get(target);
-      if (!s || s.width !== target.clientWidth) fit(target);
-    });
+const supported = 'ResizeObserver' in window && 'IntersectionObserver' in window;
+// A text far from the screen is fitted once it comes within a screen's height of it (scrollMargin does the same in
+// a scrolling list, such as the search results, where the browser supports it).
+const near = supported && new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    near.unobserve(target);
+    fit(target);
   });
-  summaries.forEach((el) => observer.observe(el));
-  if (document.fonts) document.fonts.ready.then(() => summaries.forEach(fit));
+}, { rootMargin: '100% 0px', scrollMargin: '100% 0px' });
+
+// Fits a text again: now if it is on or near the screen, so the browser's ellipsis never shows, otherwise later.
+export function refit(el) {
+  if (!supported) return;
+  const box = el.getBoundingClientRect();
+  if (box.bottom > -innerHeight && box.top < 2 * innerHeight) {
+    near.unobserve(el);
+    fit(el);
+  } else {
+    near.observe(el);
+  }
+}
+
+const resized = supported && new ResizeObserver((entries) => {
+  entries.forEach(({ target }) => {
+    const s = state.get(target);
+    if (!s || s.width !== target.clientWidth || s.height !== target.clientHeight) refit(target);
+  });
+});
+
+// Keeps a text fitted from now on.
+export function watch(el) {
+  if (supported) resized.observe(el);
+}
+
+if (supported) {
+  const watchAll = (root) => {
+    if (root.matches(FITTED)) watch(root);
+    root.querySelectorAll(FITTED).forEach(watch);
+  };
+  watchAll(document.documentElement);
+  // Texts that scripts add later. What fit() itself adds goes into a text it knows or a shortened copy.
+  new MutationObserver((records) => {
+    records.forEach((record) => record.addedNodes.forEach((node) => {
+      if (node.nodeType !== 1 || !node.isConnected) return;
+      if (state.has(node.parentElement) || copies.has(node.parentElement)) return;
+      watchAll(node);
+    }));
+  }).observe(document.body, { childList: true, subtree: true });
+  document.fonts?.ready.then(() => document.querySelectorAll(FITTED).forEach(refit));
 }
