@@ -45,6 +45,6 @@ def check(site):
     failures = [] if None not in names and len(names) == 1 else ["resources/index.html"]
     for path in sorted(glob.glob(os.path.join(site.public_dir, "curated_resources", "*", "index.html"))):
         back = _text(BACK, _crumbs(_read(path)))
-        if back is not None and back != name:
+        if back != name:
             failures.append(os.path.relpath(path, site.public_dir))
     return failures

@@ -41,6 +41,12 @@ class ResourcesDirectoryNameCheck(unittest.TestCase):
                                         "curated_resources/a/index.html": resource("Teaching resources")}),
                          ["curated_resources/a/index.html"])
 
+    def test_resource_without_a_link_back_fails(self):
+        page = '<nav class="crumbs"><a href="/">Home</a> / <a href="/elsewhere/">Curated Resources</a></nav>'
+        self.assertEqual(self.failures({"resources/index.html": directory(),
+                                        "curated_resources/a/index.html": page}),
+                         ["curated_resources/a/index.html"])
+
     def test_no_directory_passes(self):
         self.assertEqual(self.failures({}), [])
 
