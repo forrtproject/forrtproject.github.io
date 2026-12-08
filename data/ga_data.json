@@ -6,7 +6,7 @@
     },
     {
       "country": "United States of America",
-      "users": 111
+      "users": 93
     },
     {
       "country": "United Kingdom",
@@ -14,23 +14,23 @@
     },
     {
       "country": "Germany",
-      "users": 44
+      "users": 43
     },
     {
       "country": "Netherlands",
-      "users": 26
+      "users": 27
+    },
+    {
+      "country": "China",
+      "users": 24
     },
     {
       "country": "T\u00fcrkiye",
       "users": 23
     },
     {
-      "country": "China",
-      "users": 22
-    },
-    {
       "country": "India",
-      "users": 16
+      "users": 14
     },
     {
       "country": "Brazil",
@@ -49,6 +49,10 @@
       "users": 9
     },
     {
+      "country": "Indonesia",
+      "users": 8
+    },
+    {
       "country": "Italy",
       "users": 8
     },
@@ -58,10 +62,6 @@
     },
     {
       "country": "France",
-      "users": 7
-    },
-    {
-      "country": "Indonesia",
       "users": 7
     },
     {
@@ -85,11 +85,11 @@
       "users": 5
     },
     {
-      "country": "Hong Kong",
+      "country": "Iraq",
       "users": 5
     },
     {
-      "country": "Iraq",
+      "country": "Mexico",
       "users": 5
     },
     {
@@ -109,11 +109,7 @@
       "users": 4
     },
     {
-      "country": "Bangladesh",
-      "users": 4
-    },
-    {
-      "country": "Mexico",
+      "country": "Hong Kong",
       "users": 4
     },
     {
@@ -135,6 +131,10 @@
     {
       "country": "Taiwan",
       "users": 4
+    },
+    {
+      "country": "Bangladesh",
+      "users": 3
     },
     {
       "country": "Dominican Republic",
@@ -265,10 +265,6 @@
       "users": 1
     },
     {
-      "country": "Norway",
-      "users": 1
-    },
-    {
       "country": "Palestine",
       "users": 1
     },
@@ -282,6 +278,10 @@
     },
     {
       "country": "Tunisia",
+      "users": 1
+    },
+    {
+      "country": "Ukraine",
       "users": 1
     },
     {
@@ -304,27 +304,27 @@
   "top_pages": [
     {
       "page": "/",
-      "views": 1236
+      "views": 1235
     },
     {
       "page": "/about/get-involved/",
-      "views": 66
-    },
-    {
-      "page": "/contributors/",
-      "views": 60
+      "views": 68
     },
     {
       "page": "/glossary/english/",
-      "views": 60
+      "views": 61
+    },
+    {
+      "page": "/contributors/",
+      "views": 59
     },
     {
       "page": "/clusters/",
-      "views": 56
+      "views": 57
     },
     {
       "page": "/awop/",
-      "views": 51
+      "views": 52
     },
     {
       "page": "/replication-hub/",
@@ -332,15 +332,15 @@
     },
     {
       "page": "/ai-metascience/",
-      "views": 35
+      "views": 36
     },
     {
       "page": "/about/us/",
-      "views": 34
+      "views": 33
     },
     {
       "page": "/games/",
-      "views": 27
+      "views": 28
     }
   ],
   "daily_visitors": [
@@ -359,10 +359,6 @@
     {
       "date": "2026-12-03",
       "users": 31
-    },
-    {
-      "date": "2026-11-07",
-      "users": 29
     },
     {
       "date": "2026-11-11",
@@ -445,6 +441,10 @@
       "users": 13
     },
     {
+      "date": "2026-12-07",
+      "users": 13
+    },
+    {
       "date": "2026-11-28",
       "users": 12
     },
@@ -468,27 +468,27 @@
   "regions_yearly": [
     {
       "country": "Singapore",
-      "users": 68479
+      "users": 68460
     },
     {
       "country": "China",
-      "users": 25387
+      "users": 25362
     },
     {
       "country": "United States of America",
-      "users": 15803
+      "users": 15774
     },
     {
       "country": "United Kingdom",
-      "users": 4245
+      "users": 4244
     },
     {
       "country": "Germany",
-      "users": 4117
+      "users": 4108
     },
     {
       "country": "Netherlands",
-      "users": 2902
+      "users": 2899
     },
     {
       "country": "Brazil",
@@ -500,19 +500,19 @@
     },
     {
       "country": "Ireland",
-      "users": 1516
+      "users": 1515
     },
     {
       "country": "(not set)",
-      "users": 1468
+      "users": 1465
     },
     {
       "country": "India",
-      "users": 1430
+      "users": 1425
     },
     {
       "country": "Canada",
-      "users": 1393
+      "users": 1392
     },
     {
       "country": "T\u00fcrkiye",
@@ -520,11 +520,11 @@
     },
     {
       "country": "France",
-      "users": 964
+      "users": 960
     },
     {
       "country": "Australia",
-      "users": 798
+      "users": 797
     },
     {
       "country": "Poland",
@@ -536,7 +536,7 @@
     },
     {
       "country": "Japan",
-      "users": 694
+      "users": 695
     },
     {
       "country": "Indonesia",
@@ -560,15 +560,15 @@
     },
     {
       "country": "Saudi Arabia",
-      "users": 532
+      "users": 530
     },
     {
       "country": "Pakistan",
-      "users": 528
+      "users": 527
     },
     {
       "country": "Italy",
-      "users": 502
+      "users": 501
     },
     {
       "country": "Seychelles",
@@ -584,7 +584,7 @@
     },
     {
       "country": "Spain",
-      "users": 440
+      "users": 439
     },
     {
       "country": "Algeria",
@@ -595,12 +595,12 @@
       "users": 418
     },
     {
-      "country": "Egypt",
-      "users": 415
-    },
-    {
       "country": "Mexico",
       "users": 414
+    },
+    {
+      "country": "Egypt",
+      "users": 411
     },
     {
       "country": "Russia",
@@ -624,7 +624,7 @@
     },
     {
       "country": "Ukraine",
-      "users": 316
+      "users": 317
     },
     {
       "country": "Morocco",
@@ -636,7 +636,7 @@
     },
     {
       "country": "Belgium",
-      "users": 276
+      "users": 275
     },
     {
       "country": "Venezuela",
@@ -664,7 +664,7 @@
     },
     {
       "country": "Jordan",
-      "users": 189
+      "users": 187
     },
     {
       "country": "Portugal",
@@ -672,7 +672,7 @@
     },
     {
       "country": "Taiwan",
-      "users": 179
+      "users": 178
     },
     {
       "country": "Kenya",
@@ -708,7 +708,7 @@
     },
     {
       "country": "Greece",
-      "users": 135
+      "users": 133
     },
     {
       "country": "Czechia",
@@ -732,7 +732,7 @@
     },
     {
       "country": "Oman",
-      "users": 109
+      "users": 107
     },
     {
       "country": "Romania",
@@ -791,12 +791,12 @@
       "users": 53
     },
     {
-      "country": "Libya",
+      "country": "Panama",
       "users": 53
     },
     {
-      "country": "Panama",
-      "users": 53
+      "country": "Libya",
+      "users": 52
     },
     {
       "country": "Kuwait",
@@ -1059,10 +1059,6 @@
       "users": 4
     },
     {
-      "country": "Benin",
-      "users": 3
-    },
-    {
       "country": "Cayman Islands",
       "users": 3
     },
@@ -1100,6 +1096,10 @@
     },
     {
       "country": "Aruba",
+      "users": 2
+    },
+    {
+      "country": "Benin",
       "users": 2
     },
     {
@@ -1230,11 +1230,11 @@
   "top_pages_yearly": [
     {
       "page": "/",
-      "views": 17695
+      "views": 17671
     },
     {
       "page": "/resources/",
-      "views": 7593
+      "views": 7590
     },
     {
       "page": "/tags/",
@@ -1242,23 +1242,23 @@
     },
     {
       "page": "/ai-metascience/",
-      "views": 3670
+      "views": 3671
     },
     {
       "page": "/awop/",
-      "views": 3591
+      "views": 3589
     },
     {
       "page": "/glossary/english/",
-      "views": 2848
+      "views": 2849
     },
     {
       "page": "/replication-hub/",
-      "views": 2789
+      "views": 2786
     },
     {
       "page": "/reversals/",
-      "views": 2669
+      "views": 2663
     },
     {
       "page": "/games/",
@@ -1266,7 +1266,7 @@
     },
     {
       "page": "/about/get-involved/",
-      "views": 2291
+      "views": 2293
     }
   ],
   "daily_visitors_yearly": [
@@ -2599,10 +2599,6 @@
       "users": 128
     },
     {
-      "date": "2025-12-07",
-      "users": 127
-    },
-    {
       "date": "2025-12-21",
       "users": 127
     },
@@ -2708,6 +2704,10 @@
     },
     {
       "date": "2026-11-08",
+      "users": 13
+    },
+    {
+      "date": "2026-12-07",
       "users": 13
     },
     {
