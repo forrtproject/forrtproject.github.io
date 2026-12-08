@@ -7,8 +7,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from parse_clusters_to_sheet import (
     Cluster,
+    Publication,
     SubCluster,
+    apply_lookup,
     build_export,
+    extract_doi,
+    format_authors,
+    initials,
+    keep_journal_capitals,
     build_publications,
     keep_doc_author,
     parse_cluster_11,
@@ -162,6 +168,109 @@ class LookupCitations(unittest.TestCase):
     def test_organisations_and_suffixes_keep_their_capitals(self):
         for apa in ("KNAW, NFU, & VSNU. (2018). Title.", "Boum II, Y., & Doe, A. (2021). Title."):
             self.assertEqual(tidy_lookup_citation(apa), apa)
+
+    # doi.org's APA text and CSL-JSON records as returned on 8 December 2026
+
+    def test_title_cased_ampersand_entity_is_decoded(self):
+        apa = ("Wang, J., Halffman, W., & Horbach, S. P. J. M. (2025). The Journal Attention Cycle. "
+               "Science, Technology, &Amp; Human Values, 51(1), 218–245. https://doi.org/10.1177/01622439251322530")
+        self.assertEqual(tidy_lookup_citation(apa), apa.replace("&Amp;", "&"))
+
+    def test_editors_from_doi_org_are_kept_when_the_record_has_no_authors(self):
+        apa = "Leavy, P. (Ed.). (2014). The Oxford Handbook of Qualitative Research. https://doi.org/10.1/x"
+        self.assertEqual(tidy_lookup_citation(apa, csl={"author": None, "container-title": None}), apa)
+
+    def test_group_authors_are_kept_from_the_doc(self):
+        cases = (
+            # Open Science Collaboration comes back as an empty editor
+            ("Open Science Collaboration. (2015). Estimating the reproducibility. https://doi.org/10.1126/science.aac4716",
+             " (Ed.). (2015). Estimating the reproducibility. Science, 349(6251). https://doi.org/10.1126/science.aac4716",
+             [{"name": "Open Science Collaboration"}],
+             "Open Science Collaboration. (2015). Estimating the reproducibility. Science, 349(6251). "
+             "https://doi.org/10.1126/science.aac4716"),
+            # The National Academies record lists four committees; doi.org gives ', & .'
+            ("National Academies of Sciences, Engineering, and Medicine. (2017). Fostering Integrity in Research. "
+             "Washington, DC: National Academies Press. https://doi.org/10.17226/21896",
+             ", & . (2017). Fostering Integrity in Research. https://doi.org/10.17226/21896",
+             [{"name": "Committee on Responsible Science"}, {"name": "Policy and Global Affairs"},
+              {"name": "National Academies of Sciences, Engineering, and Medicine"}],
+             "National Academies of Sciences, Engineering, and Medicine. (2017). Fostering Integrity in Research. "
+             "https://doi.org/10.17226/21896"),
+        )
+        for doc, looked_up, authors, expected in cases:
+            pub = self.publication("10.1/x", doc)
+            apply_lookup(pub, {"apa": looked_up, "csl": {"author": authors}})
+            self.assertEqual((pub.apa_reference, pub.auto_ref), (expected, True))
+
+    def test_author_list_is_rebuilt_from_the_record(self):
+        apa = "Horbach, S. P. J. M. (., & Halffman, W. (. (2019). The extent. Research Policy, 48(2), 492–502."
+        csl = {"author": [{"given": "S.P.J.M.(Serge)", "family": "Horbach"},
+                          {"given": "W.(Willem)", "family": "Halffman"}]}
+        self.assertEqual(tidy_lookup_citation(apa, csl=csl),
+                         "Horbach, S. P. J. M., & Halffman, W. (2019). The extent. Research Policy, 48(2), 492–502.")
+
+    def test_initials_follow_apa(self):
+        for given, expected in {
+            "W. ( Willem)": "W.", "S.P.J.M.(Serge)": "S. P. J. M.", "Clint\xa0D": "C. D.",
+            "María de los Ángeles": "M. de los Á.", "ana": "ana", "Josep Ll.": "J. Ll.", "Jørgen Ø. -S.": "J. Ø.-S.", "Sa-kiera Tiarra": "S. T.", "Eric-Jan": "E.-J.", "IJsbrand Jan": "IJ. J.",
+        }.items():
+            self.assertEqual(initials(given), expected, given)
+
+    def test_author_list_leaves_out_groups_and_shortens_after_twenty(self):
+        people = [{"given": "Christopher", "family": "Chambers"},
+                  {"name": "1 Cardiff University Brain Research Imaging Centre, School of Psychology"},
+                  {"given": "Kerry", "family": "O'Brien"}]
+        self.assertEqual(format_authors(people), "Chambers, C., & O’Brien, K.")
+        many = [{"given": "A", "family": f"Author{i}"} for i in range(1, 23)] + [{"literal": "Kaylis Hase"}]
+        self.assertEqual(format_authors(many),
+                         ", ".join(f"Author{i}, A." for i in range(1, 20)) + ", … Kaylis Hase.")
+
+    def test_formatter_slips_after_the_authors_are_repaired(self):
+        cases = {
+            "Doe, A. (2016). Promoting ‘Scientific Integrity’. J, 23(6).": "Doe, A. (2016). Promoting ‘Scientific Integrity.’ J, 23(6).",
+            "Doe, A. (2022). Title. J, 27(1-2), 1–9.": "Doe, A. (2022). Title. J, 27(1–2), 1–9.",
+            "Doe, A. (2016). The ASA statement on <i>p</i> -Values. J.": "Doe, A. (2016). The ASA statement on <i>p</i>-Values. J.",
+            "Doe, A. (2013). Research in <scp>K</scp> enya. J.": "Doe, A. (2013). Research in <scp>K</scp>enya. J.",
+            "Doe, A. (2022). Research Without Borders (, Ed.). SAGE.": "Doe, A. (2022). Research Without Borders. SAGE.",
+            "Doe, A. (2019). Title [Dataset]. Zenodo.": "Doe, A. (2019). Title [Data set]. Zenodo.",
+        }
+        for apa, expected in cases.items():
+            self.assertEqual(tidy_lookup_citation(apa), expected)
+
+    def test_journal_acronyms_keep_their_capitals(self):
+        for journal, looked_up, expected in (("PLOS ONE", "Plos One", "PLOS ONE"), ("JAMA", "Jama", "JAMA"),
+                                             ("Theory Into Practice", "Theory into Practice", "Theory Into Practice"),
+                                             (["LIBER QUARTERLY"], "Liber Quarterly", "Liber Quarterly")):
+            apa = f"Doe, A. (2020). Title. {looked_up}, 1(2)."
+            self.assertEqual(keep_journal_capitals(apa, journal), f"Doe, A. (2020). Title. {expected}, 1(2).")
+        apa = ("Doe, A. (2015). Estimating the reproducibility of psychological science. Science, 349(6251). "
+               "https://doi.org/10.1126/science.aac4716")
+        self.assertEqual(keep_journal_capitals(apa, "Science"), apa)
+
+    def test_editors_and_bracketed_group_names_are_kept(self):
+        for apa in ("Doe, J. (Ed.). (2015). A handbook.", "Doe, J., & Roe, B. (Eds.). (2015). A handbook.",
+                    "World Health Organization (WHO). (2020). A report."):
+            self.assertEqual(tidy_lookup_citation(apa), apa)
+
+    def test_lookup_still_broken_after_tidying_keeps_the_doc_text(self):
+        cases = (
+            ("Doe Lab website: https://doi.org/10.1/x", " (Ed.). (2020). Title. https://doi.org/10.1/x"),
+            ("Doe, A. (2020). Title. https://doi.org/10.1/x", "Doe, A. (2020). Title &Hellip; and more. J."),
+            ("Doe, A., & Roe, B. (2020). Title.", "Doe, A. (., & Roe, B. (2020). Title."),
+        )
+        for doc, broken in cases:
+            pub = self.publication("10.1/x", doc)
+            apply_lookup(pub, {"apa": broken})
+            self.assertEqual((pub.apa_reference, pub.auto_ref), (doc, False), broken)
+
+    def test_url_encoded_doi_is_decoded(self):
+        self.assertEqual(extract_doi("Banerjee, A. (2009). Title. https://doi.org/10.4103%2F0972-6748.62274"),
+                         "10.4103/0972-6748.62274")
+
+    @staticmethod
+    def publication(doi, apa):
+        return Publication(cluster="C", sub_cluster="S", doi=doi, apa_reference=apa,
+                           bibtex="", auto_ref=False, annotations="")
 
 
 if __name__ == "__main__":
