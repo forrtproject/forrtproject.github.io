@@ -4,9 +4,10 @@ The publication cards (data/pub_cards.json, published as the file that
 FORRT_PUB_CARDS_URL names) are keyed by lower-case DOI, while the clusters data
 keeps each DOI's own case, such as 10.7554/eLife.16800 (#1370). On the cluster
 pages, a reference whose DOI is a card key in any case must render as a card,
-not as a plain reference, and every reference button must carry the key itself,
-which featured-resources.js looks up. Fails too if no cluster page, no cards
-file or no reference with a DOI is found.
+not as a plain reference, and every card and card control (reference, Save,
+vote) must carry the key itself in data-doi, which featured-resources.js looks
+up. Fails too if no cluster page, no cards file or no reference with a DOI is
+found.
 """
 
 import json
@@ -21,7 +22,7 @@ class _DoiParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.plain = []      # DOIs of references shown as plain text
-        self.triggers = []   # DOIs on reference buttons
+        self.keyed = []      # DOIs on cards and their buttons
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -31,8 +32,8 @@ class _DoiParser(HTMLParser):
         classes = (attrs.get("class") or "").split()
         if "publication-item" in classes:
             self.plain.append(doi)
-        if "fr-ref-trigger" in classes:
-            self.triggers.append(doi)
+        else:
+            self.keyed.append(doi)
 
 
 def _find_file(public_dir, name):
@@ -73,13 +74,13 @@ def check(site):
         parser = _DoiParser()
         parser.feed(html)
         parser.close()
-        references += len(parser.plain) + len(parser.triggers)
+        references += len(parser.plain) + len(parser.keyed)
         for doi in parser.plain:
             if doi.lower() in keys:
                 found.append("%s: %s shows as a plain reference" % (path, doi))
-        for doi in parser.triggers:
+        for doi in sorted(set(parser.keyed)):
             if doi not in keys and doi.lower() in keys:
-                found.append("%s: reference button for %s does not use the card key" % (path, doi))
+                found.append("%s: card or button data-doi %s does not use the card key" % (path, doi))
     if not references:
         return ["clusters/ (no references with a DOI found)"]
     return found

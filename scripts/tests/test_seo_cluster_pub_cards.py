@@ -39,10 +39,13 @@ class ClusterPubCardsCheck(unittest.TestCase):
         self.assertEqual(self.failures(PLAIN.format(doi="10.7554/eLife.16800")),
                          ["clusters/cluster-6/index.html: 10.7554/eLife.16800 shows as a plain reference"])
 
-    def test_reference_button_with_original_case_fails(self):
-        self.assertEqual(self.failures(CARD.format(doi="10.7554/eLife.16800")),
-                         ["clusters/cluster-6/index.html: reference button for 10.7554/eLife.16800 "
-                          "does not use the card key"])
+    def test_card_or_button_with_original_case_fails(self):
+        expected = ["clusters/cluster-6/index.html: card or button data-doi 10.7554/eLife.16800 "
+                    "does not use the card key"]
+        self.assertEqual(self.failures(CARD.format(doi="10.7554/eLife.16800")), expected)
+        for cls in ("fr-bookmark-btn", "fc-vote-btn"):
+            body = CARD.format(doi="10.7554/elife.16800") + '<button class="%s" data-doi="10.7554/eLife.16800">' % cls
+            self.assertEqual(self.failures(body), expected, cls)
 
     def test_missing_pages_cards_or_references_fail(self):
         with tempfile.TemporaryDirectory() as public:
