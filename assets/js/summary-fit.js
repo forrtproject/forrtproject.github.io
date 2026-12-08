@@ -2,8 +2,7 @@
    which have a "more" button) would end in the browser's own ellipsis, which cuts the last word ("interactiv…").
    This shortens a clamped text to the last whole word that fits, followed by "…", so the browser's ellipsis never
    shows. Highlights in the text (search matches) are kept, and screen readers still get the whole text. Without
-   JavaScript the CSS clamp applies as before. A text with a link or other control in it is left to the CSS clamp, so
-   nothing focusable hides in the shortened copy.
+   JavaScript the CSS clamp applies as before. Some texts are left to it (LEFT says which).
    A text is fitted as it comes near the screen, so a page of hundreds of cards costs little, and again when its box
    changes size (a new width, a card a filter shows again, a view with fewer lines), once the web fonts have loaded,
    and when a script adds it (search results, the resources directory's filters, the tags page). */
@@ -20,7 +19,9 @@ const FITTED = [
   '.fc-summary', // cluster pages: featured resources
   '.cluster-nav-name', // cluster pages: long sub-cluster names in the side list
 ].join(',');
-const CONTROLS = 'a[href],button,input,select,textarea,[tabindex]';
+// Left to the CSS clamp: a text with a link or other control in it, so nothing focusable hides in the shortened copy,
+// and one of several paragraphs, where the "…" would not follow the last line.
+const LEFT = 'a[href],button,input,select,textarea,[tabindex],:scope > p,:scope > ul,:scope > ol,:scope > div';
 const ENDING = /[\s.,;:!?…—–\-，。、；：！？]+$/;
 // Words end at ordinary spaces only, so a non-breaking space ("Round 3") still holds its words together. Chinese and
 // Japanese, written without spaces, may end after any character.
@@ -70,19 +71,17 @@ export function unfit(el) {
   s.whole = null;
 }
 
-function fit(el) {
-  let s = state.get(el);
-  if (!s) {
-    s = { width: -1, height: -1, shown: null, whole: null };
-    state.set(el, s);
-  }
-  unfit(el);
-  // Hidden (a filtered-out card, a closed disclosure): fit it when it shows and its size changes.
-  if (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length) {
-    s.width = -1;
-    return;
-  }
-  if (overflows(el) && !el.querySelector(CONTROLS)) {
+const hidden = (el) => (el.checkVisibility ? !el.checkVisibility() : !el.getClientRects().length);
+
+// Fits texts together, in rounds that change them all and then measure them all, so that a page of many texts lays
+// itself out a few times rather than a few times per text.
+function fit(els) {
+  els.forEach((el) => {
+    if (!state.has(el)) state.set(el, { width: -1, height: -1, shown: null, whole: null });
+    unfit(el);
+  });
+  // A hidden text (a filtered-out card, a closed disclosure) is fitted when it shows and its size changes.
+  const jobs = els.filter((el) => !hidden(el) && overflows(el) && !el.querySelector(LEFT)).map((el) => {
     const shown = document.createElement('span');
     shown.setAttribute('aria-hidden', 'true');
     copies.add(shown);
@@ -90,6 +89,7 @@ function fit(el) {
     whole.className = 'visually-hidden';
     whole.append(...el.childNodes);
     el.append(shown, whole);
+    Object.assign(state.get(el), { shown, whole });
     const starts = [];
     let text = '';
     textNodes(whole).forEach((node) => {
@@ -97,54 +97,57 @@ function fit(el) {
       text += node.data;
     });
     const ends = [...text.matchAll(WORD)].map((m) => m.index + m[0].length);
-    // The most words that fit: at least one, at most all but one (all of them overflowed).
     const show = (n) => shown.replaceChildren(...shortened(whole, starts, ends[n - 1]));
-    let lo = 1;
-    let hi = ends.length - 1;
-    while (lo < hi) {
-      const mid = Math.ceil((lo + hi) / 2);
-      show(mid);
-      if (overflows(el)) hi = mid - 1;
-      else lo = mid;
-    }
-    if (ends.length) show(lo);
-    s.shown = shown;
-    s.whole = whole;
-    // Not even one word fits (a long address): the CSS clamp is the better cut.
-    if (overflows(el)) unfit(el);
+    // The most words that fit: at least one, at most all but one (all of them overflowed).
+    return { el, show, words: ends.length, lo: 1, hi: ends.length - 1 };
+  });
+  for (let open = jobs.filter((j) => j.lo < j.hi); open.length; open = open.filter((j) => j.lo < j.hi)) {
+    open.forEach((j) => {
+      j.mid = Math.ceil((j.lo + j.hi) / 2);
+      j.show(j.mid);
+    });
+    open.forEach((j) => {
+      if (overflows(j.el)) j.hi = j.mid - 1;
+      else j.lo = j.mid;
+    });
   }
-  s.width = el.clientWidth;
-  s.height = el.clientHeight;
+  jobs.forEach((j) => j.words && j.show(j.lo));
+  // Not even one word fits (a long address): the CSS clamp is the better cut.
+  jobs.forEach((j) => overflows(j.el) && unfit(j.el));
+  els.forEach((el) => Object.assign(state.get(el), hidden(el)
+    ? { width: -1, height: -1 } : { width: el.clientWidth, height: el.clientHeight }));
 }
 
 const supported = 'ResizeObserver' in window && 'IntersectionObserver' in window;
 // A text far from the screen is fitted once it comes within a screen's height of it (scrollMargin does the same in
 // a scrolling list, such as the search results, where the browser supports it).
 const near = supported && new IntersectionObserver((entries) => {
-  entries.forEach(({ target, isIntersecting }) => {
-    if (!isIntersecting) return;
-    near.unobserve(target);
-    fit(target);
-  });
+  const els = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+  els.forEach((el) => near.unobserve(el));
+  if (els.length) fit(els);
 }, { rootMargin: '100% 0px', scrollMargin: '100% 0px' });
 
-// Fits a text again: now if it is on or near the screen, so the browser's ellipsis never shows, otherwise later.
-export function refit(el) {
+// Fits texts again: now those on or near the screen, so the browser's ellipsis never shows; the rest later.
+export function refit(...els) {
   if (!supported) return;
-  const box = el.getBoundingClientRect();
-  if (box.bottom > -innerHeight && box.top < 2 * innerHeight) {
-    near.unobserve(el);
-    fit(el);
-  } else {
-    near.observe(el);
-  }
+  const now = [];
+  els.forEach((el) => {
+    const box = el.getBoundingClientRect();
+    if (box.bottom > -innerHeight && box.top < 2 * innerHeight) {
+      near.unobserve(el);
+      now.push(el);
+    } else {
+      near.observe(el);
+    }
+  });
+  if (now.length) fit(now);
 }
 
 const resized = supported && new ResizeObserver((entries) => {
-  entries.forEach(({ target }) => {
-    const s = state.get(target);
-    if (!s || s.width !== target.clientWidth || s.height !== target.clientHeight) refit(target);
-  });
+  refit(...entries.map((e) => e.target).filter((el) => {
+    const s = state.get(el);
+    return !s || s.width !== el.clientWidth || s.height !== el.clientHeight;
+  }));
 });
 
 // Keeps a text fitted from now on.
@@ -166,5 +169,5 @@ if (supported) {
       watchAll(node);
     }));
   }).observe(document.body, { childList: true, subtree: true });
-  document.fonts?.ready.then(() => document.querySelectorAll(FITTED).forEach(refit));
+  document.fonts?.ready.then(() => refit(...document.querySelectorAll(FITTED)));
 }
