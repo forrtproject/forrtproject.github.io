@@ -49,14 +49,6 @@ Features:
 - Queues builds instead of canceling (concurrency)
 - Auto-cleans old staging branches (keeps 2)
 
-### [generated-paths.yaml](generated-paths.yaml)
-
-Checks PRs into `main` and `rebrand-doors` for changed generator outputs since the merge
-base. Edit the upstream source and rerun its generator. Apply `generated-output` to PRs
-that intentionally commit regenerated files. Adding or removing the label reruns the
-check. Same-repository glossary and Google Analytics PRs opened by the data workflow's
-account on its automated branches are exempt.
-
 ## Data Workflows
 
 ### [data-processing.yml](data-processing.yml)
@@ -126,6 +118,7 @@ Runs every test in `scripts/tests/` (including the SEO checks and the clusters p
 Runs `scripts/check_content_rules.py` in a single runner to flag (via PR comment / summary):
 - PNG/JPG/JPEG image files and local references in added/modified files
 - Newly added direct publisher URLs with embedded DOIs under hand-maintained `content/`, with `https://doi.org/...` replacements
+- Changed files that a generator rewrites (`GENERATED_FILES` in the script), with the source to edit and the generator to re-run; a PR that commits fresh generator output is expected to trigger this
 
 ## Repository Maintenance
 
