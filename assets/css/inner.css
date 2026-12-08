@@ -84,9 +84,10 @@ html.media-dialog-gutter{scrollbar-gutter:stable}
 @media(max-width:760px){
   .cc-window.cc-window{padding:12px 16px;font-size:15px;line-height:1.4}
   .cc-window.cc-window .cc-message{margin-bottom:10px}
-  .cc-window.cc-window .cc-compliance{display:flex;gap:8px}
-  /* The plug-in's second-button margin and the 140 px minimum would overflow a 320 px screen. */
-  .cc-window.cc-window .cc-compliance .cc-btn{flex:1 1 0;min-width:0;margin:0;padding:9px 12px}
+  /* Between 415 and 760 px the plug-in sets the buttons beside the text, so they keep their width there; on a very narrow screen they go one under the other. */
+  .cc-window.cc-window .cc-compliance{display:flex;flex-wrap:wrap;flex-shrink:0;gap:8px}
+  /* The plug-in's second-button margin and the 140 px minimum would overflow a 320 px screen; a label never breaks inside a word. */
+  .cc-window.cc-window .cc-compliance .cc-btn{flex:1 1 0;min-width:auto;margin:0;padding:9px 12px;white-space:nowrap}
   .media-dialog-inner{gap:8px;padding:10px 12px 12px}
   .image-dialog{--viewer-chrome:78px;--viewer-pad:24px;max-width:min(calc(100% - 16px),max(260px,calc((100dvh - var(--viewer-chrome)) * var(--img-ratio,100) + var(--viewer-pad))));max-height:calc(100dvh - 16px)}
   .image-dialog .media-dialog-inner{max-height:calc(100dvh - 16px)}
