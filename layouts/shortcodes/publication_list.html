@@ -17,8 +17,8 @@
 
 {{/* Each research area has its FORRT area colour (DESIGN.md §6): the card takes the area's pale ground and its tag
      the area's colour, so the areas show down the page. A card without an area stays neutral. */}}
-{{ $areaMap := dict }}
-{{ range partial "functions/publication_areas.html" . }}{{ $areaMap = merge $areaMap (dict .value .area) }}{{ end }}
+{{ $areaMap := dict }}{{ $areaLabels := dict }}
+{{ range partial "functions/publication_areas.html" . }}{{ $areaMap = merge $areaMap (dict .value .area) }}{{ $areaLabels = merge $areaLabels (dict .value .label) }}{{ end }}
 
 <div class="pub-section-group">
     {{ $description := .Get "description" }}
@@ -47,7 +47,7 @@
                         {{/* Focus Area Pill */}}
                         {{ if .focus_area }}
                         {{ $focusClass := printf "pill-%s" (.focus_area | urlize) }}
-                        <span class="pub-pill pub-pill-area {{ $focusClass }}">{{ .focus_area }}</span>
+                        <span class="pub-pill pub-pill-area {{ $focusClass }}">{{ index $areaLabels .focus_area | default .focus_area }}</span>
                         {{ end }}
                     </div>
                     <span class="pub-year">{{ .year }}</span>

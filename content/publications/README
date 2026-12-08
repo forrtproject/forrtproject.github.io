@@ -53,6 +53,8 @@ Publications can be classified into one or more of these research areas. While t
 - **"Community, Governance & Sustainability"** - For work on community building, governance, sustainability, open science communities
 - **"Education & Pedagogy"** - For work on teaching, learning, pedagogical methods, educational resources
 
+The website shows each of these under the name of the FORRT area it belongs to, in that area's colour: Metascience & Research, Social Justice & DEIA, Community & Sustainability, and Education & Pedagogy (`layouts/partials/functions/publication_areas.html`).
+
 **Note:** Choose the most appropriate single category. If multiple categories apply, select the primary focus.
 
 ### Field Descriptions

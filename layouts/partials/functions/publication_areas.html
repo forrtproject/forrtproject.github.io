@@ -1,9 +1,10 @@
 {{/* The research areas of /publications/, in the order the filter shows them: each is its value in
-     data/publications.yaml (focus_area), its filter label, and its FORRT area colour (DESIGN.md §6).
+     data/publications.yaml (focus_area, as content/publications/README defines them), the FORRT area it belongs to,
+     and that area's colour (DESIGN.md §6). The filters and the cards show the area's name, so name and colour agree.
      Used by shortcodes/publication_filters.html and shortcodes/publication_list.html. */}}
 {{ return slice
-  (dict "value" "Meta-Research & Scientific Reform" "label" "Meta-research and scientific reform" "area" "res")
-  (dict "value" "Equity, Diversity & Social Justice" "label" "Equity, diversity and social justice" "area" "jus")
-  (dict "value" "Community, Governance & Sustainability" "label" "Community, governance and sustainability" "area" "com")
-  (dict "value" "Education & Pedagogy" "label" "Education and pedagogy" "area" "edu")
+  (dict "value" "Meta-Research & Scientific Reform" "label" "Metascience & Research" "area" "res")
+  (dict "value" "Equity, Diversity & Social Justice" "label" "Social Justice & DEIA" "area" "jus")
+  (dict "value" "Community, Governance & Sustainability" "label" "Community & Sustainability" "area" "com")
+  (dict "value" "Education & Pedagogy" "label" "Education & Pedagogy" "area" "edu")
 }}
