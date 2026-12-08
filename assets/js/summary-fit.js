@@ -26,7 +26,8 @@ function fit(el) {
     s.shown = null;
   }
   if (!overflows(el)) return;
-  const words = s.full.split(/\s+/);
+  // Split at ordinary spaces only, so a non-breaking space ("Round 3") still holds its words together.
+  const words = s.full.split(/[ \t\n\r\f]+/);
   const shown = document.createElement('span');
   shown.setAttribute('aria-hidden', 'true');
   const whole = document.createElement('span');
