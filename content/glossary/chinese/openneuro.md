@@ -6,8 +6,7 @@
     "definition": "OpenNeuro是一个免费的平台，研究人员可以在此免费、公开地分享、浏览、下载并再利用大脑影像数据（如MRI、MEG、EEG、iEEG、ECoG、ASL和PET数据）。",
     "related_terms": [
         "BIDS data structure",
-        "Open data",
-        "OpenfMRI"
+        "Open Data"
     ],
     "references": [
         "Markiewicz, C. J., Gorgolewski, K. J., Feingold, F., Blair, R., Halchenko, Y. O., Miller, E., Hardcastle, N., Wexler, J., Esteban, O., Goncalves, M., Jwa, A., & Poldrack, R. (2021). The OpenNeuro resource for sharing of neuroscience data. <i>eLife</i>, <i>10</i>, e71774. https://doi.org/10.7554/eLife.71774",
@@ -34,5 +33,5 @@
         "Ruoting Liu",
         "Shuxian Jin"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }
