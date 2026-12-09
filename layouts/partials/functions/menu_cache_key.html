@@ -1,0 +1,4 @@
+{{- /* partialCached key for the site menus. They differ between pages only by menu_link's aria-current, so every
+     page no menu links to shares one render ("-"), and a linked page gets its own, keyed by its URL. */ -}}
+{{- $self := strings.TrimSuffix "/" .RelPermalink -}}
+{{- return cond (in (partialCached "functions/menu_urls" "menu-urls") $self) $self "-" -}}
