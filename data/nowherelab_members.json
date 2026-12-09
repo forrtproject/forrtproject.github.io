@@ -102,6 +102,12 @@
   "lon": 20.3967
  },
  {
+  "country": "Portugal",
+  "count": 1,
+  "lat": 40.3431,
+  "lon": -7.961
+ },
+ {
   "country": "Spain",
   "count": 1,
   "lat": 40.0695,
