@@ -7,11 +7,10 @@
     "related_terms": [
         "Analytic Flexibility",
         "Garden of forking paths",
-        "Model uncertainty",
         "Multiverse analysis",
-        "*p*-hacking",
+        "p-hacking",
         "Robustness (analyses)",
-        "Specification curve analysis"
+        "Specification Curve Analysis"
     ],
     "references": [
         "Gelman, A., & Loken, E. (2013). <i>The garden of forking paths: Why multiple comparisons can be a problem, even when there is no “fishing expedition” or “p-hacking” and the research hypothesis was posited ahead of time</i>. Unpublished manuscript, Department of Statistics, Columbia University. https://stat.columbia.edu/~gelman/research/unpublished/p_hacking.pdf",
@@ -39,5 +38,5 @@
         "Susanne Vogel",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }
