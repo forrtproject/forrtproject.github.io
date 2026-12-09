@@ -138,7 +138,7 @@
         {{ with resources.Get "images/area-education-bricks.webp" }}{{ $w := .Resize "180x webp q80" }}<span class="nf-area-plate" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></span>{{ end }}
         <h3>Education &amp; Pedagogy</h3>
         <ul role="list">
-          <li><a href="{{ "resources/" | relLangURL }}">Teaching resources directory</a></li>
+          <li><a href="{{ "resources/" | relLangURL }}">Curated Resources</a></li>
           <li><a href="{{ "glossary/english/" | relLangURL }}">Glossary</a></li>
           <li><a href="{{ "lesson-plans/" | relLangURL }}">Lesson plans</a></li>
           <li><a href="{{ "clusters/" | relLangURL }}">FORRT's 11 clusters</a></li>
