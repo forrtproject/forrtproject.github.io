@@ -6,6 +6,16 @@ now follow the list they describe, so they come before that heading.
 """
 
 import os
+import re
+
+# Quotes optional: deploy.yaml builds with --minify, which drops them from attribute values.
+ABOUT_RE = re.compile(r"""<div class=["']?games-about["']?>""")
+HEADING_RE = re.compile(r"""\bid=["']?games-add["'\s>]""")
+
+
+def _start(pattern, html):
+    match = pattern.search(html)
+    return match.start() if match else -1
 
 
 def check(site):
@@ -14,7 +24,7 @@ def check(site):
         return []  # Small fixtures have no portal.
     with open(path, encoding="utf-8", errors="replace") as handle:
         html = handle.read()
-    about, heading = html.find('<div class="games-about">'), html.find('id="games-add"')
+    about, heading = _start(ABOUT_RE, html), _start(HEADING_RE, html)
     summaries = ("<summary>About the portal</summary>", "<summary>What each field means</summary>")
     if about < 0 or heading < 0 or about > heading or any(s not in html[about:heading] for s in summaries):
         return ["open-research-games-portal/index.html"]

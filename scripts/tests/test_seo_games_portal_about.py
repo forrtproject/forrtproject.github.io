@@ -34,6 +34,12 @@ class GamesPortalAboutCheck(unittest.TestCase):
         for body in (OLD, HEADING + ABOUT, HEADING, ABOUT, '<div class="games-about"></div>' + OLD, FIELDS_LEFT_BEHIND):
             self.assertEqual(self.failures(body), ["open-research-games-portal/index.html"], body)
 
+    def test_minified_build_is_read(self):
+        """deploy.yaml builds with --minify, which drops the attribute quotes."""
+        minified = (ABOUT + HEADING).replace('"', "")
+        self.assertEqual(self.failures(minified), [])
+        self.assertEqual(self.failures(OLD.replace('"', "")), ["open-research-games-portal/index.html"])
+
     def test_no_portal_passes(self):
         self.assertEqual(self.failures(None), [])
 
