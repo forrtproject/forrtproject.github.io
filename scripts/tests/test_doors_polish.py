@@ -61,7 +61,7 @@ class DoorsPolishContractTests(unittest.TestCase):
         pattern = (
             r"if \(sec\.countWrap\) \{\s*"
             r"if \(isFiltered\) \{[^}]*' of '[^}]*\}\s*"
-            r"else if \(res\.matchCount < sec\.totalCount\) \{[^}]*specialist hidden"
+            r"else if \(res\.matchCount < sec\.totalCount\) \{[^}]*' of '[^}]*' references'"
         )
         self.assertRegex(js, pattern)
 

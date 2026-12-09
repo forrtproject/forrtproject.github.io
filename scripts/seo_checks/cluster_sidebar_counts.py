@@ -1,8 +1,8 @@
 """The clusters' sidebar gives no sub-cluster reference counts (#1196).
 
 A fixed count in the sidebar ("27") disagreed with the sub-cluster's own row,
-which leaves out specialist resources and follows the filters ("25 references
-(2 specialist hidden)"). The sidebar's badge holds only the teaching-materials dot.
+which leaves out specialist resources and follows the filters ("25 of 27
+references"). The sidebar's badge holds only the teaching-materials dot.
 """
 
 import os
