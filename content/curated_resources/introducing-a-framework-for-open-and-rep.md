@@ -63,7 +63,7 @@
         "Teaching",
         "Mentorship",
         "Research Training",
-        "Open Educational Resources (OER)"
+        "Open Educational Resources"
     ],
     "forrt_clusters_new": "Replication Crisis and Credibility Revolution, Academic Structures and Institutions",
     "forrt_sub_clusters": "Proposed science improvement initiatives on statistics, measurement, teaching, data sharing, code sharing, pre-registration, & replication",
@@ -71,5 +71,5 @@
     "in-clusters": true,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2026-12-07"
+    "lastmod": "2026-12-09"
 }

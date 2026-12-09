@@ -30,7 +30,7 @@
     "tags": [
         "Animal Research",
         "Comparative Psychology",
-        "Pre-registration",
+        "Preregistration",
         "Replication",
         "Reproducibility",
         "Reproducible Research"
@@ -41,5 +41,5 @@
     "in-clusters": true,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2020-01-01"
+    "lastmod": "2026-12-09"
 }

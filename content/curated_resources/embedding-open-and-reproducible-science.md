@@ -52,7 +52,7 @@
         "Pedagogy",
         "Teaching Resources",
         "Lesson Plans",
-        "Open Educational Resources (OER)"
+        "Open Educational Resources"
     ],
     "forrt_clusters_new": "Ways of Working",
     "forrt_sub_clusters": "Proposed science improvement initiatives on statistics, measurement, teaching, data sharing, code sharing, pre-registration, & replication, Research with students (under- and graduate)",
@@ -60,5 +60,5 @@
     "in-clusters": true,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2026-11-09"
+    "lastmod": "2026-12-09"
 }

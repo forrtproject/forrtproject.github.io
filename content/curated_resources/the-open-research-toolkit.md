@@ -40,7 +40,7 @@
         "FAIR Data Principles",
         "Open Access",
         "Reproducibility",
-        "Open Educational Resources (OER)",
+        "Open Educational Resources",
         "Data & Software",
         "Citizen Science",
         "Open Peer Review",
@@ -52,5 +52,5 @@
     "in-clusters": false,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2026-11-09"
+    "lastmod": "2026-12-09"
 }

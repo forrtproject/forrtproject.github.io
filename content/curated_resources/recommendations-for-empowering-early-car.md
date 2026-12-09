@@ -69,7 +69,7 @@
         "Italian",
         "Japanese",
         "Polish",
-        "Portugese",
+        "Portuguese",
         "Serbian"
     ],
     "conditions_of_use": "CC BY",
@@ -98,5 +98,5 @@
     "in-clusters": true,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2025-02-13"
+    "lastmod": "2026-12-09"
 }

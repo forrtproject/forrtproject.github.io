@@ -30,13 +30,13 @@
         "Open Data and Materials"
     ],
     "tags": [
-        "Open Educational Resources (OER)",
+        "Open Educational Resources",
         "Research Training",
         "Higher Education",
         "Undergraduate Research",
         "Graduate Research",
         "Research Integrity",
-        "Pre-registration",
+        "Preregistration",
         "Data Management",
         "Reproducibility",
         "Open Reporting",
@@ -48,5 +48,5 @@
     "in-clusters": false,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2026-10-29"
+    "lastmod": "2026-12-09"
 }

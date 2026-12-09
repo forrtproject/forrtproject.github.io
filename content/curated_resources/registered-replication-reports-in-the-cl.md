@@ -41,7 +41,7 @@
     "tags": [
         "Open Science",
         "Open Educational Resources",
-        "Pre-registration",
+        "Preregistration",
         "Replication",
         "Paper-in-a-day"
     ],
@@ -51,5 +51,5 @@
     "in-clusters": true,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2025-02-28"
+    "lastmod": "2026-12-09"
 }

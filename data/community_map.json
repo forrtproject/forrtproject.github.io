@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "summary": {
-    "total_contributors": 669,
-    "contributors_with_orcid": 536,
+    "total_contributors": 670,
+    "contributors_with_orcid": 537,
     "mapped_contributors": 516,
     "country_only_contributors": 4,
-    "unresolved_orcid_contributors": 16,
+    "unresolved_orcid_contributors": 17,
     "coverage_pct": 77,
     "orcid_coverage_pct": 96,
     "cities": 256,
