@@ -11,16 +11,7 @@ from seo_checks._site import load_site  # noqa: E402
 MOVED = ("<link rel='canonical' href='https://forrt.org/forrt-ore/'>"
          "<meta http-equiv='refresh' content='0; url=https://forrt.org/forrt-ore/'>"
          "<a href='https://forrt.org/forrt-ore/'>Continue</a>")
-CARD_IMAGE = "https://forrt.org/forrt-ore/img/og-card.png"
-PREVIEW_TAGS = {
-    "og:title": "FORRT ORE",
-    "og:description": "The Open Research Extension",
-    "og:image": CARD_IMAGE,
-    "twitter:card": "summary_large_image",
-    "twitter:title": "FORRT ORE",
-    "twitter:description": "The Open Research Extension",
-    "twitter:image": CARD_IMAGE,
-}
+PREVIEW_TAGS = extension_move.CARD_METADATA
 
 
 def preview_meta(key, value):
@@ -59,12 +50,21 @@ class ExtensionMoveCheck(unittest.TestCase):
                 page = MOVED + PREVIEW.replace(preview_meta(key, value), "")
                 self.assertIn("link preview", move_failures(page)[0])
 
-    def test_wrong_link_preview_image_fails(self):
-        for key in ("og:image", "twitter:image"):
-            with self.subTest(key):
-                other_image = preview_meta(key, "https://forrt.org/other.png")
-                page = MOVED + PREVIEW.replace(preview_meta(key, CARD_IMAGE), other_image)
-                self.assertIn("link preview", move_failures(page)[0])
+    def test_wrong_link_preview_fails(self):
+        cases = (
+            {"og:title": "FORRT", "twitter:title": "FORRT"},
+            {"og:description": "A FORRT project", "twitter:description": "A FORRT project"},
+            {"og:image": "https://forrt.org/other.png"},
+            {"twitter:image": "https://forrt.org/other.png"},
+            {"og:image:type": "image/jpeg"},
+            {"og:image:width": "600"},
+            {"og:image:height": "315"},
+        )
+        for tags in cases:
+            with self.subTest(tags=tags):
+                preview = "".join(preview_meta(key, value) for key, value in (PREVIEW_TAGS | tags).items())
+                self.assertEqual(move_failures(MOVED + preview),
+                                 ["chromium-extension/index.html (link preview does not show the FORRT ORE card)"])
 
     def test_staging_must_not_replace_the_extension_site(self):
         robots = "User-agent: *\nDisallow: /\n"

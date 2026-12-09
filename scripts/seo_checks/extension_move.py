@@ -7,11 +7,29 @@ robots.txt drops the retired extension sitemap URL.
 
 import os
 
+CARD_TITLE = "FORRT ORE — the Open Research Extension"
+CARD_DESCRIPTION = (
+    "A free browser extension that shows replications, retractions, PubPeer discussion "
+    "and open-access copies for every paper you read."
+)
+CARD_IMAGE = "https://forrt.org/forrt-ore/img/og-card.png"
+CARD_METADATA = {
+    "og:title": CARD_TITLE,
+    "og:description": CARD_DESCRIPTION,
+    "og:image": CARD_IMAGE,
+    "og:image:type": "image/png",
+    "og:image:width": "1200",
+    "og:image:height": "630",
+    "twitter:card": "summary_large_image",
+    "twitter:title": CARD_TITLE,
+    "twitter:description": CARD_DESCRIPTION,
+    "twitter:image": CARD_IMAGE,
+}
+
 
 def check(site):
     public_dir = site.public_dir
     target = "https://forrt.org/forrt-ore/"
-    card = "https://forrt.org/forrt-ore/img/og-card.png"
     old_path = "chromium-extension/index.html"
     failures = []
     staging = False
@@ -38,12 +56,6 @@ def check(site):
         if (redirect is None or redirect.refreshes != [f"0; url={target}"]
                 or redirect.canonical != target or target not in redirect.anchors):
             failures.append(f"{old_path} (missing instant redirect, canonical URL or fallback link)")
-        else:
-            meta = redirect.meta
-            if (meta.get("og:image") != card or meta.get("twitter:image") != card
-                    or meta.get("twitter:card") != "summary_large_image"
-                    or not all(meta.get(f"og:{field}", "").strip()
-                               and meta[f"og:{field}"] == meta.get(f"twitter:{field}")
-                               for field in ("title", "description"))):
-                failures.append(f"{old_path} (link preview does not show the FORRT ORE card)")
+        elif any(redirect.meta.get(key) != value for key, value in CARD_METADATA.items()):
+            failures.append(f"{old_path} (link preview does not show the FORRT ORE card)")
     return failures
