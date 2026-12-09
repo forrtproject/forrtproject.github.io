@@ -17,7 +17,7 @@ Much of the site is generated from Google Sheets and Docs, and the generated fil
 
 ## Checks
 
-Run both against a minified build (`hugo --minify -d <dir>`), as `deploy.yaml` does. Minifying drops the quotes from attribute values that need none, so a check must match `class=crumbs` as well as `class="crumbs"`, and its tests should cover the minified form:
+Run both against a minified build (`hugo --minify -d <dir>`), as `deploy.yaml` does; minifying drops unneeded attribute quotes (`class=crumbs`):
 
 - `python3 scripts/check_seo_html.py <dir>`. When you fix a template, add a regression check as a new module in `scripts/seo_checks/` (a docstring and `check(site)`), with tests in `scripts/tests/test_seo_<module>.py`; the runner finds it, so no shared file changes.
 - `python3 scripts/check_sitemap_lastmod.py <dir>/sitemap.xml [--compare-source]` (needs full Git history).
