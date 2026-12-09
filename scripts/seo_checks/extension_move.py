@@ -1,8 +1,8 @@
 """The old extension page redirects to FORRT ORE.
 
-The old browser extension page redirects to FORRT ORE outside staging. Staging
-leaves the separate extension site intact, and robots.txt drops the retired
-extension sitemap URL.
+The old browser extension page redirects to FORRT ORE and carries its social
+card outside staging. Staging leaves the separate extension site intact, and
+robots.txt drops the retired extension sitemap URL.
 """
 
 import os
@@ -38,6 +38,12 @@ def check(site):
         if (redirect is None or redirect.refreshes != [f"0; url={target}"]
                 or redirect.canonical != target or target not in redirect.anchors):
             failures.append(f"{old_path} (missing instant redirect, canonical URL or fallback link)")
-        elif not all(redirect.meta.get(key) == card for key in ("og:image", "twitter:image")):
-            failures.append(f"{old_path} (link preview does not show the FORRT ORE card)")
+        else:
+            meta = redirect.meta
+            if (meta.get("og:image") != card or meta.get("twitter:image") != card
+                    or meta.get("twitter:card") != "summary_large_image"
+                    or not all(meta.get(f"og:{field}", "").strip()
+                               and meta[f"og:{field}"] == meta.get(f"twitter:{field}")
+                               for field in ("title", "description"))):
+                failures.append(f"{old_path} (link preview does not show the FORRT ORE card)")
     return failures

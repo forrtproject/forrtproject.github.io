@@ -11,8 +11,24 @@ from seo_checks._site import load_site  # noqa: E402
 MOVED = ("<link rel='canonical' href='https://forrt.org/forrt-ore/'>"
          "<meta http-equiv='refresh' content='0; url=https://forrt.org/forrt-ore/'>"
          "<a href='https://forrt.org/forrt-ore/'>Continue</a>")
-PREVIEW = ("<meta property='og:image' content='https://forrt.org/forrt-ore/img/og-card.png'>"
-           "<meta name='twitter:image' content='https://forrt.org/forrt-ore/img/og-card.png'>")
+CARD_IMAGE = "https://forrt.org/forrt-ore/img/og-card.png"
+PREVIEW_TAGS = {
+    "og:title": "FORRT ORE",
+    "og:description": "The Open Research Extension",
+    "og:image": CARD_IMAGE,
+    "twitter:card": "summary_large_image",
+    "twitter:title": "FORRT ORE",
+    "twitter:description": "The Open Research Extension",
+    "twitter:image": CARD_IMAGE,
+}
+
+
+def preview_meta(key, value):
+    attribute = "property" if key.startswith("og:") else "name"
+    return f"<meta {attribute}='{key}' content='{value}'>"
+
+
+PREVIEW = "".join(preview_meta(key, value) for key, value in PREVIEW_TAGS.items())
 
 
 def move_failures(page=MOVED + PREVIEW, robots="User-agent: *\nAllow: /\n"):
@@ -38,9 +54,16 @@ class ExtensionMoveCheck(unittest.TestCase):
                 self.assertIn("missing instant redirect", move_failures(MOVED.replace(part, "br") + PREVIEW)[0])
 
     def test_missing_link_preview_fails(self):
-        for tag in ("og:image", "twitter:image"):
-            with self.subTest(tag):
-                page = MOVED + PREVIEW.replace(tag, "description")
+        for key, value in PREVIEW_TAGS.items():
+            with self.subTest(key):
+                page = MOVED + PREVIEW.replace(preview_meta(key, value), "")
+                self.assertIn("link preview", move_failures(page)[0])
+
+    def test_wrong_link_preview_image_fails(self):
+        for key in ("og:image", "twitter:image"):
+            with self.subTest(key):
+                other_image = preview_meta(key, "https://forrt.org/other.png")
+                page = MOVED + PREVIEW.replace(preview_meta(key, CARD_IMAGE), other_image)
                 self.assertIn("link preview", move_failures(page)[0])
 
     def test_staging_must_not_replace_the_extension_site(self):

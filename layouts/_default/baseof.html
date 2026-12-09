@@ -5,6 +5,9 @@
         "Title" "FORRT ORE — the Open Research Extension"
         "Description" "A free browser extension that shows replications, retractions, PubPeer discussion and open-access copies for every paper you read."
         "Image" "https://forrt.org/forrt-ore/img/og-card.png"
+        "ImageType" "image/png"
+        "ImageWidth" 1200
+        "ImageHeight" 630
         "ImageAlt" "FORRT ORE: replications, retractions and PubPeer on every paper you read" -}}
   {{- $redirect := partial "redirect_page.html" (dict "Permalink" "https://forrt.org/forrt-ore/" "Preview" $preview) -}}
   {{- (resources.FromString "chromium-extension/index.html" $redirect).Publish -}}
