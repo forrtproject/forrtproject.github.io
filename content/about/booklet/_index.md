@@ -22,7 +22,7 @@ summary = "A 20-page introduction to FORRT and its projects."
   ]
 [[inside]]
   key = "res"
-  title = "Meta-Science & Research"
+  title = "Metascience & Research"
   pages = [
     { title = "Replications: FReD and the Annotator", page = 7, url = "replication-hub/" },
     { title = "Handbook for reproduction and replication studies", page = 8, url = "https://forrt.org/replication-handbook/" },

@@ -19,7 +19,7 @@ weight = 20
 
 [[area]]
   key = "res"
-  title = "Meta-Science & Research"
+  title = "Metascience & Research"
   blurb = "Track, explore, conduct and share reproduction and replication studies."
   image = "area-research"
   alt = "An open notebook whose two pages show the same bar chart built from bricks."

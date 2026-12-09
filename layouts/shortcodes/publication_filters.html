@@ -33,12 +33,12 @@
         <label class="filter-section-title" for="pub-focus-select">Research area</label>
         <select id="pub-focus-select" class="partner-select" autocomplete="off">
             <option value="all">All areas</option>
-            {{ range $areas }}<option value="{{ .value }}">{{ .label }}</option>
+            {{ range $areas }}<option value="{{ .name }}">{{ .name }}</option>
             {{ end }}
         </select>
         <div id="pill-bar-focus" class="pill-bar" role="group" aria-label="Research area">
             <button type="button" class="filter-pill active" aria-pressed="true" data-group="focus" data-value="all">All areas</button>
-            {{ range $areas }}<button type="button" class="filter-pill" aria-pressed="false" data-group="focus" data-value="{{ .value }}" data-area="{{ .area }}">{{ .label }}</button>
+            {{ range $areas }}<button type="button" class="filter-pill" aria-pressed="false" data-group="focus" data-value="{{ .name }}" data-area="{{ .area }}">{{ .name }}</button>
             {{ end }}
         </div>
     </div>
