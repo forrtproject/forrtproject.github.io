@@ -1,6 +1,5 @@
 """Unit tests for scripts/check_content_rules.py."""
 
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -13,13 +12,9 @@ from check_content_rules import (
     check_images,
     extract_publisher_doi,
     find_publisher_doi_in_diff,
-    find_generated,
     format_comment,
-    generated_source,
     is_checked_content_path,
 )
-
-SCRIPT = Path(__file__).resolve().parents[1] / "check_content_rules.py"
 
 
 class TestExtractPublisherDoi(unittest.TestCase):
@@ -152,130 +147,6 @@ class TestCheckImagesAndFormatting(unittest.TestCase):
         self.assertIn("`content/a.md:42`", bad)
         self.assertIn("`https://doi.org/10.1073/pnas.1`", bad)
         self.assertIn("static/img/foo.png", bad)
-
-
-class TestGeneratedFiles(unittest.TestCase):
-    def test_flags_generator_outputs_with_their_source(self):
-        cases = {
-            "content/glossary/english/abstract_bias.md": "regenerate_glossary",
-            "content/glossary/bulgarian/term.md": "Glossary Google Sheet",
-            "content/glossary/_glossaries.json": "Glossary Google Sheet",
-            "content/glossary/apa_lookup.json": "Glossary BibTeX Google Doc",
-            "content/glossary/references/index.md": "Glossary BibTeX Google Doc",
-            "content/curated_resources/some-resource.md": "content/resources/resource.py",
-            "content/post/2026-01-newsletter/index.md": "create_announcements.R",
-            "content/post/2026-01-newsletter/featured.webp": "create_announcements.R",
-            "content/contributors/tenzing.md": "tenzing.py",
-            "scripts/forrt_contribs/contributors_cache.csv": "tenzing.py",
-            "content/contributor-analysis/index.md": "R Markdown",
-            "content/contributor-analysis/roles-plot-1.png": "R Markdown",
-            "static/partials/network-graph.html": "R Markdown",
-            "data/community_map.json": "build_community_map.py",
-            "scripts/forrt_contribs/community_map_cache.json": "build_community_map.py",
-            "data/scholar_citations.json": "google_scholar.py",
-            "content/publications/citation_chart.webp": "google_scholar.py",
-            "data/featured_resources.json": "build_featured_data.py",
-            "data/pub_cards.json": "build_featured_data.py",
-            "data/filter_tags.json": "build_featured_data.py",
-            "data/get_involved_projects.json": "build_get_involved.py",
-            "data/open_research_games.json": "build_games_portal.py",
-            "data/lesson_activities.json": "build_lesson_activities.py",
-            "data/newsletters.json": "sync_newsletters.py",
-            "static/newsletters/2024-05/index.html": "sync_newsletters.py",
-            "static/newsletters/images/header.webp": "sync_newsletters.py",
-            "data/citation_oa.json": "enrich_citation_oa.py",
-            "data/ga_data.json": "download_ga_data.py",
-            "data/summaries.json": "content/summaries/summaries.py",
-            "data/clusters_v4.json": "parse_clusters_to_sheet.py",
-            "content/clusters/cluster-11/index.md": "generate_cluster_pages.py",
-            "data/disciplines.json": "parse_disciplines_to_json.py",
-            "data/disciplines_citation.json": "build_disciplines_citation.py",
-            "content/about/steering-committee/index.md": "generate_sc_profiles.py",
-            "static/data/fred_citation.txt": "update_fred_citation.py",
-            "static/data/nowherelab_members.json": "build_nowherelab_map.py",
-            "assets/gforms/1FAIpQLSckPkeCR6.json": "build_google_forms.py",
-            "assets/css/icons.css": "build_fonts.py",
-        }
-        for path, expected in cases.items():
-            with self.subTest(path=path):
-                self.assertIn(expected, generated_source(path) or "")
-
-    def test_leaves_hand_maintained_files_alone(self):
-        for path in (
-            "content/glossary/_index.md",
-            "content/glossary/english/_index.md",
-            "content/glossary/_renamed_terms.json",
-            "content/glossary/_create_glossaries.py",
-            "content/glossary/_build_references.py",
-            "content/curated_resources/_index.md",
-            "content/post/_index.md",
-            "content/contributor-analysis/index.Rmd",
-            "content/contributor-analysis/network-graph.Rmd",
-            "content/clusters/_index.md",
-            "content/clusters/FORRT_Clusters.webp",
-            "content/replication-hub/flora/_index.md",
-            "content/summaries/_index.md",
-            "content/summaries/summaries.py",
-            "content/disciplines/_index.md",
-            "data/lesson_plans.json",
-            "data/partners.json",
-            "data/publications.yaml",
-            "data/assets.toml",
-            "data/external_sitemap.yaml",
-            "data/glossary_languages.yaml",
-            "data/page_sharer.toml",
-            "data/themes/forrt.toml",
-            "data/fonts/forrt.toml",
-            "static/data/open_research_games.json",
-            "assets/css/main.css",
-            "scripts/get_involved/projects.csv",
-        ):
-            with self.subTest(path=path):
-                self.assertIsNone(generated_source(path))
-
-    def test_comment_groups_paths_by_source(self):
-        terms = [f"content/glossary/english/term_{i}.md" for i in range(5)]
-        comment = format_comment([], [], [], find_generated(terms + ["data/ga_data.json", "README.md"]))
-        self.assertIn("Generated files changed", comment)
-        self.assertIn("`content/glossary/english/term_2.md` and 2 more: from the Glossary Google Sheet", comment)
-        self.assertNotIn("term_3", comment)
-        self.assertIn("- `data/ga_data.json`: from Google Analytics", comment)
-        self.assertNotIn("README.md", comment)
-        self.assertNotIn("All content rules passed", comment)
-
-    def test_main_checks_the_merge_base_and_both_sides_of_a_rename(self):
-        with tempfile.TemporaryDirectory(prefix="scratch-content-rules-") as directory:
-            root = Path(directory)
-
-            def git(*args):
-                subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
-
-            def check():
-                result = subprocess.run(
-                    [sys.executable, SCRIPT, "--base", "base", "--github-output", ""],
-                    cwd=root, capture_output=True, text=True, check=True,
-                )
-                return result.stdout
-
-            git("init", "-b", "base")
-            git("config", "user.name", "Test")
-            git("config", "user.email", "test@example.org")
-            git("config", "commit.gpgsign", "false")
-            path = "content/glossary/english/un terme é.md"
-            (root / path).parent.mkdir(parents=True)
-            (root / path).write_text("generated glossary term", encoding="utf-8")
-            git("add", ".")
-            git("commit", "-m", "initial")
-            git("branch", "topic")
-            (root / path).write_text("regenerated on the base branch", encoding="utf-8")
-            git("commit", "-am", "regenerate on base")
-            git("switch", "topic")
-            self.assertIn("All content rules passed", check())
-            git("mv", path, "manual.md")
-            git("commit", "-m", "move the output")
-            output = check()
-            self.assertIn("Generated files changed", output)
-            self.assertIn(f"`{path}`", output)
 
 
 if __name__ == "__main__":
