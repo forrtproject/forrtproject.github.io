@@ -11,9 +11,11 @@ from seo_checks._site import load_site  # noqa: E402
 MOVED = ("<link rel='canonical' href='https://forrt.org/forrt-ore/'>"
          "<meta http-equiv='refresh' content='0; url=https://forrt.org/forrt-ore/'>"
          "<a href='https://forrt.org/forrt-ore/'>Continue</a>")
+PREVIEW = ("<meta property='og:image' content='https://forrt.org/forrt-ore/img/og-card.png'>"
+           "<meta name='twitter:image' content='https://forrt.org/forrt-ore/img/og-card.png'>")
 
 
-def move_failures(page=MOVED, robots="User-agent: *\nAllow: /\n"):
+def move_failures(page=MOVED + PREVIEW, robots="User-agent: *\nAllow: /\n"):
     """The check on a build with this old extension page and robots.txt (None: no file)."""
     with tempfile.TemporaryDirectory() as public:
         if page is not None:
@@ -33,7 +35,13 @@ class ExtensionMoveCheck(unittest.TestCase):
         self.assertIn("missing instant redirect", move_failures(page=None)[0])
         for part in MOVED.split("><"):
             with self.subTest(part):
-                self.assertIn("missing instant redirect", move_failures(MOVED.replace(part, "br"))[0])
+                self.assertIn("missing instant redirect", move_failures(MOVED.replace(part, "br") + PREVIEW)[0])
+
+    def test_missing_link_preview_fails(self):
+        for tag in ("og:image", "twitter:image"):
+            with self.subTest(tag):
+                page = MOVED + PREVIEW.replace(tag, "description")
+                self.assertIn("link preview", move_failures(page)[0])
 
     def test_staging_must_not_replace_the_extension_site(self):
         robots = "User-agent: *\nDisallow: /\n"

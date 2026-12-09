@@ -11,6 +11,7 @@ import os
 def check(site):
     public_dir = site.public_dir
     target = "https://forrt.org/forrt-ore/"
+    card = "https://forrt.org/forrt-ore/img/og-card.png"
     old_path = "chromium-extension/index.html"
     failures = []
     staging = False
@@ -37,4 +38,6 @@ def check(site):
         if (redirect is None or redirect.refreshes != [f"0; url={target}"]
                 or redirect.canonical != target or target not in redirect.anchors):
             failures.append(f"{old_path} (missing instant redirect, canonical URL or fallback link)")
+        elif not all(redirect.meta.get(key) == card for key in ("og:image", "twitter:image")):
+            failures.append(f"{old_path} (link preview does not show the FORRT ORE card)")
     return failures
