@@ -7,7 +7,7 @@
     "related_terms": [
         "Center for Open Science (COS)",
         "Open Educational Resources (OERs)",
-        "Open scholarship",
+        "Open Scholarship",
         "Open Science"
     ],
     "references": [
@@ -34,5 +34,5 @@
     "aliases": [
         "/glossary/turkish/acık_akademi_bilgi_tabanı_oskb_open_scholarship_knowledge_base_"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

@@ -5,13 +5,12 @@
     "sort_key": "multi-analytiker:innen-studien [multi-analyst studies]",
     "definition": "In typischen empirischen Studien führt ein:e einzige:r Forschende:r oder ein Forschungsteam die Analyse durch, was zu Unsicherheit darüber führt, inwieweit die Wahl der Analyse die Ergebnisse beeinflusst. Bei Studien mit mehreren Analytiker:innen analysieren zwei oder mehr Forschende unabhängig voneinander dieselbe Forschungsfrage oder Hypothese anhand desselben Datensatzes. Laut Aczel und Kollegen (2021) kann ein Multi-Analytiker:innen-Ansatz vorteilhaft sein, um das Vertrauen in ein bestimmtes Ergebnis zu erhöhen, die Auswirkungen der analytischen Präferenzen verschiedener Forschungsteams aufzudecken und die Variabilität solcher analytischen Ansätze hervorzuheben.",
     "related_terms": [
-        "Analytic flexibility",
-        "Crowdsourcing science",
-        "Data Analysis",
-        "Garden of Forking Paths",
-        "Multiverse Analysis",
-        "Researcher Degrees of Freedom",
-        "Scientific Transparency"
+        "Analytic Flexibility",
+        "Crowdsourced Research",
+        "Garden of forking paths",
+        "Multiverse analysis",
+        "Researcher degrees of freedom",
+        "Transparency"
     ],
     "references": [
         "Aczel, B., Szaszi, B., Nilsonne, G., Van den Akker, O., Albers, C. J., van Assen, M. A. L. M., ..., & Wagenmakers, E. (2021). <i>Guidance for Multi-Analyst Studies</i>. https://doi.org/10.31222/osf.io/5ecnh",
@@ -40,5 +39,5 @@
         "Helena Hartmann",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }
