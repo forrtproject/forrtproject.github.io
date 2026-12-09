@@ -2674,12 +2674,11 @@ summary.clusters-overview__heading::before{content:"";width:0;height:0;border-le
    counts and sidebar entries, the filter toggle, and the strip of downloads inside a sub-cluster. */
 .lp-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--edu);margin-left:8px;vertical-align:.08em;flex-shrink:0}
 .cluster-stats .lp-dot,.cluster-hero__counts .lp-dot{margin-left:0}
-/* Sidebar sub-cluster: the badge holds only the dot, which keeps to the right edge under its cluster's dot.
-   Disciplines' sidebar reuses these classes for its counts, which keep their padding. */
-.cluster-nav-subs .badge:has(.lp-dot){padding:0}
+/* Sidebar sub-cluster: the badge holds only the dot, which keeps to the right edge under its cluster's dot. */
+.cluster-nav-subs .badge{padding:0}
 .cluster-nav-subs .badge .lp-dot{margin:0 -2px 0 0;vertical-align:.05em}
 .lp-filter-toggle .lp-dot{margin:0 6px 0 0}
-/* A cluster heading in the sidebar: the dot keeps to the right edge, beside the sub-clusters' counts, however the name wraps. */
+/* A cluster heading in the sidebar: the dot keeps to the right edge, above the sub-clusters' dots, however the name wraps. */
 .cluster-nav-heading .lp-dot{margin-left:auto}
 .lp-strip{background:#fff;border:1px solid var(--line);border-left:4px solid var(--edu);border-radius:var(--r-small);padding:10px 14px;margin:4px 0 14px;max-width:760px}
 .lp-strip__label{display:block;font:700 15px/1.35 var(--text);color:var(--edu);margin-bottom:6px}
