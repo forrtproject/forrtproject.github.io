@@ -2643,12 +2643,6 @@ summary.clusters-overview__heading::before{content:"";width:0;height:0;border-le
 /* The introduction and the closing invitation keep to the reading measure. */
 .clusters-intro:has(.disciplines-partner) .intro-paragraph,.disciplines-form{max-width:38em}
 .clusters-display-section > .wrap > .disciplines-attribution{margin-left:0}
-/* The bricks above lead to the fields, so on a wide screen the side list would repeat them; the panels take the width.
-   Phones keep the list as their drawer. */
-@media(min-width:992px){
-  #disciplines-layout #clusters-sidebar{display:none}
-  #disciplines-layout .clusters-content{flex:0 0 100%;max-width:100%}
-}
 .disciplines-form a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){
   .brick-row.disc-fields .action-cards>li:last-child:nth-child(odd){grid-column:1/-1}
