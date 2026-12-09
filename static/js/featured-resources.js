@@ -994,7 +994,7 @@
             sec.countWrap.textContent = res.matchCount + ' of ' + sec.totalCount + ' shown';
             sec.countWrap.title = 'References shown with the current filters, of all in this group';
           } else if (res.matchCount < sec.totalCount) {
-            sec.countWrap.textContent = res.matchCount + ' of ' + sec.totalCount + ' references';
+            sec.countWrap.textContent = res.matchCount + ' of ' + sec.totalCount + (sec.totalCount === 1 ? ' reference' : ' references');
             sec.countWrap.title = 'Tick "Show specialist resources" above to include specialist references';
           } else {
             sec.countWrap.textContent = sec.totalCount + (sec.totalCount === 1 ? ' reference' : ' references');
