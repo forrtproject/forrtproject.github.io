@@ -15,15 +15,18 @@ import html
 import os
 import re
 
+# Quotes optional: deploy.yaml builds with --minify, which drops them from attribute
+# values that need none (class=crumbs, href=/resources/). The og:title content keeps
+# its quotes, because " | FORRT" always gives it a space.
 TITLE = re.compile(r"<title>(.*?)</title>", re.S)
-OG_TITLE = re.compile(r'<meta property="og:title" content="([^"]*)"')
+OG_TITLE = re.compile(r'<meta property="?og:title"? content="([^"]*)"')
 H1 = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S)
-CRUMBS = re.compile(r'<nav class="crumbs"[^>]*>(.*?)</nav>', re.S)
-CURRENT = re.compile(r'aria-current="page">(.*?)</span>', re.S)
-BACK = re.compile(r'<a href="[^"]*/resources/?">(.*?)</a>', re.S)
+CRUMBS = re.compile(r'<nav class="?crumbs(?=[\s">])"?[^>]*>(.*?)</nav>', re.S)
+CURRENT = re.compile(r'aria-current="?page"?>(.*?)</span>', re.S)
+BACK = re.compile(r'<a href="?[^"\s>]*/resources/?"?>(.*?)</a>', re.S)
 SUFFIX = re.compile(r"\s+\|\s+FORRT$")
-LEDE = re.compile(r'<p class="lede">(.*?)</p>', re.S)
-TOPICS = re.compile(r'<h2 id="topics-h">(.*?)</h2>', re.S)
+LEDE = re.compile(r'<p class="?lede"?>(.*?)</p>', re.S)
+TOPICS = re.compile(r'<h2 id="?topics-h"?>(.*?)</h2>', re.S)
 
 
 def _text(pattern, page):

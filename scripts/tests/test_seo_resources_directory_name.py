@@ -1,3 +1,4 @@
+import re
 import sys
 import tempfile
 import unittest
@@ -23,6 +24,11 @@ def resource(back="Curated Resources"):
     return f'<nav class="crumbs"><a href="/">Home</a> / <a href="/resources/">{back}</a></nav><h1>A resource</h1>'
 
 
+def minified(page):
+    """Drop quotes from attribute values that need none, as hugo --minify does in deploy.yaml."""
+    return re.sub(r'="([^"\s=<>`\']+)"', r"=\1", page)
+
+
 class ResourcesDirectoryNameCheck(unittest.TestCase):
     def failures(self, pages):
         pages = {"index.html": home(), **pages}
@@ -36,6 +42,17 @@ class ResourcesDirectoryNameCheck(unittest.TestCase):
     def test_one_name_passes(self):
         self.assertEqual(self.failures({"resources/index.html": directory(),
                                         "curated_resources/a/index.html": resource()}), [])
+
+    def test_minified_build_passes(self):
+        pages = {"index.html": minified(home()), "resources/index.html": minified(directory()),
+                 "curated_resources/a/index.html": minified(resource())}
+        self.assertIn("<nav class=crumbs>", pages["curated_resources/a/index.html"])
+        self.assertEqual(self.failures(pages), [])
+
+    def test_minified_build_with_another_name_fails(self):
+        self.assertEqual(self.failures({"resources/index.html": minified(directory()),
+                                        "curated_resources/a/index.html": minified(resource("Teaching resources"))}),
+                         ["curated_resources/a/index.html"])
 
     def test_any_other_name_on_the_directory_fails(self):
         for changed in ({"title": "Resources"}, {"og": "Resources"}, {"h1": "Teaching resources"},
