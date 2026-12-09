@@ -113,10 +113,7 @@
         <div class="fr-cards-list">
           {{ range $pi, $pub := $sc.publications }}
           {{ $card := false }}
-          {{/* pub_cards.json keys are lower-case DOIs; the clusters data keeps each DOI's own case (#1370).
-               The cards' data-doi uses the same key, which featured-resources.js looks up. */}}
-          {{ $doiKey := lower (.doi | default "") }}
-          {{ if and $doiKey $pubCards }}{{ $card = index $pubCards $doiKey }}{{ end }}
+          {{ if and .doi $pubCards }}{{ $card = index $pubCards .doi }}{{ end }}
           {{ if $card }}
           {{ $recs := $card.recommendations }}
           {{ $hasRecs := and $featuredEnabled $recs (gt (len $recs) 0) }}
@@ -124,18 +121,18 @@
           {{ if $hasRecs }}
           {{/* Recommended: side-by-side card with testimonial */}}
           <div class="fr-card"
-               data-doi="{{ $doiKey }}"
+               data-doi="{{ .doi }}"
                data-focus="{{ $card.focus }}" data-type="{{ $card.resource_type }}"
                data-specificity="{{ cond (eq $card.specificity "Narrow") "narrow" "broad" }}">
             <div class="fr-resource">
               {{ partial "clusters/card_head.html" (dict "focus" $card.focus "type" $card.resource_type "title" $card.title "doi" .doi "cls" "fr") }}
               {{ with $card.summary }}<div class="fr-summary">{{ . }}</div>{{ end }}
               <div class="fr-actions">
-                <button type="button" class="fr-ref-trigger" data-doi="{{ $doiKey }}" aria-haspopup="dialog" aria-label="Reference for {{ $card.short_ref }}">
+                <button type="button" class="fr-ref-trigger" data-doi="{{ .doi }}" aria-haspopup="dialog" aria-label="Reference for {{ $card.short_ref }}">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 5h6M5 8h6M5 11h3"/></svg>
                   {{ $card.short_ref }}
                 </button>
-                <button class="fr-bookmark-btn" data-doi="{{ $doiKey }}">
+                <button class="fr-bookmark-btn" data-doi="{{ .doi }}">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h10v13l-5-3.5L3 15V2z"/></svg>
                   <span>Save</span>
                 </button>
@@ -180,7 +177,7 @@
 
           {{ else }}
           {{/* Regular compact card */}}
-          <div class="fc-card" data-doi="{{ $doiKey }}"
+          <div class="fc-card" data-doi="{{ .doi }}"
                data-focus="{{ $card.focus }}" data-type="{{ $card.resource_type }}"
                data-specificity="{{ cond (eq $card.specificity "Narrow") "narrow" "broad" }}">
             <div class="fc-body">
@@ -189,15 +186,15 @@
               <div class="fc-summary">{{ . }}</div>
               {{ end }}
               <div class="fc-actions">
-                <button type="button" class="fr-ref-trigger" data-doi="{{ $doiKey }}" aria-haspopup="dialog" aria-label="Reference for {{ $card.short_ref }}">
+                <button type="button" class="fr-ref-trigger" data-doi="{{ .doi }}" aria-haspopup="dialog" aria-label="Reference for {{ $card.short_ref }}">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 5h6M5 8h6M5 11h3"/></svg>
                   {{ $card.short_ref }}
                 </button>
-                <button class="fr-bookmark-btn" data-doi="{{ $doiKey }}">
+                <button class="fr-bookmark-btn" data-doi="{{ .doi }}">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h10v13l-5-3.5L3 15V2z"/></svg>
                   <span>Save</span>
                 </button>
-                <button class="fc-vote-btn" data-doi="{{ $doiKey }}">
+                <button class="fc-vote-btn" data-doi="{{ .doi }}">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 14H3a1 1 0 01-1-1V8a1 1 0 011-1h2m0 7V7m0 7h6.28a2 2 0 001.94-1.52l1.07-4.28A1 1 0 0014.32 7H10.5l.64-3.18a1.26 1.26 0 00-1.22-1.52h-.17a1 1 0 00-.85.47L5 7"/></svg>
                   <span class="fc-vote-count">{{ with $card.vote_base }}{{ . }}{{ else }}0{{ end }}</span>
                 </button>
