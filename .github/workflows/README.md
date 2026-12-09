@@ -106,7 +106,7 @@ Besides checking links, it compares `assets/gforms/` with the live Google Forms.
 |---------|---------|
 | Pull requests | PR branches |
 
-Runs every test in `scripts/tests/` (including the SEO checks and the clusters parser and sub-cluster counts) and `scripts/test_parse_disciplines_gdoc.py`.
+Runs the unit tests in `scripts/tests/` (HTML check runner, data-artifact overlay logic and client-side citation matcher).
 
 ### [check_content_rules.yaml](check_content_rules.yaml)
 **Content policy checks in PRs**
