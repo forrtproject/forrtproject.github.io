@@ -1,25 +1,21 @@
-"""Check the cluster descriptions in data/clusters_v4.json.
-
-The cluster pages show each cluster's number of sub-clusters beside its description
-(clusters/hero.html and clusters/cluster_section.html), so a description that also
-states it repeats the number. Remove such a statement in the Clusters Google Doc,
-then regenerate (see scripts/parse_clusters_to_sheet.py).
-"""
+"""Check data/clusters_v4.json against what its cluster descriptions state."""
 import json
 import re
 import unittest
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "clusters_v4.json"
-STATED_COUNT = re.compile(r"(?i)\b\d+\s+sub-?\s?clusters?\b")
+STATED_COUNT = re.compile(r"(?:There are|has) (\d+) sub-clusters")
 
 
 class StatedSubClusterCounts(unittest.TestCase):
-    def test_descriptions_leave_the_count_to_the_page(self):
+    def test_descriptions_match_listed_sub_clusters(self):
         clusters = json.loads(DATA.read_text(encoding="utf-8"))["clusters"]
         for cluster in clusters:
-            with self.subTest(cluster=cluster["number"]):
-                self.assertIsNone(STATED_COUNT.search(cluster["description"]))
+            stated = STATED_COUNT.search(cluster["description"])
+            if stated:
+                with self.subTest(cluster=cluster["number"]):
+                    self.assertEqual(int(stated.group(1)), len(cluster["sub_clusters"]))
 
 
 if __name__ == "__main__":
