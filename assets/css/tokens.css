@@ -35,6 +35,13 @@
   --out-not-replicated:#b4462b;--out-not-replicated-bg:#fae4dd;
   --out-reversed:#7e2f6c;--out-reversed-bg:#f4e2f0;
   --out-no-status:#7b8794;--out-no-status-bg:#eef1f3;
+  /* Kinds of resource on the Disciplines page (disciplines/colors.html): kept clear of the four area colours and
+     of the wine of that page's field bricks. General is the neutral --soft and Open Methods reuses --brick4; the
+     other three are their own. Each meets 4.5:1 with white text and 3:1 on the page and --surface. Pairs of about
+     the same lightness (General and Open Methods; Open Outputs and Open Education) differ between blue and yellow,
+     which red-green colour blindness keeps; the three yellow-greens (Open Data, Open Methods, Open Education)
+     differ only in lightness there. */
+  --kind-general:var(--soft);--kind-data:#1c500e;--kind-methods:var(--brick4);--kind-outputs:#a1628d;--kind-education:#737b2f;
   /* Type */
   --display:'Newsreader',Georgia,'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2',serif;
   --text:'Source Sans 3','Source Sans Pro',system-ui,'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2',sans-serif;

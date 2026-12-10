@@ -6,13 +6,11 @@
     "definition": "Açık veri, başkaları tarafından kısıtlama olmaksızın serbestçe ve kolayca erişilebilir olan verileri ifade eder, \"Açık veri ve içerik herkes tarafından herhangi bir amaç için serbestçe kullanılabilir, değiştirilebilir ve paylaşılabilir\" (Open Knowledge Foundation, n.d.). Açık veriler, atıf yapma ve paylaşma gereksinimine tabidir, bu nedenle uygun Açık Lisansları dikkate almak önemlidir. Hassas veya zamana duyarlı veri setleri, veri bütünlüğünün korunmasını sağlamak için ambargo altına alınabilir veya daha seçici erişim seçenekleriyle paylaşılabilir.",
     "related_terms": [
         "Badges (Open Science)",
-        "Data availability",
         "FAIR principles",
         "Metadata",
         "Open Licenses",
         "Open Material",
-        "Reproducibility",
-        "Secondary data analysis"
+        "Reproducibility"
     ],
     "references": [
         "Open Knowledge Foundation. (n.d.). <i>The Open Definition</i>. https://opendefinition.org/",
@@ -41,5 +39,5 @@
     "translation_reviewed_by": [
         "Merve Öztürk"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }
