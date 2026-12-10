@@ -6,6 +6,7 @@ name: Check Content Rules
 # Purpose: Validates PR content policies in one lightweight runner (advisory warnings):
 #   1. WebP image policy (flags PNG/JPG/JPEG files and local references)
 #   2. Canonical DOI links (flags newly added publisher URLs with embedded DOIs)
+#   3. Generated files (flags edits to files a generator rewrites, naming its source)
 # Triggers: PR opened, synchronized, or reopened
 
 on:

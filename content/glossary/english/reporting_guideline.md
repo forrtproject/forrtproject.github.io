@@ -5,10 +5,8 @@
     "sort_key": "reporting guideline",
     "definition": "A reporting guideline is a “checklist, flow diagram, or structured text to guide authors in reporting a specific type of research, developed using explicit methodology.” (EQUATOR Network, n.d.). Reporting guidelines provide the minimum guidance required to ensure that research findings can be appropriately interpreted, appraised, synthesized and replicated. Their use often differs per scientific journal or publisher.",
     "related_terms": [
-        "CONSORT",
         "Non-Intervention, Reproducible, and Open Systematic Reviews (NIRO-SR)",
-        "PRISMA",
-        "STROBE"
+        "PRISMA"
     ],
     "references": [
         "Moher, D., Liberati, A., Tetzlaff, J., & Altman, D. (2009). Preferred Reporting Items for Systematic Reviews and Meta-Analyses: The PRISMA Statement. <i>PLoS Medicine</i>, <i>6</i>(7), e1000097. https://doi.org/10.1371/journal.pmed.1000097",
@@ -32,5 +30,5 @@
     "aliases": [
         "/glossary/reporting_guideline"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

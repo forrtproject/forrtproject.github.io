@@ -8,7 +8,6 @@
         "Objectivity",
         "Peer review",
         "Public Trust in Science",
-        "Publication ethics",
         "Transparency"
     ],
     "references": [
@@ -31,5 +30,5 @@
     "translation_reviewed_by": [
         "Elif Baştan"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }
