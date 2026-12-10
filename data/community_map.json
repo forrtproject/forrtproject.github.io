@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "summary": {
-    "total_contributors": 670,
-    "contributors_with_orcid": 537,
-    "mapped_contributors": 516,
+    "total_contributors": 671,
+    "contributors_with_orcid": 538,
+    "mapped_contributors": 517,
     "country_only_contributors": 4,
     "unresolved_orcid_contributors": 17,
     "coverage_pct": 77,
     "orcid_coverage_pct": 96,
-    "cities": 256,
+    "cities": 257,
     "countries": 56,
     "city_countries": 56,
     "continents": 6,
     "sources": {
-      "orcid_current": 431,
+      "orcid_current": 432,
       "openalex": 78,
       "orcid_past": 7
     }
@@ -2088,6 +2088,15 @@
       "count": 1,
       "lat": 42.69751,
       "lon": 23.32415
+    },
+    {
+      "city": "Surat",
+      "country": "India",
+      "country_code": "IN",
+      "label": "Surat, India",
+      "count": 1,
+      "lat": 21.19594,
+      "lon": 72.83023
     },
     {
       "city": "Suzhou",

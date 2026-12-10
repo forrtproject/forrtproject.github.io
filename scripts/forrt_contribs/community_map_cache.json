@@ -5278,6 +5278,16 @@
       "status": "unresolved",
       "source": "none",
       "checked": "2026-12-09"
+    },
+    "0009-0007-3939-3672": {
+      "status": "city",
+      "source": "orcid_current_employment",
+      "city": "Surat",
+      "country": "India",
+      "country_code": "IN",
+      "lat": 21.19594,
+      "lon": 72.83023,
+      "checked": "2026-12-10"
     }
   },
   "geo": {
@@ -7920,6 +7930,13 @@
         "country_code": "CN",
         "lat": 31.30408,
         "lon": 120.59538
+      },
+      "https://ror.org/04frnz493": {
+        "city": "Surat",
+        "country": "India",
+        "country_code": "IN",
+        "lat": 21.19594,
+        "lon": 72.83023
       }
     },
     "grid": {
