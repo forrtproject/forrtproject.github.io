@@ -5,9 +5,7 @@
     "sort_key": "ontoloji (yapay zeka) [ontology (artificial intelligence)]",
     "definition": "İncelenen varlıkların doğasını ve aralarındaki ilişkileri sınıflandırmaya ve açıklamaya yardımcı olan bir konu alanındaki aksiyomlar kümesi.",
     "related_terms": [
-        "Axiology",
-        "Epistemology",
-        "Taxonomy"
+        "Epistemology"
     ],
     "references": [
         "Noy, N. F., & McGuinness, D. L. (2001). <i>Ontology development 101: A guide to creating your first ontology</i>. https://protege.stanford.edu/publications/ontology_development/ontology101.pdf"
@@ -32,5 +30,5 @@
     "aliases": [
         "/glossary/turkish/ontoloji_yapay_zeka_"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

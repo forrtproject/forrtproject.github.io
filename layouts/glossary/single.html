@@ -249,21 +249,8 @@
                  only when the translated title does not already contain the English words, e.g. "Ödeme Duvarı (Paywall)".
                  A name is matched in full first, so
                  "Model (philosophy)" and "Model (statistical)" stay apart, then without its bracketed qualifier. */}}
-            {{ $index := dict }}{{ $exact := dict }}
-            {{ range slice "english" $lang }}
-              {{ range where (where site.RegularPages "Type" "glossary") "File.Dir" (printf "glossary/%s/" .) }}
-                {{ $page := . }}
-                {{ $names := slice .Title }}
-                {{ with findRESubmatch `\[(.*)\]\s*$` .Title 1 }}{{ $names = $names | append (index (index . 0) 1) }}{{ end }}
-                {{ with .Params.en_title }}{{ $names = $names | append . }}{{ end }}
-                {{ range $names }}
-                  {{ $key := . | replaceRE `[*\\]` "" | replaceRE `\s*\(.*?\)` "" | replaceRE `\s*\[.*\]\s*$` "" | lower | replaceRE `[^\p{L}\p{N}]+` "" }}
-                  {{ if $key }}{{ $index = merge $index (dict $key $page) }}{{ end }}
-                  {{ $full := . | replaceRE `[*\\]` "" | replaceRE `\s*\[.*\]\s*$` "" | lower | replaceRE `[^\p{L}\p{N}]+` "" }}
-                  {{ if $full }}{{ $exact = merge $exact (dict $full $page) }}{{ end }}
-                {{ end }}
-              {{ end }}
-            {{ end }}
+            {{ $lookup := partialCached "glossary_related_index" $lang $lang }}
+            {{ $index := $lookup.index }}{{ $exact := $lookup.exact }}
             {{/* Terms with a page are cards with the start of their definition, as on the glossary hub; terms without
                  one follow as plain text (DESIGN.md §5). */}}
             {{ $related_pages := slice }}{{ $unlinked := slice }}

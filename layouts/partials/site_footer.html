@@ -1,4 +1,5 @@
-{{/* Doors site footer, from the `footer` and `social` menus in config/_default/menus.toml. */}}
+{{/* Doors site footer, from the `footer` and `social` menus in config/_default/menus.toml. baseof.html caches it by
+     functions/menu_cache_key, so it may depend on the page only through menu_link. */}}
 {{ $page := . }}
 {{ $logo := resources.Get "images/logo-row.webp" }}
 <footer class="site-foot" lang="en" dir="ltr">

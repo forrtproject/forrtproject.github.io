@@ -5,8 +5,7 @@
     "sort_key": "studyswap",
     "definition": "StudySwap 是一个免费在线平台，研究人员可以在此发布他们拥有且愿意共享的研究项目或资源信息，或寻求其他研究者可能提供的项目或资源。StudySwap 作为一种众包研究机制，既能减少研究资源的闲置，又能帮助更多研究者获取所需资源。",
     "related_terms": [
-        "Collaboration",
-        "Crowdsourcing",
+        "Crowdsourced Research",
         "Team science"
     ],
     "references": [
@@ -36,5 +35,5 @@
         "Xiujuan Wen",
         "Shuxian Jin"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }
