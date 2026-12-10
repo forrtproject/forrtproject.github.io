@@ -1146,7 +1146,9 @@ if (listFilter) {
       row.append(button);
     });
     board.append(title, hint, row);
-    listFilter.before(board);
+    // The page may carry the board's totals already (shortcodes/outcome_board.html); this one takes its place.
+    const staticBoard = document.querySelector('.outcome-board');
+    if (staticBoard) staticBoard.replaceWith(board); else listFilter.before(board);
     // Once the reversed tile's bricks are wholly in view, and a moment later, every tile lays its bricks at the same
     // pace, so the rare outcomes finish at once and the common ones keep going for about 1.4 s (article.css). Where the
     // tiles stack (phones), a tile seen above it waits no more than 0.9 s, so no brick space stays empty on screen.

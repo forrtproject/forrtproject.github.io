@@ -5,11 +5,9 @@
     "sort_key": "rechenmodell [model (computational)]",
     "definition": "Rechenmodelle zielen darauf ab, untersuchte Phänomene mathematisch zu übersetzen, um komplexe Verhaltensweisen besser zu verstehen, zu vermitteln und vorherzusagen.",
     "related_terms": [
-        "algorithms",
-        "data simulation",
-        "hypothesis",
-        "theory",
-        "theory building"
+        "Hypothesis",
+        "Theory",
+        "Theory building"
     ],
     "references": [
         "Guest, O., & Martin, A. E. (2020). How computational modeling can force theory building in psychological science. <i>Perspectives on Psychological Science</i>. https://doi.org/10.1177/1745691620970585",
@@ -39,5 +37,5 @@
     "aliases": [
         "/glossary/german/computational_rechenmodell"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

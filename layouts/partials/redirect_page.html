@@ -2,7 +2,8 @@
      `/tag/<term>/` stubs. GitHub Pages cannot send HTTP redirects, so a
      zero-delay meta refresh plus a canonical link stands in for a 301.
 
-     Inputs: anything with `.Permalink` (the absolute target URL). */ -}}
+     Inputs: anything with `.Permalink` (the absolute target URL). A map may
+     also supply `.Preview` with the target's social card metadata. */ -}}
 <!doctype html>
 <html lang="{{ site.Language.Locale }}">
   <head>
@@ -10,6 +11,22 @@
     <link rel="canonical" href="{{ .Permalink }}">
     <meta charset="utf-8">
     <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+    {{- with and (reflect.IsMap .) (index . "Preview") }}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FORRT">
+    <meta property="og:title" content="{{ .Title }}">
+    <meta property="og:description" content="{{ .Description }}">
+    <meta property="og:url" content="{{ $.Permalink }}">
+    <meta property="og:image" content="{{ .Image }}">
+    <meta property="og:image:type" content="{{ .ImageType }}">
+    <meta property="og:image:width" content="{{ .ImageWidth }}">
+    <meta property="og:image:height" content="{{ .ImageHeight }}">
+    <meta property="og:image:alt" content="{{ .ImageAlt }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ .Title }}">
+    <meta name="twitter:description" content="{{ .Description }}">
+    <meta name="twitter:image" content="{{ .Image }}">
+    {{- end }}
   </head>
   <body>
     <p>This page has moved. <a href="{{ .Permalink }}">Continue to the new location</a>.</p>

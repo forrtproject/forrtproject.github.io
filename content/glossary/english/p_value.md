@@ -5,8 +5,8 @@
     "sort_key": "p-value",
     "definition": "A statistic used to evaluate the outcome of a hypothesis test in Null Hypothesis Significance Testing (NHST). It refers to the probability of observing an effect, or more extreme effect, assuming the null hypothesis is true (Lakens, 2021b). The American Statistical Association’s statement on p-values (Wasserstein & Lazar, 2016\\) notes that p-values are not an indicator of the truth of the null hypothesis and instead defines p-values in this way: “Informally, a p-value is the probability under a specified statistical model that a statistical summary of the data (e.g., the sample mean difference between two compared groups) would be equal to or more extreme than its observed value” (p. 131).",
     "related_terms": [
-        "Null Hypothesis Statistical Testing (NHST)",
-        "statistical significance"
+        "Null Hypothesis Significance Testing (NHST)",
+        "Statistical significance"
     ],
     "references": [
         "psyTeachR Team. (n.d.). <i>P | Glossary</i>. psyTeachR. https://psyteachr.github.io/glossary",
@@ -31,5 +31,5 @@
     "aliases": [
         "/glossary/p_value"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }
