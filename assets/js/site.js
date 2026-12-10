@@ -5,6 +5,7 @@ import './citations.js';
 import { copyWithFeedback } from './references.js';
 import './glossary.js';
 import { openMediaDialog } from './media-dialog.js';
+import { refit, unfit, watch as watchFit } from './summary-fit.js';
 
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('nav.primary');
@@ -1146,7 +1147,9 @@ if (listFilter) {
       row.append(button);
     });
     board.append(title, hint, row);
-    listFilter.before(board);
+    // The page may carry the board's totals already (shortcodes/outcome_board.html); this one takes its place.
+    const staticBoard = document.querySelector('.outcome-board');
+    if (staticBoard) staticBoard.replaceWith(board); else listFilter.before(board);
     // Once the reversed tile's bricks are wholly in view, and a moment later, every tile lays its bricks at the same
     // pace, so the rare outcomes finish at once and the common ones keep going for about 1.4 s (article.css). Where the
     // tiles stack (phones), a tile seen above it waits no more than 0.9 s, so no brick space stays empty on screen.
@@ -1485,7 +1488,8 @@ document.querySelectorAll('.toc-phone:not(.toc-phone--closed)').forEach((box) =>
 // Long descriptions in the About directories (Teams, Partnerships, Get involved projects): a description that runs
 // past six lines shows four, with a "more" button for the rest; on a phone, past eight lines shows six. Shorter ones
 // show in full, so "more" never hides a line or two. Without JavaScript the full text shows. A description that is one paragraph is clamped itself, not its
-// wrapper. Lengths are measured again once the web font has loaded and when the width changes.
+// wrapper. Lengths are measured again once the web font has loaded and when the width changes. A cut description ends
+// at a whole word (summary-fit.js), so its whole text is put back before it is measured.
 const CLAMP_ABOVE = 6, CLAMP_ABOVE_PHONE = 8;
 const phoneClamp = matchMedia('(max-width: 760px)');
 const clamps = [...document.querySelectorAll('.clamp-desc')].map((wrap) => {
@@ -1500,22 +1504,29 @@ const clamps = [...document.querySelectorAll('.clamp-desc')].map((wrap) => {
   label('more');
   more.addEventListener('click', () => {
     const open = text.classList.toggle('is-clamped') === false;
+    refit(text);
     more.setAttribute('aria-expanded', String(open));
     label(open ? 'less' : 'more');
   });
   wrap.after(more);
+  watchFit(text);
   return {wrap, text, more};
 });
-const measureClamps = () => clamps.forEach(({wrap, text, more}) => {
-  if (more.getAttribute('aria-expanded') === 'true' || !text.getClientRects().length) return;
-  text.classList.remove('is-clamped');
-  const line = parseFloat(getComputedStyle(text).lineHeight) || 24;
-  const above = Number(wrap.dataset.clampAbove) || CLAMP_ABOVE;
-  const abovePhone = Number(wrap.dataset.clampAbovePhone) || CLAMP_ABOVE_PHONE;
-  const long = text.scrollHeight > line * (phoneClamp.matches ? abovePhone : above) + 2;
-  text.classList.toggle('is-clamped', long);
-  more.hidden = !long;
-});
+const measureClamps = () => {
+  const shut = clamps.filter(({text, more}) => more.getAttribute('aria-expanded') !== 'true' && text.getClientRects().length);
+  shut.forEach(({text}) => unfit(text));
+  shut.forEach(({wrap, text, more}) => {
+    text.classList.remove('is-clamped');
+    const line = parseFloat(getComputedStyle(text).lineHeight) || 24;
+    const above = Number(wrap.dataset.clampAbove) || CLAMP_ABOVE;
+    const abovePhone = Number(wrap.dataset.clampAbovePhone) || CLAMP_ABOVE_PHONE;
+    const long = text.scrollHeight > line * (phoneClamp.matches ? abovePhone : above) + 2;
+    text.classList.toggle('is-clamped', long);
+    more.hidden = !long;
+  });
+  // Fitted together, so a page of many descriptions costs one batch.
+  refit(...shut.map(({text}) => text));
+};
 if (clamps.length) {
   refreshClamps = measureClamps;
   measureClamps();

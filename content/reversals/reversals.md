@@ -61,7 +61,7 @@ FORRT's Replications and Reversals project collected replications of effects in 
 
 {{% /alert %}}
 
-<p class="outcome-summary">Of the 435 effects listed below, 139 replicated, 151 had mixed results, 125 did not replicate, 6 reversed, and 14 have no status.</p>
+{{< outcome_board >}}
 
 {{< list_filter label="Search the effects" placeholder="e.g. priming, Bargh" noun="effects" >}}
 
