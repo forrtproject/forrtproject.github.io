@@ -11,9 +11,18 @@ from seo_checks._site import load_site  # noqa: E402
 MOVED = ("<link rel='canonical' href='https://forrt.org/forrt-ore/'>"
          "<meta http-equiv='refresh' content='0; url=https://forrt.org/forrt-ore/'>"
          "<a href='https://forrt.org/forrt-ore/'>Continue</a>")
+PREVIEW_TAGS = extension_move.CARD_METADATA
 
 
-def move_failures(page=MOVED, robots="User-agent: *\nAllow: /\n"):
+def preview_meta(key, value):
+    attribute = "property" if key.startswith("og:") else "name"
+    return f"<meta {attribute}='{key}' content='{value}'>"
+
+
+PREVIEW = "".join(preview_meta(key, value) for key, value in PREVIEW_TAGS.items())
+
+
+def move_failures(page=MOVED + PREVIEW, robots="User-agent: *\nAllow: /\n"):
     """The check on a build with this old extension page and robots.txt (None: no file)."""
     with tempfile.TemporaryDirectory() as public:
         if page is not None:
@@ -33,7 +42,29 @@ class ExtensionMoveCheck(unittest.TestCase):
         self.assertIn("missing instant redirect", move_failures(page=None)[0])
         for part in MOVED.split("><"):
             with self.subTest(part):
-                self.assertIn("missing instant redirect", move_failures(MOVED.replace(part, "br"))[0])
+                self.assertIn("missing instant redirect", move_failures(MOVED.replace(part, "br") + PREVIEW)[0])
+
+    def test_missing_link_preview_fails(self):
+        for key, value in PREVIEW_TAGS.items():
+            with self.subTest(key):
+                page = MOVED + PREVIEW.replace(preview_meta(key, value), "")
+                self.assertIn("link preview", move_failures(page)[0])
+
+    def test_wrong_link_preview_fails(self):
+        cases = (
+            {"og:title": "FORRT", "twitter:title": "FORRT"},
+            {"og:description": "A FORRT project", "twitter:description": "A FORRT project"},
+            {"og:image": "https://forrt.org/other.png"},
+            {"twitter:image": "https://forrt.org/other.png"},
+            {"og:image:type": "image/jpeg"},
+            {"og:image:width": "600"},
+            {"og:image:height": "315"},
+        )
+        for tags in cases:
+            with self.subTest(tags=tags):
+                preview = "".join(preview_meta(key, value) for key, value in (PREVIEW_TAGS | tags).items())
+                self.assertEqual(move_failures(MOVED + preview),
+                                 ["chromium-extension/index.html (link preview does not show the FORRT ORE card)"])
 
     def test_staging_must_not_replace_the_extension_site(self):
         robots = "User-agent: *\nDisallow: /\n"

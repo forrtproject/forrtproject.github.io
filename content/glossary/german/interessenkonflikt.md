@@ -8,7 +8,6 @@
         "Objectivity",
         "Peer review",
         "Public Trust in Science",
-        "Publication ethics",
         "Transparency"
     ],
     "references": [
@@ -32,5 +31,5 @@
         "Helena Hartmann",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

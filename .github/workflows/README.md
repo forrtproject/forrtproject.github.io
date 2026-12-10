@@ -118,6 +118,7 @@ Runs every test in `scripts/tests/` (including the SEO checks and the clusters p
 Runs `scripts/check_content_rules.py` in a single runner to flag (via PR comment / summary):
 - PNG/JPG/JPEG image files and local references in added/modified files
 - Newly added direct publisher URLs with embedded DOIs under hand-maintained `content/`, with `https://doi.org/...` replacements
+- Changed files that a generator rewrites (`GENERATED_FILES` in the script), with the source to edit and the generator to re-run; a PR that commits fresh generator output is expected to trigger this
 
 ## Repository Maintenance
 
