@@ -1,0 +1,33 @@
+{{/* The board of replication outcomes on /reversals/, built with the page so that it shows without JavaScript: a tile
+     per outcome with its total. It counts the entries after the list filter as site.js counts their chips: an entry is
+     a list item followed by its spoiler, its outcome the first of "not replicated", "reversed", "mixed" and
+     "replicated" that its "Status:" line contains, else "no status". site.js swaps in the same board with buttons
+     and bricks (DESIGN.md §11). Its title is a heading by role, not <h2>, so that it stays out of the page's contents.
+     scripts/seo_checks/reversals_board.py recounts the built page. */}}
+{{- $raw := .Page.RawContent -}}
+{{- $parts := split $raw "list_filter" -}}
+{{- $after := $raw -}}
+{{- if gt (len $parts) 1 }}{{ $after = delimit (after 1 $parts) "list_filter" }}{{ end -}}
+{{- $entries := findRESubmatch `(?m)^[ \t]*[*-][ \t].*\n[ \t]*\{\{[<%][ \t]*spoiler[^}]*[>%]\}\}((?s:.*?))\{\{[<%][ \t]*/spoiler[ \t]*[>%]\}\}` $after -}}
+{{- $counts := dict -}}
+{{- range $entries -}}
+  {{- $status := "" -}}
+  {{- with findRESubmatch `(?mi)^[ \t]*[*-][ \t]+[*_]*status[*_]*:[*_]*[ \t]*(.*)$` (index . 1) 1 -}}
+    {{- $status = index (index . 0) 1 | strings.TrimSpace | lower -}}
+  {{- end -}}
+  {{- $label := "no status" -}}
+  {{- range slice "not replicated" "reversed" "mixed" "replicated" -}}
+    {{- if and (eq $label "no status") (in $status .) }}{{ $label = . }}{{ end -}}
+  {{- end -}}
+  {{- $counts = merge $counts (dict $label (add (index $counts $label | default 0) 1)) -}}
+{{- end -}}
+{{- with $entries }}
+<section class="outcome-board" aria-labelledby="outcome-board-title">
+<p class="h2" id="outcome-board-title" role="heading" aria-level="2">What replications found for {{ len $entries }} effects</p>
+<div class="outcome-tiles">
+{{- range slice "replicated" "mixed" "not replicated" "reversed" "no status" }}{{ $word := . }}{{ with index $counts $word }}
+<div class="outcome-tile status-{{ replace $word " " "-" }}"><span class="outcome-many">{{ . }}</span> <span class="outcome-word">{{ $word }}</span></div>
+{{- end }}{{ end }}
+</div>
+</section>
+{{- end }}

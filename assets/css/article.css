@@ -665,20 +665,22 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
   .article-layout:has(.list-filter[data-noun=effects]) .article-style div.alert>div>p{margin:0}
   .article-layout:has(.list-filter[data-noun=effects]) .article-style div.alert>div>p:has(>.btn){flex:none}
 }
-/* The board: a tile per outcome, its bricks one per effect. Once inserted, it replaces the static summary line. */
-.outcome-summary:has(+.outcome-board){display:none}
+/* The board: a tile per outcome (shortcodes/outcome_board.html), which site.js makes a button with a brick per effect. */
 .outcome-board{margin:30px 0 10px}
-.article-layout .article-style .outcome-board h2{margin:0 0 4px;font-size:clamp(25px,2.4vw,31px);line-height:1.15}
+.article-layout .article-style .outcome-board :is(h2,.h2){margin:0 0 4px;font-size:clamp(25px,2.4vw,31px);line-height:1.15}
+/* Without the script the tiles follow the title with no hint between them. */
+.article-layout .article-style .outcome-board .h2{margin-bottom:12px}
 .article-layout .article-style .outcome-hint{margin:0 0 14px;font-size:17px}
 .outcome-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.article-layout .article-style .outcome-tile{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;column-gap:8px;min-width:0;margin:0;padding:17px 12px 14px;border:0;border-radius:var(--r-small);background:var(--out-bg);box-shadow:inset 0 5px 0 var(--out);color:var(--ink);text-align:start;cursor:pointer}
+.article-layout .article-style .outcome-tile{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;column-gap:8px;min-width:0;margin:0;padding:17px 12px 14px;border:0;border-radius:var(--r-small);background:var(--out-bg);box-shadow:inset 0 5px 0 var(--out);color:var(--ink);text-align:start}
+.outcome-tile[aria-pressed]{cursor:pointer}
 .outcome-tile .outcome-many{font:var(--display-weight) 44px/1 var(--display)}
 .outcome-tile .outcome-word{flex:1 1 100%;margin-top:2px;font:600 17px/1.2 var(--text)}
 .outcome-bricks{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:2px;margin-top:10px}
 .outcome-bricks i{width:9px;height:6px;border-radius:1px;background:var(--out);transition:opacity .15s}
 .is-chosen .outcome-tile[aria-pressed=false] .outcome-bricks i{opacity:.3}
 .article-layout .article-style .outcome-tile[aria-pressed=true]{box-shadow:inset 0 5px 0 var(--out),inset 0 0 0 2px var(--ink)}
-.article-layout .article-style .outcome-tile:hover .outcome-word{text-decoration:underline;text-underline-offset:3px}
+.article-layout .article-style .outcome-tile[aria-pressed]:hover .outcome-word{text-decoration:underline;text-underline-offset:3px}
 .article-layout .article-style .outcome-tile:focus-visible,.article-layout .article-style .outcome-clear:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 /* Where "not replicated" takes two lines, every tile keeps two, so that the bricks start level. */
 @media(min-width:761px) and (max-width:1240px){.outcome-tile .outcome-word{min-height:2.4em}}
