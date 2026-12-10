@@ -36,7 +36,7 @@
   {{ block "main" . }}{{ end }}
   </main>
 
-  {{ partial "site_footer" . }}
+  {{ partialCached "site_footer" . (partial "functions/menu_cache_key" .) }}
 
   {{ partial "site_js" . }}
 

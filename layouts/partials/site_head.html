@@ -20,18 +20,10 @@
   {{ $media_dir := site.Params.media_dir | default "media" }}
   {{ $scr.Set "media_dir" $media_dir }}
 
-  {{/* Attempt to load superuser. */}}
-  {{ $superuser_name := "" }}
-  {{ $superuser_username := "" }}
-  {{ $superuser_role := "" }}
-  {{ range first 1 (where (where site.Pages "Section" "authors") "Params.superuser" true) }}
-    {{ $superuser_name = .Title }}
-    {{ $superuser_username = path.Base (path.Split .Path).Dir }}
-    {{ $superuser_role = .Params.role }}
-  {{ end }}
-  {{ $scr.Set "superuser_username" $superuser_username }}{{/* Set superuser globally for page_author.html. */}}
+  {{ $superuser := partialCached "functions/superuser" . "superuser" }}
+  {{ $scr.Set "superuser_username" $superuser.username }}{{/* Set superuser globally for page_author.html. */}}
 
-  {{ with $superuser_name }}<meta name="author" content="{{ . }}">{{ end }}
+  {{ with $superuser.name }}<meta name="author" content="{{ . }}">{{ end }}
 
   {{/* Noindex for staging environment */}}
   {{ if eq (getenv "HUGO_ENV") "staging" }}
@@ -194,6 +186,8 @@
     {{ end }}
   {{ end }}
 
+  {{/* The theme stylesheet is compiled only on pages that link it, so other pages skip Sass. */}}
+  {{ if partial "on_theme" . }}
   {{ $css_comment := printf "/*!* Source Themes Academic v%s (https://sourcethemes.com/academic/) */\n" hugo.Data.academic.version }}
   {{ $css_bundle_head := $css_comment | resources.FromString "css/bundle-head.css" }}
   {{ $css_options := dict "targetPath" "css/academic.css" }}
@@ -206,7 +200,8 @@
   {{- if (eq (getenv "HUGO_ENV") "production") -}}
     {{- $style = $style | minify | fingerprint "md5" -}}
   {{- end -}}
-  {{ if partial "on_theme" . }}<link rel="stylesheet" href="{{ $style.RelPermalink }}">{{ end }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{ end }}
   {{ partial "assets" . }}
   <script src="{{ "js/click-to-load.js" | relURL }}" defer></script>
 
