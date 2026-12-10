@@ -6,12 +6,9 @@
     "definition": "Bilimsel bilginin her türünün, uygun olduğu ölçüde açık erişimli, şeffaf, titiz, yeniden üretilebilir, tekrarlanabilir, kümülatif ve kapsayıcı olması gerektiği fikrini yansıtan; bu nitelikleri bilimin temel özellikleri olarak gören şemsiye bir terimdir. Açık bilim; bilimin şeffaf, güvenilir, yeniden üretilebilir ve erişilebilir olmasını teşvik eden ilke ve davranışları içerir. Açık bilimin altı temel boyutu vardır: açık veri, açık yöntem, açık kaynak, açık erişim, açık hakem değerlendirmesi ve açık eğitim kaynakları.",
     "related_terms": [
         "Accessibility",
-        "Credibility",
         "Open Data",
         "Open Material",
         "Open Peer Review",
-        "Open Research",
-        "Open Science Practices",
         "Open Scholarship",
         "Reproducibility crisis (aka Replicability or replication crisis)",
         "Reproducibility",
@@ -43,5 +40,5 @@
     "translation_reviewed_by": [
         "Nihan Selin Soylu-Konak"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

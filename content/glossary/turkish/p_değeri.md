@@ -5,8 +5,8 @@
     "sort_key": "p-degzeri [p-value]",
     "definition": "Sıfır Hipotezi Anlamlılık Testi'nde (NHST; Null Hypothesis Significance Testing) bir hipotez testinin sonucunu değerlendirmek için kullanılan bir istatistiktir. Sıfır hipotezinin doğru olduğu varsayımı altında, bir etkinin veya daha uç bir etkinin gözlemlenme olasılığına karşılık gelir (Lakens, 2021b). Amerikan İstatistik Derneği’nin p-değerleriyle ilgili açıklaması (Wasserstein ve Lazar, 2016), p-değerlerinin sıfır hipotezinin doğruluğunun bir göstergesi olmadığını belirtmekte ve p-değerlerini şu şekilde tanımlamaktadır: ‘Gayriresmî olarak, p-değeri, belirli bir istatistiksel model altında, verilerin istatistiksel özetinin (örn., karşılaştırılan iki grup arasındaki örneklem ortalaması farkı) gözlemlenen değere eşit ya da ondan daha uç olma olasılığıdır’ (s. 131).",
     "related_terms": [
-        "Null Hypothesis Statistical Testing (NHST)",
-        "statistical significance"
+        "Null Hypothesis Significance Testing (NHST)",
+        "Statistical significance"
     ],
     "references": [
         "psyTeachR Team. (n.d.). <i>P | Glossary</i>. psyTeachR. https://psyteachr.github.io/glossary",
@@ -34,5 +34,5 @@
     "translation_reviewed_by": [
         "Nihan Selin Soylu-Konak"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

@@ -5,7 +5,6 @@
     "sort_key": "metaveri [metadata]",
     "definition": "Diğer verileri tanımlayan ve sentezleyen yapılandırılmış verilerdir. Metaveriler, verileri bulmaya, düzenlemeye ve anlamaya yardımcı olabilir. Metaveri örnekleri arasında yaratıcı, başlık, katkıda bulunanlar, anahtar kelimeler, etiketler ve ayrıca bir çalışmanın sonuçlarını ve çıkarımlarını doğrulamak ve anlamak için gerekli olan her türlü bilgi bulunur; örneğin veri etiketleri, açıklamalar, örnek ve veri toplama sürecine dair kod kitabı.",
     "related_terms": [
-        "Data",
         "Open Data"
     ],
     "references": [
@@ -31,5 +30,5 @@
     "translation_reviewed_by": [
         "Merve Öztürk"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

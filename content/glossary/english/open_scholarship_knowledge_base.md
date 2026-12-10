@@ -7,7 +7,7 @@
     "related_terms": [
         "Center for Open Science (COS)",
         "Open Educational Resources (OERs)",
-        "Open scholarship",
+        "Open Scholarship",
         "Open Science"
     ],
     "references": [
@@ -28,5 +28,5 @@
     "aliases": [
         "/glossary/open_scholarship_knowledge_base"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

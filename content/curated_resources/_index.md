@@ -1,5 +1,5 @@
 ---
-title: Resources
+title: Curated Resources
 
 # View.
 #   1 = List
