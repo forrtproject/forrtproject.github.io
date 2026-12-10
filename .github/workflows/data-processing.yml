@@ -595,7 +595,17 @@ jobs:
       # Google Scholar Citations
       #========================================
       # Execute Google Scholar citation tracking script
+      # Restores the previous citation data from build-resources first, so a SerpAPI
+      # error (an empty quota, a bad key) keeps the last numbers instead of rolling
+      # back to the older committed copy. The script then writes nothing and fails.
       #========================================
+      - name: Restore previous Google Scholar data
+        continue-on-error: true
+        run: |
+          git fetch origin +refs/heads/build-resources:refs/remotes/origin/build-resources || true
+          git archive origin/build-resources data/scholar_citations.json | tar -x || true
+          git archive origin/build-resources content/publications/citation_chart.webp | tar -x || true
+
       - name: Run Google Scholar script
         id: google-scholar
         continue-on-error: true
@@ -1005,7 +1015,7 @@ jobs:
           if [ "${{ steps.google-scholar.outcome }}" == "failure" ]; then
             echo "❌ Google Scholar script failed"
             FAILURES_FOUND=true
-            python3 scripts/create_workflow_failure_issue.py "Google Scholar Citation Tracking" "The Google Scholar citation tracking step failed during execution." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Google Scholar"
+            python3 scripts/create_workflow_failure_issue.py "Google Scholar Citation Tracking" "The Google Scholar citation tracking step (scripts/gs-cite/google_scholar.py) failed, so the site keeps the previous citation numbers. The step log gives SerpAPI's error: 'Your account has run out of searches' means the SerpAPI plan's searches are used up, and 'Invalid API key' means the SERPAPI secret needs replacing." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Google Scholar"
           fi
           
           if [ "$FAILURES_FOUND" == "false" ]; then

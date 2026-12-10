@@ -6,7 +6,6 @@
     "definition": "Bayes teoremine dayanan ve olasılığın matematiksel dilini kullanarak epistemolojik belirsizliği ifade eden bir istatistiksel çıkarım yöntemi. Bayesyen çıkarım, olasılıklar arasında güvenilirliğin tahsis edilmesine (ve yeni gözlemlenen veriler veya kanıtlara dayanarak yeniden tahsis edilmesine) dayanır. Bayesyen çıkarıma yönelik mevcut iki yaklaşım ‘Bayes faktörleri’ (BF) ve Bayesyen parametre tahminidir.",
     "related_terms": [
         "Bayes Factor",
-        "Bayesian statistics",
         "Bayesian Parameter Estimation"
     ],
     "references": [
@@ -39,5 +38,5 @@
     "translation_reviewed_by": [
         "Elif Baştan"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

@@ -6,7 +6,7 @@
     "definition": "Akademik materyallerin bulunabilir (findable), erişilebilir (accessible), birlikte çalışabilir (interoperable) ve yeniden kullanılabilir (reusable) olmasını amaçlayan ilkeleri tanımlar. “Bulunabilirlik” ve “erişilebilirlik” materyallerin nerede depolandığıyla (örn., veri depolarında) ilgilenirken, “birlikte çalışabilirlik” ve “yeniden kullanılabilirlik” veri formatlarının önemine ve bu formatların gelecekte nasıl değişebileceğine odaklanır.",
     "related_terms": [
         "Metadata",
-        "Open Access",
+        "Open access",
         "Open Code",
         "Open Data",
         "Open Material",
@@ -35,5 +35,5 @@
     "translation_reviewed_by": [
         "Ege Emek"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }
