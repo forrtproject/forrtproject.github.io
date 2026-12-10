@@ -1009,7 +1009,8 @@ def build_export(clusters, publications):
                 "description": sc.description,
                 "publications": [
                     {
-                        "doi": p.doi,
+                        # DOIs are case-insensitive; pub_cards.json keys are lower-case (#1370)
+                        "doi": p.doi.lower() if p.doi else p.doi,
                         "apa": _clean_html_entities(p.apa_reference),
                         "auto_ref": p.auto_ref,
                     }
