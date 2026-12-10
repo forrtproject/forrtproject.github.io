@@ -800,7 +800,8 @@ html:has(.list-filter-section){scroll-padding-top:calc(var(--list-filter-bar,0px
 .ac-link::after{content:"";position:absolute;inset:0}
 .announcement-card:hover .ac-link{color:var(--ink)}
 @supports selector(:has(*)){.ac-link:focus-visible{outline:none}.announcement-card:has(.ac-link:focus-visible){outline:3px solid var(--ink);outline-offset:3px}}
-/* The start of the summary: four lines, breaking between words rather than mid-word; the card leads to the rest. */
+/* The start of the summary: four lines; the card leads to the rest. The browser's ellipsis would cut the last word,
+   so assets/js/summary-fit.js ends a clamped summary at a whole word instead. */
 .ac-summary{margin:0;overflow-wrap:break-word;font-size:17px;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
 /* Articles (news, Educators' Corner, Pedagogies). The side card names the authors, with their photos, and leads
    back to the section; Educators' Corner and Pedagogies are education's, on its pale ground (DESIGN.md §6). */

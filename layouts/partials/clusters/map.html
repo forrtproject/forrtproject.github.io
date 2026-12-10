@@ -400,7 +400,8 @@
     var list = document.querySelector('.clusters-overview__list');
     if (!info || !list) return;
     var about = info.querySelector('.clusters-map__about');
-    var text = function (li, sel) { var el = li.querySelector(sel); return el ? el.textContent.trim() : ''; };
+    /* A description cut to a whole word (summary-fit.js) keeps its whole text in its visually hidden part. */
+    var text = function (li, sel) { var el = li.querySelector(sel); el = el && (el.querySelector(':scope > .visually-hidden') || el); return el ? el.textContent.trim() : ''; };
     var tell = function (n) {
       var li = n && list.querySelector('li[data-cluster="' + n + '"]');
       info.hidden = !li; about.hidden = !li;
