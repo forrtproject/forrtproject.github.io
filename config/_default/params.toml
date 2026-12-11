@@ -353,5 +353,8 @@ plugins_js  = []
     path = "/replication-hub/flora"
     links = [{label = "Explore FLoRA", url = "https://forrt.org/flora-explorer/"}, {label = "Look up a study", url = "https://forrt.org/flora-replication-atlas/"}, {label = "Submit a replication", url = "/replication-hub/submit/"}]
   [[doors.page_actions]]
+    path = "/replication-hub/fred"
+    links = [{label = "Get the dataset on Zenodo", url = "https://doi.org/10.5281/zenodo.24461606"}, {label = "Open FReD Explorer", url = "/explorer/"}, {label = "Use the R package", url = "https://forrt.org/fred/index.html"}]
+  [[doors.page_actions]]
     path = "/nowherelab"
     links = [{label = "Join Nowhere Lab by email", url = "mailto:priyasilverstein@gmail.com"}, {label = "Open the Slack channel", url = "https://forrt.slack.com/archives/C0B0FKG3GH2"}]
