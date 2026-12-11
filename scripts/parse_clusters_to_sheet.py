@@ -12,12 +12,14 @@ Usage:
 """
 
 import argparse
+import html
 import json
 import os
 import re
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 
@@ -91,7 +93,8 @@ def extract_doi(text):
     m = DOI_RE.search(text)
     if not m:
         return None
-    doi = m.group(1)
+    # The Doc stores some DOIs URL-encoded ('10.4103%2F0972-6748.62274')
+    doi = urllib.parse.unquote(m.group(1))
     # Strip trailing punctuation that's not part of the DOI
     doi = doi.rstrip('.,;:)> ')
     # Remove trailing period if present (common in sentence-ending DOIs)
@@ -232,6 +235,26 @@ def looks_like_citation(text):
     if 'https://' in text or 'http://' in text:
         return True
     return False
+
+
+AUTHOR_START_RE = re.compile(r"^[^\W\d_][^,()]{0,60}, (?:[A-Z]\.|[A-Z][a-z]+(?: [A-Z]\.)+)")
+
+
+REFERENCE_DATE_RE = re.compile(r'\((?:\d{4}[a-z]?(?:, [^)]*)?|n\.d\.)\)\.')
+
+
+def is_description_with_year(text):
+    """True for prose that mentions a year, as opposed to a reference.
+
+    A reference starts with an author list ('Surname, X.'), has a date followed by a
+    full stop ('(2015).', 'Open Science Collaboration. (2015).'), or carries a DOI or URL.
+    """
+    if not looks_like_citation(text):
+        return False
+    lower = text.lower()
+    if 'doi.org/' in lower or 'http://' in lower or 'https://' in lower:
+        return False
+    return not (AUTHOR_START_RE.match(text) or REFERENCE_DATE_RE.search(text))
 
 
 STOP_WORDS = frozenset(
@@ -397,7 +420,13 @@ def parse_subclusters_standard(lines, start, end, toc_names, cluster_name):
             i += 1
             continue
 
-        # 3. If it looks like a citation, treat as citation/continuation
+        # 3. A description line can cite a work in passing, e.g. "Clarke's (2022) piece" (Cluster 10)
+        if state == 'in_description' and not current_cites and is_description_with_year(clean_text):
+            current_desc.append(extract_annotations(stripped)[0])
+            i += 1
+            continue
+
+        # 4. If it looks like a citation, treat as citation/continuation
         if looks_like_citation(clean_text):
             if current_cites:
                 current_cites[-1] += ' ' + stripped
@@ -407,7 +436,7 @@ def parse_subclusters_standard(lines, start, end, toc_names, cluster_name):
             i += 1
             continue
 
-        # 4. Structural heading: non-indented, non-citation, after blank lines only
+        # 5. Structural heading: non-indented, non-citation, after blank lines only
         # FILTER: Reject placeholder text and incomplete citations
         is_placeholder = clean_text in ('INSERT DESCRIPTION', 'Description')
 
@@ -432,7 +461,7 @@ def parse_subclusters_standard(lines, start, end, toc_names, cluster_name):
             i += 1
             continue
 
-        # 5. Description text (after heading, before citations)
+        # 6. Description text (after heading, before citations)
         if state == 'in_description':
             current_desc.append(extract_annotations(stripped)[0])
             i += 1
@@ -679,9 +708,80 @@ def build_publications(clusters):
     return publications
 
 
-def tidy_lookup_citation(apa, bibtex=''):
-    """Repair known defects in the APA text doi.org returns."""
-    apa = re.sub(r'(?<=\w)\s+-(?=\w)', '-', ' '.join(apa.split()))
+def initials(given):
+    """'Clint\xa0D' -> 'C. D.', 'S.P.J.M.(Serge)' -> 'S. P. J. M.', 'Jean-Paul' -> 'J.-P.'.
+
+    Lower-case words and abbreviations stay whole, as in APA: 'María de los Ángeles' ->
+    'M. de los Á.', 'Josep Ll.' -> 'J. Ll.'.
+    """
+    given = re.sub(r'\s*\(.*$', '', given)          # a full name in brackets: 'W. ( Willem)'
+    given = re.sub(r'\s+-', '-', given)               # 'Jørgen Ø. -S.'
+    words = []
+    for word in re.sub(r'\.(?=[^\W\d_])', '. ', given).split():
+        if not word[0].isupper() or word.endswith('.'):
+            words.append(word)
+        else:                                         # 'Sa-kiera' -> 'S.', as doi.org gave it
+            words.append('-'.join(('IJ' if part[:2] == 'IJ' else part[0]) + '.'
+                                  for part in word.split('-') if part[:1].isupper()))
+    return ' '.join(words)
+
+
+def format_name(person):
+    """One CSL-JSON author as APA, 'de Ridder, J.' or 'O’Brien, K.', or a literal name as given."""
+    if 'family' not in person:
+        return person.get('literal', '').strip()
+    family = ' '.join(filter(None, (person.get('non-dropping-particle'), person['family'].strip())))
+    given = initials(person.get('given', ''))
+    return (f"{family}, {given}" if given else family).replace("'", '’')
+
+
+def format_authors(authors):
+    """APA author list from CSL-JSON: up to 20 names, else the first 19, '…' and the last.
+
+    Group names are left out, as doi.org's formatter did: in these records they are as often
+    an affiliation ('1 Cardiff University Brain Research Imaging Centre') or out of order.
+    """
+    names = [format_name(a) for a in authors if 'name' not in a]
+    if not names or not all(names):
+        return ''
+    if len(names) > 20:
+        text = ', '.join(names[:19]) + ', … ' + names[-1]
+    elif len(names) > 1:
+        text = ', '.join(names[:-1]) + ', & ' + names[-1]
+    else:
+        text = names[0]
+    return text if text.endswith('.') else text + '.'
+
+
+def keep_journal_capitals(apa, journal):
+    """Keep the record's capitals in a journal name: 'PLOS ONE', not 'Plos One'; 'Theory Into Practice'.
+
+    Long all-capital words are left to the formatter: 'LIBER QUARTERLY' -> 'Liber Quarterly'.
+    """
+    if isinstance(journal, list):
+        journal = journal[0] if journal else ''
+    journal = html.unescape(journal or '')
+    # The journal is the last mention before the DOI link; the title can contain its name too
+    end = apa.find(' https://doi.org/')
+    m = ([None] + list(re.compile(re.escape(journal), re.I).finditer(apa, 0, end if end >= 0 else len(apa))))[-1] \
+        if journal else None
+    if not m or m.group(0) == journal:
+        return apa
+    words = [theirs if re.fullmatch(r'[A-Z]{2,4}', theirs) or (theirs[0].isupper() and mine[0].islower())
+             else mine for theirs, mine in zip(journal.split(), m.group(0).split())]
+    return apa[:m.start()] + ' '.join(words) + apa[m.end():]
+
+
+def tidy_lookup_citation(apa, bibtex='', csl=None):
+    """Repair known defects in the APA text doi.org returns.
+
+    doi.org's formatter has mangled author lists in several ways ('Halffman, W. (. W.',
+    ', & .', 'et al.' after 19 authors, 'd. l.' for 'de los'), so a list of people is rebuilt
+    from the record's CSL-JSON. Otherwise doi.org's own list stays ('Leavy, P. (Ed.).',
+    'KNAW, NFU, ...'), unless it is empty (' (Ed.).', ', & .'): then the Doc's author is used
+    (keep_doc_author).
+    """
+    apa = re.sub(r'(?<=[\w>])\s+-(?=\w)', '-', ' '.join(apa.split()))   # also '<i>p</i> -Values'
 
     # A line break in a conference title can cut the title off in the APA text
     booktitle = re.search(r'booktitle=\{([^}]*)\}', bibtex)
@@ -695,13 +795,75 @@ def tidy_lookup_citation(apa, bibtex=''):
     # Wiley records name the Portico archive as the publisher
     apa = re.sub(r'\. Portico\. (?=https://doi\.org/)', '. ', apa)
 
-    # Some records give surnames in capitals. Requiring an initial leaves organisations alone.
+    # An encoded '&' in the metadata comes back title-cased: 'Technology, &Amp; Human Values'
+    apa = re.sub(r'&(?!(?:amp|lt|gt|quot|apos);)(?i:(amp|lt|gt|quot|apos));', lambda m: html.unescape(m.group(0).lower()), apa)
+
+    # Formatter slips seen in December 2026, each put back as APA (and the 9 Nov output) has it
+    apa = re.sub(r'(<scp>[A-Z]</scp>) (?=[a-z])', r'\1', apa)          # '<scp>K</scp> enya'
+    apa = re.sub(r' \(, Eds?\.\)', '', apa)                             # 'Projects (, Ed.).' with no editor
+    apa = re.sub(r'‘([^‘’]*)’\.', r'‘\1.’', apa)                        # full stop inside quotation marks
+    apa = re.sub(r'“([^“”]*)”\.', r'“\1.”', apa)
+    apa = re.sub(r'(?<=\d)\((\d+)-(\d+)\)', r'(\1–\2)', apa)           # issue range '27(1–2)'
+    apa = apa.replace('[Dataset]', '[Data set]')
+    if csl:
+        apa = keep_journal_capitals(apa, csl.get('container-title'))
+
     year = re.search(r'\(\d{4}', apa)
     if year:
+        authors = apa[:year.start()]
+        people = (csl or {}).get('author') or []
+        if any('family' in a for a in people):
+            authors = format_authors(people) + ' '
+        elif not re.search(r'[^\W\d_]', re.sub(r'\(Eds?\.\)', '', authors)):
+            authors = ''
+        # Some records give surnames in capitals. Requiring an initial leaves organisations alone.
         authors = re.sub(r"\b(?!III\b)[^\W\d_a-z]{3,}(?:-[^\W\d_a-z]{2,})*(?=, [A-Z]\.)",
-                         lambda m: m.group(0).title(), apa[:year.start()])
+                         lambda m: m.group(0).title(), authors)
         apa = authors + apa[year.start():]
     return apa
+
+
+def lookup_problem(apa):
+    """Say what still looks broken in a looked-up APA reference after tidying, or return ''."""
+    if not re.match(r'\w', apa):
+        return 'no author'
+    if re.search(r'&(?:[A-Za-z]+|#\d+|#x[0-9A-Fa-f]+);', html.unescape(apa)):
+        return 'HTML entity'
+    year = re.search(r'\(\d{4}', apa)
+    if '(.' in (apa[:year.start()] if year else apa):
+        return 'mangled author name'
+    return ''
+
+
+def keep_doc_author(looked_up, doc_citation):
+    """Restore a group author that the doi.org APA text leaves out.
+
+    doi.org gives e.g. '(2015). Estimating ...' for Open Science Collaboration (2015);
+    the Doc citation still has the author before its '(YYYY)'.
+    """
+    if not re.match(r'\(\d{4}', looked_up):
+        return looked_up
+    m = re.match(r'(.+?)\s*\(\d{4}', doc_citation)
+    if not m:
+        return looked_up
+    return f"{m.group(1).strip()} {looked_up}"
+
+
+def apply_lookup(pub, result):
+    """Use the doi.org APA text for a publication, unless it is still broken after tidying.
+
+    A broken lookup keeps the Doc's own reference text, so a new doi.org formatter fault
+    shows up as a warning instead of on the site.
+    """
+    looked_up = tidy_lookup_citation(result['apa'], result.get('bibtex', ''), result.get('csl'))
+    looked_up = keep_doc_author(looked_up, pub.apa_reference)
+    problem = lookup_problem(looked_up)
+    if problem:
+        print(f"    WARNING: keeping the Doc text for {pub.doi} ({problem}): {looked_up[:80]}")
+        return
+    pub.apa_reference = looked_up
+    pub.bibtex = result.get('bibtex', '')
+    pub.auto_ref = True
 
 
 # --- DOI lookup ---
@@ -713,6 +875,7 @@ class DOILookup:
         self.hits = 0
         self.misses = 0
         self.failures = 0
+        self.csl_fills = 0
 
     def load_cache(self):
         if os.path.exists(self.cache_file):
@@ -725,9 +888,14 @@ class DOILookup:
             json.dump(self.cache, f, indent=2, ensure_ascii=False)
 
     def lookup(self, doi):
-        """Look up DOI via doi.org content negotiation. Returns {apa, bibtex} or None."""
+        """Look up DOI via doi.org content negotiation. Returns {apa, bibtex, csl} or None."""
         if doi in self.cache:
             self.hits += 1
+            if self.cache[doi].get('csl') is None:   # cached before the CSL record was used
+                self.cache[doi]['csl'] = self._fetch_csl(doi)
+                self.csl_fills += 1
+                if self.csl_fills % 50 == 0:
+                    self.save_cache()
             return self.cache[doi]
 
         self.misses += 1
@@ -748,13 +916,23 @@ class DOILookup:
         else:
             result['bibtex'] = ''
 
+        result['csl'] = self._fetch_csl(doi)
         self.cache[doi] = result
         # Save cache periodically
         if self.misses % 50 == 0:
             self.save_cache()
         return result
 
-    def _fetch_formatted(self, doi, accept_header):
+    def _fetch_csl(self, doi):
+        """The record's authors and journal name as CSL-JSON, or None if doi.org gives no record."""
+        text = self._fetch_formatted(doi, 'application/vnd.citationstyles.csl+json')
+        try:
+            record = json.loads(text) if text else None
+            return {k: record.get(k) for k in ('author', 'container-title')} if record else None
+        except ValueError:
+            return None
+
+    def _fetch_formatted(self, doi, accept_header, attempt=0):
         """Fetch a formatted representation of a DOI."""
         from urllib.parse import quote
         url = f'https://doi.org/{quote(doi, safe="/:@!$&()*+,;=-._~")}'
@@ -766,6 +944,9 @@ class DOILookup:
             with urllib.request.urlopen(req, timeout=15) as resp:
                 return resp.read().decode('utf-8')
         except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < 3:   # doi.org rate limit
+                time.sleep(int(e.headers.get('Retry-After') or 0) or 5 * (attempt + 1))
+                return self._fetch_formatted(doi, accept_header, attempt + 1)
             if e.code == 406:
                 return None  # Content negotiation not supported
             if e.code == 404:
@@ -983,7 +1164,6 @@ def validate(clusters, publications):
 # --- JSON export for Hugo ---
 def _clean_html_entities(text):
     """Decode HTML entities in text (e.g. &amp; -> &)."""
-    import html
     return html.unescape(text) if text else text
 
 
@@ -1047,7 +1227,8 @@ def main():
     parser.add_argument('--cache-file', default=DEFAULT_CACHE,
                         help='DOI cache file path')
     parser.add_argument('--export-json', action='store_true',
-                        help='Export clusters data as JSON for Hugo (data/clusters_v4.json)')
+                        help='Export clusters data as JSON for Hugo (data/clusters_v4.json) and still write '
+                             'the sheet; use --json-only to export without touching the sheet')
     parser.add_argument('--json-only', action='store_true',
                         help='Only export JSON (skip sheet writing)')
     args = parser.parse_args()
@@ -1090,9 +1271,7 @@ def main():
                 continue
             result = doi_lookup.lookup(pub.doi)
             if result:
-                pub.apa_reference = tidy_lookup_citation(result['apa'], result.get('bibtex', ''))
-                pub.bibtex = result.get('bibtex', '')
-                pub.auto_ref = True
+                apply_lookup(pub, result)
             if (i + 1) % 100 == 0:
                 print(f"  Progress: {i + 1}/{len(publications)}")
 

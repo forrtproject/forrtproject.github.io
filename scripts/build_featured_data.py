@@ -14,6 +14,7 @@ Usage:
 
 import csv
 import hashlib
+import html
 import io
 import json
 import os
@@ -100,10 +101,31 @@ def extract_doi(url: str) -> str | None:
     return None
 
 
+def clean_markup_text(text: str) -> str:
+    """Store a title or reference as plain text plus <i>/<scp> markup.
+
+    Crossref metadata in the Publications sheet carries HTML entities ('&amp;'),
+    sometimes escaped twice ('&lt;em&gt;'), and the inline tags <i>, <em> and
+    <scp>. Entities are decoded, <em> becomes <i>, other angle brackets are
+    re-encoded and whitespace is collapsed. The templates render <i> and <scp>
+    and escape everything else.
+    """
+    for _ in range(2):
+        decoded = html.unescape(text)
+        if decoded == text:
+            break
+        text = decoded
+    text = re.sub(r'<(/?)em>', r'<\1i>', text, flags=re.IGNORECASE)
+    # Any other angle bracket stays encoded, so only <i> and <scp> can ever be markup.
+    text = text.replace('<', '&lt;').replace('>', '&gt;')
+    text = re.sub(r'&lt;(/?(?:i|scp))&gt;', r'<\1>', text, flags=re.IGNORECASE)
+    return ' '.join(text.split())
+
+
 def clean_apa_reference(apa: str) -> str:
     """Remove the Portico archive-provider artefact immediately before a DOI URL."""
     # Same narrow repair as parse_clusters_to_sheet.tidy_lookup_citation (#984).
-    return re.sub(r'\. Portico\. (?=https://doi\.org/)', '. ', apa.strip())
+    return re.sub(r'\. Portico\. (?=https://doi\.org/)', '. ', clean_markup_text(apa))
 
 
 def make_short_ref(apa: str) -> str:
@@ -114,13 +136,16 @@ def make_short_ref(apa: str) -> str:
     if not m:
         return apa[:60]
     authors_part = m.group(1).strip().rstrip(",").strip()
+    if not authors_part.endswith("et al."):
+        authors_part = authors_part.rstrip(".").strip()  # group author: "Open Science Collaboration."
     year = m.group(2)
     amp_count = authors_part.count("&")
     if amp_count == 0:
         surname = authors_part.split(",")[0].strip()
         return f"{surname} ({year})"
-    elif amp_count == 1 and len(authors_part) < 60:
-        parts = re.split(r"\s*&\s*", authors_part)
+    parts = re.split(r"\s*&\s*", authors_part)
+    # Two authors only when one "Surname, X." comes before the "&"; three or more get "et al.".
+    if amp_count == 1 and parts[0].rstrip(", ").count(",") <= 1:
         s1 = parts[0].split(",")[0].strip()
         s2 = parts[1].split(",")[0].strip()
         return f"{s1} & {s2} ({year})"
@@ -284,7 +309,7 @@ def main():
         apa = clean_apa_reference(row[COL_APA])
 
         card = {
-            "title": row[COL_TITLE].strip(),
+            "title": clean_markup_text(row[COL_TITLE]),
             "summary": row[COL_SUMMARY].strip(),
             "focus": row[COL_FOCUS].strip().lower(),
             "specificity": row[COL_SPECIFICITY].strip(),
