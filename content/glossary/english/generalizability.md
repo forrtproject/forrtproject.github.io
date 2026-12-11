@@ -7,8 +7,6 @@
     "related_terms": [
         "Conceptual replication",
         "External Validity",
-        "Opportunistic sampling",
-        "Sampling bias",
         "WEIRD"
     ],
     "references": [
@@ -35,5 +33,6 @@
     "language": "english",
     "aliases": [
         "/glossary/generalizability"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

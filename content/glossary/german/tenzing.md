@@ -7,7 +7,7 @@
     "related_terms": [
         "Authorship",
         "Consortium authorship",
-        "Contributions",
+        "Contribution",
         "CRediT"
     ],
     "references": [
@@ -35,5 +35,6 @@
         "Helena Hartmann",
         "Susanne Vogel",
         "Joris Frese"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

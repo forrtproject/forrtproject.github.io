@@ -323,7 +323,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.7554/eLife.71601",
+              "doi": "10.7554/elife.71601",
               "apa": "Errington, T. M., Mathur, M., Soderberg, C. K., Denis, A., Perfito, N., Iorns, E., & Nosek, B. A. (2021). Investigating the replicability of preclinical cancer biology. ELife, 10. CLOCKSS. https://doi.org/10.7554/elife.71601",
               "auto_ref": true
             },
@@ -333,7 +333,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.17605/OSF.IO/WFC6U",
+              "doi": "10.17605/osf.io/wfc6u",
               "apa": "Christopherson, C. D., Hildebrandt, L., Adeyemi Adetula, Wiggins, B. J., McLaughlin, H., Hurst, M. A., IJzerman, H., Levitan, C., Legate, N., Pazda, A., Kaylis Hase, VanBenschoten, A., Fallon, M., LePine, S., Gervais, H., Lazarevic, L., Chartier, C. R., Corker, K. S., France, H., … Wagge, J. (2013). Collaborative Replications and Education Project (CREP). <i>OSF</i>. https://doi.org/10.17605/OSF.IO/WFC6U",
               "auto_ref": true
             },
@@ -368,7 +368,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.3102/0013189X14545513",
+              "doi": "10.3102/0013189x14545513",
               "apa": "Makel, M. C., & Plucker, J. A. (2014). Facts Are More Important Than Novelty. Educational Researcher, 43(6), 304–316. https://doi.org/10.3102/0013189x14545513",
               "auto_ref": true
             },
@@ -575,7 +575,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1537592720001164",
+              "doi": "10.1017/s1537592720001164",
               "apa": "Jacobs, A. M., Büthe, T., Arjona, A., Arriola, L. R., Bellin, E., Bennett, A., Björkman, L., Bleich, E., Elkins, Z., Fairfield, T., Gaikwad, N., Greitens, S. C., Hawkesworth, M., Herrera, V., Herrera, Y. M., Johnson, K. S., Karakoç, E., Koivu, K., Kreuzer, M., … Yashar, D. J. (2021). The Qualitative Transparency Deliberations: Insights and Implications. Perspectives on Politics, 19(1), 171–208. https://doi.org/10.1017/s1537592720001164",
               "auto_ref": true
             },
@@ -595,7 +595,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1049096520000979",
+              "doi": "10.1017/s1049096520000979",
               "apa": "Lupia, A. (2020). Practical and Ethical Reasons for Pursuing a More Open Science. PS: Political Science & Politics, 54(2), 301–304. https://doi.org/10.1017/s1049096520000979",
               "auto_ref": true
             },
@@ -646,7 +646,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1080/0952813X.2017.1413140",
+              "doi": "10.1080/0952813x.2017.1413140",
               "apa": "Drummond, C. (2017). Reproducible research: a minority opinion. Journal of Experimental & Theoretical Artificial Intelligence, 30(1), 1–11. https://doi.org/10.1080/0952813x.2017.1413140",
               "auto_ref": true
             },
@@ -910,7 +910,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1049096516000810",
+              "doi": "10.1017/s1049096516000810",
               "apa": "Lin, W., & Green, D. P. (2016). Standard Operating Procedures: A Safety Net for Pre-Analysis Plans. Political Science and Politics, 49(3), 495–500. https://doi.org/10.1017/s1049096516000810",
               "auto_ref": true
             },
@@ -1092,12 +1092,12 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S0140525X20001685",
+              "doi": "10.1017/s0140525x20001685",
               "apa": "Yarkoni, T. (2020). The generalizability crisis. Behavioral and Brain Sciences, 45. https://doi.org/10.1017/s0140525x20001685",
               "auto_ref": true
             },
             {
-              "doi": "10.1017/CBO9780511621123",
+              "doi": "10.1017/cbo9780511621123",
               "apa": "Lakatos, I. (1978). The Methodology of Scientific Research Programmes. https://doi.org/10.1017/cbo9780511621123",
               "auto_ref": true
             }
@@ -1128,7 +1128,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.15626/MP.2020.2577",
+              "doi": "10.15626/mp.2020.2577",
               "apa": "Parsons, S. (2022). Exploring reliability heterogeneity with multiverse analyses: Data processing decisions unpredictably influence measurement reliability. Meta-Psychology, 6. https://doi.org/10.15626/mp.2020.2577",
               "auto_ref": true
             },
@@ -1180,7 +1180,7 @@
           "description": "Frequentist statistics are typically the default in quantitative research. They come with certain assumptions and implications, as well as often being misinterpreted. Frequentist statistics are typically the default in much quantitative research, but they are often misinterpreted. This sub-cluster clarifies the logic of NHST, the meaning of p-values, and when and why Type I and Type II errors arise, extending to Type S and Type M errors. It links these to design and power choices and outlines practical steps for better inference and reporting.",
           "publications": [
             {
-              "doi": "10.4103%2F0972-6748.62274",
+              "doi": "10.4103%2f0972-6748.62274",
               "apa": "Banerjee, A., Chitnis, U., Jadhav, S., Bhawalkar, J., & Chaudhury, S. (2009). Hypothesis testing, type I and type II errors. Industrial Psychiatry Journal, 18(2), 127. https://doi.org/10.4103/0972-6748.62274",
               "auto_ref": true
             },
@@ -1190,7 +1190,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1037/0003-066X.49.12.997",
+              "doi": "10.1037/0003-066x.49.12.997",
               "apa": "Cohen, J. (1994). The earth is round (p < .05). American Psychologist, 49(12), 997–1003. https://doi.org/10.1037/0003-066x.49.12.997",
               "auto_ref": true
             },
@@ -1236,7 +1236,7 @@
             },
             {
               "doi": "10.1080/00031305.2016.1154108",
-              "apa": "Wasserstein, R. L., & Lazar, N. A. (2016). The ASA Statement on p -Values: Context, Process, and Purpose. The American Statistician, 70(2), 129–133. https://doi.org/10.1080/00031305.2016.1154108",
+              "apa": "Wasserstein, R. L., & Lazar, N. A. (2016). The ASA Statement on p-Values: Context, Process, and Purpose. The American Statistician, 70(2), 129–133. https://doi.org/10.1080/00031305.2016.1154108",
               "auto_ref": true
             }
           ]
@@ -1360,7 +1360,7 @@
               "auto_ref": false
             },
             {
-              "doi": "10.17605/OSF.IO/WX4ZD",
+              "doi": "10.17605/osf.io/wx4zd",
               "apa": "Lakens, D., & Lieck, D. (2022). An Overview of Team Science Projects in the Social Behavioral Sciences. <i>OSF</i>. https://doi.org/10.17605/OSF.IO/WX4ZD",
               "auto_ref": true
             },
@@ -1396,7 +1396,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1641/B580303",
+              "doi": "10.1641/b580303",
               "apa": "Cohn, J. P. (2008). Citizen Science: Can Volunteers Do Real Research? BioScience, 58(3), 192–197. https://doi.org/10.1641/b580303",
               "auto_ref": true
             },
@@ -1513,7 +1513,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.11647/OBP.0273",
+              "doi": "10.11647/obp.0273",
               "apa": "Martinez-Vargas, C. (2022). Democratising Participatory Research. https://doi.org/10.11647/obp.0273",
               "auto_ref": true
             },
@@ -1711,7 +1711,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1049096523000033",
+              "doi": "10.1017/s1049096523000033",
               "apa": "Bang Jensen, B., Bresee, B., Dreier, S. K., Farrokhi, R., Gade, E. K., Jeffers, W., Morris, M. H., Pabbaraju, C. S., Salehian, K., Sharifi, A., Schuett, A., Sirikupt, C., Thomas, E., & Villa, D. (2023). The Lab as a Classroom: Advancing Faculty Research Through Undergraduate Experiential Education. PS: Political Science & Politics, 56(4), 455–462. https://doi.org/10.1017/s1049096523000033",
               "auto_ref": true
             },
@@ -1967,7 +1967,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.15626/MP.2020.2625",
+              "doi": "10.15626/mp.2020.2625",
               "apa": "Van den Akker, O. R., Weston, S., Campbell, L., Chopik, B., Damian, R., Davis-Kean, P., Hall, A., Kosie, J., Kruse, E., Olsen, J., Ritchie, S., Valentine, K., Van ’t Veer, A., & Bakker, M. (2021). Preregistration of secondary data analysis: A template and tutorial. Meta-Psychology, 5. https://doi.org/10.15626/mp.2020.2625",
               "auto_ref": true
             },
@@ -2003,7 +2003,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1049096516000810",
+              "doi": "10.1017/s1049096516000810",
               "apa": "Lin, W., & Green, D. P. (2016). Standard Operating Procedures: A Safety Net for Pre-Analysis Plans. Political Science and Politics, 49(3), 495–500. https://doi.org/10.1017/s1049096516000810",
               "auto_ref": true
             },
@@ -2059,7 +2059,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.3934/Neuroscience.2014.1.4",
+              "doi": "10.3934/neuroscience.2014.1.4",
               "apa": "D. Chambers, C., Feredoes, E., D. Muthukumaraswamy, S., & J. Etchells, P. (2014). Instead of “playing the game” it is time to change the rules: Registered Reports at <em>AIMS Neuroscience</em> and beyond. AIMS Neuroscience, 1(1), 4–17. https://doi.org/10.3934/neuroscience.2014.1.4",
               "auto_ref": true
             },
@@ -2169,7 +2169,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1097/ACM.0000000000000388",
+              "doi": "10.1097/acm.0000000000000388",
               "apa": "O’Brien, B. C., Harris, I. B., Beckman, T. J., Reed, D. A., & Cook, D. A. (2014). Standards for Reporting Qualitative Research. Academic Medicine, 89(9), 1245–1251. https://doi.org/10.1097/acm.0000000000000388",
               "auto_ref": true
             },
@@ -2255,7 +2255,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1049096520000955",
+              "doi": "10.1017/s1049096520000955",
               "apa": "Kapiszewski, D., & Karcher, S. (2020). Transparency in Practice in Qualitative Research. PS: Political Science & Politics, 54(2), 285–291. https://doi.org/10.1017/s1049096520000955",
               "auto_ref": true
             },
@@ -2285,7 +2285,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1016/S0140-6736(01)05627-6",
+              "doi": "10.1016/s0140-6736(01)05627-6",
               "apa": "Malterud, K. (2001). Qualitative research: standards, challenges, and guidelines. The Lancet, 358(9280), 483–488. https://doi.org/10.1016/s0140-6736(01)05627-6",
               "auto_ref": true
             },
@@ -2350,7 +2350,7 @@
               "auto_ref": false
             },
             {
-              "doi": "10.1080/2159676X.2021.1901138",
+              "doi": "10.1080/2159676x.2021.1901138",
               "apa": "Tamminen, K. A., Bundon, A., Smith, B., McDonough, M. H., Poucher, Z. A., & Atkinson, M. (2021). Considerations for making informed choices about engaging in open qualitative research. Qualitative Research in Sport, Exercise and Health, 13(5), 864–886. https://doi.org/10.1080/2159676x.2021.1901138",
               "auto_ref": true
             },
@@ -2407,7 +2407,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.3233/DS-190026",
+              "doi": "10.3233/ds-190026",
               "apa": "Lamprecht, A.-L., Garcia, L., Kuzak, M., Martinez, C., Arcila, R., Martin Del Pico, E., Dominguez Del Angel, V., van de Sandt, S., Ison, J., Martinez, P. A., McQuilton, P., Valencia, A., Harrow, J., Psomopoulos, F., Gelpi, J. Ll., Chue Hong, N., Goble, C., & Capella-Gutierrez, S. (2019). Towards FAIR principles for research software. Data Science, 3(1), 37–59. https://doi.org/10.3233/ds-190026",
               "auto_ref": true
             }
@@ -2476,7 +2476,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1037%2Fqup0000076",
+              "doi": "10.1037%2fqup0000076",
               "apa": "DuBois, J. M., Strait, M., & Walsh, H. (2018). Is it time to share qualitative research data? Qualitative Psychology, 5(3), 380–393. https://doi.org/10.1037/qup0000076",
               "auto_ref": true
             },
@@ -2501,7 +2501,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.7554/eLife.16800",
+              "doi": "10.7554/elife.16800",
               "apa": "McKiernan, E. C., Bourne, P. E., Brown, C. T., Buck, S., Kenall, A., Lin, J., McDougall, D., Nosek, B. A., Ram, K., Soderberg, C. K., Spies, J. R., Thaney, K., Updegrove, A., Woo, K. H., & Yarkoni, T. (2016). How open science helps researchers succeed. ELife, 5. CLOCKSS. https://doi.org/10.7554/elife.16800",
               "auto_ref": true
             },
@@ -2516,7 +2516,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.3102/0013189X221120538",
+              "doi": "10.3102/0013189x221120538",
               "apa": "Rosenberg, J. M., Borchers, C., Burchfield, M. A., Anderson, D., Stegenga, S. M., & Fischer, C. (2022). Posts About Students on Facebook: A Data Ethics Perspective. Educational Researcher, 51(8), 547–550. https://doi.org/10.3102/0013189x221120538",
               "auto_ref": true
             },
@@ -2526,7 +2526,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.7916/D8CJ8Q0P",
+              "doi": "10.7916/d8cj8q0p",
               "apa": "Stodden, V. C. (2011). Trust Your Science? Open Your Data and Code. <i>Columbia University</i>. https://doi.org/10.7916/D8CJ8Q0P",
               "auto_ref": true
             },
@@ -2587,7 +2587,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1537592720001164",
+              "doi": "10.1017/s1537592720001164",
               "apa": "Jacobs, A. M., Büthe, T., Arjona, A., Arriola, L. R., Bellin, E., Bennett, A., Björkman, L., Bleich, E., Elkins, Z., Fairfield, T., Gaikwad, N., Greitens, S. C., Hawkesworth, M., Herrera, V., Herrera, Y. M., Johnson, K. S., Karakoç, E., Koivu, K., Kreuzer, M., … Yashar, D. J. (2021). The Qualitative Transparency Deliberations: Insights and Implications. Perspectives on Politics, 19(1), 171–208. https://doi.org/10.1017/s1537592720001164",
               "auto_ref": true
             },
@@ -2695,7 +2695,7 @@
         },
         {
           "name": "Licenses and reuse",
-          "description": "Licensing determines how others may access, cite, remix, and redistribute your work. This section orients you to data/code/materials licenses (e.g., CC BY/CC0), data-use agreements, and rights/obligations that shape ethical, legally sound reuse, especially for qualitative and sensitive data",
+          "description": "Licensing determines how others may access, cite, remix, and redistribute your work. This section orients you to data/code/materials licenses (e.g., CC BY/CC0), data-use agreements, and rights/obligations that shape ethical, legally sound reuse, especially for qualitative and sensitive data.",
           "publications": [
             {
               "doi": "",
@@ -2733,12 +2733,12 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1109/MCSE.2009.19",
+              "doi": "10.1109/mcse.2009.19",
               "apa": "Stodden, V. (2009). The Legal Framework for Reproducible Scientific Research: Licensing and Copyright. Computing in Science & Engineering, 11(1), 35–40. https://doi.org/10.1109/mcse.2009.19",
               "auto_ref": true
             },
             {
-              "doi": "10.1037/0003-066X.61.7.726",
+              "doi": "10.1037/0003-066x.61.7.726",
               "apa": "Wicherts, J. M., Borsboom, D., Kats, J., & Molenaar, D. (2006). The poor availability of psychological research data for reanalysis. American Psychologist, 61(7), 726–728. https://doi.org/10.1037/0003-066x.61.7.726",
               "auto_ref": true
             },
@@ -2897,7 +2897,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.7554/eLife.89736",
+              "doi": "10.7554/elife.89736",
               "apa": "Kohrs, F. E., Auer, S., Bannach-Brown, A., Fiedler, S., Haven, T. L., Heise, V., Holman, C., Azevedo, F., Bernard, R., Bleier, A., Bössel, N., Cahill, B. P., Castro, L. J., Ehrenhofer, A., Eichel, K., Frank, M., Frick, C., Friese, M., Gärtner, A., … Weissgerber, T. L. (2023). Eleven strategies for making reproducible research and open science training the norm at research institutions. ELife, 12. CLOCKSS. https://doi.org/10.7554/elife.89736",
               "auto_ref": true
             },
@@ -3118,7 +3118,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1007/BF01173636",
+              "doi": "10.1007/bf01173636",
               "apa": "Mahoney, M. J. (1977). Publication prejudices: An experimental study of confirmatory bias in the peer review system. Cognitive Therapy and Research, 1(2), 161–175. https://doi.org/10.1007/bf01173636",
               "auto_ref": true
             },
@@ -3153,7 +3153,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1097/AOG.0000000000003260",
+              "doi": "10.1097/aog.0000000000003260",
               "apa": "Tvina, A., Spellecy, R., & Palatnik, A. (2019). Bias in the Peer Review Process. Obstetrics & Gynecology, 133(6), 1081–1083. https://doi.org/10.1097/aog.0000000000003260",
               "auto_ref": true
             },
@@ -3243,7 +3243,7 @@
               "auto_ref": false
             },
             {
-              "doi": "10.1172/JCI177383",
+              "doi": "10.1172/jci177383",
               "apa": "Errington, T. M. (2024). Building reproducible bridges to cross the “valley of death.” Journal of Clinical Investigation, 134(1). https://doi.org/10.1172/jci177383",
               "auto_ref": true
             },
@@ -3359,7 +3359,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S0140525X17001972",
+              "doi": "10.1017/s0140525x17001972",
               "apa": "Zwaan, R. A., Etz, A., Lucas, R. E., & Donnellan, M. B. (2017). Making replication mainstream. Behavioral and Brain Sciences, 41. https://doi.org/10.1017/s0140525x17001972",
               "auto_ref": true
             }
@@ -3440,7 +3440,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.15626/MP.2021.2840",
+              "doi": "10.15626/mp.2021.2840",
               "apa": "Topor, M., Pickering, J. S., Barbosa Mendes, A., Bishop, D. V. M., Büttner, F., Elsherif, M. M., Evans, T. R., Henderson, E. L., Kalandadze, T., Nitschke, F. T., Staaks, J. P. C., Van den Akker, O. R., Yeung, S. K., Zaneva, M., Lam, A., Madan, C. R., Moreau, D., O’Mahony, A., Parker, A. J., … Westwood, S. J. (2023). An integrative framework for planning and conducting Non-Intervention, Reproducible, and Open Systematic Reviews (NIRO-SR). Meta-Psychology, 7. https://doi.org/10.15626/mp.2021.2840",
               "auto_ref": true
             },
@@ -3607,7 +3607,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S0140525X17001972",
+              "doi": "10.1017/s0140525x17001972",
               "apa": "Zwaan, R. A., Etz, A., Lucas, R. E., & Donnellan, M. B. (2017). Making replication mainstream. Behavioral and Brain Sciences, 41. https://doi.org/10.1017/s0140525x17001972",
               "auto_ref": true
             }
@@ -4227,7 +4227,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.15626/MP.2023.3797",
+              "doi": "10.15626/mp.2023.3797",
               "apa": "Sven Ulpts. (2024). Responsible assessment of what research? Beware of epistemic diversity! Meta-Psychology, 8. https://doi.org/10.15626/mp.2023.3797",
               "auto_ref": true
             }
@@ -4390,7 +4390,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1537592720001164",
+              "doi": "10.1017/s1537592720001164",
               "apa": "Jacobs, A. M., Büthe, T., Arjona, A., Arriola, L. R., Bellin, E., Bennett, A., Björkman, L., Bleich, E., Elkins, Z., Fairfield, T., Gaikwad, N., Greitens, S. C., Hawkesworth, M., Herrera, V., Herrera, Y. M., Johnson, K. S., Karakoç, E., Koivu, K., Kreuzer, M., … Yashar, D. J. (2021). The Qualitative Transparency Deliberations: Insights and Implications. Perspectives on Politics, 19(1), 171–208. https://doi.org/10.1017/s1537592720001164",
               "auto_ref": true
             },
@@ -4410,7 +4410,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S0261444823000307",
+              "doi": "10.1017/s0261444823000307",
               "apa": "Liu, M. (2023). Whose open science are we talking about? From open science in psychology to open science in applied linguistics. Language Teaching, 56(4), 443–450. https://doi.org/10.1017/s0261444823000307",
               "auto_ref": true
             },
@@ -4517,7 +4517,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.7554/eLife.93330",
+              "doi": "10.7554/elife.93330",
               "apa": "Brixius-Anderko, S. (2023). Nothing wrong with me. ELife, 12. CLOCKSS. https://doi.org/10.7554/elife.93330",
               "auto_ref": true
             },
@@ -4605,7 +4605,7 @@
         },
         {
           "name": "Objectivity in Research",
-          "description": "Objectivity in scientific research refers to a truth or independent reality exists outside of any observation such that personal beliefs, interests, judgements, bias, bias or opinions should not affect the independent reality or truth. Here we discuss that readers understand that being objective in research is a myth.",
+          "description": "Objectivity in scientific research refers to a truth or independent reality that exists outside of any observation such that personal beliefs, interests, judgements, bias or opinions should not affect the independent reality or truth. Here we help readers understand that being objective in research is a myth.",
           "publications": [
             {
               "doi": "",
@@ -4996,7 +4996,7 @@
             },
             {
               "doi": "10.1098/rspb.2019.2047",
-              "apa": "Chapman, C. A., Bicca-Marques, J. C., Calvignac-Spencer, S., Fan, P., Fashing, P. J., Gogarten, J., Guo, S., Hemingway, C. A., Leendertz, F., Li, B., Matsuda, I., Hou, R., Serio-Silva, J. C., & Chr. Stenseth, N. (2019). Games academics play and their consequences: how authorship, h -index and journal impact factors are shaping the future of academia. Proceedings of the Royal Society B: Biological Sciences, 286(1916), 20192047. https://doi.org/10.1098/rspb.2019.2047",
+              "apa": "Chapman, C. A., Bicca-Marques, J. C., Calvignac-Spencer, S., Fan, P., Fashing, P. J., Gogarten, J., Guo, S., Hemingway, C. A., Leendertz, F., Li, B., Matsuda, I., Hou, R., Serio-Silva, J. C., & Chr. Stenseth, N. (2019). Games academics play and their consequences: how authorship, h-index and journal impact factors are shaping the future of academia. Proceedings of the Royal Society B: Biological Sciences, 286(1916), 20192047. https://doi.org/10.1098/rspb.2019.2047",
               "auto_ref": true
             },
             {
@@ -5145,7 +5145,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.15626/MP.2023.3764",
+              "doi": "10.15626/mp.2023.3764",
               "apa": "Hostler, T. (2024). Research assessment using a narrow definition of “research quality” is an act of gatekeeping: A comment on Gärtner et al. (2022). Meta-Psychology, 8. https://doi.org/10.15626/mp.2023.3764",
               "auto_ref": true
             },
@@ -5388,7 +5388,7 @@
               "auto_ref": false
             },
             {
-              "doi": "10.17863/CAM.62157",
+              "doi": "10.17863/cam.62157",
               "apa": "Jarman, B. (2020). Open Data and sensitive interviews: Reflecting on ethics, consent, and reproducibility. <i>Apollo - University of Cambridge Repository</i>. https://doi.org/10.17863/CAM.62157",
               "auto_ref": true
             },
@@ -5433,7 +5433,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.4067/S0718-090X2016000300009",
+              "doi": "10.4067/s0718-090x2016000300009",
               "apa": "Piñeiro, R., & Rosenblatt, F. (2016). Pre-Analysis Plans for Qualitative Research. Revista de Ciencia Política (Santiago), 36(3), 785–796. https://doi.org/10.4067/s0718-090x2016000300009",
               "auto_ref": true
             },
@@ -5554,12 +5554,12 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1537592720001164",
+              "doi": "10.1017/s1537592720001164",
               "apa": "Jacobs, A. M., Büthe, T., Arjona, A., Arriola, L. R., Bellin, E., Bennett, A., Björkman, L., Bleich, E., Elkins, Z., Fairfield, T., Gaikwad, N., Greitens, S. C., Hawkesworth, M., Herrera, V., Herrera, Y. M., Johnson, K. S., Karakoç, E., Koivu, K., Kreuzer, M., … Yashar, D. J. (2021). The Qualitative Transparency Deliberations: Insights and Implications. Perspectives on Politics, 19(1), 171–208. https://doi.org/10.1017/s1537592720001164",
               "auto_ref": true
             },
             {
-              "doi": "10.17863/CAM.62157",
+              "doi": "10.17863/cam.62157",
               "apa": "Jarman, B. (2020). Open Data and sensitive interviews: Reflecting on ethics, consent, and reproducibility. <i>Apollo - University of Cambridge Repository</i>. https://doi.org/10.17863/CAM.62157",
               "auto_ref": true
             },
@@ -5705,7 +5705,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1537592720004703",
+              "doi": "10.1017/s1537592720004703",
               "apa": "Kapiszewski, D., & Wood, E. J. (2021). Ethics, Epistemology, and Openness in Research with Human Participants. Perspectives on Politics, 20(3), 948–964. https://doi.org/10.1017/s1537592720004703",
               "auto_ref": true
             },
@@ -5781,7 +5781,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.13140/RG.2.2.14428.69769",
+              "doi": "10.13140/rg.2.2.14428.69769",
               "apa": "Kern, F. G., & Gleditsch, K. S. (2017). Exploring Pre-registration and Pre-analysis Plans for Qualitative Inference. <i>Unpublished</i>. https://doi.org/10.13140/RG.2.2.14428.69769",
               "auto_ref": true
             },
@@ -5862,7 +5862,7 @@
               "auto_ref": false
             },
             {
-              "doi": "10.1108/AJIM-11-2019-0320",
+              "doi": "10.1108/ajim-11-2019-0320",
               "apa": "Hocker, J., Schindler, C., & Rittberger, M. (2020). Participatory design for ontologies: a case study of an open science ontology for qualitative coding schemas. Aslib Journal of Information Management, 72(4), 671–685. https://doi.org/10.1108/ajim-11-2019-0320",
               "auto_ref": true
             },
@@ -5912,17 +5912,17 @@
               "auto_ref": true
             },
             {
-              "doi": "10.3233/EFI-190261",
+              "doi": "10.3233/efi-190261",
               "apa": "Schindler, C., Veja, C., Hocker, J., Kminek, H., & Meier, M. (2020). Collaborative open analysis in a qualitative research environment. Education for Information, 36(3), 247–261. https://doi.org/10.3233/efi-190261",
               "auto_ref": true
             },
             {
-              "doi": "10.1080/1750984X.2017.1317357",
+              "doi": "10.1080/1750984x.2017.1317357",
               "apa": "Smith, B., & McGannon, K. R. (2017). Developing rigor in qualitative research: problems and opportunities within sport and exercise psychology. International Review of Sport and Exercise Psychology, 11(1), 101–121. https://doi.org/10.1080/1750984x.2017.1317357",
               "auto_ref": true
             },
             {
-              "doi": "10.3233/EFI-190308",
+              "doi": "10.3233/efi-190308",
               "apa": "Steinhardt, I. (2020). Learning Open Science by doing Open Science. A reflection of a qualitative research project-based seminar. Education for Information, 36(3), 263–279. https://doi.org/10.3233/efi-190308",
               "auto_ref": true
             },
@@ -5937,7 +5937,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1080/2159676X.2021.1901138",
+              "doi": "10.1080/2159676x.2021.1901138",
               "apa": "Tamminen, K. A., Bundon, A., Smith, B., McDonough, M. H., Poucher, Z. A., & Atkinson, M. (2021). Considerations for making informed choices about engaging in open qualitative research. Qualitative Research in Sport, Exercise and Health, 13(5), 864–886. https://doi.org/10.1080/2159676x.2021.1901138",
               "auto_ref": true
             },
@@ -6003,7 +6003,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1537592720004703",
+              "doi": "10.1017/s1537592720004703",
               "apa": "Kapiszewski, D., & Wood, E. J. (2021). Ethics, Epistemology, and Openness in Research with Human Participants. Perspectives on Politics, 20(3), 948–964. https://doi.org/10.1017/s1537592720004703",
               "auto_ref": true
             },
@@ -6186,7 +6186,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1016/S0140-6736(01)05627-6",
+              "doi": "10.1016/s0140-6736(01)05627-6",
               "apa": "Malterud, K. (2001). Qualitative research: standards, challenges, and guidelines. The Lancet, 358(9280), 483–488. https://doi.org/10.1016/s0140-6736(01)05627-6",
               "auto_ref": true
             },
@@ -6196,7 +6196,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.3233/EFI-190261",
+              "doi": "10.3233/efi-190261",
               "apa": "Schindler, C., Veja, C., Hocker, J., Kminek, H., & Meier, M. (2020). Collaborative open analysis in a qualitative research environment. Education for Information, 36(3), 247–261. https://doi.org/10.3233/efi-190261",
               "auto_ref": true
             },
@@ -6206,7 +6206,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1080/2159676X.2021.1901138",
+              "doi": "10.1080/2159676x.2021.1901138",
               "apa": "Tamminen, K. A., Bundon, A., Smith, B., McDonough, M. H., Poucher, Z. A., & Atkinson, M. (2021). Considerations for making informed choices about engaging in open qualitative research. Qualitative Research in Sport, Exercise and Health, 13(5), 864–886. https://doi.org/10.1080/2159676x.2021.1901138",
               "auto_ref": true
             },
@@ -6237,17 +6237,17 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1537592720001164",
+              "doi": "10.1017/s1537592720001164",
               "apa": "Jacobs, A. M., Büthe, T., Arjona, A., Arriola, L. R., Bellin, E., Bennett, A., Björkman, L., Bleich, E., Elkins, Z., Fairfield, T., Gaikwad, N., Greitens, S. C., Hawkesworth, M., Herrera, V., Herrera, Y. M., Johnson, K. S., Karakoç, E., Koivu, K., Kreuzer, M., … Yashar, D. J. (2021). The Qualitative Transparency Deliberations: Insights and Implications. Perspectives on Politics, 19(1), 171–208. https://doi.org/10.1017/s1537592720001164",
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1049096520000955",
+              "doi": "10.1017/s1049096520000955",
               "apa": "Kapiszewski, D., & Karcher, S. (2020). Transparency in Practice in Qualitative Research. PS: Political Science & Politics, 54(2), 285–291. https://doi.org/10.1017/s1049096520000955",
               "auto_ref": true
             },
             {
-              "doi": "10.1017/S1537592720004703",
+              "doi": "10.1017/s1537592720004703",
               "apa": "Kapiszewski, D., & Wood, E. J. (2021). Ethics, Epistemology, and Openness in Research with Human Participants. Perspectives on Politics, 20(3), 948–964. https://doi.org/10.1017/s1537592720004703",
               "auto_ref": true
             },
@@ -6262,7 +6262,7 @@
               "auto_ref": false
             },
             {
-              "doi": "10.3233/EFI-190261",
+              "doi": "10.3233/efi-190261",
               "apa": "Schindler, C., Veja, C., Hocker, J., Kminek, H., & Meier, M. (2020). Collaborative open analysis in a qualitative research environment. Education for Information, 36(3), 247–261. https://doi.org/10.3233/efi-190261",
               "auto_ref": true
             },
@@ -6398,7 +6398,7 @@
         },
         {
           "name": "Research Misconduct: Fabrication, Falsification, Plagiarism",
-          "description": "This sub-cluster focuses on the “cardinal sins” of research – intentional acts that grossly violate integrity. Research misconduct is formally defined (in many policies) as fabrication (making up data or results), falsification (manipulating research processes or data), and plagiarism (using others’ ideas or words without credit). These actions undermine the very foundation of science by injecting falsehoods and eroding trust. Students explore famous misconduct cases and their repercussions, as well as studies on how frequently scientists admit to misbehavior. Surveys suggest blatant misconduct is rare but not vanishingly so (on the order of 2%–4% of researchers, depending on field, have admitted to Fabrication, Fallisfication and Plagiarism (FFP) (Bouter, 2024), with higher percentages witnessing or suspecting it in others​ (Bouter, 2024)). Beyond statistics, readings discuss the causes and risk factors for misconduct – e.g. extreme publication pressure or inadequate oversight – and the systems in place to detect and deter FFP (institutional investigations, whistleblower protections, and sanctions like retractions). This sub-cluster sets a cautionary foundation: understanding what not to do in research, why such behavior occurs, and how the scientific community responds when the worst breaches of integrity come to light.",
+          "description": "This sub-cluster focuses on the “cardinal sins” of research – intentional acts that grossly violate integrity. Research misconduct is formally defined (in many policies) as fabrication (making up data or results), falsification (manipulating research processes or data), and plagiarism (using others’ ideas or words without credit). These actions undermine the very foundation of science by injecting falsehoods and eroding trust. Students explore famous misconduct cases and their repercussions, as well as studies on how frequently scientists admit to misbehavior. Surveys suggest blatant misconduct is rare but not vanishingly so (on the order of 2%–4% of researchers, depending on field, have admitted to Fabrication, Falsification and Plagiarism (FFP) (Bouter, 2024), with higher percentages witnessing or suspecting it in others​ (Bouter, 2024)). Beyond statistics, readings discuss the causes and risk factors for misconduct – e.g. extreme publication pressure or inadequate oversight – and the systems in place to detect and deter FFP (institutional investigations, whistleblower protections, and sanctions like retractions). This sub-cluster sets a cautionary foundation: understanding what not to do in research, why such behavior occurs, and how the scientific community responds when the worst breaches of integrity come to light.",
           "publications": [
             {
               "doi": "10.1080/08989621.2023.2189010",
@@ -6711,7 +6711,7 @@
         },
         {
           "name": "Publication, Peer Review, and Research Integrity",
-          "description": "This sub-cluster examines integrity issues in the dissemination phase of science – covering authorship ethics, peer review, and publication practices. It tackles questions like: Who deserves authorship and in what order? How to avoid ghost authorship (uncredited contributors) or gift/guest authorship (undeserved credit)? Students learn about authorship guidelines (e.g., International Committee of Medical Journal Editor ((ICMJE)) criteria) designed to ensure fair credit and accountability. We also discuss the role of peer review as a quality safeguard and the integrity challenges it faces – from biases in reviewer selection to cases of peer review fraud. The rise of predatory journals (which subvert quality standards for profit) is a contemporary integrity threat, potentially flooding literature with unvetted findings. Additionally, this sub-cluster emphasizes the importance of corrections and retractions as part of the self-correction mechanism of science. We explore whether increasing retraction rates signify improving vigilance or persistent problems​ (Bouter, 2024). Key themes include the responsibilities of journals (via ethics committees like the Committee on Publication Ethics ((COPE)) and editors in handling misconduct or honest errors, and emerging innovations like open peer review to improve transparency. By engaging with these topics, future researchers learn to navigate the publication process with integrity – ensuring proper attribution, objective review, and willingness to correct the record. Key Readings:",
+          "description": "This sub-cluster examines integrity issues in the dissemination phase of science – covering authorship ethics, peer review, and publication practices. It tackles questions like: Who deserves authorship and in what order? How to avoid ghost authorship (uncredited contributors) or gift/guest authorship (undeserved credit)? Students learn about authorship guidelines (e.g., International Committee of Medical Journal Editors (ICMJE) criteria) designed to ensure fair credit and accountability. We also discuss the role of peer review as a quality safeguard and the integrity challenges it faces – from biases in reviewer selection to cases of peer review fraud. The rise of predatory journals (which subvert quality standards for profit) is a contemporary integrity threat, potentially flooding literature with unvetted findings. Additionally, this sub-cluster emphasizes the importance of corrections and retractions as part of the self-correction mechanism of science. We explore whether increasing retraction rates signify improving vigilance or persistent problems​ (Bouter, 2024). Key themes include the responsibilities of journals (via ethics committees like the Committee on Publication Ethics (COPE) and editors in handling misconduct or honest errors, and emerging innovations like open peer review to improve transparency. By engaging with these topics, future researchers learn to navigate the publication process with integrity – ensuring proper attribution, objective review, and willingness to correct the record. Key Readings:",
           "publications": [
             {
               "doi": "10.1038/530027a",
@@ -6882,7 +6882,7 @@
         },
         {
           "name": "Education and Training in Research Integrity",
-          "description": "Fostering a culture of integrity requires education. This sub-cluster looks at how researchers are taught (and learn) responsible conduct. Many jurisdictions and funders mandate Responsible Conduct of Research (RCR) training for students and staff – covering topics from data management and mentoring to publication ethics and conflicts of interest. We evaluate the impact of these educational programs: what works, what doesn’t, and how to innovate. Early meta-analyses showed that standard ethics training has modest positive effects on knowledge and attitudes​ (Antes et al., 2009)​, especially when using interactive, case-based approaches rather than dry lectures​ (Antes et al., 2009). Contemporary efforts aim to go beyond simply knowing the rules – to shape researchers’ ethical decision-making skills and “virtue ethics” (instilling values like honesty and care). We discuss novel training interventions, such as engaging researchers in moral case deliberation on real dilemmas or training faculty to model and transmit RI principles (e.g. “train-the-trainer” programs for PhD supervisors​ (Bouter, 2024). Policy initiatives like the Cape Town Statement (2022) emphasize that RI education should be continuous, assessed, and supported by institutions, not a one-off workshop. Overall, this sub-cluster reinforces that integrity is a skill set and mindset that can be nurtured. By empowering researchers through education, the community can proactively prevent misconduct and normalize ethical best practices as the default mode of work.",
+          "description": "Fostering a culture of integrity requires education. This sub-cluster looks at how researchers are taught (and learn) responsible conduct. Many jurisdictions and funders mandate Responsible Conduct of Research (RCR) training for students and staff – covering topics from data management and mentoring to publication ethics and conflicts of interest. We evaluate the impact of these educational programs: what works, what doesn’t, and how to innovate. Early meta-analyses showed that standard ethics training has modest positive effects on knowledge and attitudes​ (Antes et al., 2009)​, especially when using interactive, case-based approaches rather than dry lectures​ (Antes et al., 2009). Contemporary efforts aim to go beyond simply knowing the rules – to shape researchers’ ethical decision-making skills and “virtue ethics” (instilling values like honesty and care). We discuss novel training interventions, such as engaging researchers in moral case deliberation on real dilemmas or training faculty to model and transmit RI principles (e.g. “train-the-trainer” programs for PhD supervisors​ (Bouter, 2024)). Policy initiatives like the Cape Town Statement (2022) emphasize that RI education should be continuous, assessed, and supported by institutions, not a one-off workshop. Overall, this sub-cluster reinforces that integrity is a skill set and mindset that can be nurtured. By empowering researchers through education, the community can proactively prevent misconduct and normalize ethical best practices as the default mode of work.",
           "publications": [
             {
               "doi": "10.1080/10508420903035380",
@@ -6900,7 +6900,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.7554/eLife.83484",
+              "doi": "10.7554/elife.83484",
               "apa": "Haven, T. L., Abunijela, S., & Hildebrand, N. (2023). Biomedical supervisors’ role modeling of open science practices. ELife, 12. CLOCKSS. https://doi.org/10.7554/elife.83484",
               "auto_ref": true
             },
@@ -6945,7 +6945,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.7554/eLife.89736",
+              "doi": "10.7554/elife.89736",
               "apa": "Kohrs, F. E., Auer, S., Bannach-Brown, A., Fiedler, S., Haven, T. L., Heise, V., Holman, C., Azevedo, F., Bernard, R., Bleier, A., Bössel, N., Cahill, B. P., Castro, L. J., Ehrenhofer, A., Eichel, K., Frank, M., Frick, C., Friese, M., Gärtner, A., … Weissgerber, T. L. (2023). Eleven strategies for making reproducible research and open science training the norm at research institutions. ELife, 12. CLOCKSS. https://doi.org/10.7554/elife.89736",
               "auto_ref": true
             },

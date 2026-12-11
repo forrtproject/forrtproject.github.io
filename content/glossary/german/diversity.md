@@ -8,7 +8,7 @@
         "Bropenscience",
         "BIZARRE",
         "Decolonisation",
-        "Double Consciousness",
+        "Double consciousness",
         "Equity",
         "Inclusion",
         "STRANGE",
@@ -41,5 +41,6 @@
     "translation_reviewed_by": [
         "Susanne Vogel",
         "Jennifer Mattschey"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

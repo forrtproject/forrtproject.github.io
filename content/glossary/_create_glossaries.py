@@ -1,9 +1,35 @@
+"""Generate the glossary term pages from the Glossary Google Sheet.
+
+Source: the Glossary sheet (DEFAULT_SHEET_ID / DEFAULT_GID; override with the
+GLOSSARY_SHEET_ID and GLOSSARY_SHEET_GID environment variables). Each `XX_` column
+prefix is a language, mapped to a folder by `language_map`.
+
+Related terms come from the sheet's `related_terms` tab (one row per term and
+related name) and other names from `related_terms_linking` (RELATED_GID and
+LINKING_GID; override with GLOSSARY_RELATED_GID and GLOSSARY_LINKING_GID);
+scripts/glossary_related.py resolves them. The old `Related_terms`
+column on the main tab is no longer read.
+
+Writes content/glossary/{english,german,arabic,chinese,turkish}/*.md (each folder's
+hand-written _index.md is kept) and _glossaries.json, writes missing_references.txt
+when a term cites a reference missing from apa_lookup.json, and rewrites the
+`$allLanguages` line in layouts/glossary/single.html. Fix a term in the sheet, then re-run; a hand edit to a
+term page is lost on the next run. Each page keeps its `lastmod` while its content is
+unchanged (see scripts/generated_lastmod.py).
+
+The term pages are committed. In CI they are regenerated only by a manual
+data-processing.yml dispatch with `regenerate_glossary`, which opens a PR.
+
+Usage (from the repository root):
+    python3 content/glossary/_create_glossaries.py
+"""
 import requests
 import re
 import json
 import pandas as pd
 import os
 import sys
+import unicodedata
 from io import StringIO
 from pathlib import Path
 from pypinyin import lazy_pinyin, Style
@@ -12,9 +38,11 @@ script_dir = os.path.dirname(os.path.abspath(__file__))
 
 sys.path.insert(0, str(Path(script_dir).resolve().parents[1] / 'scripts'))
 from generated_lastmod import load_previous, resolve_lastmod, git_commit_dates
+from glossary_related import build_related, build_also_known_as
 language_map = {
     'EN': 'english',
     'AR': 'arabic',
+    'BG': 'bulgarian',
     'CN': 'chinese',
     'DE': 'german',
     'TR': 'turkish',
@@ -23,16 +51,37 @@ language_map = {
 # Configuration
 DEFAULT_SHEET_ID = '1IelzKlB7_UmnwbqgpEZnkFubB0ks-qFaIxhqEJGBH2g'
 DEFAULT_GID = '955789150'
+RELATED_GID = '797603478'   # tab related_terms: term | related
+LINKING_GID = '1822900481'  # tab related_terms_linking: name | term | type | show_as_aka
 sheet_id = os.getenv('GLOSSARY_SHEET_ID', DEFAULT_SHEET_ID)
 gid = os.getenv('GLOSSARY_SHEET_GID', DEFAULT_GID)
-csv_url = f'https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=csv&gid={gid}'
 
-# Fetch and parse data
-response = requests.get(csv_url)
-response.raise_for_status()
-response.encoding = 'utf-8'
 
-df = pd.read_csv(StringIO(response.text))
+def fetch_tab(tab_gid, **read_csv_args):
+    url = f'https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=csv&gid={tab_gid}'
+    response = requests.get(url)
+    response.raise_for_status()
+    response.encoding = 'utf-8'
+    return pd.read_csv(StringIO(response.text), **read_csv_args)
+
+
+df = fetch_tab(gid)
+
+# Read every cell as text: a related name such as "NA" or "None" must not become empty.
+def fetch_rows(tab_gid, columns):
+    tab = fetch_tab(tab_gid, dtype=str, keep_default_na=False)
+    missing = [c for c in columns if c not in tab.columns]
+    if missing:
+        raise SystemExit(f"Glossary sheet tab gid={tab_gid} lacks columns {missing}")
+    return tab.to_dict('records')
+
+en_titles = [t.strip() for t in df['EN_title'].dropna().astype(str) if t.strip()]
+linking_rows = fetch_rows(os.getenv('GLOSSARY_LINKING_GID', LINKING_GID), ['name', 'term', 'show_as_aka'])
+related_by_term, related_warnings = build_related(
+    fetch_rows(os.getenv('GLOSSARY_RELATED_GID', RELATED_GID), ['term', 'related']), linking_rows, en_titles)
+also_known_as = build_also_known_as(linking_rows, en_titles)
+for warning in related_warnings:
+    print(f"Warning: {warning}")
 
 # Extract unique language codes from column names
 language_prefixes = set()
@@ -186,8 +235,12 @@ def sort_key_for_language(title, language_code):
     return key
 
 
-def clean_filename(title, max_length=200):
-    """Clean title for use as filename"""
+def clean_filename(title, max_length=200, strip_trailing=True):
+    """Clean title for use as filename.
+
+    Trailing underscores (from a closing bracket) are stripped since #1093. Pages
+    generated before then kept them; strip_trailing=False gives that older name.
+    """
     # Extract main title (before English title in square brackets)
     file_name = title.split(" [")[0].strip()
     # Replace spaces and special characters
@@ -197,11 +250,27 @@ def clean_filename(title, max_length=200):
     # Truncate to avoid filesystem limits
     if len(file_name) > max_length:
         file_name = file_name[:max_length].rstrip("_")
-    return file_name
+    # Filesystem limits count UTF-8 bytes; long Cyrillic titles use two bytes
+    # per character. Leave room for the .md suffix.
+    while len(file_name.encode('utf-8')) > 240:
+        file_name = file_name[:-1]
+    return file_name.rstrip('_') if strip_trailing else file_name
+
+
+def url_slug(file_name):
+    """The address Hugo gives a page file: it drops combining marks (e.g. Arabic hamza)."""
+    return ''.join(c for c in unicodedata.normalize('NFD', file_name) if unicodedata.category(c) != 'Mn')
 
 # Process languages
 formatted_data = {}
 languages_to_process = [lang for lang in languages if lang in language_map]
+# Allow a new translation to be released without regenerating other languages.
+requested_languages = os.getenv('GLOSSARY_LANGUAGES', '').upper().split()
+if requested_languages:
+    unknown = set(requested_languages) - set(languages_to_process)
+    if unknown:
+        raise ValueError(f'Unknown or unavailable glossary languages: {sorted(unknown)}')
+    languages_to_process = [lang for lang in languages_to_process if lang in requested_languages]
 missing_refs = set()  # Track missing references
 
 for language_code in languages_to_process:
@@ -210,9 +279,8 @@ for language_code in languages_to_process:
     language_name = language_map.get(language_code, language_code.lower())
     
     # Get relevant columns
-    language_columns = [col for col in df.columns if col.startswith(f'{language_code}_') and '_hide' not in col]
+    language_columns = [col for col in df.columns if col.startswith(f'{language_code}_')]
     common_columns = [
-        'Related_terms', 
         'Reference', 
         'Originally drafted by', 
         'Drafted by',
@@ -226,6 +294,15 @@ for language_code in languages_to_process:
     for _, row in language_df.iterrows():
         en_title = safe_get(row, "EN_title")
         if not en_title:  # Skip empty titles
+            continue
+
+        # Bulgarian entries without the translators' publishing approval stay
+        # in the master sheet with BG_hide set until that approval is recorded.
+        if language_code == 'BG' and safe_get(row, 'BG_hide').lower() == 'true':
+            continue
+
+        definition = safe_get(row, f"{language_code}_definition" if language_code == "EN" else f"{language_code}_def")
+        if not definition:
             continue
 
         # Generate title based on language
@@ -244,17 +321,21 @@ for language_code in languages_to_process:
             else:
                 title = en_title
 
+        # Keep statistical emphasis for rendering without putting Markdown
+        # markers in page names, sorting or structured-data titles.
+        display_title = None
+        if language_code == 'BG' and '*p*' in title:
+            display_title = title
+            title = title.replace('*p*', 'p')
+
         # Process references: always combine the generic shared column with any
-        # language-specific column (e.g. AR_refs, CN_refs), generic first. Both use
+        # language-specific column (e.g. BG_refs), generic first. Both use
         # the same [@citekey] format resolved via apa_lookup; dedupe across them.
         processed_references = process_references(safe_get(row, "Reference"), apa_lookup, missing_refs, context=f"{title} (Reference)")
         lang_refs = process_references(safe_get(row, f"{language_code}_refs"), apa_lookup, missing_refs, context=f"{title} ({language_code}_refs)")
         processed_references = list(dict.fromkeys(processed_references + lang_refs))
 
         # Build entry
-        definition = safe_get(row, f"{language_code}_definition" if language_code == "EN" else f"{language_code}_def")
-        if not definition:
-            continue
         definition = fix_bare_urls_in_parens(definition)
 
         entry = {
@@ -268,13 +349,24 @@ for language_code in languages_to_process:
             "title": title,
             "sort_key": sort_key_for_language(title, language_code),
             "definition": definition,
-            "related_terms": list(dict.fromkeys(safe_get(row, "Related_terms").split("; "))) if safe_get(row, "Related_terms") else [],
+            "related_terms": related_by_term.get(en_title, []),
             "references": processed_references,
             "drafted_by": [safe_get(row, "Originally drafted by") or safe_get(row, "Drafted by")] if (safe_get(row, "Originally drafted by") or safe_get(row, "Drafted by")) else [],
             "reviewed_by": list(dict.fromkeys(safe_get(row, "Reviewed (or Edited) by").replace("Reviewed (or Edited) by : ", "").split("; "))) if safe_get(row, "Reviewed (or Edited) by") else [],
             "alt_related_terms": [None],
             "language": language_name
         }
+
+        # Preserve the translators' related-term wording and punctuation. Some
+        # lists mix English and Bulgarian, so splitting on commas is unsafe.
+        if language_code == 'BG':
+            entry['related_terms'] = []
+            entry['reviewed_by'] = [name for name in entry['reviewed_by'] if name.strip()]
+            if display_title:
+                entry['display_title'] = display_title
+            related_text = safe_get(row, 'BG_rel')
+            if related_text:
+                entry['related_terms_text'] = related_text
 
         # Add translation credits for non-English entries
         if language_code != 'EN':
@@ -287,14 +379,26 @@ for language_code in languages_to_process:
             if review_val:
                 entry["translation_reviewed_by"] = [name.strip() for name in re.split(r'[,;]', review_val) if name.strip()]
 
-        # Add aliases for English entries
-        if language_code == "EN":
-            entry["aliases"] = ["/glossary/" + clean_filename(title)]
+        # Other names for the term (English only; they are English names)
+        if language_code == "EN" and also_known_as.get(en_title):
+            entry["also_known_as"] = also_known_as[en_title]
 
-        # Keep the old addresses of renamed terms working
-        old_slugs = renamed_terms.get(language_name, {}).get(en_title)
-        if old_slugs:
-            entry["aliases"] = [f"/glossary/{language_name}/{slug}" for slug in old_slugs]
+        # English pages also answer at the short address used before languages existed
+        aliases = []
+        if language_code == "EN":
+            aliases.append("/glossary/" + clean_filename(title))
+
+        # Keep the old addresses working: the name with a trailing underscore that
+        # pages had before #1093, and earlier slugs of renamed terms
+        legacy = clean_filename(title, strip_trailing=False)
+        if legacy != clean_filename(title):
+            aliases.append(f"/glossary/{language_name}/{url_slug(legacy)}")
+            if language_code == "EN":
+                aliases.append("/glossary/" + legacy)
+        old_slugs = renamed_terms.get(language_name, {}).get(en_title) or []
+        aliases += [f"/glossary/{language_name}/{slug}" for slug in old_slugs]
+        if aliases:
+            entry["aliases"] = aliases
 
         language_entries.append(entry)
     
@@ -330,7 +434,8 @@ for language_name, entries in formatted_data.items():
 
         entry["lastmod"] = resolve_lastmod(
             entry,
-            previous_entries.get(file_name + ".md"),
+            previous_entries.get(file_name + ".md")
+            or previous_entries.get(clean_filename(entry['title'], strip_trailing=False) + ".md"),
             lambda: commit_dates.get(file_name + ".md"),
         )
 
@@ -342,6 +447,13 @@ print("Markdown files successfully generated.")
 # Save combined JSON
 merged_data = [{language: entries} for language, entries in formatted_data.items()]
 output_file = os.path.join(script_dir, '_glossaries.json')
+if requested_languages:
+    with open(output_file, encoding='utf-8') as f:
+        previous_data = json.load(f)
+    replaced = set(formatted_data)
+    merged_data = [item for item in previous_data if not replaced.intersection(item)] + merged_data
+    language_codes = {name: code for code, name in language_map.items()}
+    merged_data.sort(key=lambda item: language_codes[next(iter(item))])
 with open(output_file, 'w') as outfile:
     json.dump(merged_data, outfile, ensure_ascii=False, indent=4)
 
@@ -368,13 +480,13 @@ if os.path.exists(partials_file_path):
 else:
     print(f"File not found: {partials_file_path}")
 
-# Report missing references
+# Report missing references. The file lists only this run's misses, so a run without any removes it.
+missing_refs_file = os.path.join(script_dir, 'missing_references.txt')
 if missing_refs:
     print(f"Missing reference keys found: {len(missing_refs)}")
     print("Missing keys:", sorted(missing_refs))
 
     # Save missing references for GitHub Actions
-    missing_refs_file = os.path.join(script_dir, 'missing_references.txt')
     with open(missing_refs_file, 'w') as f:
         f.write("Missing Reference Keys:\n")
         f.write("======================\n\n")
@@ -383,5 +495,7 @@ if missing_refs:
     print(f"Missing references logged to: {missing_refs_file}")
 else:
     print("All references found in lookup!")
+    if os.path.exists(missing_refs_file):
+        os.remove(missing_refs_file)
 
 print("Data successfully processed.")

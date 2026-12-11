@@ -6,11 +6,10 @@
     "definition": "AMNESIA ist ein kostenloses Anonymisierungswerkzeug zum Entfernen von persönlich identifizierenden Informationen aus Daten. Nach dem Hochladen eines Datensatzes, der personenbezogene Daten enthält, wird der ursprüngliche Datensatz mithilfe von AMNESIA umgewandelt. Dies führt zu einem Datensatz, der hinsichtlich personenbezogener und sensibler Daten anonymisiert ist.",
     "related_terms": [
         "Anonymity",
-        "Confidentiality",
         "Research ethics"
     ],
     "references": [
-        "Open Aire. (n.d.). <i>Amnesia Anonymization Tool—Data anonymization made easy</i>. https://amnesia.openaire.eu/"
+        "OpenAIRE. (n.d.). <i>Amnesia Anonymization Tool—Data anonymization made easy</i>. https://amnesia.openaire.eu/"
     ],
     "drafted_by": [
         "Norbert Vanek"
@@ -30,5 +29,6 @@
     "translation_reviewed_by": [
         "Susanne Vogel",
         "Jennifer Mattschey"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

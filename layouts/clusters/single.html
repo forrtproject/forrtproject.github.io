@@ -1,14 +1,15 @@
 {{/* layouts/clusters/single.html - Main layout for clusters page (same H1/SEO split as list.html) */}}
 {{ define "main" }}
 
+  {{ partial "publish_legacy_cluster_redirects.html" . }}
   {{ partial "clusters/seo_jsonld.html" . }}
   <div class="wrap clusters-head">
-    {{ partial "doors/crumbs" (dict "page" .) }}
+    {{ partial "crumbs" (dict "page" .) }}
     <h1 class="clusters-site-heading" itemprop="headline">{{ .Params.heading_title | default .Title }}</h1>
     {{ with .Params.subtitle }}<p class="standfirst">{{ . | markdownify }}</p>{{ end }}
   </div>
 
-  {{/* CLUSTERS INTRO SECTION */}}
+  {{/* The diagram and the list of clusters lead; every cluster in full, with the filters, follows. */}}
   <section class="clusters-intro-section">
     <div class="wrap">
       {{ partial "clusters/intro.html" . }}

@@ -1,0 +1,29 @@
+{{/* /about/visitors/: Google Analytics figures for the past 30 days and, once data-processing.yml has them, the past
+     year. The shortcode's inner text is the page's introduction, set beside the switch between the two periods.
+     Without JavaScript both periods show one after the other, without the map and the chart.
+     Styles: assets/css/visitors.css. Map, chart and switch: assets/js/visitors.js. */}}
+{{ $ga := hugo.Data.ga_data | default dict }}
+{{ $periods := slice (dict "id" "past-30-days" "label" "Past 30 days" "regions" $ga.regions "pages" $ga.top_pages "daily" $ga.daily_visitors "bins" (slice 1 10 50 100 500 1000)) }}
+{{ if or $ga.regions_yearly $ga.top_pages_yearly $ga.daily_visitors_yearly }}
+  {{ $periods = $periods | append (dict "id" "past-year" "label" "Past year" "regions" $ga.regions_yearly "pages" $ga.top_pages_yearly "daily" $ga.daily_visitors_yearly "bins" (slice 1 50 100 500 1000 5000)) }}
+{{ end }}
+<div class="vis" data-geo="{{ "countries.geojson" | relURL }}">
+  <script>document.currentScript.parentElement.classList.add('vis-js')</script>
+  <div class="vis-head">
+    <div class="vis-intro">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+    <div class="vis-switch">
+      {{ if gt (len $periods) 1 }}
+      <div class="vis-tabs" role="tablist" aria-label="Period">
+        {{ range $i, $p := $periods }}
+        <button type="button" role="tab" id="{{ $p.id }}-tab" aria-controls="{{ $p.id }}" aria-selected="{{ eq $i 0 }}"{{ if $i }} tabindex="-1"{{ end }}>{{ $p.label }}</button>
+        {{ end }}
+      </div>
+      {{ end }}
+      <p class="vis-source">From Google Analytics, updated daily.</p>
+    </div>
+  </div>
+  {{ range $periods }}{{ partial "visitors/period.html" . }}{{ end }}
+</div>
+<script src="{{ "vendor/assets/chart.js/4.6.1/chart.min.js" | relURL }}" defer></script>
+{{ $js := resources.Get "js/visitors.js" | js.Build (dict "minify" true "format" "iife" "target" "es2019") | fingerprint "md5" }}
+<script src="{{ $js.RelPermalink }}" defer></script>

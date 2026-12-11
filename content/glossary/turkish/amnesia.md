@@ -6,11 +6,10 @@
     "definition": "AMNESIA, verilerden kimlik belirleyici bilgileri kaldırmak için kullanılan ücretsiz bir anonimleştirme aracıdır. Kişisel veriler içeren bir veri seti yüklendikten sonra, AMNESIA orijinal veri setini dönüştürerek kişisel ve hassas veriler açısından anonim hale getirilmiş bir veri seti oluşturur.",
     "related_terms": [
         "Anonymity",
-        "Confidentiality",
         "Research ethics"
     ],
     "references": [
-        "Open Aire. (n.d.). <i>Amnesia Anonymization Tool—Data anonymization made easy</i>. https://amnesia.openaire.eu/"
+        "OpenAIRE. (n.d.). <i>Amnesia Anonymization Tool—Data anonymization made easy</i>. https://amnesia.openaire.eu/"
     ],
     "drafted_by": [
         "Norbert Vanek"
@@ -29,5 +28,6 @@
     ],
     "translation_reviewed_by": [
         "Elif Baştan"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

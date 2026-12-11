@@ -54,10 +54,9 @@ subtitle = "An equity-based tool that helps research teams decide authorship ord
 ## Overview
 ---
 
-Who goes first? Authorship order shapes research impact and careers, yet decisions about it often overlook equity and favour privileged researchers. The Academic Wheel of Privilege (AWoP) is a toolkit, an app with educational materials, that helps teams decide authorship order equitably, especially where contributions are hard to compare or bias may play a part.
+Who goes first? Authorship order shapes research impact and careers, yet decisions about it often overlook equity and favor privileged researchers. The Academic Wheel of Privilege (AWoP) is a toolkit (an app plus educational materials) that helps teams decide authorship order equitably, especially where contributions are hard to compare or bias may play a part.
 
-
-{{< spoiler text="Why the AWoP" >}}
+{{< spoiler text="Why the AWoP?" >}}
 The AWoP transcends traditional frameworks by integrating accessibility, inclusivity, diversity, equity, and social justice. It is particularly beneficial in situations where contribution levels are difficult to assess or where systemic biases might influence decisions. Central to the AWoP’s mission is its capacity to promote critical discussions on academic privilege, intersectionality, and power dynamics, nurturing a research culture characterized by accountability and a collaborative spirit in research. By adopting this tool, the academic community can move towards a research ethos that recognizes and values diverse backgrounds and experiences.
 
 The Academic Wheel of Privilege aims to reform authorship practices and inspire a broader transformation towards fairness and inclusiveness in the academic landscape. We invite you to explore the AWoP toolkit and join us in promoting equity and justice in academia.
@@ -66,7 +65,7 @@ The Academic Wheel of Privilege aims to reform authorship practices and inspire 
 ## Toolkit 
 ---
 
-{{< action_cards area="jus" >}}
+{{< action_cards >}}
 Web App | Generate weighted indicators of privilege for your team | /awop_app/
 Manuscript | The preprint describing the AWoP | https://doi.org/10.31222/osf.io/af4nk_v2
 OSF page | Supplementary files | https://osf.io/pfxqb/overview

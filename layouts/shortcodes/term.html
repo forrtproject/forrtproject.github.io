@@ -1,7 +1,7 @@
 {{- $name := .Get 0 -}}
 {{- $text := .Get 1 | default $name -}}
 {{- $key := lower $name -}}
-{{- $terms := partialCached "doors/glossary_index.html" site -}}
+{{- $terms := partialCached "glossary_index.html" site -}}
 {{- with index $terms $key -}}
   <a class="gloss-term" href="{{ .url }}" data-term="{{ $key }}">{{ $text }}</a>
 {{- else -}}

@@ -8,7 +8,7 @@
         "Bropenscience",
         "BIZARRE",
         "Decolonisation",
-        "Double Consciousness",
+        "Double consciousness",
         "Equity",
         "Inclusion",
         "STRANGE",
@@ -37,5 +37,6 @@
     "language": "english",
     "aliases": [
         "/glossary/diversity"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

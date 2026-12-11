@@ -7,7 +7,6 @@
     "related_terms": [
         "Positionality",
         "Qualitative research",
-        "Social identity map",
         "Transparency"
     ],
     "references": [
@@ -32,5 +31,6 @@
     "translation_reviewed_by": [
         "Jennifer Mattschey",
         "Susanne Vogel"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

@@ -137,7 +137,7 @@
         },
         {
           "name": "Biological Sciences",
-          "examples": "**Open Data** Using and contributing to open data. Examples are reported in Table 1 of Feng et al. (2019), such as: “Species distribution records were collected from the Ocean Biogeographic Information System (OBIS; [http://iobis.org](https://obis.org/), accessed February 2016), from the Global Biodiversity Information Facility (GBIF; [http://gbif.org](http://gbif.org/), accessed January 2016), the Reef Life Survey (RLS; [http://reeflifesurvey.com](http://reeflifesurvey.com/), accessed February 2016) and for a few species via personal communications (Bosch et al., 2018).” (From Feng et al (2019). A checklist for maximizing reproducibility of ecological niche models. Nat Ecol Evol 3, 1382–1395. [https://doi.org/10.1038/s41559-019-0972-5](https://doi.org/10.1038/s41559-019-0972-5))\n\n**Open Data** Working alongside ‘Open Microscopy’, Glencoe Software have developed and adopted Open Microscopy Environment – Next-Generation File Formats (OME-NGFF). This is a new “Cloud-friendly data format for multi-D bioimaging data using... It has been designed from its inception to work with scalable, cloud-based data resources and for public or shared data repositories used for AI training and data publication. There are examples of using OME-NGFF for [whole slide imaging](https://doi.org/10.31219/osf.io/wd2gu) (as in digital pathology), [high content screening](https://www.openmicroscopy.org/2020/12/01/zarr-hcs.html) and [3D imaging](https://www.openmicroscopy.org/2021/12/16/ome-ngff.html) of large tissue samples.”. ([OME-NGFF in action;  Glencoe Software, Inc.](https://www.glencoesoftware.com/blog/2022/01/31/OME-NGFF-in-action.html))",
+          "examples": "**Open Data** Using and contributing to open data. Examples are reported in Table 1 of Feng et al. (2019), such as: “Species distribution records were collected from the Ocean Biogeographic Information System (OBIS; [http://iobis.org](https://obis.org/), accessed February 2016), from the Global Biodiversity Information Facility (GBIF; [http://gbif.org](https://www.gbif.org/), accessed January 2016), the Reef Life Survey (RLS; [http://reeflifesurvey.com](http://reeflifesurvey.com/), accessed February 2016) and for a few species via personal communications (Bosch et al., 2018).” (From Feng et al (2019). A checklist for maximizing reproducibility of ecological niche models. Nat Ecol Evol 3, 1382–1395. [https://doi.org/10.1038/s41559-019-0972-5](https://doi.org/10.1038/s41559-019-0972-5))\n\n**Open Data** Working alongside ‘Open Microscopy’, Glencoe Software have developed and adopted Open Microscopy Environment – Next-Generation File Formats (OME-NGFF). This is a new “Cloud-friendly data format for multi-D bioimaging data using... It has been designed from its inception to work with scalable, cloud-based data resources and for public or shared data repositories used for AI training and data publication. There are examples of using OME-NGFF for [whole slide imaging](https://doi.org/10.31219/osf.io/wd2gu) (as in digital pathology), [high content screening](https://www.openmicroscopy.org/2020/12/01/zarr-hcs.html) and [3D imaging](https://www.openmicroscopy.org/2021/12/16/ome-ngff.html) of large tissue samples.”. ([OME-NGFF in action;  Glencoe Software, Inc.](https://www.glencoesoftware.com/blog/2022/01/31/OME-NGFF-in-action.html))",
           "leads": "",
           "resources": [
             {
@@ -157,7 +157,7 @@
             },
             {
               "title": "Open Research guidelines in plant pathology",
-              "link": "https://apsjournals.apsnet.org/doi/10.1094/PHYTO-12-23-0483-IA",
+              "link": "https://doi.org/10.1094/PHYTO-12-23-0483-IA",
               "category": "General"
             },
             {
@@ -187,7 +187,7 @@
             },
             {
               "title": "Repository of mathematical models of biological and biomedical systems",
-              "link": "https://www.ebi.ac.uk/biomodels/",
+              "link": "https://www.biomodels.org/",
               "category": "Open Methods"
             },
             {
@@ -197,7 +197,7 @@
             },
             {
               "title": "Resource Identification Initiative. A webpage that collates unique identifiers for referencing a research resource",
-              "link": "https://scicrunch.org/resources",
+              "link": "https://www.rrids.org/",
               "category": "Open Methods"
             },
             {
@@ -466,12 +466,12 @@
             },
             {
               "title": "Best Practice for Mental Health Data Science: Checklist",
-              "link": "https://mhdss.ac.uk/best-practice-mental-health-data-science",
+              "link": "https://web.archive.org/web/20260715041135/https://mhdss.ac.uk/best-practice-mental-health-data-science",
               "category": "Open Methods"
             },
             {
               "title": "Best Practice for Mental Health Data Science: case studies",
-              "link": "https://mhdss.ac.uk/case-studies",
+              "link": "https://web.archive.org/web/20260715043608/https://mhdss.ac.uk/case-studies",
               "category": "Open Methods"
             },
             {
@@ -563,7 +563,7 @@
         },
         {
           "name": "Psychology",
-          "examples": "**Open Methods** Hoch, O’Grady and Adolph (2019) studied locomotion exploration in infants and found their movement to be instigated by the journey of exploration instead of a particular destination ([https://onlinelibrary.wiley.com/doi/abs/10.1111/desc.12740](https://onlinelibrary.wiley.com/doi/abs/10.1111/desc.12740)). Their data were obtained from Datavyu ([http://datavyu.org/](http://datavyu.org/)), an open-source video coding and data visualization software which incorporates machine learning algorithms that can be used to annotate videos. It also generates paths taken by individuals as well as identifying people in videos which allows behaviour coding inputs to be conducted in real time. Datavyu has the aim of making behavioural data accessible to increase transparency in research and to instigate the use of videos as raw data. By using openly shared videos for data and documentation, the preserved data create an opportunity to ask new research questions and accelerate progress in the field.\n\n**Open Methods** The Many Babies project ([https://manybabies.github.io/](https://manybabies.github.io/)) aims to use an open approach to research into early development. The project works collaboratively with labs around the world to make all key project decisions (e.g., the research question, data collection, and the analysis). Their first project explored infants’ preferences for infant-directed speech, compared to adult-directed speech ([https://manybabies.github.io/MB1/](https://manybabies.github.io/MB1/)). The study involved 69 laboratories, from 16 countries, with a total of 2,329 infants studied, with each lab using one of three methods to measure the infants’ discrimination: the head-turn preference, central fixation, or eye-tracking. Through collaboration, this project was able to replicate a well-known finding from developmental research, in infants around the world. The materials used in this study and the data collected are all openly accessible on GitHub ([https://github.com/manybabies/mb1-analysis-public](https://github.com/manybabies/mb1-analysis-public)) and the Open Science Framework ([https://osf.io/re95x/](https://osf.io/re95x/)). The collaborative projects undertaken by the Many Babies Project allow standardized replication of developmental research around the world whilst being as open and transparent as possible.\n\n**Open Methods and Open Data** PLAY (Play & Learning Across a Year) is a project that aims to explore infants and their mother’s natural behaviours in their homes, across 50 universities in the United States. All materials, home visit protocols and the video and questionnaire data collected are all openly available on their website ([https://www.play-project.org/index.html](https://www.play-project.org/index.html)).\n\n**Open Data** Anne Urai focuses on the neural basis of decision-making across mammalian species, the interaction between learning and perception, and the neural basis of cognitive aging. The International Brain Laboratory (IBL, [https://www.internationalbrainlab.com/](https://www.internationalbrainlab.com/)) is a collaboration of ~20 laboratories worldwide. Its researchers are dedicated to standardizing mouse decision-making behavior, coordinating measurements of neural activity across the brain, and using theoretical approaches to formalize the neural computations that support decision-making. In contrast to traditional neuroscientific practice, in which individual laboratories each probe different behaviors and record from a few select brain areas, IBL aims to deliver a standardized, high-density approach to behavioral and neural assays. This approach relies on a highly distributed, collaborative network of ~50 researchers – postdocs, graduate students, and scientific staff – who coordinate the intellectual, administrative, and sociological aspects of the project. IBL has a data portal that provides tools and solutions they adopted and developed at IBL which are open-sourced and accessible on GitHub.",
+          "examples": "**Open Methods** Hoch, O’Grady and Adolph (2019) studied locomotion exploration in infants and found their movement to be instigated by the journey of exploration instead of a particular destination ([https://doi.org/10.1111/desc.12740](https://doi.org/10.1111/desc.12740)). Their data were obtained from Datavyu ([http://datavyu.org/](http://datavyu.org/)), an open-source video coding and data visualization software which incorporates machine learning algorithms that can be used to annotate videos. It also generates paths taken by individuals as well as identifying people in videos which allows behaviour coding inputs to be conducted in real time. Datavyu has the aim of making behavioural data accessible to increase transparency in research and to instigate the use of videos as raw data. By using openly shared videos for data and documentation, the preserved data create an opportunity to ask new research questions and accelerate progress in the field.\n\n**Open Methods** The Many Babies project ([https://manybabies.github.io/](https://manybabies.github.io/)) aims to use an open approach to research into early development. The project works collaboratively with labs around the world to make all key project decisions (e.g., the research question, data collection, and the analysis). Their first project explored infants’ preferences for infant-directed speech, compared to adult-directed speech ([https://manybabies.github.io/MB1/](https://manybabies.github.io/MB1/)). The study involved 69 laboratories, from 16 countries, with a total of 2,329 infants studied, with each lab using one of three methods to measure the infants’ discrimination: the head-turn preference, central fixation, or eye-tracking. Through collaboration, this project was able to replicate a well-known finding from developmental research, in infants around the world. The materials used in this study and the data collected are all openly accessible on GitHub ([https://github.com/manybabies/mb1-analysis-public](https://github.com/manybabies/mb1-analysis-public)) and the Open Science Framework ([https://osf.io/re95x/](https://osf.io/re95x/)). The collaborative projects undertaken by the Many Babies Project allow standardized replication of developmental research around the world whilst being as open and transparent as possible.\n\n**Open Methods and Open Data** PLAY (Play & Learning Across a Year) is a project that aims to explore infants and their mother’s natural behaviours in their homes, across 50 universities in the United States. All materials, home visit protocols and the video and questionnaire data collected are all openly available on their website ([https://www.play-project.org/index.html](https://www.play-project.org/index.html)).\n\n**Open Data** Anne Urai focuses on the neural basis of decision-making across mammalian species, the interaction between learning and perception, and the neural basis of cognitive aging. The International Brain Laboratory (IBL, [https://www.internationalbrainlab.com/](https://www.internationalbrainlab.com/)) is a collaboration of ~20 laboratories worldwide. Its researchers are dedicated to standardizing mouse decision-making behavior, coordinating measurements of neural activity across the brain, and using theoretical approaches to formalize the neural computations that support decision-making. In contrast to traditional neuroscientific practice, in which individual laboratories each probe different behaviors and record from a few select brain areas, IBL aims to deliver a standardized, high-density approach to behavioral and neural assays. This approach relies on a highly distributed, collaborative network of ~50 researchers – postdocs, graduate students, and scientific staff – who coordinate the intellectual, administrative, and sociological aspects of the project. IBL has a data portal that provides tools and solutions they adopted and developed at IBL which are open-sourced and accessible on GitHub.",
           "leads": "Priya Silverstein",
           "resources": [
             {
@@ -583,7 +583,7 @@
             },
             {
               "title": "Crüwell, S., van Doorn, J., Etz, A., Makel, M. C., Moshontz, H., Niebaum, J. C., … Schulte-Mecklenbeck, M. (2019). Seven easy steps to open science: An annotated reading list. Zeitschrift für Psychologie, 227(4), 237-248",
-              "link": "https://econtent.hogrefe.com/doi/10.1027/2151-2604/a000387",
+              "link": "https://doi.org/10.1027/2151-2604/a000387",
               "category": "General"
             },
             {
@@ -663,7 +663,7 @@
             },
             {
               "title": "PubPsych: A freely accessible search tool with more than 2.1 million references to psychological literature, tests, intervention programs and research data",
-              "link": "https://pubpsych.zpid.de/pubpsych/about.jsp?lang=EN",
+              "link": "https://web.archive.org/web/20251017131630/https://pubpsych.zpid.de/pubpsych/about.jsp?lang=EN",
               "category": "General"
             },
             {
@@ -940,7 +940,7 @@
             },
             {
               "title": "Poldrack R, Baker C, Durnez J et al. Scanning the horizon: towards transparent and reproducible neuroimaging research. Nat Rev Neurosci 18, 115–126 (2017)",
-              "link": "https://doi.org/10.1038/nrn.2016.167%22%20/o%20%22https://doi.org/10.1038/nrn.2016.167%22%20/t%20%22_blank",
+              "link": "https://doi.org/10.1038/nrn.2016.167",
               "category": "General"
             },
             {
@@ -1142,7 +1142,7 @@
             },
             {
               "title": "A number of institutions now have platforms for data dissemination. This is a particularly good example: Department for Health, University of Bath",
-              "link": "https://researchportal.bath.ac.uk/en/organisations/department-for-health/datasets/",
+              "link": "https://researchportal.bath.ac.uk/en/organisations/department-for-health/",
               "category": "Open Data"
             },
             {
@@ -1259,7 +1259,7 @@
             },
             {
               "title": "Guide to Data Access and Research Transparency in Social Sciences",
-              "link": "https://www.dartstatement.org/",
+              "link": "https://web.archive.org/web/20261106200453/https://www.dartstatement.org/",
               "category": "General"
             },
             {
@@ -1269,7 +1269,7 @@
             },
             {
               "title": "Guidelines for building transparency into observational social science research",
-              "link": "https://www.sciencedirect.com/science/article/abs/pii/S0165176518301277?via%3Dihub",
+              "link": "https://doi.org/10.1016/j.econlet.2018.03.036",
               "category": "Open Methods"
             },
             {
@@ -1279,7 +1279,7 @@
             },
             {
               "title": "OECD",
-              "link": "https://www.oecd-ilibrary.org",
+              "link": "https://www.oecd.org/en/publications.html",
               "category": "Open Data"
             },
             {
@@ -1535,7 +1535,7 @@
             },
             {
               "title": "Political Research Exchange (PRX)",
-              "link": "https://www.tandfonline.com/action/journalInformation?show=aimsScope&journalCode=prxx20",
+              "link": "https://www.tandfonline.com/journals/prxx20/about-this-journal#aims-and-scope",
               "category": "Open Outputs"
             },
             {
@@ -1545,7 +1545,7 @@
             },
             {
               "title": "Social Science Open Access Repository",
-              "link": "https://www.gesis.org/en/ssoar/home",
+              "link": "https://www.gesis.org/en/ssoar",
               "category": "Open Outputs"
             },
             {
@@ -1582,7 +1582,7 @@
         },
         {
           "name": "Economics",
-          "examples": "**Open Data** Macroeconomics and studies of international trade require open data sharing and collaboration because informed outcomes require both multiple data sources and equal insights on the policy constraints for each national economy ([https://op.europa.eu/s/oGPn](https://op.europa.eu/s/oGPn)). In line with this, there are open access reports on economic change and international trade available ([https://ec.europa.eu/info/business-economy-euro_en](https://ec.europa.eu/info/business-economy-euro_en)) as well as open datasets ([https://www.wto.org/index.htm](https://www.wto.org/index.htm)).",
+          "examples": "**Open Data** Macroeconomics and studies of international trade require open data sharing and collaboration because informed outcomes require both multiple data sources and equal insights on the policy constraints for each national economy ([https://op.europa.eu/en/publication-detail/-/publication/f17858b3-d9fc-11e5-8fea-01aa75ed71a1](https://op.europa.eu/en/publication-detail/-/publication/f17858b3-d9fc-11e5-8fea-01aa75ed71a1)). In line with this, there are open access reports on economic change and international trade available ([https://ec.europa.eu/info/business-economy-euro_en](https://ec.europa.eu/info/business-economy-euro_en)) as well as open datasets ([https://www.wto.org/index.htm](https://www.wto.org/index.htm)).",
           "leads": "",
           "resources": [
             {
@@ -1674,12 +1674,12 @@
           "resources": [
             {
               "title": "Francisco, S.A.. (2020). Open Science: Reflections on its Implications for Publishing Business Journals. Revista Administração Em Diálogo, 22. 1-7",
-              "link": "https://www.researchgate.net/publication/344784279_Open_Science_Reflections_on_its_Implications_for_Publishing_Business_Journals",
+              "link": "https://doi.org/10.23925/2178-0080.2020v22i3.50675",
               "category": "General"
             },
             {
               "title": "Martins, H.C.. (2019). The importance of Open Science in Business research. RAC: Revista de Administraçāo Contemporânea.24(1)",
-              "link": "https://www.researchgate.net/publication/337412424_The_importance_of_Open_Science_in_Business_research",
+              "link": "https://doi.org/10.1590/1982-7849rac2020190380",
               "category": "General"
             },
             {
@@ -1873,12 +1873,12 @@
             },
             {
               "title": "International Journal of Education Research Open (open access journal)",
-              "link": "https://www.journals.elsevier.com/international-journal-of-educational-research-open",
+              "link": "https://www.sciencedirect.com/journal/international-journal-of-educational-research-open",
               "category": "Open Outputs"
             },
             {
               "title": "AERA Open (open access journal)",
-              "link": "https://journals.sagepub.com/home/ero",
+              "link": "https://www.aera.net/Publications/Journals/AERA-Open",
               "category": "Open Outputs"
             },
             {
@@ -1970,7 +1970,7 @@
             },
             {
               "title": "Preprint repository",
-              "link": "http://eprints.rclis.org/",
+              "link": "https://eprints.rclis.org/",
               "category": "Open Outputs"
             }
           ]
@@ -2194,7 +2194,7 @@
             },
             {
               "title": "Information about Open Access journals",
-              "link": "https://www.crimrxiv.com/pub/ql79d70s/release/7",
+              "link": "https://doi.org/10.21428/cb6ab371.ea10ed0d",
               "category": "Open Outputs"
             },
             {
@@ -2241,7 +2241,7 @@
         },
         {
           "name": "Leisure/Hospitality and Tourism",
-          "examples": "**Open Methods** MethodsX is an open-access journal where methods used in research studies can be regularly updated by authors and viewed by readers in order to gain precise insight into the methods used and how they could be replicated. An example of its usage is Jillian Student and colleagues’ recent paper which explored the factors affecting coastal tourism using an agent-based modelling approach featuring human-environmental interactions. Specifics of the model can be accessed and viewed on MethodsX.\n\n(Student, J., Kramer, M. R., and Steinmann, P. (2020). Simulating emerging coastal tourism vulnerabilities: an agent-based modelling approach. Annals of Tourism Research, 85.  [https://www.sciencedirect.com/science/article/pii/S016073832030178X](https://www.sciencedirect.com/science/article/pii/S016073832030178X)",
+          "examples": "**Open Methods** MethodsX is an open-access journal where methods used in research studies can be regularly updated by authors and viewed by readers in order to gain precise insight into the methods used and how they could be replicated. An example of its usage is Jillian Student and colleagues’ recent paper which explored the factors affecting coastal tourism using an agent-based modelling approach featuring human-environmental interactions. Specifics of the model can be accessed and viewed on MethodsX.\n\n(Student, J., Kramer, M. R., and Steinmann, P. (2020). Simulating emerging coastal tourism vulnerabilities: an agent-based modelling approach. Annals of Tourism Research, 85.  [https://doi.org/10.1016/j.annals.2020.103034](https://doi.org/10.1016/j.annals.2020.103034)",
           "leads": "",
           "resources": [
             {
@@ -2266,12 +2266,12 @@
             },
             {
               "title": "Journal of Hospitality, Leisure, Sport & Tourism Education (open access journal)",
-              "link": "https://www.journals.elsevier.com/journal-of-hospitality-leisure-sport-and-tourism-education",
+              "link": "https://www.sciencedirect.com/journal/journal-of-hospitality-leisure-sport-and-tourism-education",
               "category": "Open Outputs"
             },
             {
               "title": "Research methods downloadable textbook",
-              "link": "https://www.academia.edu/36341057/Handbook_of_Research_Methods_for_Tourism_and_Hospitality_Management",
+              "link": "https://doi.org/10.4337/9781785366284",
               "category": "Open Education"
             }
           ]
@@ -2308,7 +2308,7 @@
             },
             {
               "title": "Gruber, J. B., van Atteveldt, W., & Welbers, K. (2023). Sharing is caring (about research): Three avenues for sharing (copyrighted) text collections and the need for non-consumptive research (7.6). OPTED: Observatory for Political Texts in European Democracies",
-              "link": "https://opted.eu/fileadmin/user_upload/k_opted/OPTED_Deliverable_D7.6.pdf",
+              "link": "https://web.archive.org/web/20260519035533/https://opted.eu/fileadmin/user_upload/k_opted/OPTED_Deliverable_D7.6.pdf",
               "category": "Open Data"
             },
             {
@@ -2403,7 +2403,7 @@
             },
             {
               "title": "Blog on Data Sharing in the Humanities Data sharing in the humanities: translating policies into practice (f1000.com)",
-              "link": "https://blog.f1000.com/2021/11/24/data-sharing-humanities/",
+              "link": "https://web.archive.org/web/20250606010306/https://blog.f1000.com/2021/11/24/data-sharing-humanities/",
               "category": "Open Data"
             },
             {
@@ -2412,8 +2412,8 @@
               "category": "Open Data"
             },
             {
-              "title": "SAGE Advance (multidisciplinary Humanities and Social Sciences preprint community)",
-              "link": "https://advance.sagepub.com/",
+              "title": "Knowledge Commons (formerly Humanities Commons; multidisciplinary Humanities and Social Sciences open repository and community)",
+              "link": "https://hcommons.org/",
               "category": "Open Outputs"
             },
             {
@@ -2430,12 +2430,12 @@
         },
         {
           "name": "History",
-          "examples": "**Open Methods** The Institute of Historical Research (IHR) has continuously played a vital role in ensuring open access of history publications with three of their book series having recently gained open access. Meanwhile, they raise awareness on open research by educating current historians via workshops, thus creating discussion opportunities.\n\n([https://www.history.ac.uk/publications/open-access](https://www.history.ac.uk/publications/open-access))",
+          "examples": "**Open Methods** The Institute of Historical Research (IHR) has continuously played a vital role in ensuring open access of history publications with three of their book series having recently gained open access. Meanwhile, they raise awareness on open research by educating current historians via workshops, thus creating discussion opportunities.\n\n([https://web.archive.org/web/20240406184837/https://www.history.ac.uk/publications/open-access](https://web.archive.org/web/20240406184837/https://www.history.ac.uk/publications/open-access))",
           "leads": "",
           "resources": [
             {
               "title": "IHR’s open access policy and aims",
-              "link": "https://www.history.ac.uk/publications/open-access",
+              "link": "https://web.archive.org/web/20240406184837/https://www.history.ac.uk/publications/open-access",
               "category": "General"
             },
             {
@@ -2445,12 +2445,12 @@
             },
             {
               "title": "IHR’s list of open access resources",
-              "link": "https://www.history.ac.uk/library/collections/online-resources/open-access-resources",
+              "link": "https://www.history.ac.uk/research/research-resources-support-historians/open-free-access-materials-research",
               "category": "Open Methods"
             },
             {
               "title": "Archaeology Dataset",
-              "link": "https://openarchaeologydata.metajnl.com/articles/10.5334/joad.57/",
+              "link": "https://doi.org/10.5334/joad.57",
               "category": "Open Data"
             },
             {
@@ -2592,7 +2592,7 @@
             },
             {
               "title": "Open Archaeology (open access journal)",
-              "link": "https://www.degruyter.com/view/journals/opar/opar-overview.xml?tab_body=overview",
+              "link": "https://www.degruyterbrill.com/journal/key/opar/html",
               "category": "Open Outputs"
             },
             {
@@ -2602,7 +2602,7 @@
             },
             {
               "title": "Bulletin of the Institute of Classical Studies (open access journal)",
-              "link": "https://academic.oup.com/bics/issue",
+              "link": "https://academic.oup.com/bics",
               "category": "Open Outputs"
             },
             {
@@ -2619,7 +2619,7 @@
         },
         {
           "name": "Philosophy, Theology and Religious Studies",
-          "examples": "**Open Data** Open text and open images. For example, “Hume Texts Online is a free and open access collection of works...[which] includes every philosophical text that Hume published, in accurate editions that faithfully represent the original 18th century publications, but without neglecting the advantages of modern online texts...Thanks to the [National Library of Scotland](http://www.nls.uk/) and the [Royal Society of Edinburgh](http://www.royalsoced.org.uk/), we are also able to reproduce here high-quality digital images of Hume’s manuscript of the Dialogues concerning Natural Religion. These pages are made available alongside the text of the first posthumous 1779 edition.” ([https://davidhume.org/](https://davidhume.org/))",
+          "examples": "**Open Data** Open text and open images. For example, “Hume Texts Online is a free and open access collection of works...[which] includes every philosophical text that Hume published, in accurate editions that faithfully represent the original 18th century publications, but without neglecting the advantages of modern online texts...Thanks to the [National Library of Scotland](http://www.nls.uk/) and the [Royal Society of Edinburgh](https://rse.org.uk/), we are also able to reproduce here high-quality digital images of Hume’s manuscript of the Dialogues concerning Natural Religion. These pages are made available alongside the text of the first posthumous 1779 edition.” ([https://davidhume.org/](https://davidhume.org/))",
           "leads": "",
           "resources": [
             {
@@ -2796,7 +2796,7 @@
             },
             {
               "title": "Collection of Datasets for Natural Language Processing",
-              "link": "https://medium.com/@ODSC/20-open-datasets-for-natural-language-processing-538fbfaf8e38",
+              "link": "https://odsc.medium.com/20-open-datasets-for-natural-language-processing-538fbfaf8e38",
               "category": "Open Data"
             },
             {
@@ -2848,7 +2848,7 @@
         },
         {
           "name": "Art and Design",
-          "examples": "**Open Outputs** The National Gallery of Art (NGA) is a key example of a gallery that is gradually opening its resources for the public to use freely. This is in the format of an online repository named ‘NGA Images’ with the following terms: “NGA Images is a repository of digital images of the collections of the National Gallery of Art. On this website you can search, browse, share, and download images. A standards-based reproduction guide and a help section provide advice for both novices and experts. More than 45,000 open access digital images up to 4000 pixels each are available free of charge for download and use. NGA Images is designed to facilitate learning, enrichment, enjoyment, and exploration.” As well as providing staff and external users with simplified access to research material, the move to open access has resulted in an increased awareness of the gallery’s collections, thus highlighting the advantages of open research.\n\n([https://images.nga.gov/en/page/show_home_page.html](https://images.nga.gov/en/page/show_home_page.html))\n\n**Open Data** The Concordat on Open Research Data defines research data as “evidence that underpins the answer to the research question” which “can be used to validate findings” ([UKRI, 2016](https://www.ukri.org/wp-content/uploads/2020/10/UKRI-020920-ConcordatonOpenResearchData.pdf)). In 2021, the Practice Research Advisory Group (PRAG) recommended that practice-based research datasets could include items such as notebooks, work in progress sound recordings, score drafts, storyboards, and interview transcripts ([Bulley & Sahin, 2021](https://doi.org/10.23636/1347)).\n\nLeeds Arts University supports its researchers to make their research data as open as possible and as closed as necessary ([Leeds Arts University, 2024](https://www.leeds-art.ac.uk/research/concordat-on-open-research-data)). An example of one such researcher is Garry Barker, who has deposited sketchbooks relating to his practice-based arts research outputs as open research data on Zenodo under CC BY ([Barker, 2024a](https://doi.org/10.5281/zenodo.14013103); [Barker, 2024b](https://doi.org/10.5281/zenodo.13827974); [Barker, 2024c](https://doi.org/10.5281/zenodo.13684033)). These sketchbook datasets are open online archives of Barker’s preliminary work, allowing users free access to underpinning information instrumental to his methodologies and thinking.",
+          "examples": "**Open Outputs** The National Gallery of Art (NGA) is a key example of a gallery that is gradually opening its resources for the public to use freely. This is in the format of an online repository named ‘NGA Images’ with the following terms: “NGA Images is a repository of digital images of the collections of the National Gallery of Art. On this website you can search, browse, share, and download images. A standards-based reproduction guide and a help section provide advice for both novices and experts. More than 45,000 open access digital images up to 4000 pixels each are available free of charge for download and use. NGA Images is designed to facilitate learning, enrichment, enjoyment, and exploration.” As well as providing staff and external users with simplified access to research material, the move to open access has resulted in an increased awareness of the gallery’s collections, thus highlighting the advantages of open research.\n\n([https://www.nga.gov/artworks/free-images-and-open-access](https://www.nga.gov/artworks/free-images-and-open-access))\n\n**Open Data** The Concordat on Open Research Data defines research data as “evidence that underpins the answer to the research question” which “can be used to validate findings” ([UKRI, 2016](https://www.ukri.org/wp-content/uploads/2020/10/UKRI-020920-ConcordatonOpenResearchData.pdf)). In 2021, the Practice Research Advisory Group (PRAG) recommended that practice-based research datasets could include items such as notebooks, work in progress sound recordings, score drafts, storyboards, and interview transcripts ([Bulley & Sahin, 2021](https://doi.org/10.23636/1347)).\n\nLeeds Arts University supports its researchers to make their research data as open as possible and as closed as necessary ([Leeds Arts University, 2024](https://www.leeds-art.ac.uk/research/concordat-on-open-research-data)). An example of one such researcher is Garry Barker, who has deposited sketchbooks relating to his practice-based arts research outputs as open research data on Zenodo under CC BY ([Barker, 2024a](https://doi.org/10.5281/zenodo.14013103); [Barker, 2024b](https://doi.org/10.5281/zenodo.13827974); [Barker, 2024c](https://doi.org/10.5281/zenodo.13684033)). These sketchbook datasets are open online archives of Barker’s preliminary work, allowing users free access to underpinning information instrumental to his methodologies and thinking.",
           "leads": "",
           "resources": [
             {
@@ -2943,7 +2943,7 @@
             },
             {
               "title": "Open art images repository",
-              "link": "https://images.nga.gov/en/page/show_home_page.html",
+              "link": "https://www.nga.gov/artworks/free-images-and-open-access",
               "category": "Open Outputs"
             },
             {
@@ -3147,7 +3147,7 @@
             },
             {
               "title": "The Software Sustainability Institute facilitates progression towards more sustainable research software",
-              "link": "https://www.software.ac.uk/about",
+              "link": "https://www.software.ac.uk/about/about-us",
               "category": "Open Data"
             },
             {
@@ -3207,7 +3207,7 @@
             },
             {
               "title": "Open journal of bioresources (open access journal)",
-              "link": "https://openbioresources.metajnl.com/",
+              "link": "https://web.archive.org/web/20261017154900/https://openbioresources.metajnl.com/",
               "category": "Open Outputs"
             },
             {
@@ -3341,7 +3341,7 @@
             },
             {
               "title": "Datasets",
-              "link": "https://researchportal.hw.ac.uk/en/organisations/computer-science/datasets/",
+              "link": "https://researchportal.hw.ac.uk/en/organisations/computer-science/",
               "category": "Open Data"
             },
             {
@@ -3485,7 +3485,7 @@
             },
             {
               "title": "Comprehensive list of machine learning datasets",
-              "link": "https://www.telusinternational.com/insights/ai-data/article/the-50-best-free-datasets-for-machine-learning",
+              "link": "https://www.telusdigital.com/insights/data-and-ai/article/the-50-best-free-datasets-for-machine-learning",
               "category": "Open Data"
             },
             {
@@ -3585,7 +3585,7 @@
       "disciplines": [
         {
           "name": "Qualitative Research",
-          "examples": "**Open Data** “The Qualitative Data Repository (QDR) is a dedicated archive for storing and sharing digital data (and accompanying documentation) generated or collected through qualitative and multi-method research in the social sciences.” ([https://qdr.syr.edu](https://qdr.syr.edu))\n\n**Open Data** Interview transcript data, meeting transcript data. For example, “The Language Technology Group [from the University of Copenhagen] work with transcript data from the Danish Parliament. They publish their data, the [Danish Parliament Corpus (2009-2017)](https://repository.clarin.dk/repository/xmlui/handle/20.500.12115/8), in a FAIR (Findable, Accessible, Interoperable, Reusable) way in [CLARIN-DK](https://clarin.dk/clarindk/forside.jsp). Having FAIR data is essential to their field, because without freely accessible data they could not perform their research”. ([https://howtofair.dk/how-to-fair/#humanities](https://howtofair.dk/how-to-fair/#humanities))",
+          "examples": "**Open Data** “The Qualitative Data Repository (QDR) is a dedicated archive for storing and sharing digital data (and accompanying documentation) generated or collected through qualitative and multi-method research in the social sciences.” ([https://qdr.syr.edu](https://qdr.syr.edu))\n\n**Open Data** Interview transcript data, meeting transcript data. For example, “The Language Technology Group [from the University of Copenhagen] work with transcript data from the Danish Parliament. They publish their data, the [Danish Parliament Corpus (2009-2017)](https://repository.clarin.dk/repository/xmlui/handle/20.500.12115/8), in a FAIR (Findable, Accessible, Interoperable, Reusable) way in [CLARIN-DK](https://info.clarin.dk/). Having FAIR data is essential to their field, because without freely accessible data they could not perform their research”. ([https://howtofair.dk/how-to-fair/#humanities](https://howtofair.dk/how-to-fair/#humanities))",
           "leads": "",
           "resources": [
             {
@@ -3760,7 +3760,7 @@
             },
             {
               "title": "Considerations and suggestions on data sharing in qualitative health psychology research on sensitive topics",
-              "link": "https://journals.sagepub.com/doi/abs/10.1177/13591053241239109",
+              "link": "https://doi.org/10.1177/13591053241239109",
               "category": "Open Data"
             },
             {
@@ -3869,7 +3869,7 @@
             },
             {
               "title": "Dilger, H., Pels, P., & Sleeboom-Faulkner, M. (2019). Guidelines for data management and scientific integrity in ethnography. Ethnography, 20(1), 3-7",
-              "link": "https://journals.sagepub.com/doi/full/10.1177/1466138118819018",
+              "link": "https://doi.org/10.1177/1466138118819018",
               "category": "Open Data"
             },
             {

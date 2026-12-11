@@ -7,7 +7,7 @@
     "related_terms": [
         "FAIR principles",
         "Metadata",
-        "Open Access",
+        "Open access",
         "Open Data",
         "Open Material",
         "Repository"
@@ -37,5 +37,6 @@
         "Ruoting Liu",
         "Xiujuan Wen",
         "Shuxian Jin"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

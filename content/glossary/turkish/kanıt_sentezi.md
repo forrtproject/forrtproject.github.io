@@ -7,12 +7,8 @@
     "related_terms": [
         "Literature Review",
         "Meta-analysis",
-        "Meta-synthesis",
         "Meta-science or Meta-research",
-        "Narrative review",
-        "Scoping review",
-        "Systematic map",
-        "Systematic review"
+        "Systematic Review"
     ],
     "references": [
         "Centre for Evaluation. (n.d.). <i>Evidence Synthesis</i>. https://www.lshtm.ac.uk/research/centres/centre-evaluation/evidence-synthesis",
@@ -37,5 +33,6 @@
     ],
     "translation_reviewed_by": [
         "Ege Emek"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

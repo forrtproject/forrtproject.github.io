@@ -8,9 +8,8 @@
         "Analytic Flexibility",
         "Confirmatory analyses",
         "Exploratory data analysis",
-        "Fudging",
         "Garden of forking paths",
-        "P-hacking",
+        "p-hacking",
         "Questionable Research Practices or Questionable Reporting Practices (QRPs)"
     ],
     "references": [
@@ -35,5 +34,6 @@
     ],
     "translation_reviewed_by": [
         "Merve Öztürk"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

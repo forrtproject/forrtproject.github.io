@@ -20,18 +20,10 @@
   {{ $media_dir := site.Params.media_dir | default "media" }}
   {{ $scr.Set "media_dir" $media_dir }}
 
-  {{/* Attempt to load superuser. */}}
-  {{ $superuser_name := "" }}
-  {{ $superuser_username := "" }}
-  {{ $superuser_role := "" }}
-  {{ range first 1 (where (where site.Pages "Section" "authors") "Params.superuser" true) }}
-    {{ $superuser_name = .Title }}
-    {{ $superuser_username = path.Base (path.Split .Path).Dir }}
-    {{ $superuser_role = .Params.role }}
-  {{ end }}
-  {{ $scr.Set "superuser_username" $superuser_username }}{{/* Set superuser globally for page_author.html. */}}
+  {{ $superuser := partialCached "functions/superuser" . "superuser" }}
+  {{ $scr.Set "superuser_username" $superuser.username }}{{/* Set superuser globally for page_author.html. */}}
 
-  {{ with $superuser_name }}<meta name="author" content="{{ . }}">{{ end }}
+  {{ with $superuser.name }}<meta name="author" content="{{ . }}">{{ end }}
 
   {{/* Noindex for staging environment */}}
   {{ if eq (getenv "HUGO_ENV") "staging" }}
@@ -132,8 +124,8 @@
     {{ if site.Params.icon.pack.ai }}
       {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.academicons.url $css.academicons.version) $css.academicons.sri | safeHTML }}
     {{ end }}
-    {{/* Pages off the theme use the small icon font in assets/css/doors/icons.css instead. */}}
-    {{ if partial "doors/on_theme" . }}
+    {{/* Pages off the theme use the small icon font in assets/css/icons.css instead. */}}
+    {{ if partial "on_theme" . }}
     {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.fontAwesome.url $css.fontAwesome.version) $css.fontAwesome.sri | safeHTML }}
     {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.fancybox.url $css.fancybox.version) $css.fancybox.sri | safeHTML }}
     {{ end }}
@@ -154,15 +146,8 @@
       {{ end }}
     {{ end }}
 
-    {{/* Leaflet was render-blocking on all ~5,400 pages because `map.engine` is
-         a site-wide setting. The only maps on the site come from the `ga_map`
-         shortcodes; the Contact widget's map needs `coordinates`, which is not
-         set, and the community map and contributor network render inside
-         iframes that load their own copies. So load it per page instead. */}}
-    {{ $needs_map := or (.HasShortcode "ga_map") (.HasShortcode "ga_map_yearly") (.Params.needs_map | default false) }}
-    {{ if and $needs_map (or (eq site.Params.map.engine 2) (eq site.Params.map.engine 3)) }}
-    {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.leaflet.url $css.leaflet.version) $css.leaflet.sri | safeHTML }}
-    {{ end }}
+    {{/* Leaflet is retired: the Visitors and Community maps are drawn as SVG without it
+         (`ga_visitors`, `community_map`), and the Contact widget is unused. */}}
 
     {{ if eq site.Params.search.engine 2 }}
       {{ printf "<link rel=\"stylesheet\" href=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\">" (printf $css.instantsearch.url $css.instantsearch.version) $css.instantsearch.sri | safeHTML }}
@@ -201,6 +186,8 @@
     {{ end }}
   {{ end }}
 
+  {{/* The theme stylesheet is compiled only on pages that link it, so other pages skip Sass. */}}
+  {{ if partial "on_theme" . }}
   {{ $css_comment := printf "/*!* Source Themes Academic v%s (https://sourcethemes.com/academic/) */\n" hugo.Data.academic.version }}
   {{ $css_bundle_head := $css_comment | resources.FromString "css/bundle-head.css" }}
   {{ $css_options := dict "targetPath" "css/academic.css" }}
@@ -213,8 +200,9 @@
   {{- if (eq (getenv "HUGO_ENV") "production") -}}
     {{- $style = $style | minify | fingerprint "md5" -}}
   {{- end -}}
-  {{ if partial "doors/on_theme" . }}<link rel="stylesheet" href="{{ $style.RelPermalink }}">{{ end }}
-  {{ partial "doors/assets" . }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{ end }}
+  {{ partial "assets" . }}
   <script src="{{ "js/click-to-load.js" | relURL }}" defer></script>
 
   {{/* Netlify Identity integration. */}}
@@ -236,6 +224,12 @@
   {{ $featured_image := (.Resources.ByType "image").GetMatch "*featured*" }}
   {{ $avatar_image := (.Resources.ByType "image").GetMatch "avatar*" }}
   {{ $has_logo := fileExists "assets/images/logo.webp" | or (fileExists "assets/images/logo.svg") }}
+  {{/* Pages without an image of their own get one of 48 brick trays (scripts/render_share_images.py),
+       picked by a hash of the page's path, so a page keeps its tray and pages shared together differ.
+       `.Path` rather than the permalink, so staging's path prefix does not change the pick. */}}
+  {{ $tray := resources.Get (printf "images/share/tray-%02d.webp" (mod (hash.FNV32a .Path) 48)) }}
+  {{ $tray_used := false }}
+  {{ $default_used := false }}
   {{ $og_image := "" }}
   {{ $og_resource := false }}
   {{ $og_image_width := 0 }}
@@ -267,7 +261,12 @@
     {{ end }}
   {{ else if .Params.header.image }}
     {{ $og_image = printf "%s/%s" $media_dir .Params.header.image | absURL }}
+  {{ else if $tray }}
+    {{ $og_resource = $tray }}
+    {{ $og_image = $tray.Permalink }}
+    {{ $tray_used = true }}
   {{ else if site.Params.sharing_image }}
+    {{ $default_used = true }}
     {{ $og_image = site.Params.sharing_image | absURL }}
     {{ with images.Config (printf "/static/%s" site.Params.sharing_image) }}
       {{ $og_image_width = .Width }}
@@ -305,7 +304,10 @@
     {{ $og_image_height = $social.Height }}
   {{ end }}
   {{ $scr.Set "og_image" $og_image }}{{/* Set `og_image` globally for `rss.xml`. */}}
-  {{ $og_image_alt := site.Params.sharing_image_alt | default site.Title }}
+  {{/* The site's alt text describes the default image, so other images fall back to the site title. */}}
+  {{ $og_image_alt := site.Title }}
+  {{ if $default_used }}{{ $og_image_alt = site.Params.sharing_image_alt | default site.Title }}{{ end }}
+  {{ if $tray_used }}{{ $og_image_alt = site.Params.sharing_tray_alt | default site.Title }}{{ end }}
   {{ if .Params.sharing_image_alt }}{{ $og_image_alt = .Params.sharing_image_alt }}{{ end }}
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:url" content="{{ $metadata.url }}">

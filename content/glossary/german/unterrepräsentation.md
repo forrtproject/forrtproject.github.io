@@ -6,8 +6,6 @@
     "definition": "Nicht alle Stimmen, Perspektiven und Mitglieder der Gemeinschaft sind angemessen vertreten. Unterrepräsentation tritt typischerweise dann auf, wenn die Stimmen oder Perspektiven einer Gruppe dominieren, was zur Marginalisierung einer anderen führt. Dies betrifft häufig Gruppen, die in Bezug auf bestimmte persönliche Merkmale in der Minderheit sind.",
     "related_terms": [
         "Equity",
-        "Fairness",
-        "Inequality",
         "WEIRD"
     ],
     "references": [],
@@ -31,5 +29,6 @@
     "translation_reviewed_by": [
         "Helena Hartmann",
         "Joris Frese"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

@@ -1,10 +1,59 @@
-{{/* The community wall on /about/community/: everyone with a profile, or the listed groups. */}}
+{{/* The community wall on /about/community/: everyone with a profile, or the listed groups.
+     Sorted by family name, with titles ("Dr", "Prof.") and anything after a comma ("PhD") set aside, so
+     a visitor can find someone by surname; FORRT's own account is not a person and is left out.
+     The section's own text sits beside "Find a person" (the search and the letters), then come the people,
+     in one row per surname letter. Accents are set aside for the sort and the letter, so Röseler is under R
+     between Ro and Rs; a surname that starts with anything else goes under "#". */}}
 {{ $page := .page }}
-{{ with $page.Content }}{{ . }}{{ end }}
 {{ $authors := where (where site.Pages "Section" "authors") "Params.name" "!=" nil }}
 {{ if not ($page.Params.content.show_all | default false) }}
   {{ $authors = where $authors ".Params.user_groups" "intersect" $page.Params.content.user_groups }}
 {{ end }}
-<ul class="people-wall">
-  {{ range sort $authors "Params.name" }}{{ partial "widgets/people-card.html" (dict "person" .) }}{{ end }}
-</ul>
+{{ $fold := dict "a" "[àáâãäåāăąǎ]" "c" "[çćĉċč]" "d" "[ďđð]" "e" "[èéêëēĕėęě]" "g" "[ĝğġģ]" "h" "[ĥħ]" "i" "[ìíîïĩīĭįı]" "j" "ĵ" "k" "ķ" "l" "[ĺļľŀł]" "n" "[ñńņňŉ]" "o" "[òóôõöøōŏő]" "r" "[ŕŗř]" "s" "[śŝşšș]" "t" "[ţťŧț]" "u" "[ùúûüũūŭůűų]" "w" "ŵ" "y" "[ýÿŷ]" "z" "[źżž]" "ss" "ß" "ae" "æ" "oe" "œ" "th" "þ" }}
+{{ $people := slice }}
+{{ range $authors }}
+  {{ if ne (lower (trim .Params.name " ")) "forrt" }}
+    {{ $name := index (split (trim .Params.name " ") ",") 0 }}
+    {{ $name = replaceRE `(?i)^((dr|prof|professor|mr|mrs|ms|mx)\.?\s+)+` "" $name | strings.TrimSpace }}
+    {{ $plain := lower $name }}
+    {{ range $to, $from := $fold }}{{ $plain = replaceRE $from $to $plain }}{{ end }}
+    {{ $words := split $plain " " }}
+    {{ $surname := index $words (sub (len $words) 1) }}
+    {{ $letter := upper (substr $surname 0 1) }}
+    {{ if not (findRE `^[A-Z]$` $letter) }}{{ $letter = "#" }}{{ end }}
+    {{ $shown := split $name " " }}
+    {{ $initials := upper (printf "%s%s" (substr (index $shown 0) 0 1) (cond (gt (len $shown) 1) (substr (index $shown (sub (len $shown) 1)) 0 1) "")) }}
+    {{ $people = $people | append (dict "key" (printf "%s %s" $surname $plain) "letter" $letter "initials" $initials "page" .) }}
+  {{ end }}
+{{ end }}
+{{ $people = sort $people "key" }}
+{{ $alphabet := split "ABCDEFGHIJKLMNOPQRSTUVWXYZ#" "" }}
+{{/* On a wide screen the introduction and "Find a person" share the top band, and the people take the full width
+     below. On a phone the introduction comes first, cut after its second paragraph with a "Read more" button, then the
+     search and the letters, then the people (sections.css). Without JavaScript the introduction shows in full. */}}
+<div class="people-top">
+<div class="people-about" id="people-about">{{ $page.Content }}</div>
+<script>(function(){var box=document.getElementById('people-about');if(!box||box.children.length<4)return;var more=document.createElement('button');more.type='button';more.className='clamp-more';more.setAttribute('aria-controls','people-about');function set(open){box.classList.toggle('is-short',!open);more.setAttribute('aria-expanded',String(open));more.textContent=open?'Read less':'Read more';}more.addEventListener('click',function(){set(box.classList.contains('is-short'));});set(false);box.append(more);})();</script>
+<div class="people-finder">
+{{ partial "list_filter" (dict "label" "Find a person" "placeholder" "Type a name" "noun" "people" "list" ".people-wall > :first-child" "nojump" true) }}
+<nav class="people-az" aria-label="Surnames by letter">
+  {{- range $alphabet }}
+  {{- if where $people "letter" . }}<a class="people-az-link" href="#letter-{{ cond (eq . "#") "other" (lower .) }}">{{ . }}</a>
+  {{- else if ne . "#" }}<span class="people-az-none">{{ . }}</span>{{ end }}
+  {{- end }}
+</nav>
+{{ with $page.Params.content.people_note }}<p class="people-note">{{ . | markdownify }}</p>{{ end }}
+</div>
+</div>
+<div class="people-wall">
+  {{ $n := 0 }}
+  {{ range $alphabet }}
+  {{ $letter := . }}
+  {{ with where $people "letter" $letter }}
+  <h2 class="people-letter" id="letter-{{ cond (eq $letter "#") "other" (lower $letter) }}"><span>{{ $letter }}</span></h2>
+  <ul class="people-group">
+    {{ range . }}{{ $n = add $n 1 }}{{ partial "widgets/people-card.html" (dict "person" .page "initials" .initials "eager" (le $n 8)) }}{{ end }}
+  </ul>
+  {{ end }}
+  {{ end }}
+</div>

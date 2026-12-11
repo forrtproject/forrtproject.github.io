@@ -6,7 +6,7 @@
     "definition": "Akademik materyallerin bulunabilir (findable), erişilebilir (accessible), birlikte çalışabilir (interoperable) ve yeniden kullanılabilir (reusable) olmasını amaçlayan ilkeleri tanımlar. “Bulunabilirlik” ve “erişilebilirlik” materyallerin nerede depolandığıyla (örn., veri depolarında) ilgilenirken, “birlikte çalışabilirlik” ve “yeniden kullanılabilirlik” veri formatlarının önemine ve bu formatların gelecekte nasıl değişebileceğine odaklanır.",
     "related_terms": [
         "Metadata",
-        "Open Access",
+        "Open access",
         "Open Code",
         "Open Data",
         "Open Material",
@@ -14,8 +14,8 @@
     ],
     "references": [
         "Crüwell, S., van Doorn, J., Etz, A., Makel, M. C., Moshontz, H., Niebaum, J. C., Orben, A., Parsons, S., & Schulte-Mecklenbeck, M. (2019). Seven Easy Steps to Open Science: An Annotated Reading List. <i>Zeitschrift Für Psychologie</i>, <i>227</i>(4), 237–248. https://doi.org/10.1027/2151-2604/a000387",
-        "Wilkinson, M. D., Dumontier, M., Aalbersberg, I. J., Appleton, G., Axton, M., Baak, A., & others. (2016). The FAIR Guiding Principles for scientific data management and stewardship. <i>Scientific Data</i>, <i>3</i>(1), 1–9. https://doi.org/10.1038/sdata.2016.18",
-        "GO FAIR Initiative. (2025). <i>FAIR Principles</i>. https://www.go-fair.org/fair-principles/"
+        "Wilkinson, M. D., Dumontier, M., Aalbersberg, I. J., Appleton, G., Axton, M., Baak, A., Blomberg, N., Boiten, J.-W., da Silva Santos, L. B., Bourne, P. E., Bouwman, J., Brookes, A. J., Clark, T., Crosas, M., Dillo, I., Dumon, O., Edmunds, S., Evelo, C. T., Finkers, R., … Mons, B. (2016). The FAIR Guiding Principles for scientific data management and stewardship. <i>Scientific Data</i>, <i>3</i>(1), 160018. https://doi.org/10.1038/sdata.2016.18",
+        "GO FAIR Initiative. (2025). <i>FAIR Principles</i>. https://www.gofair.foundation/fair-principles"
     ],
     "drafted_by": [
         "Sonia Rishi"
@@ -34,5 +34,6 @@
     ],
     "translation_reviewed_by": [
         "Ege Emek"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

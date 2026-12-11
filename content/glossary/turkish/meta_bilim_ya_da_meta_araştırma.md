@@ -6,7 +6,7 @@
     "definition": "Bilimsel uygulamaları tanımlama, açıklama, değerlendirme ve/veya geliştirme amacıyla bilimin kendisinin bilimsel olarak incelenmesidir. Meta-bilim genellikle bilimsel yöntemleri, analizleri, verilerin raporlanmasını ve değerlendirilmesini, araştırma sonuçlarının yeniden üretilebilirliğini ve tekrarlanabilirliğini ve araştırma teşviklerini araştırır.",
     "related_terms": [],
     "references": [
-        "Ioannidis, J. P., Fanelli, D., Dunne, D. D., & Goodman, S. N. (2015). Meta-research: Eevaluation and improvement of research methods and practices. <i>PLoS Biology</i>, <i>13</i>(10), e1002264. https://doi.org/10.1371/journal.pbio.1002264",
+        "Ioannidis, J. P., Fanelli, D., Dunne, D. D., & Goodman, S. N. (2015). Meta-research: Evaluation and improvement of research methods and practices. <i>PLoS Biology</i>, <i>13</i>(10), e1002264. https://doi.org/10.1371/journal.pbio.1002264",
         "Peterson, D., & Panofsky, A. (2020). <i>Metascience as a scientific social movement</i>. https://doi.org/10.31235/osf.io/4dsqa"
     ],
     "drafted_by": [
@@ -26,5 +26,6 @@
     ],
     "translation_reviewed_by": [
         "Merve Öztürk"
-    ]
+    ],
+    "lastmod": "2026-11-29"
 }

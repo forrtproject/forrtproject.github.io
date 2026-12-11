@@ -3,8 +3,8 @@ title: "Submit to FORRT"
 crumb_parent: "About FORRT"
 type: plain_page
 url: "/submit/"
-subtitle: "Add your work to FORRT's collections. Each kind of submission has its own form."
-summary: "Ways to add your work to FORRT: teaching resources, replication studies, games, discipline resources and glossary suggestions, each with its own form."
+subtitle: "Add your work to FORRT's collections."
+summary: "Submit a teaching resource, replication study, game, discipline resource, or glossary suggestion to FORRT."
 hide_date: true
 ---
 

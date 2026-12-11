@@ -5,9 +5,8 @@
     "sort_key": "reproducibilitea",
     "definition": "Açık bilim ve akademik araştırmalarla ilgili çeşitli konuları tartışmak üzere araştırmacıların üniversitelerinde yerel dergi kulüpleri kurmalarına yardımcı olan tabandan gelen bir girişimdir. Her toplantı genellikle, yeniden üretilebilirlik, araştırma uygulamaları, araştırma kalitesi, sosyal adalet ve kapsayıcılık gibi konuları ele alan belirli bir makale etrafında şekillenir ve bilimi geliştirmeye yönelik fikirlerin tartışılmasına olanak tanır.",
     "related_terms": [
-        "Grassroots initiative",
-        "Journal club",
-        "Open science",
+        "Bottom-up approach (to Open Scholarship)",
+        "Open Science",
         "Reproducibility"
     ],
     "references": [
@@ -34,5 +33,6 @@
     ],
     "translation_reviewed_by": [
         "Neslihan Özhan"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

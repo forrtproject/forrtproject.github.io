@@ -7,8 +7,8 @@
     "related_terms": [
         "Epistemic uncertainty",
         "Hypothesis",
-        "Statistical assumptions",
-        "Hidden moderators"
+        "Statistical Assumptions",
+        "Hidden Moderators"
     ],
     "references": [
         "Dienes, Z. (2008). <i>Understanding psychology as a science: An introduction to scientific and statistical inference</i>. Macmillan International Higher Education.",
@@ -31,5 +31,6 @@
     "language": "english",
     "aliases": [
         "/glossary/auxiliary_hypothesis"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

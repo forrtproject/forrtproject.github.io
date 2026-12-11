@@ -49,20 +49,6 @@ Features:
 - Queues builds instead of canceling (concurrency)
 - Auto-cleans old staging branches (keeps 2)
 
-### [rebrand-preview.yaml](rebrand-preview.yaml)
-**Preview of the Doors redesign, while it is in progress**
-
-| Trigger | Target | Schedule |
-|---------|--------|----------|
-| Push to `rebrand-doors` | forrt.org/rebrand-doors/ (`forrtproject/rebrand-doors`) | On push |
-| PR into `rebrand-doors` | Checks only, no deployment | On PR events |
-
-Features:
-- Uses the same data and announcement artifacts as `deploy.yaml`, with noindex and no analytics
-- Compares each build with its merge base with `main`: URL list, structured data, SEO tags and internal links. See `scripts/rebrand/README.md`
-- A failed check marks the run red but still updates the preview
-- Delete this workflow when the redesign launches
-
 ## Data Workflows
 
 ### [data-processing.yml](data-processing.yml)
@@ -77,6 +63,10 @@ Processes:
 - Curated resources
 - Google Analytics data
 - Contributor analysis (monthly)
+- Open Research Games Portal: `scripts/build_games_portal.py` reads the published games sheet and writes `data/open_research_games.json` for `/open-research-games-portal/`
+- Community Map: `scripts/build_community_map.py` resolves contributor ORCIDs (from `contributors_cache.csv`, the Lead Tenzing sheet, the Steering Committee sheet, and `content/authors/`) via the ORCID Public API, OpenAlex, and ROR, caching lookups in `scripts/forrt_contribs/community_map_cache.json` (restored from `build-resources`) and writing `data/community_map.json` for `/community-map/`
+- Nowhere Lab map: `scripts/build_nowherelab_map.py` reads the Nowhere Lab members-by-country Google Sheet and writes `static/data/nowherelab_members.json` for `/nowherelab/` (keeps the committed file if the sheet is unreachable)
+- Newsletter archive: new EmailOctopus issues are copied, with their images, to `static/newsletters/` and listed in `data/newsletters.json` (needs the `EMAILOCTOPUS_API_KEY` secret; earlier copies are restored from `build-resources`)
 
 **Failure Reporting:**
 - Automatically creates GitHub issues when critical data processing steps fail
@@ -91,6 +81,15 @@ Triggers `deploy.yaml` after successful processing via `repository_dispatch`.
 
 ## Quality Checks
 
+### [link-check.yaml](link-check.yaml)
+**Weekly link check, and a check that the site's forms match Google**
+
+| Trigger | Runs on |
+|---------|---------|
+| Mondays at 01:30 UTC, manual dispatch | `main` |
+
+Besides checking links, it compares `assets/gforms/` with the live Google Forms. If a form has changed, it opens an issue assigned to the site maintainer. Fix it promptly by running `python3 scripts/build_google_forms.py` and committing the result, because Google may discard responses sent from the site until then. If the script stops with an error, the site cannot reproduce the change: undo it in Google or update `layouts/partials/google_form.html`. The issue closes itself once the definitions match again.
+
 ### [spell-check.yaml](spell-check.yaml)
 **Spelling validation using codespell**
 
@@ -100,21 +99,26 @@ Triggers `deploy.yaml` after successful processing via `repository_dispatch`.
 
 
 
-### [cluster-tests.yaml](cluster-tests.yaml)
-**Clusters parser regression tests and stated sub-cluster counts**
-
-| Trigger | Runs on |
-|---------|---------|
-| Pull requests changing the clusters data, parser or tests | PR branches |
-
-### [check_images.yaml](check_images.yaml)
-**Image validation in PRs**
+### [script-tests.yaml](script-tests.yaml)
+**Unit tests for the scripts**
 
 | Trigger | Runs on |
 |---------|---------|
 | Pull requests | PR branches |
 
-Validates image files and references.
+Runs the unit tests in `scripts/tests/` (HTML check runner, data-artifact overlay logic and client-side citation matcher).
+
+### [check_content_rules.yaml](check_content_rules.yaml)
+**Content policy checks in PRs**
+
+| Trigger | Runs on |
+|---------|---------|
+| Pull requests | PR branches |
+
+Runs `scripts/check_content_rules.py` in a single runner to flag (via PR comment / summary):
+- PNG/JPG/JPEG image files and local references in added/modified files
+- Newly added direct publisher URLs with embedded DOIs under hand-maintained `content/`, with `https://doi.org/...` replacements
+- Changed files that a generator rewrites (`GENERATED_FILES` in the script), with the source to edit and the generator to re-run; a PR that commits fresh generator output is expected to trigger this
 
 ## Repository Maintenance
 
@@ -137,16 +141,6 @@ Cleans up:
 Protected branches (never deleted): `main`, `gh-pages`
 
 > Note: `staging-aggregate-*` branches are auto-generated and cleaned up separately (keeping 2 most recent).
-
-## Disabled Workflows
-
-| File | Status | Reason |
-|------|--------|--------|
-| `reminder-check.yml_OLD` | Disabled | Not used, too many action runs |
-| `reminder-create.yml_OLD` | Disabled | Not used, too many action runs |
-| `mark-stale.yml_OLD` | Disabled | Not in use, can be restored with better rules |
-| `labeler.yaml_OLD` | Disabled | Not in use, can be restored with better rules |
-| `link-check.yaml_OLD` | Disabled | Broken, can be restored if fixed. |
 
 ## Manual Triggers
 

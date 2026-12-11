@@ -7,7 +7,7 @@
     "related_terms": [
         "Authorship",
         "Consortium authorship",
-        "Contributions",
+        "Contribution",
         "CRediT"
     ],
     "references": [
@@ -37,5 +37,6 @@
         "Ruoting Liu",
         "Xiujuan Wen",
         "Shuxian Jin"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

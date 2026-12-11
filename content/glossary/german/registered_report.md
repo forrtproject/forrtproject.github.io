@@ -7,7 +7,6 @@
     "related_terms": [
         "Preregistration",
         "Publication bias (File Drawer Problem)",
-        "Results-free review",
         "PCI (Peer Community In)",
         "Research Protocol"
     ],
@@ -44,5 +43,6 @@
     "translation_reviewed_by": [
         "Helena Hartmann",
         "Jennifer Mattschey"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

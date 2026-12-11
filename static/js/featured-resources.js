@@ -38,6 +38,21 @@
   }
 
   /** The same text without markup, for copying and the PDF. */
+  /** "practice/tools" -> "Practice/tools", "Journal Article" -> "Journal article"; words in capitals stay
+      (layouts/partials/clusters/sentence_case.html has the same rule). */
+  function sentenceCase(s) {
+    return String(s).trim().split(' ').map(function (w, i) {
+      if (i === 0) return w.charAt(0).toUpperCase() + w.slice(1);
+      return w === w.toUpperCase() ? w : w.toLowerCase();
+    }).join(' ');
+  }
+
+  // The site's copy feedback (assets/js/references.js): a check in the icon's place, only once copied.
+  function copyWithFeedback(button, text) {
+    if (window.forrtCopy) window.forrtCopy(button, text);
+    else navigator.clipboard.writeText(text).catch(function () { window.prompt('Copy this text:', text); });
+  }
+
   function plainText(s) {
     return decodeEntities(s).replace(/<\/?(?:i|em|scp)>/gi, '').replace(/\s+/g, ' ').trim();
   }
@@ -87,9 +102,18 @@
     if (!backdrop || !body) return;
 
     var latest = null;  // the reference asked for last, so a slow fetch can't open an older one
+    var returnTo = null;  // the control that opened the dialog, which gets focus back on close
+    var dialog = backdrop.querySelector('.ref-popup');
+
+    function focusables() {
+      return Array.prototype.filter.call(
+        dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+        function (el) { return el.getClientRects().length > 0; });
+    }
 
     function open(doi, trigger) {
       latest = doi;
+      if (trigger) returnTo = trigger;
       var r = resourceIdx[doi];
       if (!r) {
         if (trigger) trigger.setAttribute('aria-busy', 'true');
@@ -101,25 +125,25 @@
       }
       var html = '';
       // Tags + title
-      html += '<div class="ref-popup-tags">';
-      if (r.focus) html += '<span class="tag tag-focus">' + escHtml(r.focus) + '</span>';
-      if (r.resource_type) html += '<span class="tag tag-type">' + escHtml(r.resource_type) + '</span>';
-      html += '</div>';
+      if (r.focus || r.resource_type) {
+        html += '<p class="card-kind">' + (r.focus ? '<span class="card-purpose">' + escHtml(sentenceCase(r.focus)) + '</span> ' : '') +
+          (r.resource_type ? escHtml(sentenceCase(r.resource_type)) : '') + '</p>';
+      }
       html += '<div class="ref-popup-title">' + richText(r.title) + '</div>';
 
       // APA
       if (r.apa) {
         html += '<div class="ref-section">';
-        html += '<div class="ref-section-label">APA Reference</div>';
+        html += '<div class="ref-section-label">APA reference</div>';
         html += '<div class="ref-apa">' + richText(r.apa) + '</div>';
         html += '<div class="ref-copy-row">';
-        html += '<button class="ref-copy-btn" data-copy="apa" data-doi="' + escHtml(doi) + '">' +
+        html += '<button class="ref-copy-btn" type="button" data-copy="apa" data-doi="' + escHtml(doi) + '">' +
           '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="8" height="10" rx="1"/><path d="M5 3V2a1 1 0 011-1h5a1 1 0 011 1v9a1 1 0 01-1 1h-1"/></svg>' +
-          ' Copy APA</button>';
+          ' <span class="copy-label">Copy APA</span></button>';
         if (r.bibtex) {
-          html += '<button class="ref-copy-btn" data-copy="bibtex" data-doi="' + escHtml(doi) + '">' +
+          html += '<button class="ref-copy-btn" type="button" data-copy="bibtex" data-doi="' + escHtml(doi) + '">' +
             '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="8" height="10" rx="1"/><path d="M5 3V2a1 1 0 011-1h5a1 1 0 011 1v9a1 1 0 01-1 1h-1"/></svg>' +
-            ' Copy BibTeX</button>';
+            ' <span class="copy-label">Copy BibTeX</span></button>';
         }
         html += '</div></div>';
       }
@@ -150,12 +174,18 @@
       body.innerHTML = html;
       backdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
+      /* Focus moves into the dialog, on its first control (Close), so Tab and Escape act on it. */
+      if (dialog) dialog.setAttribute('tabindex', '-1');
+      (closeBtn || dialog).focus({ preventScroll: true });
     }
 
     function close() {
+      if (!backdrop.classList.contains('open')) return;
       backdrop.classList.remove('open');
       body.innerHTML = '';
       document.body.style.overflow = '';
+      if (returnTo && document.contains(returnTo)) returnTo.focus({ preventScroll: true });
+      returnTo = null;
     }
 
     // Event delegation: ref trigger buttons
@@ -175,16 +205,7 @@
         var res = resourceIdx[d];
         if (!res) return;
         var text = type === 'bibtex' ? res.bibtex : plainText(res.apa);
-        navigator.clipboard.writeText(text).then(function () {
-          copyBtn.classList.add('copied');
-          var orig = copyBtn.innerHTML;
-          var label = type === 'bibtex' ? 'BibTeX' : 'APA';
-          copyBtn.innerHTML = copyBtn.querySelector('svg').outerHTML + ' Copied!';
-          setTimeout(function () {
-            copyBtn.classList.remove('copied');
-            copyBtn.innerHTML = orig;
-          }, 1500);
-        });
+        copyWithFeedback(copyBtn, text);
         return;
       }
     });
@@ -195,7 +216,16 @@
       if (e.target === backdrop) close();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && backdrop.classList.contains('open')) close();
+      if (!backdrop.classList.contains('open')) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key !== 'Tab') return;
+      /* Tab stays inside the dialog: from the last control back to the first, and the other way. */
+      var items = focusables();
+      if (!items.length) { e.preventDefault(); return; }
+      var first = items[0], last = items[items.length - 1];
+      var inside = dialog.contains(document.activeElement);
+      if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
     });
   }
 
@@ -289,7 +319,7 @@
         if (r.apa) {
           html += '<div class="rl-detail-ref-row">';
           html += '<div class="rl-detail-apa">' + richText(r.apa) + '</div>';
-          html += '<button class="rl-detail-copy" data-copy-apa="' + escHtml(doi) + '" title="Copy APA reference">';
+          html += '<button class="rl-detail-copy" type="button" data-copy-apa="' + escHtml(doi) + '" title="Copy APA reference" aria-label="Copy APA reference">';
           html += '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="8" height="10" rx="1"/><path d="M5 3V2a1 1 0 011-1h5a1 1 0 011 1v9a1 1 0 01-1 1h-1"/></svg>';
           html += '</button>';
           html += '</div>';
@@ -385,10 +415,7 @@
         var d = copyBtn.getAttribute('data-copy-apa');
         var res = resourceIdx[d];
         if (res && res.apa) {
-          navigator.clipboard.writeText(plainText(res.apa)).then(function () {
-            copyBtn.classList.add('copied');
-            setTimeout(function () { copyBtn.classList.remove('copied'); }, 1500);
-          });
+          copyWithFeedback(copyBtn, plainText(res.apa));
         }
         return;
       }
@@ -688,6 +715,23 @@
     var specCheckbox = document.getElementById('fr-global-specificity-checkbox');
     var searchInput = document.getElementById('clusters-inline-search-input');
     var clearBtn = document.getElementById('fr-global-clear');
+    var more = document.getElementById('fr-filter-more');
+    var activeLabel = document.getElementById('fr-filter-active');
+    var statusEl = document.getElementById('fr-filter-status');
+    var resultClear = document.getElementById('fr-filter-result-clear');
+    var resultGo = document.getElementById('fr-filter-result-go');
+    var onHub = !!document.querySelector('.clusters-overview');
+
+    /* The Filters disclosure is open from 761 px, where its summary is hidden, and closed on a phone. */
+    if (more && window.matchMedia) {
+      var wide = window.matchMedia('(min-width: 761px)');
+      var syncMore = function () { more.open = wide.matches; };
+      if (wide.addEventListener) wide.addEventListener('change', syncMore);
+      else if (wide.addListener) wide.addListener(syncMore);
+    }
+    /* Lesson-plan checkbox: sets .lp-filter-on on the layout; CSS then hides clusters,
+       sub-clusters and sidebar entries without [data-lp]. It filters sections, not cards. */
+    var lpCheckbox = document.getElementById('lp-filter-checkbox');
 
     // --- Pre-cache card data so filtering never queries the DOM for text ---
     var sectionCache = [];
@@ -705,7 +749,7 @@
       var cards = [];
       if (container) {
         container.querySelectorAll('.fc-card, .fr-card').forEach(function (card) {
-          var title = (card.querySelector('.fc-title') || card.querySelector('.fr-title') || {}).textContent || '';
+          var title = ((card.querySelector('.fc-title') || card.querySelector('.fr-title') || {}).textContent || '').replace(/ \(opens in a new tab\)\s*$/, '');
           var summary = (card.querySelector('.fc-summary') || card.querySelector('.fr-summary') || {}).textContent || '';
           cards.push({
             el: card,
@@ -719,13 +763,17 @@
 
       if (!container && !ownText.trim()) return;
 
+      var countWrap = section.querySelector('.acc-count');
       sectionCache.push({
         el: section,
         countEl: section.querySelector('.acc-count-match'),
+        countWrap: countWrap,
+        totalCount: (countWrap && parseInt(countWrap.getAttribute('data-total'), 10)) || cards.length,
         header: header,
         body: body,
         chevron: header ? header.querySelector('.acc-chevron') : null,
         ownText: ownText,
+        hasLp: section.hasAttribute('data-lp'),
         cards: cards
       });
     });
@@ -737,12 +785,18 @@
       var group = btn.closest('.fr-filter-tags');
       if (!group) return;
       e.preventDefault();
-      group.querySelectorAll('.fr-tag-btn').forEach(function (b) { b.classList.remove('active'); });
+      group.querySelectorAll('.fr-tag-btn').forEach(function (b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       applyGlobalFilters();
     });
 
     if (specCheckbox) specCheckbox.addEventListener('change', applyGlobalFilters);
+
+    if (lpCheckbox) lpCheckbox.addEventListener('change', applyGlobalFilters);
 
     if (clearBtn) {
       clearBtn.addEventListener('click', function () {
@@ -750,15 +804,19 @@
         resetGroupToAll(focusGroup);
         resetGroupToAll(typeGroup);
         if (specCheckbox) specCheckbox.checked = false;
+        if (lpCheckbox) lpCheckbox.checked = false;
         applyGlobalFilters();
         if (searchInput) searchInput.focus();
       });
     }
+    if (resultClear && clearBtn) resultClear.addEventListener('click', function () { clearBtn.click(); });
 
     function resetGroupToAll(group) {
       if (!group) return;
       group.querySelectorAll('.fr-tag-btn').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-value') === 'all');
+        var all = b.getAttribute('data-value') === 'all';
+        b.classList.toggle('active', all);
+        b.setAttribute('aria-pressed', String(all));
       });
     }
 
@@ -769,6 +827,52 @@
         debounce = setTimeout(applyGlobalFilters, 150);
       });
     }
+
+    /* Filters live in the query string so a filtered view can be shared:
+       ?search=<text>&focus=<tag>&type=<tag>&specialist=1&materials=1. Only the clusters
+       filter bar syncs; the disciplines page reuses the search input ID.
+       Not ?q=, which opens the theme's site-wide search overlay. */
+    var syncUrl = !!document.getElementById('clusters-filter-bar') && !!window.history.replaceState;
+    var URL_KEYS = ['search', 'focus', 'type', 'specialist', 'materials'];
+
+    function selectTag(group, value) {
+      if (!group || !value) return;
+      var wanted = value.toLowerCase();
+      var match = null;
+      group.querySelectorAll('.fr-tag-btn').forEach(function (b) {
+        if ((b.getAttribute('data-value') || '').toLowerCase() === wanted) match = b;
+      });
+      /* Unknown values (e.g. a tag renamed in the sheet) leave the group on "All". */
+      if (!match) return;
+      group.querySelectorAll('.fr-tag-btn').forEach(function (b) {
+        b.classList.toggle('active', b === match);
+        b.setAttribute('aria-pressed', String(b === match));
+      });
+    }
+
+    function restoreFromUrl() {
+      var params = new URLSearchParams(window.location.search);
+      if (searchInput && params.get('search')) searchInput.value = params.get('search');
+      selectTag(focusGroup, params.get('focus'));
+      selectTag(typeGroup, params.get('type'));
+      if (specCheckbox && params.get('specialist') === '1') specCheckbox.checked = true;
+      if (lpCheckbox && params.get('materials') === '1') lpCheckbox.checked = true;
+    }
+
+    function writeUrl(state) {
+      var params = new URLSearchParams(window.location.search);
+      URL_KEYS.forEach(function (k) { params.delete(k); });
+      if (state.query) params.set('search', state.query);
+      if (state.focus !== 'all') params.set('focus', state.focus);
+      if (state.type !== 'all') params.set('type', state.type);
+      if (state.showNarrow) params.set('specialist', '1');
+      if (state.lpOnly) params.set('materials', '1');
+      var search = params.toString();
+      var url = window.location.pathname + (search ? '?' + search : '') + window.location.hash;
+      try { window.history.replaceState(window.history.state, '', url); } catch (err) {}
+    }
+
+    if (syncUrl) restoreFromUrl();
 
     /* Start in the state the controls show: specialist resources stay hidden
        until their checkbox is ticked. Only pages with the checkbox can reveal them. */
@@ -788,8 +892,25 @@
       var showNarrow = specCheckbox ? specCheckbox.checked : false;
       var query = searchInput ? searchInput.value.toLowerCase().trim() : '';
       var tokens = query ? query.split(/\s+/) : [];
-      var isFiltered = activeFocus !== 'all' || activeType !== 'all' || tokens.length > 0;
-      if (clearBtn) clearBtn.hidden = !isFiltered;
+      var lpOnly = lpCheckbox ? lpCheckbox.checked : false;
+      document.querySelectorAll('.clusters-layout').forEach(function (el) {
+        el.classList.toggle('lp-filter-on', lpOnly);
+      });
+      /* Counting the teaching-materials toggle as a filter auto-expands the remaining sub-clusters,
+         so their teaching-materials strips are visible straight away. */
+      var isFiltered = activeFocus !== 'all' || activeType !== 'all' || tokens.length > 0 || lpOnly;
+      /* Showing specialist resources adds cards rather than filtering, but Clear filters undoes it too. */
+      if (clearBtn) clearBtn.hidden = !(isFiltered || showNarrow);
+      /* The Filters summary counts the choices that differ from the start: a focus, a type, specialist shown,
+         teaching materials only. */
+      var active = (activeFocus !== 'all' ? 1 : 0) + (activeType !== 'all' ? 1 : 0) + (showNarrow ? 1 : 0) + (lpOnly ? 1 : 0);
+      if (activeLabel) activeLabel.textContent = active ? ' (' + active + ' active)' : '';
+      if (syncUrl) {
+        writeUrl({
+          query: searchInput ? searchInput.value.trim() : '',
+          focus: activeFocus, type: activeType, showNarrow: showNarrow, lpOnly: lpOnly
+        });
+      }
 
       // --- Pass 1: compute visibility from cached data (no DOM reads) ---
       var sectionResults = [];
@@ -822,7 +943,41 @@
           }
         }
 
+        /* With the lesson-plan filter on, a sub-cluster with a set stays open even if no card
+           matches the other filters: its teaching-materials strip is what the user asked for. */
+        if (lpOnly && sec.hasLp) ownTextMatches = true;
+
         sectionResults.push({ matchCount: matchCount, cardVis: cardVis, ownTextMatches: ownTextMatches });
+      }
+
+      /* What is left, said once: a count while a filter or search is set, a message when nothing is. */
+      var shownCards = 0, allCards = 0;
+      for (var r = 0; r < sectionResults.length; r++) {
+        /* The teaching-materials filter hides sub-clusters without a set, so their cards do not count as shown. */
+        if (!(lpOnly && !sectionCache[r].hasLp)) shownCards += sectionResults[r].matchCount;
+        allCards += sectionCache[r].cards.length;
+      }
+      /* On a cluster page with no teaching materials, the page's own message (.lp-filter-empty) says so instead. */
+      var noLpHere = lpOnly && !sectionCache.some(function (sec) { return sec.hasLp; });
+      if (statusEl) {
+        var message = '';
+        if (noLpHere) message = '';
+        else if (isFiltered && shownCards === 0) message = 'No resources match.';
+        else if (isFiltered) message = shownCards + ' of ' + allCards + ' resources shown' + (onHub ? ' in the clusters below.' : '.');
+        if (statusEl.textContent !== message) statusEl.textContent = message;
+        var none = isFiltered && shownCards === 0 && !noLpHere;
+        if (resultClear) resultClear.hidden = !none;
+        /* One Clear button at a time: the message's while nothing matches, the bar's otherwise. */
+        if (clearBtn && none) clearBtn.hidden = true;
+        /* On /clusters/ the matches are below the overview, so a link goes to the first cluster with one. */
+        if (resultGo) {
+          var first = null;
+          for (var g = 0; g < sectionResults.length && !first; g++) {
+            if (sectionResults[g].matchCount && !(lpOnly && !sectionCache[g].hasLp)) first = sectionCache[g].el.closest('.cluster-section');
+          }
+          resultGo.hidden = !(onHub && isFiltered && first);
+          if (first) resultGo.setAttribute('href', '#' + first.id);
+        }
       }
 
       // --- Pass 2: batch all DOM writes ---
@@ -834,7 +989,20 @@
           sec.cards[c].el.style.display = res.cardVis[c] ? '' : 'none';
         }
 
-        if (sec.countEl) sec.countEl.textContent = res.matchCount;
+        if (sec.countWrap) {
+          if (isFiltered) {
+            sec.countWrap.textContent = res.matchCount + ' of ' + sec.totalCount + ' shown';
+            sec.countWrap.title = 'References shown with the current filters, of all in this group';
+          } else if (res.matchCount < sec.totalCount) {
+            sec.countWrap.textContent = res.matchCount + ' of ' + sec.totalCount + (sec.totalCount === 1 ? ' reference' : ' references');
+            sec.countWrap.title = 'Tick "Show specialist resources" above to include specialist references';
+          } else {
+            sec.countWrap.textContent = sec.totalCount + (sec.totalCount === 1 ? ' reference' : ' references');
+            sec.countWrap.removeAttribute('title');
+          }
+        } else if (sec.countEl) {
+          sec.countEl.textContent = res.matchCount;
+        }
 
         var header = sec.header;
         var body = sec.body;
@@ -842,7 +1010,7 @@
         if (!header || !body) continue;
 
         if (res.matchCount === 0 && !res.ownTextMatches) {
-          if (!header.classList.contains('acc-disabled')) {
+          if (!header.dataset.wasOpen) {
             header.dataset.wasOpen = body.classList.contains('acc-collapsed') ? '0' : '1';
           }
           header.classList.add('acc-disabled');

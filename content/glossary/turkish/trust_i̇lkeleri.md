@@ -7,7 +7,7 @@
     "related_terms": [
         "FAIR principles",
         "Metadata",
-        "Open Access",
+        "Open access",
         "Open Data",
         "Open Material",
         "Repository"
@@ -33,5 +33,6 @@
     ],
     "translation_reviewed_by": [
         "Neslihan Özhan"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

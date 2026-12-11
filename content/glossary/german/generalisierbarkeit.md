@@ -7,8 +7,6 @@
     "related_terms": [
         "Conceptual replication",
         "External Validity",
-        "Opportunistic sampling",
-        "Sampling bias",
         "WEIRD"
     ],
     "references": [
@@ -39,5 +37,6 @@
     "translation_reviewed_by": [
         "Susanne Vogel",
         "Helena Hartmann"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

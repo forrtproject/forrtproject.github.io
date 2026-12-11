@@ -1,0 +1,4 @@
+{{- /* The opening <a> of a term in the glossary side card. glossary_terms.html searches the cached list for this exact
+     output to mark the current term, so both render it here: html/template percent-encodes non-ASCII paths. */ -}}
+<a href="{{ .RelPermalink }}">
+{{- /* No trailing newline: the output goes inside the link. */ -}}

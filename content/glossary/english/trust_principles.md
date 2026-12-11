@@ -7,7 +7,7 @@
     "related_terms": [
         "FAIR principles",
         "Metadata",
-        "Open Access",
+        "Open access",
         "Open Data",
         "Open Material",
         "Repository"
@@ -30,5 +30,6 @@
     "language": "english",
     "aliases": [
         "/glossary/trust_principles"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

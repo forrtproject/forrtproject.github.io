@@ -5,9 +5,6 @@
     "sort_key": "g*power",
     "definition": "Güç analizleri yapmak için kullanılan ücretsiz bir istatistiksel yazılımdır. Kullanıcı, istenilen istatistiksel testi (örn., t-testi, regresyon, ANOVA) ve şu dört öğeden üçünü belirtir: grup/gözlem sayısı, etki büyüklüğü, anlamlılık düzeyi veya güç. Yazılım, belirtilmeyen dördüncü öğeyi hesaplar.",
     "related_terms": [
-        "Power analysis",
-        "Sample size justification",
-        "Sample size planning",
         "Statistical power"
     ],
     "references": [
@@ -31,5 +28,6 @@
     ],
     "translation_reviewed_by": [
         "Ege Emek"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

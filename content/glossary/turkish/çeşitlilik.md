@@ -8,7 +8,7 @@
         "Bropenscience",
         "BIZARRE",
         "Decolonisation",
-        "Double Consciousness",
+        "Double consciousness",
         "Equity",
         "Inclusion",
         "STRANGE",
@@ -40,5 +40,6 @@
     ],
     "translation_reviewed_by": [
         "Ege Emek"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

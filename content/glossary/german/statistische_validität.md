@@ -5,9 +5,9 @@
     "sort_key": "statistische validität [statistical validity]",
     "definition": "Das Ausmaß, in dem die Schlussfolgerungen aus einem statistischen Test akkurat sind und den in der Natur vorkommenden wahren Effekt widerspiegeln. Mit anderen Worten, ob ein Zusammenhang zwischen zwei Variablen besteht und mit den durchgeführten Analysen genau festgestellt werden kann. Zu den Gefahren für die statistische Validität gehören eine geringe Power (Teststärke), die Verletzung von Annahmen, die Zuverlässigkeit von Messungen usw., die die Zuverlässigkeit und Allgemeinheit der Schlussfolgerungen beeinträchtigen.",
     "related_terms": [
-        "Power",
+        "Statistical power",
         "Validity",
-        "Statistical assumptions"
+        "Statistical Assumptions"
     ],
     "references": [
         "Cook, T. D., & Campbell, D. T. (1979). <i>Quasi-Experimentation</i>. Rand McNally.",
@@ -30,5 +30,6 @@
     "translation_reviewed_by": [
         "Susanne Vogel",
         "Joris Frese"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

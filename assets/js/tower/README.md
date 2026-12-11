@@ -1,13 +1,13 @@
 # The tower game
 
-A free-building Lego game that opens in a dialog from "Build it yourself" on the home page. `../doors/castle.js` loads it when a visitor presses that button.
+A free-building Lego game that opens in a dialog from "Build it yourself" on the home page. `../castle.js` loads it when a visitor presses that button.
 
 The site serves two prebuilt files from `static/js/tower/`, which have to stay in the same folder:
 
 | File | Size gzipped | Fetched when |
 |---|---|---|
-| `game.bundle.js` | 166 KB, with its own copy of Three.js | The visitor presses the button |
-| `physics.bundle.js` | 25 KB | The first wobble warning |
+| `game.bundle.js` | 176 KB, with its own copy of Three.js | The visitor presses the button |
+| `physics.bundle.js` | 25 KB | The first wobble warning or Topple |
 
 The sources are here, and Hugo does not read them. Rebuilding is the one step that needs Node, and only on the machine doing it. From the repository's root:
 

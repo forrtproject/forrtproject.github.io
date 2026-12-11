@@ -1,12 +1,12 @@
 +++
 # The curated resources directory: layouts/resources/list.html. Each resource's own page comes
 # from the FORRT Database 2.0 sheet through resource.py, in this folder.
-title = "Resources"
+title = "Curated Resources"
 type = "resources"
 outputs = ["HTML"]  # No feed: the section gained no RSS when it became a list page.
 
-heading = "Teaching resources"
-lede = "Open up your teaching. Find, access and reuse materials from a curated collection of %s open scholarship resources."
+heading = "Curated Resources"
+lede = "%s open scholarship resources for teaching and learning."
 form_url = "https://docs.google.com/forms/d/e/1FAIpQLSfPceN5opEeauCBSvapoB-ADpH0IoT24XOLfQGaVEF0EJGFOA/viewform"
 
 # Clusters come from `forrt_clusters_new`, comma-separated. A new one not named here still gets

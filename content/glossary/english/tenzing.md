@@ -7,7 +7,7 @@
     "related_terms": [
         "Authorship",
         "Consortium authorship",
-        "Contributions",
+        "Contribution",
         "CRediT"
     ],
     "references": [
@@ -30,5 +30,6 @@
     "language": "english",
     "aliases": [
         "/glossary/tenzing"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

@@ -1,0 +1,37 @@
+/* Google Forms drawn as the site's own forms (layouts/partials/google_form.html). `form.gform.gform` outweighs
+   article.css, which loads later and resets paragraph, label and heading type. */
+form.gform.gform{max-width:720px;margin:24px 0;padding:24px;background:#fff;border:1.5px solid var(--line);border-radius:var(--r-large);color:var(--ink);font:16px/1.5 var(--text);text-align:start;overflow-wrap:anywhere}
+form.gform.gform .gform-heading{margin:0 0 8px;font-size:22px;line-height:1.25}
+form.gform.gform :is(p.gform-description,p.gform-text){max-width:none;margin:0 0 22px;font-size:16px;line-height:1.5}
+form.gform.gform .gform-question{min-width:0;margin:0 0 22px;padding:0;border:0}
+form.gform.gform .gform-title{display:block;float:none;width:100%;margin:0 0 6px;padding:0;font-size:16px;font-weight:600;line-height:1.4}
+form.gform.gform .gform-title:has(b){font-weight:400}
+form.gform.gform .gform-title b{font-weight:600}
+.gform-required{color:var(--urgent)}
+form.gform.gform p.gform-help{max-width:none;margin:0 0 8px;color:var(--soft);font-size:15px;line-height:1.4}
+form.gform.gform .gform-input{display:block;width:100%;min-height:44px;padding:8px 12px;background:#fff;border:1.5px solid var(--soft);border-radius:var(--r-small);color:var(--ink);font:16px/1.4 var(--text)}
+form.gform.gform .gform-input:focus{border-color:var(--ink);outline:3px solid var(--ink);outline-offset:0}
+form.gform.gform .gform-option{display:flex;gap:10px;align-items:flex-start;margin:0;padding:5px 0;font-size:16px;font-weight:400;line-height:1.4;cursor:pointer}
+.gform-option :is(input[type=radio],input[type=checkbox]){flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--link)}
+form.gform.gform .gform-other{flex-wrap:wrap;align-items:center}
+form.gform.gform .gform-other label{display:flex;gap:10px;margin:0;font-size:16px;font-weight:400}
+form.gform.gform .gform-other .gform-input{flex:1 1 200px;width:auto}
+form.gform.gform .gform-clear{min-height:36px;padding:0;background:none;border:0;color:var(--link);font:15px/1.3 var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.gform-clear[hidden]{display:none}
+form.gform.gform .gform-submit{min-height:44px;padding:10px 24px;background:var(--link);border:0;border-radius:999px;color:#fff;font:700 16px/1.3 var(--text);cursor:pointer}
+form.gform.gform .gform-submit:hover{background:var(--ink)}
+form.gform.gform .gform-submit:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+form.gform.gform .gform-submit:disabled{background:var(--soft);cursor:progress}
+form.gform.gform p.gform-note{max-width:none;margin:10px 0 0;color:var(--soft);font-size:15px;line-height:1.4}
+form.gform.gform .gform-note a{color:inherit;text-decoration:underline}
+form.gform.gform p.gform-status{max-width:none;margin:12px 0 0;font-size:16px;font-weight:600;line-height:1.5}
+form.gform.gform p.gform-status:empty{margin:0}
+form.gform.gform p.gform-status.is-error{color:var(--urgent)}
+.gform-body[hidden]+.gform-status{margin-top:0!important}
+.gform-status:focus:not(:focus-visible){outline:none}
+@media(pointer:coarse){form.gform.gform .gform-option{padding:10px 0}form.gform.gform .gform-clear{min-height:44px}}
+@media(max-width:760px){form.gform.gform{padding:18px 16px}}
+/* A survey readers copy for their own use (Educators' Corner 007): credit, copy button and its questions. */
+.article-layout .article-style .survey-template{margin:24px 0;padding:20px 22px;background:var(--surface);border-radius:var(--r-large)}
+.article-layout .article-style .survey-template>:first-child{margin-top:0}
+.article-layout .article-style .survey-template>:last-child{margin-bottom:0}

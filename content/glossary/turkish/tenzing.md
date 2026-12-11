@@ -7,7 +7,7 @@
     "related_terms": [
         "Authorship",
         "Consortium authorship",
-        "Contributions",
+        "Contribution",
         "CRediT"
     ],
     "references": [
@@ -33,5 +33,6 @@
     ],
     "translation_reviewed_by": [
         "Neslihan Özhan"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

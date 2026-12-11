@@ -5,7 +5,7 @@
     "sort_key": "ckan",
     "definition": "The Comprehensive Knowledge Archive Network (CKAN) is an open-source data platform and free software that aims to provide tools to streamline publishing and data sharing. CKAN supports governments, research institutions and other organizations in managing and publishing large amounts of data.",
     "related_terms": [
-        "Data platforms",
+        "Repository",
         "Data sharing"
     ],
     "references": [
@@ -25,5 +25,6 @@
     "language": "english",
     "aliases": [
         "/glossary/ckan"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }
