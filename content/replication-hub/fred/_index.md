@@ -33,4 +33,6 @@ Rows can share the same sample or original effect, so account for dependencies w
 
 Cite the DOI for the version you used. The citation and codebook are included with each [FReD release on Zenodo](https://doi.org/10.5281/zenodo.24461606). For background on the database, see [Röseler et al. (2024)](https://doi.org/10.5334/jopd.101).
 
+If you expect to benefit from using these data, for example in a grant application, please consider [getting in touch](/feedback/) to involve members of the FORRT community.
+
 {{< license type="cc-by" text="The FReD dataset is available under a [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/)." >}}
