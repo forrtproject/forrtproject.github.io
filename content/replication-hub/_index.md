@@ -42,6 +42,13 @@ cards:
         format: "Form"
         label: "Submit a replication"
         note: "Help the community find and use replication evidence."
+      - url: "https://doi.org/10.5281/zenodo.24461606"
+        format: "Database"
+        label: "FORRT Replication Database (FReD)"
+        note: "A detailed database of replication effect sizes, funded in part by the Center for Open Science (COS). The data remain available for reuse on Zenodo while expansion is paused."
+      - url: "reversals"
+        format: "Archive"
+        note: "Replication outcomes from a concluded crowdsourced project."
 
   - key: explore
     title: Explore
@@ -59,7 +66,7 @@ cards:
         note: "Find replication evidence in the FORRT Replication Database."
       - url: "https://forrt.org/fred/index.html"
         format: "R package"
-        label: "FReD"
+        label: "FReD R package"
         note: "Work with replication data in your own analyses."
       - url: "https://forrt.org/flora-zotero/"
         format: "Plug-in"
@@ -107,9 +114,6 @@ cards:
         format: "Network"
         label: "Replication Journal Federation"
         note: "Free to publish, free to read and free from commercial interests."
-      - url: "reversals"
-        format: "Archive"
-        note: "A concluded, crowdsourced list of replication outcomes."
       - url: "positive-changes-replication-crisis"
         format: "Collection"
         note: "See how research practice has changed in response."
