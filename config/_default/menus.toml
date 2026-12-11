@@ -418,6 +418,22 @@
     group = "Track"
 
 [[main]]
+  name = "FReD"
+  url = "replication-hub/fred/"
+  weight = 64
+  parent = "replications"
+  [main.params]
+    group = "Track"
+
+[[main]]
+  name = "Replications & Reversals"
+  url = "reversals"
+  weight = 65
+  parent = "replications"
+  [main.params]
+    group = "Track"
+
+[[main]]
   name = "Replication Atlas"
   url = "https://forrt.org/flora-replication-atlas/"
   weight = 64
@@ -509,14 +525,6 @@
   name = "Replication Journal Federation"
   url = "https://forrt.org/rjf/"
   weight = 75
-  parent = "replications"
-  [main.params]
-    group = "Disseminate"
-
-[[main]]
-  name = "Replications & Reversals"
-  url = "reversals"
-  weight = 76
   parent = "replications"
   [main.params]
     group = "Disseminate"

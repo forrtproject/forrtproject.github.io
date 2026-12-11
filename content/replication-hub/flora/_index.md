@@ -5,9 +5,24 @@ date: 2026-03-24
 aliases:
   - /flora/
   - /FLoRA/
+database_name: FLoRA
+lede: "FORRT's open, crowd-sourced library tracking replication and computational reproduction attempts across the sciences and humanities."
+glance:
+  - term: Replication
+    detail: New data collected or used to test whether a prior study's findings hold.
+  - term: Reproduction
+    detail: Original data and methods re-analysed to verify reported results.
+related:
+  - url: /replication-hub/large-scale-replication-projects
+    label: Large-scale replication projects
+jump_links:
+  - url: "#structure-of-flora"
+    label: Structure of FLoRA
+  - url: "#how-to-cite"
+    label: How to cite
 ---
 
-The aim of the **FORRT Library of Reproduction and Replication Attempts (FLoRA)** is to track all attempts to repeatedly test published findings across the sciences and humanities. In contrast to the FORRT Replication Database (FReD), FLoRA does not contain statistical data. This allows FLoRA to include references from any field of research, and to grow much faster.
+The aim of the **FORRT Library of Reproduction and Replication Attempts (FLoRA)** is to track all attempts to repeatedly test published findings across the sciences and humanities. In contrast to the [FORRT Replication Database (FReD)](/replication-hub/fred/), FLoRA does not contain statistical data. This allows FLoRA to include references from any field of research, and to grow much faster.
 
 ## Replications (different data)
 

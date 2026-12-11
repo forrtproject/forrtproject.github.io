@@ -3,7 +3,7 @@
     {
       "number": 1,
       "name": "Replication Crisis and Credibility Revolution",
-      "description": "Attainment of foundational knowledge on the importance of reproducible and open research (i.e., grounding the motivations and theoretical underpinnings of Open and Reproducible Science). Integration with field specific content (i.e., grounded in the history of replicability). There are 7 sub-clusters which aim to further parse the learning and teaching process:",
+      "description": "Attainment of foundational knowledge on the importance of reproducible and open research (i.e., grounding the motivations and theoretical underpinnings of Open and Reproducible Science). Integration with field specific content (i.e., grounded in the history of replicability). The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "History of the replication crisis & credibility revolution",
@@ -172,7 +172,7 @@
             },
             {
               "doi": "10.1073/pnas.1918001116",
-              "apa": "Jamieson, K. H., McNutt, M., Kiermer, V., & Sever, R. (2019). Reply to Kornfeld and Titus: No distraction from misconduct. Proceedings of the National Academy of Sciences, 117(1), 42–42. https://doi.org/10.1073/pnas.1918001116",
+              "apa": "Jamieson, K. H., McNutt, M., Kiermer, V., & Sever, R. (2019). Reply to Kornfeld and Titus: No distraction from misconduct. Proceedings of the National Academy of Sciences, 117(1), 42. https://doi.org/10.1073/pnas.1918001116",
               "auto_ref": true
             },
             {
@@ -187,7 +187,7 @@
             },
             {
               "doi": "10.1073/pnas.1917490116",
-              "apa": "Kornfeld, D. S., & Titus, S. L. (2019). Signaling the trustworthiness of science should not be a substitute for direct action against research misconduct. Proceedings of the National Academy of Sciences, 117(1), 41–41. https://doi.org/10.1073/pnas.1917490116",
+              "apa": "Kornfeld, D. S., & Titus, S. L. (2019). Signaling the trustworthiness of science should not be a substitute for direct action against research misconduct. Proceedings of the National Academy of Sciences, 117(1), 41. https://doi.org/10.1073/pnas.1917490116",
               "auto_ref": true
             },
             {
@@ -204,7 +204,7 @@
         },
         {
           "name": "Questionable research practices & their prevalence",
-          "description": "Questionable research practices are actions which researchers take to increase the probability of their desired result. They can be done consciously and unconsciously, distinguishing them from deliberate scientific misconduct, but still compromise research integrity since they can lead to misleading conclusions. Examples of such behaviors include p-hacking, selective reporting, and HARK-ing (Hypothesizing After the Results are Known). The ways in which researchers engage in behaviors and decision-making that increase the probability of their (consciously or unconsciously) desired result.",
+          "description": "Questionable research practices are actions which researchers take to increase the probability of their desired result. They can be done consciously and unconsciously, distinguishing them from deliberate scientific misconduct, but still compromise research integrity since they can lead to misleading conclusions. Examples of such behaviors include p-hacking, selective reporting, and HARK-ing (Hypothesizing After the Results are Known).",
           "publications": [
             {
               "doi": "10.1007/s10670-024-00834-3",
@@ -223,7 +223,7 @@
             },
             {
               "doi": "10.1016/j.respol.2017.09.004",
-              "apa": "Horbach, S. P. J. M. (Serge), & Halffman, W. (Willem). (2019). The extent and causes of academic text recycling or ‘self-plagiarism.’ Research Policy, 48(2), 492–502. https://doi.org/10.1016/j.respol.2017.09.004",
+              "apa": "Horbach, S. P. J. M., & Halffman, W. (2019). The extent and causes of academic text recycling or ‘self-plagiarism.’ Research Policy, 48(2), 492–502. https://doi.org/10.1016/j.respol.2017.09.004",
               "auto_ref": true
             },
             {
@@ -324,7 +324,7 @@
             },
             {
               "doi": "10.7554/elife.71601",
-              "apa": "Errington, T. M., Mathur, M., Soderberg, C. K., Denis, A., Perfito, N., Iorns, E., & Nosek, B. A. (2021). Investigating the replicability of preclinical cancer biology. ELife, 10. CLOCKSS. https://doi.org/10.7554/elife.71601",
+              "apa": "Errington, T. M., Mathur, M., Soderberg, C. K., Denis, A., Perfito, N., Iorns, E., & Nosek, B. A. (2021). Investigating the replicability of preclinical cancer biology. eLife, 10. CLOCKSS. https://doi.org/10.7554/elife.71601",
               "auto_ref": true
             },
             {
@@ -334,7 +334,7 @@
             },
             {
               "doi": "10.17605/osf.io/wfc6u",
-              "apa": "Christopherson, C. D., Hildebrandt, L., Adeyemi Adetula, Wiggins, B. J., McLaughlin, H., Hurst, M. A., IJzerman, H., Levitan, C., Legate, N., Pazda, A., Kaylis Hase, VanBenschoten, A., Fallon, M., LePine, S., Gervais, H., Lazarevic, L., Chartier, C. R., Corker, K. S., France, H., … Wagge, J. (2013). Collaborative Replications and Education Project (CREP). <i>OSF</i>. https://doi.org/10.17605/OSF.IO/WFC6U",
+              "apa": "Grahe, J., Brandt, M., Lazarevic, L., Wagge, J., Legate, N., Wiggins, B. J., Christopherson, C. D., Weisberg, Y., Corker, K. S., Chartier, C. R., Fallon, M., Hildebrandt, L., Hurst, M. A., Levitan, C., McFall, J., McLaughlin, H., Pazda, A., IJzerman, H., Nosek, B. A., … France, H. (2013). Collaborative Replications and Education Project (CREP). <i>OSF</i>. https://doi.org/10.17605/OSF.IO/WFC6U",
               "auto_ref": true
             },
             {
@@ -404,12 +404,12 @@
             },
             {
               "doi": "10.1177/1745691612462588",
-              "apa": "(2012). An Open, Large-Scale, Collaborative Effort to Estimate the Reproducibility of Psychological Science. Perspectives on Psychological Science, 7(6), 657–660. https://doi.org/10.1177/1745691612462588",
+              "apa": "Open Science Collaboration. (2012). An Open, Large-Scale, Collaborative Effort to Estimate the Reproducibility of Psychological Science. Perspectives on Psychological Science, 7(6), 657–660. https://doi.org/10.1177/1745691612462588",
               "auto_ref": true
             },
             {
               "doi": "10.1126/science.aac4716",
-              "apa": "(2015). Estimating the reproducibility of psychological science. Science, 349(6251). https://doi.org/10.1126/science.aac4716",
+              "apa": "Open Science Collaboration. (2015). Estimating the reproducibility of psychological science. Science, 349(6251). https://doi.org/10.1126/science.aac4716",
               "auto_ref": true
             },
             {
@@ -510,7 +510,7 @@
             },
             {
               "doi": "10.1038/d41586-018-04590-7",
-              "apa": "Checklists work to improve science. (2018). Nature, 556(7701), 273–274. https://doi.org/10.1038/d41586-018-04590-7",
+              "apa": "Nature Editorial. (2018). Checklists work to improve science. Nature, 556(7701), 273–274. https://doi.org/10.1038/d41586-018-04590-7",
               "auto_ref": true
             },
             {
@@ -525,7 +525,7 @@
             },
             {
               "doi": "10.1098/rsos.221255",
-              "apa": "Pownall, M., Azevedo, F., König, L. M., Slack, H. R., Evans, T. R., Flack, Z., Grinschgl, S., Elsherif, M. M., Gilligan-Lee, K. A., de Oliveira, C. M. F., Gjoneska, B., Kalandadze, T., Button, K., Ashcroft-Jones, S., Terry, J., Albayrak-Aydemir, N., Děchtěrenko, F., Alzahawi, S., … Baker, B. J. (2023). Teaching open and reproducible scholarship: a critical review of the evidence base for current pedagogical methods and their outcomes. Royal Society Open Science, 10(5). https://doi.org/10.1098/rsos.221255",
+              "apa": "Pownall, M., Azevedo, F., König, L. M., Slack, H. R., Evans, T. R., Flack, Z., Grinschgl, S., Elsherif, M. M., Gilligan-Lee, K. A., de Oliveira, C. M. F., Gjoneska, B., Kalandadze, T., Button, K., Ashcroft-Jones, S., Terry, J., Albayrak-Aydemir, N., Děchtěrenko, F., Alzahawi, S., Baker, B. J., … Sadhwani, S. (2023). Teaching open and reproducible scholarship: a critical review of the evidence base for current pedagogical methods and their outcomes. Royal Society Open Science, 10(5). https://doi.org/10.1098/rsos.221255",
               "auto_ref": true
             },
             {
@@ -717,7 +717,7 @@
             },
             {
               "doi": "10.1038/533437a",
-              "apa": "Reality check on reproducibility. (2016). Nature, 533(7604), 437–437. https://doi.org/10.1038/533437a",
+              "apa": "Nature Editorial. (2016). Reality check on reproducibility. Nature, 533(7604), 437. https://doi.org/10.1038/533437a",
               "auto_ref": true
             },
             {
@@ -767,7 +767,7 @@
             },
             {
               "doi": "10.1037/teo0000301",
-              "apa": "Sanbonmatsu, D. M., Neufeld, B., & Posavac, S. S. (2025). There is no theory crisis in psychological science. Journal of Theoretical and Philosophical Psychology. https://doi.org/10.1037/teo0000301",
+              "apa": "Sanbonmatsu, D. M., Neufeld, B., & Posavac, S. S. (2026). There is no theory crisis in psychological science. Journal of Theoretical and Philosophical Psychology, 46(3), 267–286. https://doi.org/10.1037/teo0000301",
               "auto_ref": true
             },
             {
@@ -787,7 +787,7 @@
     {
       "number": 2,
       "name": "Conceptual and Statistical Knowledge",
-      "description": "Attainment of a grounding in fundamental statistics, measurement, and its implications encompassing conceptual knowledge, application, interpretation and communication of statistical analyses. There are 7 sub-clusters which aim to further parse the learning and teaching process:",
+      "description": "Attainment of a grounding in fundamental statistics, measurement, and its implications encompassing conceptual knowledge, application, interpretation and communication of statistical analyses. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Effect sizes, statistical power, simulations, & confidence intervals.",
@@ -1073,7 +1073,7 @@
             },
             {
               "doi": "10.1080/13803611.2024.2314526",
-              "apa": "Pownall, M. (2024). Is replication possible in qualitative research? A response to Makel et al. (2022). Educational Research and Evaluation, 29(1–2), 104–110. https://doi.org/10.1080/13803611.2024.2314526",
+              "apa": "Pownall, M. (2024). Is replication <i>possible</i> in qualitative research? A response to Makel et al. (2022). Educational Research and Evaluation, 29(1–2), 104–110. https://doi.org/10.1080/13803611.2024.2314526",
               "auto_ref": true
             },
             {
@@ -1151,7 +1151,7 @@
         },
         {
           "name": "Research design, sampling methods, & its implications for inferences.",
-          "description": "How design choices and sampling strategies shape bias, precision, and generalizability. Includes threats to validity (internal/external), power and sample-size planning, selection bias, clustering/design effects, weighting, and transparent reporting/preregistration. Design and sampling decisions determine the credibility and scope of statistical inference. This sub-cluster emphasizes adequate power and sample-size planning (e.g., safeguard power), transparent pre-analysis planning to constrain researcher degrees of freedom, and rigorous, valid methods as prerequisites for meaningful replication—reducing bias, increasing precision, and improving generalizability across lab and field work.",
+          "description": "How design choices and sampling strategies shape bias, precision, and generalizability. Includes threats to validity (internal/external), power and sample-size planning, selection bias, clustering/design effects, weighting, and transparent reporting/preregistration. Design and sampling decisions determine the credibility and scope of statistical inference. This sub-cluster emphasizes adequate power and sample-size planning (e.g., safeguard power analysis), transparent pre-analysis planning to constrain researcher degrees of freedom, and rigorous, valid methods as prerequisites for meaningful replication—reducing bias, increasing precision, and improving generalizability across lab and field work.",
           "publications": [
             {
               "doi": "10.1177/1948550615584199",
@@ -1177,10 +1177,10 @@
         },
         {
           "name": "The logic of null hypothesis testing, p-values, Type I and II errors (and when and why they might happen).",
-          "description": "Frequentist statistics are typically the default in quantitative research. They come with certain assumptions and implications, as well as often being misinterpreted. Frequentist statistics are typically the default in much quantitative research, but they are often misinterpreted. This sub-cluster clarifies the logic of NHST, the meaning of p-values, and when and why Type I and Type II errors arise, extending to Type S and Type M errors. It links these to design and power choices and outlines practical steps for better inference and reporting.",
+          "description": "Frequentist statistics are typically the default in quantitative research. They come with certain assumptions and implications, as well as often being misinterpreted. This sub-cluster clarifies the logic of NHST, the meaning of p-values, and when and why Type I and Type II errors arise, extending to Type S and Type M errors. It links these to design and power choices and outlines practical steps for better inference and reporting.",
           "publications": [
             {
-              "doi": "10.4103%2f0972-6748.62274",
+              "doi": "10.4103/0972-6748.62274",
               "apa": "Banerjee, A., Chitnis, U., Jadhav, S., Bhawalkar, J., & Chaudhury, S. (2009). Hypothesis testing, type I and type II errors. Industrial Psychiatry Journal, 18(2), 127. https://doi.org/10.4103/0972-6748.62274",
               "auto_ref": true
             },
@@ -1236,7 +1236,7 @@
             },
             {
               "doi": "10.1080/00031305.2016.1154108",
-              "apa": "Wasserstein, R. L., & Lazar, N. A. (2016). The ASA Statement on p-Values: Context, Process, and Purpose. The American Statistician, 70(2), 129–133. https://doi.org/10.1080/00031305.2016.1154108",
+              "apa": "Wasserstein, R. L., & Lazar, N. A. (2016). The ASA Statement on <i>p</i>-Values: Context, Process, and Purpose. The American Statistician, 70(2), 129–133. https://doi.org/10.1080/00031305.2016.1154108",
               "auto_ref": true
             }
           ]
@@ -1246,7 +1246,7 @@
     {
       "number": 3,
       "name": "Ways of Working",
-      "description": "Attainment of an understanding of how research is conducted, managed and disseminated. There are 12 sub-clusters which aim to further parse the learning and teaching process:",
+      "description": "Attainment of an understanding of how research is conducted, managed and disseminated. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Qualitative research",
@@ -1305,7 +1305,7 @@
             },
             {
               "doi": "10.1038/d41586-025-01379-3",
-              "apa": "Make science more collegial: why the time for ‘adversarial collaboration’ has come. (2025). Nature, 641(8062), 281–282. https://doi.org/10.1038/d41586-025-01379-3",
+              "apa": "Nature Editorial. (2025). Make science more collegial: why the time for ‘adversarial collaboration’ has come. Nature, 641(8062), 281–282. https://doi.org/10.1038/d41586-025-01379-3",
               "auto_ref": true
             },
             {
@@ -1407,7 +1407,7 @@
             },
             {
               "doi": "10.14324/111.9781787352339",
-              "apa": "Citzen Science. (2018). https://doi.org/10.14324/111.9781787352339",
+              "apa": "Haklay, M., Bowser, A., Makuch, Z., Vogel, J., & Bonn, A. (2018). Citzen Science. https://doi.org/10.14324/111.9781787352339",
               "auto_ref": true
             },
             {
@@ -1417,7 +1417,7 @@
             },
             {
               "doi": "10.1038/d41586-022-02805-6",
-              "apa": "Picot, L. E., & Fallon Grasham, C. (2022). Fieldwork: institutions can make it more ethical. Nature, 609(7926), 245–245. https://doi.org/10.1038/d41586-022-02805-6",
+              "apa": "Picot, L. E., & Fallon Grasham, C. (2022). Fieldwork: institutions can make it more ethical. Nature, 609(7926), 245. https://doi.org/10.1038/d41586-022-02805-6",
               "auto_ref": true
             },
             {
@@ -1697,7 +1697,7 @@
             },
             {
               "doi": "10.1038/d41586-018-06692-8",
-              "apa": "Button, K. (2018). Reboot undergraduate courses for reproducibility. Nature, 561(7723), 287–287. https://doi.org/10.1038/d41586-018-06692-8",
+              "apa": "Button, K. (2018). Reboot undergraduate courses for reproducibility. Nature, 561(7723), 287. https://doi.org/10.1038/d41586-018-06692-8",
               "auto_ref": true
             },
             {
@@ -1737,7 +1737,7 @@
             },
             {
               "doi": "10.1098/rsos.221255",
-              "apa": "Pownall, M., Azevedo, F., König, L. M., Slack, H. R., Evans, T. R., Flack, Z., Grinschgl, S., Elsherif, M. M., Gilligan-Lee, K. A., de Oliveira, C. M. F., Gjoneska, B., Kalandadze, T., Button, K., Ashcroft-Jones, S., Terry, J., Albayrak-Aydemir, N., Děchtěrenko, F., Alzahawi, S., … Baker, B. J. (2023). Teaching open and reproducible scholarship: a critical review of the evidence base for current pedagogical methods and their outcomes. Royal Society Open Science, 10(5). https://doi.org/10.1098/rsos.221255",
+              "apa": "Pownall, M., Azevedo, F., König, L. M., Slack, H. R., Evans, T. R., Flack, Z., Grinschgl, S., Elsherif, M. M., Gilligan-Lee, K. A., de Oliveira, C. M. F., Gjoneska, B., Kalandadze, T., Button, K., Ashcroft-Jones, S., Terry, J., Albayrak-Aydemir, N., Děchtěrenko, F., Alzahawi, S., Baker, B. J., … Sadhwani, S. (2023). Teaching open and reproducible scholarship: a critical review of the evidence base for current pedagogical methods and their outcomes. Royal Society Open Science, 10(5). https://doi.org/10.1098/rsos.221255",
               "auto_ref": true
             },
             {
@@ -1799,7 +1799,7 @@
           "publications": [
             {
               "doi": "10.1038/443271e",
-              "apa": "Alleva, L. (2006). Taking time to savour the rewards of slow science. Nature, 443(7109), 271–271. https://doi.org/10.1038/443271e",
+              "apa": "Alleva, L. (2006). Taking time to savour the rewards of slow science. Nature, 443(7109), 271. https://doi.org/10.1038/443271e",
               "auto_ref": true
             },
             {
@@ -1870,12 +1870,12 @@
             },
             {
               "doi": "10.1038/d41586-020-02541-9",
-              "apa": "Postdocs in crisis: science cannot risk losing the next generation. (2020). Nature, 585(7824), 160–160. https://doi.org/10.1038/d41586-020-02541-9",
+              "apa": "Nature. (2020). Postdocs in crisis: science cannot risk losing the next generation. Nature, 585(7824), 160. https://doi.org/10.1038/d41586-020-02541-9",
               "auto_ref": true
             },
             {
               "doi": "10.1038/d41586-019-03489-1",
-              "apa": "The mental health of PhD researchers demands urgent attention. (2019). Nature, 575(7782), 257–258. https://doi.org/10.1038/d41586-019-03489-1",
+              "apa": "Nature. (2019). The mental health of PhD researchers demands urgent attention. Nature, 575(7782), 257–258. https://doi.org/10.1038/d41586-019-03489-1",
               "auto_ref": true
             },
             {
@@ -1900,7 +1900,7 @@
     {
       "number": 4,
       "name": "Pre-analysis Planning",
-      "description": "Pre-analysis planning entails laying out a complete methodology and analysis before a study has been undertaken. This facilitates transparency and removes several potential QRPs. When teaching, students should attain knowledge regarding what a pre-registration entails, why it is important to remove potential QRPs and how to address deviations from preregistered plans. There are 5 sub-clusters which aim to further parse the learning and teaching process:",
+      "description": "Pre-analysis planning entails laying out a complete methodology and analysis before a study has been undertaken. This facilitates transparency and removes several potential QRPs. When teaching, students should attain knowledge regarding what a pre-registration entails, why it is important to remove potential QRPs and how to address deviations from preregistered plans. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Preregistration",
@@ -1963,7 +1963,7 @@
             },
             {
               "doi": "10.31234/osf.io/nh7qw",
-              "apa": "Syed, M. (2023). Some Data Indicating that Editors and Reviewers Do Not Check Preregistrations during the Review Process. https://doi.org/10.31234/osf.io/nh7qw",
+              "apa": "Syed, M. (2026). Some Data Indicating that Editors and Reviewers Do Not Check Preregistrations during the Review Process. https://doi.org/10.31234/osf.io/nh7qw",
               "auto_ref": true
             },
             {
@@ -2070,7 +2070,7 @@
             },
             {
               "doi": "10.1002/ece3.10023",
-              "apa": "Gya, R., Birkeli, K., Dahle, I. J., Foote, C. G., Geange, S. R., Lynn, J. S., Töpper, J. P., Vandvik, V., Zernichow, C., & Jenkins, G. B. (2023). Registered Reports: A new chapter at Ecology & Evolution. Ecology and Evolution, 13(4). https://doi.org/10.1002/ece3.10023",
+              "apa": "Gya, R., Birkeli, K., Dahle, I. J., Foote, C. G., Geange, S. R., Lynn, J. S., Töpper, J. P., Vandvik, V., Zernichow, C., & Jenkins, G. B. (2023). Registered Reports: A new chapter at <i>Ecology & Evolution</i>. Ecology and Evolution, 13(4). https://doi.org/10.1002/ece3.10023",
               "auto_ref": true
             },
             {
@@ -2087,7 +2087,7 @@
         },
         {
           "name": "Study Design",
-          "description": "Design elements should be before data collection so that confirmatory claims are credible and deviations are interpretable. This includes choosing appropriate sample sizes, conditions, and measures prior to registration, and planning how to handle deviations",
+          "description": "Design elements should be specified before data collection so that confirmatory claims are credible and deviations are interpretable. This includes choosing appropriate sample sizes, conditions, and measures prior to registration, and planning how to handle deviations.",
           "publications": [
             {
               "doi": "10.31234/osf.io/ha29k",
@@ -2141,12 +2141,12 @@
     },
     {
       "number": 5,
-      "name": "Transparency and reproducibility in computation and analysis",
-      "description": "Attainment of the how-to basics of reproducible reports and analyses. It requires students to move towards transparent and scripted analysis practices in quantitative research. There are 5 sub-clusters which aim to further parse the learning and teaching process:",
+      "name": "Transparency and Reproducibility in Computation and Analysis",
+      "description": "Attainment of the how-to basics of reproducible reports and analyses. It requires students to move towards transparent and scripted analysis practices in quantitative research. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Analysis and reporting in qualitative research",
-          "description": "By documenting and reporting research processes in qualitative research, transparency and credibility in qualitative research reports is ensured. Topics include using agreed reporting standards, demonstrating methodological rigor, and recent calls to integrate qualitative methods into the open science movement. The emphasis is on making qualitative research as trustworthy and open as context permits, without forcing inappropriate replication model",
+          "description": "By documenting and reporting research processes in qualitative research, transparency and credibility in qualitative research reports is ensured. Topics include using agreed reporting standards, demonstrating methodological rigor, and recent calls to integrate qualitative methods into the open science movement. The emphasis is on making qualitative research as trustworthy and open as context permits, without forcing an inappropriate replication model.",
           "publications": [
             {
               "doi": "",
@@ -2300,8 +2300,8 @@
               "auto_ref": true
             },
             {
-              "doi": "10.4135/9781526421036",
-              "apa": "Denzin, Norman. (2020). https://doi.org/10.4135/9781526421036",
+              "doi": "10.4135/9781526421036863782",
+              "apa": "Moravcsik, A. (2020). Transparency in Qualitative Research. SAGE Research Methods Foundations. https://doi.org/10.4135/9781526421036863782",
               "auto_ref": true
             },
             {
@@ -2356,7 +2356,7 @@
             },
             {
               "doi": "10.5281/zenodo.3233986",
-              "apa": "Community, T. T. W., Arnold, B., Bowler, L., Gibson, S., Herterich, P., Higman, R., Krystalli, A., Morley, A., O'Reilly, M., & Whitaker, K. (2019). <i>The Turing Way: A Handbook for Reproducible Data Science</i> (Version v0.0.4) [Computer software]. Zenodo. https://doi.org/10.5281/ZENODO.3233986",
+              "apa": "Community, T. T. W., Arnold, B., Bowler, L., Gibson, S., Herterich, P., Higman, R., Krystalli, A., Morley, A., O’Reilly, M., & Whitaker, K. (2019). <i>The Turing Way: A Handbook for Reproducible Data Science</i> (Version v0.0.4) [Computer software]. Zenodo. https://doi.org/10.5281/ZENODO.3233986",
               "auto_ref": true
             },
             {
@@ -2453,8 +2453,8 @@
     },
     {
       "number": 6,
-      "name": "FAIR data and materials",
-      "description": "Students will learn about FAIR data (and education/research materials) principles that address Findability, Accessibility, Interoperability, and Reusability; engage with reasons to share data, the initiatives designed to increase scientific openness; as well as of possible privacy and security considerations together with anonymization procedures. There are 7 sub-clusters which aim to further parse the learning and teaching process:",
+      "name": "FAIR Data and Materials",
+      "description": "Students will learn about FAIR data (and education/research materials) principles that address Findability, Accessibility, Interoperability, and Reusability; engage with reasons to share data, the initiatives designed to increase scientific openness; as well as possible privacy and security considerations together with anonymization procedures. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Reasons to share data and materials",
@@ -2476,7 +2476,7 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1037%2fqup0000076",
+              "doi": "10.1037/qup0000076",
               "apa": "DuBois, J. M., Strait, M., & Walsh, H. (2018). Is it time to share qualitative research data? Qualitative Psychology, 5(3), 380–393. https://doi.org/10.1037/qup0000076",
               "auto_ref": true
             },
@@ -2497,12 +2497,12 @@
             },
             {
               "doi": "10.18352/lq.10113",
-              "apa": "Transparency: The Emerging Third Dimension of Open Science and Open Data. (2016). LIBER QUARTERLY, 25(4), 153–171. https://doi.org/10.18352/lq.10113",
+              "apa": "Lyon, L. (2016). Transparency: The Emerging Third Dimension of Open Science and Open Data. Liber Quarterly, 25(4), 153–171. https://doi.org/10.18352/lq.10113",
               "auto_ref": true
             },
             {
               "doi": "10.7554/elife.16800",
-              "apa": "McKiernan, E. C., Bourne, P. E., Brown, C. T., Buck, S., Kenall, A., Lin, J., McDougall, D., Nosek, B. A., Ram, K., Soderberg, C. K., Spies, J. R., Thaney, K., Updegrove, A., Woo, K. H., & Yarkoni, T. (2016). How open science helps researchers succeed. ELife, 5. CLOCKSS. https://doi.org/10.7554/elife.16800",
+              "apa": "McKiernan, E. C., Bourne, P. E., Brown, C. T., Buck, S., Kenall, A., Lin, J., McDougall, D., Nosek, B. A., Ram, K., Soderberg, C. K., Spies, J. R., Thaney, K., Updegrove, A., Woo, K. H., & Yarkoni, T. (2016). How open science helps researchers succeed. eLife, 5. CLOCKSS. https://doi.org/10.7554/elife.16800",
               "auto_ref": true
             },
             {
@@ -2642,8 +2642,8 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1002/eahr.500044",
-              "apa": "Mozersky, J., Parsons, M., Walsh, H., Baldwin, K., McIntosh, T., & DuBois, J. M. (2020). Research Participant Views regarding Qualitative Data Sharing. Ethics & Human Research, 42(2), 13–27. https://doi.org/10.1002/eahr.500044",
+              "doi": "10.29173/iq952",
+              "apa": "Mozersky, J., Walsh, H., Parsons, M., McIntosh, T., Baldwin, K., & DuBois, J. M. (2020). Are we ready to share qualitative research data? Knowledge and preparedness among qualitative researchers, IRB members, and data repository curators. IASSIST Quarterly, 43(4), 1–23. https://doi.org/10.29173/iq952",
               "auto_ref": true
             },
             {
@@ -2775,7 +2775,7 @@
             },
             {
               "doi": "10.1038/sdata.2016.18",
-              "apa": "Wilkinson, M. D., Dumontier, M., Aalbersberg, Ij. J., Appleton, G., Axton, M., Baak, A., Blomberg, N., Boiten, J.-W., da Silva Santos, L. B., Bourne, P. E., Bouwman, J., Brookes, A. J., Clark, T., Crosas, M., Dillo, I., Dumon, O., Edmunds, S., Evelo, C. T., Finkers, R., … Mons, B. (2016). The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, 3(1). https://doi.org/10.1038/sdata.2016.18",
+              "apa": "Wilkinson, M. D., Dumontier, M., Aalbersberg, IJ. J., Appleton, G., Axton, M., Baak, A., Blomberg, N., Boiten, J.-W., da Silva Santos, L. B., Bourne, P. E., Bouwman, J., Brookes, A. J., Clark, T., Crosas, M., Dillo, I., Dumon, O., Edmunds, S., Evelo, C. T., Finkers, R., … Mons, B. (2016). The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, 3(1). https://doi.org/10.1038/sdata.2016.18",
               "auto_ref": true
             }
           ]
@@ -2837,7 +2837,7 @@
           "publications": [
             {
               "doi": "10.7191/jeslib.2021.1207",
-              "apa": "Demgenski, R., Karcher, S., Kirilova, D., & Weber, N. (2021). Introducing the Qualitative Data Repository’s Curation Handbook. Journal of EScience Librarianship, 10(3). https://doi.org/10.7191/jeslib.2021.1207",
+              "apa": "Demgenski, R., Karcher, S., Kirilova, D., & Weber, N. (2021). Introducing the Qualitative Data Repository’s Curation Handbook. Journal of eScience Librarianship, 10(3). https://doi.org/10.7191/jeslib.2021.1207",
               "auto_ref": true
             },
             {
@@ -2884,7 +2884,7 @@
         },
         {
           "name": "FAIR principles applied to Education & Training",
-          "description": "FAIR isn’t only for datasets, syllabi, slides, and assignments can be findable, accessible, interoperable, and reusable too. This section offers institutional and practical roadmaps to make FAIR-by-design teaching materials the default.",
+          "description": "FAIR isn’t only for datasets; syllabi, slides, and assignments can be findable, accessible, interoperable, and reusable too. This section offers institutional and practical roadmaps to make FAIR-by-design teaching materials the default.",
           "publications": [
             {
               "doi": "10.5281/zenodo.8305540",
@@ -2898,7 +2898,7 @@
             },
             {
               "doi": "10.7554/elife.89736",
-              "apa": "Kohrs, F. E., Auer, S., Bannach-Brown, A., Fiedler, S., Haven, T. L., Heise, V., Holman, C., Azevedo, F., Bernard, R., Bleier, A., Bössel, N., Cahill, B. P., Castro, L. J., Ehrenhofer, A., Eichel, K., Frank, M., Frick, C., Friese, M., Gärtner, A., … Weissgerber, T. L. (2023). Eleven strategies for making reproducible research and open science training the norm at research institutions. ELife, 12. CLOCKSS. https://doi.org/10.7554/elife.89736",
+              "apa": "Kohrs, F. E., Auer, S., Bannach-Brown, A., Fiedler, S., Haven, T. L., Heise, V., Holman, C., Azevedo, F., Bernard, R., Bleier, A., Bössel, N., Cahill, B. P., Castro, L. J., Ehrenhofer, A., Eichel, K., Frank, M., Frick, C., Friese, M., Gärtner, A., … Weissgerber, T. L. (2023). Eleven strategies for making reproducible research and open science training the norm at research institutions. eLife, 12. CLOCKSS. https://doi.org/10.7554/elife.89736",
               "auto_ref": true
             },
             {
@@ -2913,7 +2913,7 @@
     {
       "number": 7,
       "name": "Publication Sharing",
-      "description": "This cluster has 6 sub-clusters:",
+      "description": "Attainment of an understanding of why and how research is shared openly, from the routes and shades of open access to preprints, open peer review and authors' rights. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Why open access?",
@@ -2989,11 +2989,11 @@
         },
         {
           "name": "Different shades of open access",
-          "description": "We usually hear about GOLD open access (journal archives openly) for hefty fees. There are other options that may better fit your needs (and budget / reluctance to fund for-profit publishers); GREEN (self-archive), DIAMOND (journal archives openly for free), and more.",
+          "description": "We usually hear about GOLD open access (journal publishes openly) for hefty fees. There are other options that may better fit your needs (and budget / reluctance to fund for-profit publishers); GREEN (self-archive), DIAMOND (journal publishes openly with no fees for authors or readers), and more.",
           "publications": [
             {
               "doi": "",
-              "apa": "Anon. An introduction to open access. Jisc. (n.d.). https://www.jisc.ac.uk/guides/an-introduction-to-open-access",
+              "apa": "Anon. An introduction to open access. Jisc. (n.d.). https://web.archive.org/web/20240305155348/https://www.jisc.ac.uk/guides/an-introduction-to-open-access",
               "auto_ref": false
             },
             {
@@ -3008,7 +3008,7 @@
             },
             {
               "doi": "10.1098/rsos.180448",
-              "apa": "Hardwicke, T. E., Mathur, M. B., MacDonald, K., Nilsonne, G., Banks, G. C., Kidwell, M. C., Hofelich Mohr, A., Clayton, E., Yoon, E. J., Henry Tessler, M., Lenne, R. L., Altman, S., Long, B., & Frank, M. C. (2018). Data availability, reusability, and analytic reproducibility: evaluating the impact of a mandatory open data policy at the journal Cognition. Royal Society Open Science, 5(8), 180448. https://doi.org/10.1098/rsos.180448",
+              "apa": "Hardwicke, T. E., Mathur, M. B., MacDonald, K., Nilsonne, G., Banks, G. C., Kidwell, M. C., Hofelich Mohr, A., Clayton, E., Yoon, E. J., Henry Tessler, M., Lenne, R. L., Altman, S., Long, B., & Frank, M. C. (2018). Data availability, reusability, and analytic reproducibility: evaluating the impact of a mandatory open data policy at the journal <i>Cognition</i>. Royal Society Open Science, 5(8), 180448. https://doi.org/10.1098/rsos.180448",
               "auto_ref": true
             },
             {
@@ -3064,7 +3064,7 @@
             },
             {
               "doi": "10.1186/s41073-018-0051-5",
-              "apa": "Horbach, S. P. J. M., & Halffman, W. ( W. (2018). The changing forms and expectations of peer review. Research Integrity and Peer Review, 3(1). https://doi.org/10.1186/s41073-018-0051-5",
+              "apa": "Horbach, S. P. J. M., & Halffman, W. (2018). The changing forms and expectations of peer review. Research Integrity and Peer Review, 3(1). https://doi.org/10.1186/s41073-018-0051-5",
               "auto_ref": true
             },
             {
@@ -3089,7 +3089,7 @@
             },
             {
               "doi": "10.1038/d41586-020-01628-7",
-              "apa": "Horbach, S., Hepkema, W., & Halffman, W. (2020). Hundreds of journals’ editorial practices captured in database. Nature, 582(7810), 32–32. https://doi.org/10.1038/d41586-020-01628-7",
+              "apa": "Horbach, S., Hepkema, W., & Halffman, W. (2020). Hundreds of journals’ editorial practices captured in database. Nature, 582(7810), 32. https://doi.org/10.1038/d41586-020-01628-7",
               "auto_ref": true
             },
             {
@@ -3187,7 +3187,7 @@
         },
         {
           "name": "Rights retention strategies",
-          "description": "To whom does the paper belong?",
+          "description": "To whom does the paper belong? Rights retention strategies help authors keep the right to share their own accepted manuscripts openly, for example by stating at submission that an open licence applies to the accepted manuscript.",
           "publications": [
             {
               "doi": "",
@@ -3210,8 +3210,8 @@
     },
     {
       "number": 8,
-      "name": "Replication and meta-research",
-      "description": "Attainment of a grounding in 'replication research', which takes a variety of forms, each with a different purpose and contribution. Replicable science requires replication research. When teaching, students should understand the purpose and need of replications in its variety of forms and be able to conduct (and join) replication projects. There are 7 sub-clusters which aim to further parse the learning and teaching process:",
+      "name": "Replication and Meta-Research",
+      "description": "Attainment of a grounding in 'replication research', which takes a variety of forms, each with a different purpose and contribution. Replicable science requires replication research. When teaching, students should understand the purpose and need of replications in its variety of forms and be able to conduct (and join) replication projects. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Conducting replication studies; challenges, limitations, and comparisons with the original study",
@@ -3219,7 +3219,7 @@
           "publications": [
             {
               "doi": "10.1126/science.aac4716",
-              "apa": "(2015). Estimating the reproducibility of psychological science. Science, 349(6251). https://doi.org/10.1126/science.aac4716",
+              "apa": "Open Science Collaboration. (2015). Estimating the reproducibility of psychological science. Science, 349(6251). https://doi.org/10.1126/science.aac4716",
               "auto_ref": true
             },
             {
@@ -3254,7 +3254,7 @@
             },
             {
               "doi": "10.1126/science.aad7243",
-              "apa": "Gilbert, D. T., King, G., Pettigrew, S., & Wilson, T. D. (2016). Comment on “Estimating the reproducibility of psychological science.” Science, 351(6277), 1037–1037. https://doi.org/10.1126/science.aad7243",
+              "apa": "Gilbert, D. T., King, G., Pettigrew, S., & Wilson, T. D. (2016). Comment on “Estimating the reproducibility of psychological science.” Science, 351(6277), 1037. https://doi.org/10.1126/science.aad7243",
               "auto_ref": true
             },
             {
@@ -3425,11 +3425,6 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1002/jrsm.1703",
-              "apa": "Bartoš, F., Maier, M., Wagenmakers, E., Nippold, F., Doucouliagos, H., Ioannidis, J. P. A., Otte, W. M., Sladekova, M., Deresssa, T. K., Bruns, S. B., Fanelli, D., & Stanley, T. D. (2024). Footprint of publication selection bias on meta‐analyses in medicine, environmental sciences, psychology, and economics. Research Synthesis Methods, 15(3), 500–511. https://doi.org/10.1002/jrsm.1703",
-              "auto_ref": true
-            },
-            {
               "doi": "10.1136/bmjopen-2020-045942",
               "apa": "Schwab, S., Kreiliger, G., & Held, L. (2021). Assessing treatment effects and publication bias across different specialties in medicine: a meta-epidemiological study. BMJ Open, 11(9), e045942. https://doi.org/10.1136/bmjopen-2020-045942",
               "auto_ref": true
@@ -3507,7 +3502,7 @@
             },
             {
               "doi": "10.1186/s41073-018-0051-5",
-              "apa": "Horbach, S. P. J. M., & Halffman, W. ( W. (2018). The changing forms and expectations of peer review. Research Integrity and Peer Review, 3(1). https://doi.org/10.1186/s41073-018-0051-5",
+              "apa": "Horbach, S. P. J. M., & Halffman, W. (2018). The changing forms and expectations of peer review. Research Integrity and Peer Review, 3(1). https://doi.org/10.1186/s41073-018-0051-5",
               "auto_ref": true
             },
             {
@@ -3517,7 +3512,7 @@
             },
             {
               "doi": "10.1016/j.respol.2017.09.004",
-              "apa": "Horbach, S. P. J. M. (Serge), & Halffman, W. (Willem). (2019). The extent and causes of academic text recycling or ‘self-plagiarism.’ Research Policy, 48(2), 492–502. https://doi.org/10.1016/j.respol.2017.09.004",
+              "apa": "Horbach, S. P. J. M., & Halffman, W. (2019). The extent and causes of academic text recycling or ‘self-plagiarism.’ Research Policy, 48(2), 492–502. https://doi.org/10.1016/j.respol.2017.09.004",
               "auto_ref": true
             },
             {
@@ -3639,7 +3634,7 @@
             },
             {
               "doi": "10.1177/1745691614543974",
-              "apa": "Simons, D. J., Holcombe, A. O., & Spellman, B. A. (2014). An Introduction to Registered Replication Reports at Perspectives on Psychological Science. Perspectives on Psychological Science, 9(5), 552–555. https://doi.org/10.1177/1745691614543974",
+              "apa": "Simons, D. J., Holcombe, A. O., & Spellman, B. A. (2014). An Introduction to Registered Replication Reports at <i>Perspectives on Psychological Science</i>. Perspectives on Psychological Science, 9(5), 552–555. https://doi.org/10.1177/1745691614543974",
               "auto_ref": true
             }
           ]
@@ -3670,7 +3665,7 @@
     {
       "number": 9,
       "name": "Academic Structures and Institutions",
-      "description": "Attainment of a grounding in topics related to academia and academics. Students should understand how individuals, teams, institutions, and academic culture work together to promote (or hinder) openness, inclusion, diversity, equity, and transparency. Gathering perspectives on navigating scientific and academic life. Learning the challenges and rewards in the academic setting, the “hidden curriculum” in academic life. There are 19 sub-clusters which aim to further parse the learning and teaching process:",
+      "description": "Attainment of a grounding in topics related to academia and academics. Students should understand how individuals, teams, institutions, and academic culture work together to promote (or hinder) openness, inclusion, diversity, equity, and transparency. Gathering perspectives on navigating scientific and academic life. Learning the challenges and rewards in the academic setting, the “hidden curriculum” in academic life. The sub-clusters aim to further parse the learning and teaching process.",
       "sub_clusters": [
         {
           "name": "Accessibility",
@@ -3811,7 +3806,7 @@
         },
         {
           "name": "Decolonizing Research Practices",
-          "description": "",
+          "description": "Examines how (post-)colonial power relations shape whose knowledge counts, who does research and who benefits from it, and introduces decolonial and Indigenous research methodologies and principles for Indigenous data governance.",
           "publications": [
             {
               "doi": "10.5964/jspp.v3i1.564",
@@ -4051,7 +4046,7 @@
             },
             {
               "doi": "",
-              "apa": "Quagliata, T. (2008). Is there a positive correlation between socioeconomic status and academic achievement?. Paper: Education masters (p. 78). https://fisherpub.sjfc.edu/cgi/viewcontent.cgi?article=1077&context=education_ETD_masters",
+              "apa": "Quagliata, T. (2008). Is there a positive correlation between socioeconomic status and academic achievement?. Paper: Education masters (p. 78). https://fisherpub.sjf.edu/cgi/viewcontent.cgi?article=1077&context=education_ETD_masters",
               "auto_ref": false
             },
             {
@@ -4061,14 +4056,14 @@
             },
             {
               "doi": "10.1038/s41562-020-0926-6",
-              "apa": "Roberson, M. L. (2020). On supporting early-career Black scholars. Nature Human Behaviour, 4(8), 773–773. https://doi.org/10.1038/s41562-020-0926-6",
+              "apa": "Roberson, M. L. (2020). On supporting early-career Black scholars. Nature Human Behaviour, 4(8), 773. https://doi.org/10.1038/s41562-020-0926-6",
               "auto_ref": true
             }
           ]
         },
         {
           "name": "Diversity sample and generalizability",
-          "description": "Data within Psychology has been primarily from a Western, Educated, Industrious, Rich and Democratic population and generalised the findings to participants across the globe. However, researchers have rarely included Global South or discussed sample diversity in terms of race, ethnicity, gender diversity among other areas. Even when these samples are included, the findings are found to be limited to that specific region.",
+          "description": "Data within Psychology has been primarily from a Western, Educated, Industrialized, Rich and Democratic population and generalised the findings to participants across the globe. However, researchers have rarely included Global South or discussed sample diversity in terms of race, ethnicity, gender diversity among other areas. Even when these samples are included, the findings are found to be limited to that specific region.",
           "publications": [
             {
               "doi": "10.1038/s44159-022-00070-y",
@@ -4094,7 +4089,7 @@
         },
         {
           "name": "Equity",
-          "description": "Equity is that everyone has access to the same opportunities and that we all have privileges and barriers, thus we do not all start from the same starting position.",
+          "description": "Equity means ensuring that everyone has access to the same opportunities, recognising that we all have privileges and barriers and therefore do not all start from the same position.",
           "publications": [
             {
               "doi": "",
@@ -4203,7 +4198,7 @@
             },
             {
               "doi": "",
-              "apa": "Quagliata, T. (2008). Is there a positive correlation between socioeconomic status and academic achievement?. Paper: Education masters (p. 78). https://fisherpub.sjfc.edu/cgi/viewcontent.cgi?article=1077&context=education_ETD_masters",
+              "apa": "Quagliata, T. (2008). Is there a positive correlation between socioeconomic status and academic achievement?. Paper: Education masters (p. 78). https://fisherpub.sjf.edu/cgi/viewcontent.cgi?article=1077&context=education_ETD_masters",
               "auto_ref": false
             },
             {
@@ -4218,12 +4213,12 @@
             },
             {
               "doi": "10.1038/s41562-020-0926-6",
-              "apa": "Roberson, M. L. (2020). On supporting early-career Black scholars. Nature Human Behaviour, 4(8), 773–773. https://doi.org/10.1038/s41562-020-0926-6",
+              "apa": "Roberson, M. L. (2020). On supporting early-career Black scholars. Nature Human Behaviour, 4(8), 773. https://doi.org/10.1038/s41562-020-0926-6",
               "auto_ref": true
             },
             {
               "doi": "10.1038/d41586-022-00724-0",
-              "apa": "Ross-Hellauer, T. (2022). Open science, done wrong, will compound inequities. Nature, 603(7901), 363–363. https://doi.org/10.1038/d41586-022-00724-0",
+              "apa": "Ross-Hellauer, T. (2022). Open science, done wrong, will compound inequities. Nature, 603(7901), 363. https://doi.org/10.1038/d41586-022-00724-0",
               "auto_ref": true
             },
             {
@@ -4274,7 +4269,7 @@
             },
             {
               "doi": "10.1177/09593535211027457",
-              "apa": "Macleod, C. I., Capdevila, R., Marecek, J., Braun, V., Gavey, N., & Wilkinson, S. (2021). Celebrating 30 years of Feminism & Psychology. Feminism & Psychology, 31(3), 313–325. https://doi.org/10.1177/09593535211027457",
+              "apa": "Macleod, C. I., Capdevila, R., Marecek, J., Braun, V., Gavey, N., & Wilkinson, S. (2021). Celebrating 30 years of <i>Feminism & Psychology</i>. Feminism & Psychology, 31(3), 313–325. https://doi.org/10.1177/09593535211027457",
               "auto_ref": true
             },
             {
@@ -4386,7 +4381,7 @@
             },
             {
               "doi": "10.1038/466029a",
-              "apa": "Henrich, J., Heine, S. J., & Norenzayan, A. (2010). Most people are not WEIRD. Nature, 466(7302), 29–29. https://doi.org/10.1038/466029a",
+              "apa": "Henrich, J., Heine, S. J., & Norenzayan, A. (2010). Most people are not WEIRD. Nature, 466(7302), 29. https://doi.org/10.1038/466029a",
               "auto_ref": true
             },
             {
@@ -4441,7 +4436,7 @@
             },
             {
               "doi": "10.1038/s41562-020-0926-6",
-              "apa": "Roberson, M. L. (2020). On supporting early-career Black scholars. Nature Human Behaviour, 4(8), 773–773. https://doi.org/10.1038/s41562-020-0926-6",
+              "apa": "Roberson, M. L. (2020). On supporting early-career Black scholars. Nature Human Behaviour, 4(8), 773. https://doi.org/10.1038/s41562-020-0926-6",
               "auto_ref": true
             },
             {
@@ -4458,7 +4453,7 @@
         },
         {
           "name": "Multimodal barriers to communication",
-          "description": "The way a person communicates can influence how they are perceived and their access to opportunities in academia, including not being a nonnative English speaker, sign-language, or accents.",
+          "description": "The way a person communicates can influence how they are perceived and their access to opportunities in academia, including being a nonnative English speaker, using sign language, or speaking with an accent.",
           "publications": [
             {
               "doi": "",
@@ -4492,7 +4487,7 @@
             },
             {
               "doi": "10.1126/science.caredit.aaz7179",
-              "apa": "Reviewers, don’t be rude to nonnative English speakers. (2021). [dataset]. In AAAS Articles DO Group. American Association for the Advancement of Science (AAAS). https://doi.org/10.1126/science.caredit.aaz7179",
+              "apa": "Romero-Olivares, A. L. (2021). Reviewers, don’t be rude to nonnative English speakers [Data set]. In AAAS Articles DO Group. American Association for the Advancement of Science (AAAS). https://doi.org/10.1126/science.caredit.aaz7179",
               "auto_ref": true
             },
             {
@@ -4518,7 +4513,7 @@
             },
             {
               "doi": "10.7554/elife.93330",
-              "apa": "Brixius-Anderko, S. (2023). Nothing wrong with me. ELife, 12. CLOCKSS. https://doi.org/10.7554/elife.93330",
+              "apa": "Brixius-Anderko, S. (2023). Nothing wrong with me. eLife, 12. CLOCKSS. https://doi.org/10.7554/elife.93330",
               "auto_ref": true
             },
             {
@@ -4597,9 +4592,9 @@
               "auto_ref": true
             },
             {
-              "doi": "",
-              "apa": "To add: https://www.scienceopen.com/hosted-document?doi=10.13169/intljofdissocjus.5.3.0002",
-              "auto_ref": false
+              "doi": "10.13169/intljofdissocjus.5.3.0002",
+              "apa": "Flynn, S. (2025). Neurodiversity, Social Work, and Social Justice: Key Issues and Overlaps. International Journal of Disability and Social Justice, 5(3). https://doi.org/10.13169/intljofdissocjus.5.3.0002",
+              "auto_ref": true
             }
           ]
         },
@@ -4705,7 +4700,7 @@
             },
             {
               "doi": "10.1080/01419870.2025.2508392",
-              "apa": "Kim, T. J., & Steinhilper, E. (2025). On the limits of antiracism: how antiracist opposition is connected to racism denial in Germany. Ethnic and Racial Studies, 1–19. https://doi.org/10.1080/01419870.2025.2508392",
+              "apa": "Kim, T. J., & Steinhilper, E. (2025). On the limits of antiracism: how antiracist opposition is connected to racism denial in Germany. Ethnic and Racial Studies, 49(15), 3115–3133. https://doi.org/10.1080/01419870.2025.2508392",
               "auto_ref": true
             },
             {
@@ -4729,9 +4724,9 @@
               "auto_ref": true
             },
             {
-              "doi": "",
-              "apa": "Roberts, S. O., Bareket-Shavit, C., Dollins, F. A., Goldie, P. D., & Mortenson, E. (2020). Racial inequality in psychological research: Trends of the past and recommendations for the future. Perspectives on psychological science, 15(6), 1295-1309. https://journals.sagepub.com/doi/full/10.1177/1745691620927709",
-              "auto_ref": false
+              "doi": "10.1177/1745691620927709",
+              "apa": "Roberts, S. O., Bareket-Shavit, C., Dollins, F. A., Goldie, P. D., & Mortenson, E. (2020). Racial Inequality in Psychological Research: Trends of the Past and Recommendations for the Future. Perspectives on Psychological Science, 15(6), 1295–1309. https://doi.org/10.1177/1745691620927709",
+              "auto_ref": true
             },
             {
               "doi": "10.1177/17456916221077117",
@@ -4780,18 +4775,13 @@
             },
             {
               "doi": "10.1002/ejsp.2849",
-              "apa": "West, K., Greenland, K., van Laar, C., & Barnoth, D. (2022). It’s only discrimination when they do it to us: When White men use ingroup‐serving double standards in definitional boundaries of discrimination. European Journal of Social Psychology, 52(4), 735–747. https://doi.org/10.1002/ejsp.2849",
+              "apa": "West, K., Greenland, K., van Laar, C., & Barnoth, D. (2022). It’s only discrimination when <i>they</i> do it to <i>us</i>: When White men use ingroup‐serving double standards in definitional boundaries of discrimination. European Journal of Social Psychology, 52(4), 735–747. https://doi.org/10.1002/ejsp.2849",
               "auto_ref": true
             },
             {
               "doi": "10.31235/osf.io/xvcf2",
               "apa": "Wetts, R., & Willer, R. (2022). Antiracism and its Discontents: Opposition to Antiracism is a Widespread and Politically Influential Racial Ideology among White Americans. https://doi.org/10.31235/osf.io/xvcf2",
               "auto_ref": true
-            },
-            {
-              "doi": "",
-              "apa": "https://en.wikipedia.org/wiki/Elsevier (go to \"Scientific Racism” section)",
-              "auto_ref": false
             }
           ]
         },
@@ -4816,7 +4806,7 @@
             },
             {
               "doi": "10.1038/d41586-023-01852-x",
-              "apa": "Moustafa, K. (2023). Preserve cultural diversity in author names. Nature, 618(7964), 238–238. https://doi.org/10.1038/d41586-023-01852-x",
+              "apa": "Moustafa, K. (2023). Preserve cultural diversity in author names. Nature, 618(7964), 238. https://doi.org/10.1038/d41586-023-01852-x",
               "auto_ref": true
             },
             {
@@ -4838,7 +4828,7 @@
         },
         {
           "name": "Research assessment, proposals, and reforms",
-          "description": "Examines how researchers and institutions are evaluated and efforts to reform these systems to better align with open and responsible science. INSERT DESCRIPTION",
+          "description": "Examines how researchers and institutions are evaluated and efforts to reform these systems to better align with open and responsible science.",
           "publications": [
             {
               "doi": "10.1093/joc/jqz052",
@@ -4894,7 +4884,7 @@
         },
         {
           "name": "Sexuality & Gender",
-          "description": "Sexuality refers to the various aspects of an individual’s being related to their sexual feelings, thoughts, attractions and behaviour. We use “LGBTQ+” as an inclusive term to refer to all sexual identities and orientations which are not heterosexual. This includes but is not limited to lesbian, gay, bisexual, pansexual, asexual, queer, and questioning.",
+          "description": "Sexuality refers to the various aspects of an individual’s being related to their sexual feelings, thoughts, attractions and behaviour. We use “LGBTQ+” as an inclusive term to refer to all sexual orientations that are not heterosexual and all gender identities that are not cisgender. This includes but is not limited to lesbian, gay, bisexual, transgender, non-binary, pansexual, asexual, queer, and questioning.",
           "publications": [
             {
               "doi": "10.1126/sciadv.abe0933",
@@ -4908,7 +4898,7 @@
             },
             {
               "doi": "10.1126/science.adj3365",
-              "apa": "How scientific conferences are responding to abortion bans and anti-LGBTQ+ laws. (2023). [dataset]. In AAAS Articles DO Group. American Association for the Advancement of Science (AAAS). https://doi.org/10.1126/science.adj3365",
+              "apa": "Heidt, A. (2023). How scientific conferences are responding to abortion bans and anti-LGBTQ+ laws [Data set]. In AAAS Articles DO Group. American Association for the Advancement of Science (AAAS). https://doi.org/10.1126/science.adj3365",
               "auto_ref": true
             },
             {
@@ -4996,7 +4986,7 @@
             },
             {
               "doi": "10.1098/rspb.2019.2047",
-              "apa": "Chapman, C. A., Bicca-Marques, J. C., Calvignac-Spencer, S., Fan, P., Fashing, P. J., Gogarten, J., Guo, S., Hemingway, C. A., Leendertz, F., Li, B., Matsuda, I., Hou, R., Serio-Silva, J. C., & Chr. Stenseth, N. (2019). Games academics play and their consequences: how authorship, h-index and journal impact factors are shaping the future of academia. Proceedings of the Royal Society B: Biological Sciences, 286(1916), 20192047. https://doi.org/10.1098/rspb.2019.2047",
+              "apa": "Chapman, C. A., Bicca-Marques, J. C., Calvignac-Spencer, S., Fan, P., Fashing, P. J., Gogarten, J., Guo, S., Hemingway, C. A., Leendertz, F., Li, B., Matsuda, I., Hou, R., Serio-Silva, J. C., & Chr. Stenseth, N. (2019). Games academics play and their consequences: how authorship, <i>h</i>-index and journal impact factors are shaping the future of academia. Proceedings of the Royal Society B: Biological Sciences, 286(1916), 20192047. https://doi.org/10.1098/rspb.2019.2047",
               "auto_ref": true
             },
             {
@@ -5066,7 +5056,7 @@
             },
             {
               "doi": "10.1038/549133a",
-              "apa": "Flier, J. (2017). Faculty promotion must assess reproducibility. Nature, 549(7671), 133–133. https://doi.org/10.1038/549133a",
+              "apa": "Flier, J. (2017). Faculty promotion must assess reproducibility. Nature, 549(7671), 133. https://doi.org/10.1038/549133a",
               "auto_ref": true
             },
             {
@@ -5111,7 +5101,7 @@
             },
             {
               "doi": "10.1038/d41586-020-01628-7",
-              "apa": "Horbach, S., Hepkema, W., & Halffman, W. (2020). Hundreds of journals’ editorial practices captured in database. Nature, 582(7810), 32–32. https://doi.org/10.1038/d41586-020-01628-7",
+              "apa": "Horbach, S., Hepkema, W., & Halffman, W. (2020). Hundreds of journals’ editorial practices captured in database. Nature, 582(7810), 32. https://doi.org/10.1038/d41586-020-01628-7",
               "auto_ref": true
             },
             {
@@ -5206,7 +5196,7 @@
             },
             {
               "doi": "10.1080/1047840x.2012.705245",
-              "apa": "Nelson, L. D., Simmons, J. P., & Simonsohn, U. (2012). Let’s PublishFewerPapers. Psychological Inquiry, 23(3), 291–293. https://doi.org/10.1080/1047840x.2012.705245",
+              "apa": "Nelson, L. D., Simmons, J. P., & Simonsohn, U. (2012). Let’s Publish<i>Fewer</i>Papers. Psychological Inquiry, 23(3), 291–293. https://doi.org/10.1080/1047840x.2012.705245",
               "auto_ref": true
             },
             {
@@ -5321,10 +5311,10 @@
     {
       "number": 10,
       "name": "Qualitative Research",
-      "description": "Qualitative research refers to research conducted with non-numeric data, such as interviews, focus groups, ethnographies, photovoice, and others. There are 10 sub-clusters that can help readers understand open science from a qualitative perspective:",
+      "description": "Qualitative research refers to research conducted with non-numeric data, such as interviews, focus groups, ethnographies, photovoice, and others. The sub-clusters can help readers understand open science from a qualitative perspective.",
       "sub_clusters": [
         {
-          "name": "FAIR data and materials: Choosing to share data",
+          "name": "FAIR Data and Materials: Choosing to share data",
           "description": "Data sharing may be a particularly useful way for researchers to increase the impact of their research. Readings in this section will highlight what data sharing can look like and why researchers and communities might benefit from these practices.",
           "publications": [
             {
@@ -5369,7 +5359,7 @@
             },
             {
               "doi": "10.7191/jeslib.2021.1207",
-              "apa": "Demgenski, R., Karcher, S., Kirilova, D., & Weber, N. (2021). Introducing the Qualitative Data Repository’s Curation Handbook. Journal of EScience Librarianship, 10(3). https://doi.org/10.7191/jeslib.2021.1207",
+              "apa": "Demgenski, R., Karcher, S., Kirilova, D., & Weber, N. (2021). Introducing the Qualitative Data Repository’s Curation Handbook. Journal of eScience Librarianship, 10(3). https://doi.org/10.7191/jeslib.2021.1207",
               "auto_ref": true
             },
             {
@@ -5480,7 +5470,7 @@
           ]
         },
         {
-          "name": "FAIR data and materials: Ethical and legal challenges",
+          "name": "FAIR Data and Materials: Ethical and legal challenges",
           "description": "Sharing qualitative data comes with its own challenges. Depending on the nature of the data, it may not be ethical to share data so that anyone can access it. This section outlines some of the common issues in sharing qualitative data and how researchers might respond to these challenges.",
           "publications": [
             {
@@ -5609,8 +5599,8 @@
               "auto_ref": true
             },
             {
-              "doi": "10.1002/eahr.500044",
-              "apa": "Mozersky, J., Parsons, M., Walsh, H., Baldwin, K., McIntosh, T., & DuBois, J. M. (2020). Research Participant Views regarding Qualitative Data Sharing. Ethics & Human Research, 42(2), 13–27. https://doi.org/10.1002/eahr.500044",
+              "doi": "10.29173/iq952",
+              "apa": "Mozersky, J., Walsh, H., Parsons, M., McIntosh, T., Baldwin, K., & DuBois, J. M. (2020). Are we ready to share qualitative research data? Knowledge and preparedness among qualitative researchers, IRB members, and data repository curators. IASSIST Quarterly, 43(4), 1–23. https://doi.org/10.29173/iq952",
               "auto_ref": true
             },
             {
@@ -6075,7 +6065,7 @@
             },
             {
               "doi": "10.1080/13803611.2024.2314526",
-              "apa": "Pownall, M. (2024). Is replication possible in qualitative research? A response to Makel et al. (2022). Educational Research and Evaluation, 29(1–2), 104–110. https://doi.org/10.1080/13803611.2024.2314526",
+              "apa": "Pownall, M. (2024). Is replication <i>possible</i> in qualitative research? A response to Makel et al. (2022). Educational Research and Evaluation, 29(1–2), 104–110. https://doi.org/10.1080/13803611.2024.2314526",
               "auto_ref": true
             },
             {
@@ -6123,13 +6113,8 @@
         },
         {
           "name": "Standards and guidelines for rigorous qualitative research",
-          "description": "",
+          "description": "Learn about different standards for reporting qualitative research processes and results. It may be helpful to first read Clarke’s (2022) piece on whether generic reporting standards are helpful in the first place.",
           "publications": [
-            {
-              "doi": "",
-              "apa": "Learn about different standards for reporting qualitative research processes and results. It may be helpful to first read Clarke’s (2022) piece on whether generic reporting standards are helpful in the first place.",
-              "auto_ref": false
-            },
             {
               "doi": "10.1080/14780887.2020.1769238",
               "apa": "Braun, V., & Clarke, V. (2020). One size fits all? What counts as quality practice in (reflexive) thematic analysis? Qualitative Research in Psychology, 18(3), 328–352. https://doi.org/10.1080/14780887.2020.1769238",
@@ -6252,8 +6237,8 @@
               "auto_ref": true
             },
             {
-              "doi": "10.4135/9781526421036",
-              "apa": "Denzin, Norman. (2020). https://doi.org/10.4135/9781526421036",
+              "doi": "10.4135/9781526421036863782",
+              "apa": "Moravcsik, A. (2020). Transparency in Qualitative Research. SAGE Research Methods Foundations. https://doi.org/10.4135/9781526421036863782",
               "auto_ref": true
             },
             {
@@ -6292,7 +6277,7 @@
       "sub_clusters": [
         {
           "name": "Principles and Frameworks of Research Integrity",
-          "description": "This sub-cluster covers the core principles, codes, and global frameworks that define research integrity. It introduces the fundamental values (e.g. honesty, rigor, transparency, accountability, respect) that underpin responsible science​. Key international statements and guidelines – such as the Singapore Statement (2010) and ALLEA’s European Code of Conduct (2017) – articulate universal norms and responsibilities for researchers. They emphasize that integrity spans all stages of research, from study design and data collection to authorship and peer review. Foundational documents (e.g. the U.S. National Academies 2017 report) situate RI in a broader context, calling for supportive research environments and institutional policies that foster ethical behavior. By studying these frameworks, one gains insight into how core values (e.g., honesty, transparency, accountability, respect) are operationalized into norms and good research practice across the research cycle. Explicitly articulated in the Netherlands Code of Conduct and agreed upon by the global research community “doing the right thing” means not only  avoiding misconduct but proactively promoting openness, accountability, and social responsibility in science with clear links between specific practices and potential breaches or allegations.",
+          "description": "This sub-cluster covers the core principles, codes, and global frameworks that define research integrity. It introduces the fundamental values (e.g. honesty, rigor, transparency, accountability, respect) that underpin responsible science​. Key international statements and guidelines – such as the Singapore Statement (2010) and ALLEA’s European Code of Conduct (2017) – articulate universal norms and responsibilities for researchers. They emphasize that integrity spans all stages of research, from study design and data collection to authorship and peer review. Foundational documents (e.g. the U.S. National Academies 2017 report) situate RI in a broader context, calling for supportive research environments and institutional policies that foster ethical behavior. By studying these frameworks, one gains insight into how core values (e.g., honesty, transparency, accountability, respect) are operationalized into norms and good research practice across the research cycle. As articulated in the Netherlands Code of Conduct, and agreed upon by the global research community, “doing the right thing” means not only avoiding misconduct but proactively promoting openness, accountability, and social responsibility in science with clear links between specific practices and potential breaches or allegations.",
           "publications": [
             {
               "doi": "",
@@ -6341,7 +6326,7 @@
             },
             {
               "doi": "10.17226/21896",
-              "apa": "(2017). Fostering Integrity in Research. https://doi.org/10.17226/21896",
+              "apa": "National Academies of Sciences, Engineering, and Medicine. (2017). Fostering Integrity in Research. https://doi.org/10.17226/21896",
               "auto_ref": true
             },
             {
@@ -6478,7 +6463,7 @@
             },
             {
               "doi": "10.1016/j.respol.2017.09.004",
-              "apa": "Horbach, S. P. J. M. (Serge), & Halffman, W. (Willem). (2019). The extent and causes of academic text recycling or ‘self-plagiarism.’ Research Policy, 48(2), 492–502. https://doi.org/10.1016/j.respol.2017.09.004",
+              "apa": "Horbach, S. P. J. M., & Halffman, W. (2019). The extent and causes of academic text recycling or ‘self-plagiarism.’ Research Policy, 48(2), 492–502. https://doi.org/10.1016/j.respol.2017.09.004",
               "auto_ref": true
             },
             {
@@ -6644,7 +6629,7 @@
             },
             {
               "doi": "10.1371/journal.pone.0270054",
-              "apa": "Malički, M., Aalbersberg, Ij. J., Bouter, L., Mulligan, A., & ter Riet, G. (2023). Transparency in conducting and reporting research: A survey of authors, reviewers, and editors across scholarly disciplines. PLOS ONE, 18(3), e0270054. https://doi.org/10.1371/journal.pone.0270054",
+              "apa": "Malički, M., Aalbersberg, IJ. J., Bouter, L., Mulligan, A., & ter Riet, G. (2023). Transparency in conducting and reporting research: A survey of authors, reviewers, and editors across scholarly disciplines. PLOS ONE, 18(3), e0270054. https://doi.org/10.1371/journal.pone.0270054",
               "auto_ref": true
             },
             {
@@ -6659,7 +6644,7 @@
             },
             {
               "doi": "10.1038/d41586-019-01727-0",
-              "apa": "Research integrity is much more than misconduct. (2019). Nature, 570(7759), 5–5. https://doi.org/10.1038/d41586-019-01727-0",
+              "apa": "Nature Editorial. (2019). Research integrity is much more than misconduct. Nature, 570(7759), 5. https://doi.org/10.1038/d41586-019-01727-0",
               "auto_ref": true
             },
             {
@@ -6711,7 +6696,7 @@
         },
         {
           "name": "Publication, Peer Review, and Research Integrity",
-          "description": "This sub-cluster examines integrity issues in the dissemination phase of science – covering authorship ethics, peer review, and publication practices. It tackles questions like: Who deserves authorship and in what order? How to avoid ghost authorship (uncredited contributors) or gift/guest authorship (undeserved credit)? Students learn about authorship guidelines (e.g., International Committee of Medical Journal Editors (ICMJE) criteria) designed to ensure fair credit and accountability. We also discuss the role of peer review as a quality safeguard and the integrity challenges it faces – from biases in reviewer selection to cases of peer review fraud. The rise of predatory journals (which subvert quality standards for profit) is a contemporary integrity threat, potentially flooding literature with unvetted findings. Additionally, this sub-cluster emphasizes the importance of corrections and retractions as part of the self-correction mechanism of science. We explore whether increasing retraction rates signify improving vigilance or persistent problems​ (Bouter, 2024). Key themes include the responsibilities of journals (via ethics committees like the Committee on Publication Ethics (COPE) and editors in handling misconduct or honest errors, and emerging innovations like open peer review to improve transparency. By engaging with these topics, future researchers learn to navigate the publication process with integrity – ensuring proper attribution, objective review, and willingness to correct the record. Key Readings:",
+          "description": "This sub-cluster examines integrity issues in the dissemination phase of science – covering authorship ethics, peer review, and publication practices. It tackles questions like: Who deserves authorship and in what order? How to avoid ghost authorship (uncredited contributors) or gift/guest authorship (undeserved credit)? Students learn about authorship guidelines (e.g., International Committee of Medical Journal Editors (ICMJE) criteria) designed to ensure fair credit and accountability. We also discuss the role of peer review as a quality safeguard and the integrity challenges it faces – from biases in reviewer selection to cases of peer review fraud. The rise of predatory journals (which subvert quality standards for profit) is a contemporary integrity threat, potentially flooding literature with unvetted findings. Additionally, this sub-cluster emphasizes the importance of corrections and retractions as part of the self-correction mechanism of science. We explore whether increasing retraction rates signify improving vigilance or persistent problems​ (Bouter, 2024). Key themes include the responsibilities of journals (via ethics committees like the Committee on Publication Ethics (COPE) and editors in handling misconduct or honest errors, and emerging innovations like open peer review to improve transparency. By engaging with these topics, future researchers learn to navigate the publication process with integrity – ensuring proper attribution, objective review, and willingness to correct the record.",
           "publications": [
             {
               "doi": "10.1038/530027a",
@@ -6770,7 +6755,7 @@
             },
             {
               "doi": "10.1186/s41073-018-0051-5",
-              "apa": "Horbach, S. P. J. M., & Halffman, W. ( W. (2018). The changing forms and expectations of peer review. Research Integrity and Peer Review, 3(1). https://doi.org/10.1186/s41073-018-0051-5",
+              "apa": "Horbach, S. P. J. M., & Halffman, W. (2018). The changing forms and expectations of peer review. Research Integrity and Peer Review, 3(1). https://doi.org/10.1186/s41073-018-0051-5",
               "auto_ref": true
             },
             {
@@ -6790,7 +6775,7 @@
             },
             {
               "doi": "10.1038/d41586-020-01628-7",
-              "apa": "Horbach, S., Hepkema, W., & Halffman, W. (2020). Hundreds of journals’ editorial practices captured in database. Nature, 582(7810), 32–32. https://doi.org/10.1038/d41586-020-01628-7",
+              "apa": "Horbach, S., Hepkema, W., & Halffman, W. (2020). Hundreds of journals’ editorial practices captured in database. Nature, 582(7810), 32. https://doi.org/10.1038/d41586-020-01628-7",
               "auto_ref": true
             },
             {
@@ -6845,7 +6830,7 @@
             },
             {
               "doi": "10.1038/d41586-022-02071-6",
-              "apa": "Oransky, I. (2022). Retractions are increasing, but not enough. Nature, 608(7921), 9–9. https://doi.org/10.1038/d41586-022-02071-6",
+              "apa": "Oransky, I. (2022). Retractions are increasing, but not enough. Nature, 608(7921), 9. https://doi.org/10.1038/d41586-022-02071-6",
               "auto_ref": true
             },
             {
@@ -6901,7 +6886,7 @@
             },
             {
               "doi": "10.7554/elife.83484",
-              "apa": "Haven, T. L., Abunijela, S., & Hildebrand, N. (2023). Biomedical supervisors’ role modeling of open science practices. ELife, 12. CLOCKSS. https://doi.org/10.7554/elife.83484",
+              "apa": "Haven, T. L., Abunijela, S., & Hildebrand, N. (2023). Biomedical supervisors’ role modeling of open science practices. eLife, 12. CLOCKSS. https://doi.org/10.7554/elife.83484",
               "auto_ref": true
             },
             {
@@ -6946,7 +6931,7 @@
             },
             {
               "doi": "10.7554/elife.89736",
-              "apa": "Kohrs, F. E., Auer, S., Bannach-Brown, A., Fiedler, S., Haven, T. L., Heise, V., Holman, C., Azevedo, F., Bernard, R., Bleier, A., Bössel, N., Cahill, B. P., Castro, L. J., Ehrenhofer, A., Eichel, K., Frank, M., Frick, C., Friese, M., Gärtner, A., … Weissgerber, T. L. (2023). Eleven strategies for making reproducible research and open science training the norm at research institutions. ELife, 12. CLOCKSS. https://doi.org/10.7554/elife.89736",
+              "apa": "Kohrs, F. E., Auer, S., Bannach-Brown, A., Fiedler, S., Haven, T. L., Heise, V., Holman, C., Azevedo, F., Bernard, R., Bleier, A., Bössel, N., Cahill, B. P., Castro, L. J., Ehrenhofer, A., Eichel, K., Frank, M., Frick, C., Friese, M., Gärtner, A., … Weissgerber, T. L. (2023). Eleven strategies for making reproducible research and open science training the norm at research institutions. eLife, 12. CLOCKSS. https://doi.org/10.7554/elife.89736",
               "auto_ref": true
             },
             {
