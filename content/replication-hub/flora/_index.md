@@ -5,9 +5,24 @@ date: 2026-03-24
 aliases:
   - /flora/
   - /FLoRA/
+database_name: FLoRA
+lede: "FORRT's open, crowd-sourced library tracking replication and computational reproduction attempts across the sciences and humanities."
+glance:
+  - term: Replication
+    detail: New data collected or used to test whether a prior study's findings hold.
+  - term: Reproduction
+    detail: Original data and methods re-analysed to verify reported results.
+related:
+  - url: /replication-hub/large-scale-replication-projects
+    label: Large-scale replication projects
+jump_links:
+  - url: "#structure-of-flora"
+    label: Structure of FLoRA
+  - url: "#how-to-cite"
+    label: How to cite
 ---
 
-The aim of the **FORRT Library of Reproduction and Replication Attempts (FLoRA)** is to track all attempts to repeatedly test published findings across the sciences and humanities. In contrast to the FORRT Replication Database (FReD), FLoRA does not contain statistical data. This allows FLoRA to include references from any field of research, and to grow much faster.
+The aim of the **FORRT Library of Reproduction and Replication Attempts (FLoRA)** is to track all attempts to repeatedly test published findings across the sciences and humanities. In contrast to the [FORRT Replication Database (FReD)](/replication-hub/fred/), FLoRA does not contain statistical data. This allows FLoRA to include references from any field of research, and to grow much faster.
 
 ## Replications (different data)
 
@@ -36,9 +51,7 @@ Reproductions are attempts to computationally verify whether reported results ca
 
 2.  Provide a standardized outcome (e.g., success, failure) based on the repetition report
 
-With this simple structure, FLoRA allows for tracking of replication rates across time, disciplines, academic journals, and more. FLoRA supplies the data for the [FLoRA Replication Atlas](/flora-replication-atlas/), the [Zotero Replication Checker](/flora-zotero/), and the [FORRT ORE browser extension](https://forrt.org/forrt-ore/).
-
-The FReD Annotator was renamed FLoRA Annotator. The Atlas replaced the standalone Annotator and lets you look up recorded replications and reproductions for a single study or import a reference list.
+With this simple structure, FLoRA allows for tracking of replication rates across time, disciplines, academic journals, and more. FLoRA is used for a wide range of existing projects, such as the [Replication Atlas](/flora-replication-atlas/), [Zotero Replication Checker](/flora-zotero/), or <a href="https://forrt.org/forrt-ore/">Browser Extension</a>.
 
 ## Reuse Guidelines
 

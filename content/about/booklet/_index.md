@@ -24,7 +24,7 @@ summary = "A 20-page introduction to FORRT and its projects."
   key = "res"
   title = "Metascience & Research"
   pages = [
-    { title = "Replications: FReD and the original Annotator", page = 7, url = "replication-hub/" },
+    { title = "Replications: FReD and the Annotator", page = 7, url = "replication-hub/" },
     { title = "Handbook for reproduction and replication studies", page = 8, url = "https://forrt.org/replication-handbook/" },
     { title = "Impact of open science on students", page = 9, url = "impact/" },
     { title = "Replication Research (R2) journal", page = 9, url = "https://replicationresearch.org" },
@@ -54,8 +54,6 @@ summary = "A 20-page introduction to FORRT and its projects."
 {{< dearflip id="forrt-booklet" pdf="/files/FORRT_Booklet(A5).pdf" contents="#inside-the-booklet" contents_label="Inside the booklet" >}}
 
 ## Inside the booklet
-
-The booklet shows the FReD Annotator under its original name. You can now check individual studies or reference lists in the [FLoRA Replication Atlas](/flora-replication-atlas/).
 
 {{< booklet_contents book="forrt-booklet" pdf="/files/FORRT_Booklet(A5).pdf" >}}
 

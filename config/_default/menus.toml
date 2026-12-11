@@ -418,8 +418,8 @@
     group = "Track"
 
 [[main]]
-  name = "FReD effect-size data"
-  url = "https://doi.org/10.5281/zenodo.24461606"
+  name = "FReD"
+  url = "replication-hub/fred/"
   weight = 64
   parent = "replications"
   [main.params]
