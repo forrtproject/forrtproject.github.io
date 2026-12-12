@@ -5288,6 +5288,46 @@
       "lat": 21.19594,
       "lon": 72.83023,
       "checked": "2026-12-10"
+    },
+    "0000-0003-4069-5575": {
+      "status": "city",
+      "source": "openalex",
+      "city": "Marrakesh",
+      "country": "Morocco",
+      "country_code": "MA",
+      "lat": 31.63416,
+      "lon": -7.99994,
+      "checked": "2026-12-12"
+    },
+    "0009-0004-3059-3633": {
+      "status": "city",
+      "source": "orcid_current_employment",
+      "city": "Bonn",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 50.73438,
+      "lon": 7.09549,
+      "checked": "2026-12-12"
+    },
+    "0009-0007-6485-7141": {
+      "status": "city",
+      "source": "orcid_current_employment",
+      "city": "Marburg",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 50.80904,
+      "lon": 8.77069,
+      "checked": "2026-12-12"
+    },
+    "0009-0009-0908-1998": {
+      "status": "city",
+      "source": "orcid_past",
+      "city": "Rotterdam",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "lat": 51.9225,
+      "lon": 4.47917,
+      "checked": "2026-12-12"
     }
   },
   "geo": {
@@ -7937,6 +7977,20 @@
         "country_code": "IN",
         "lat": 21.19594,
         "lon": 72.83023
+      },
+      "https://ror.org/024z2rq82": {
+        "city": "Düsseldorf",
+        "country": "Germany",
+        "country_code": "DE",
+        "lat": 51.22319,
+        "lon": 6.77927
+      },
+      "https://ror.org/03xc55g68": {
+        "city": "Marrakesh",
+        "country": "Morocco",
+        "country_code": "MA",
+        "lat": 31.63416,
+        "lon": -7.99994
       }
     },
     "grid": {
@@ -8208,6 +8262,13 @@
         "country_code": "CA",
         "lat": 43.70643,
         "lon": -79.39864
+      },
+      "http://dx.doi.org/10.13039/100016566": {
+        "city": "Marrakesh",
+        "country": "Morocco",
+        "country_code": "MA",
+        "lat": 31.63416,
+        "lon": -7.99994
       }
     },
     "aff": {

@@ -98,18 +98,18 @@ FORRT is driven by a **large and diverse community of contributors** that shape 
 <h2 id="project-board-heading">The 12 largest projects</h2>
 <p class="project-board-hint">By number of contributors. Choose one to see who worked on it, or search all 111 projects above.</p>
 <ul class="project-tiles">
-<li><a href="?project=forrt-replication-databases-fred-and-flora#contributor-results" data-project="forrt-replication-databases-fred-and-flora"><span class="project-tile-many">229<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">FORRT Replication Databases (FReD and FLoRA)</span><span class="project-tile-bar" style="--share:1.000" aria-hidden="true"></span></a></li>
-<li><a href="?project=reversals-and-replications#contributor-results" data-project="reversals-and-replications"><span class="project-tile-many">120<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Reversals &amp; Replications</span><span class="project-tile-bar" style="--share:0.524" aria-hidden="true"></span></a></li>
-<li><a href="?project=glossary#contributor-results" data-project="glossary"><span class="project-tile-many">112<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Glossary</span><span class="project-tile-bar" style="--share:0.489" aria-hidden="true"></span></a></li>
-<li><a href="?project=impact-on-students#contributor-results" data-project="impact-on-students"><span class="project-tile-many">69<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Impact on students</span><span class="project-tile-bar" style="--share:0.301" aria-hidden="true"></span></a></li>
-<li><a href="?project=accessible-feedback-in-academia#contributor-results" data-project="accessible-feedback-in-academia"><span class="project-tile-many">62<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Accessible Feedback in Academia</span><span class="project-tile-bar" style="--share:0.271" aria-hidden="true"></span></a></li>
-<li><a href="?project=summaries#contributor-results" data-project="summaries"><span class="project-tile-many">58<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Summaries</span><span class="project-tile-bar" style="--share:0.253" aria-hidden="true"></span></a></li>
-<li><a href="?project=open-science-in-developing-countries#contributor-results" data-project="open-science-in-developing-countries"><span class="project-tile-many">45<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Open Science in Developing Countries</span><span class="project-tile-bar" style="--share:0.197" aria-hidden="true"></span></a></li>
+<li><a href="?project=forrt-replication-databases-fred-and-flora#contributor-results" data-project="forrt-replication-databases-fred-and-flora"><span class="project-tile-many">230<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">FORRT Replication Databases (FReD and FLoRA)</span><span class="project-tile-bar" style="--share:1.000" aria-hidden="true"></span></a></li>
+<li><a href="?project=reversals-and-replications#contributor-results" data-project="reversals-and-replications"><span class="project-tile-many">120<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Reversals &amp; Replications</span><span class="project-tile-bar" style="--share:0.522" aria-hidden="true"></span></a></li>
+<li><a href="?project=glossary#contributor-results" data-project="glossary"><span class="project-tile-many">112<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Glossary</span><span class="project-tile-bar" style="--share:0.487" aria-hidden="true"></span></a></li>
+<li><a href="?project=impact-on-students#contributor-results" data-project="impact-on-students"><span class="project-tile-many">69<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Impact on students</span><span class="project-tile-bar" style="--share:0.300" aria-hidden="true"></span></a></li>
+<li><a href="?project=accessible-feedback-in-academia#contributor-results" data-project="accessible-feedback-in-academia"><span class="project-tile-many">62<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Accessible Feedback in Academia</span><span class="project-tile-bar" style="--share:0.270" aria-hidden="true"></span></a></li>
+<li><a href="?project=summaries#contributor-results" data-project="summaries"><span class="project-tile-many">58<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Summaries</span><span class="project-tile-bar" style="--share:0.252" aria-hidden="true"></span></a></li>
+<li><a href="?project=open-science-in-developing-countries#contributor-results" data-project="open-science-in-developing-countries"><span class="project-tile-many">45<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Open Science in Developing Countries</span><span class="project-tile-bar" style="--share:0.196" aria-hidden="true"></span></a></li>
 <li><a href="?project=educators-corner#contributor-results" data-project="educators-corner"><span class="project-tile-many">42<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Educators' Corner</span><span class="project-tile-bar" style="--share:0.183" aria-hidden="true"></span></a></li>
 <li><a href="?project=landscape#contributor-results" data-project="landscape"><span class="project-tile-many">36<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Landscape</span><span class="project-tile-bar" style="--share:0.157" aria-hidden="true"></span></a></li>
 <li><a href="?project=paper-positive-changes-from-the-replication-crisis#contributor-results" data-project="paper-positive-changes-from-the-replication-crisis"><span class="project-tile-many">31<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Paper: "Positive Changes from the Replication Crisis"</span><span class="project-tile-bar" style="--share:0.135" aria-hidden="true"></span></a></li>
-<li><a href="?project=academic-wheel-of-privilege#contributor-results" data-project="academic-wheel-of-privilege"><span class="project-tile-many">26<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Academic Wheel of Privilege</span><span class="project-tile-bar" style="--share:0.114" aria-hidden="true"></span></a></li>
-<li><a href="?project=forrt-s-clusters#contributor-results" data-project="forrt-s-clusters"><span class="project-tile-many">24<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">FORRT's Clusters</span><span class="project-tile-bar" style="--share:0.105" aria-hidden="true"></span></a></li>
+<li><a href="?project=academic-wheel-of-privilege#contributor-results" data-project="academic-wheel-of-privilege"><span class="project-tile-many">26<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Academic Wheel of Privilege</span><span class="project-tile-bar" style="--share:0.113" aria-hidden="true"></span></a></li>
+<li><a href="?project=forrt-s-clusters#contributor-results" data-project="forrt-s-clusters"><span class="project-tile-many">24<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">FORRT's Clusters</span><span class="project-tile-bar" style="--share:0.104" aria-hidden="true"></span></a></li>
 </ul>
 </section>
 
@@ -474,6 +474,13 @@ FORRT is driven by a **large and diverse community of contributors** that shape 
   </details>
 </li>
 
+<li class="contributor-group" id="0009-0007-6485-7141">
+  <h3 class="contributor-name"><a href="https://orcid.org/0009-0007-6485-7141">Timo Angelike</a></h3>
+  <ul class="contributions-list">
+    <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="validation"><a href="https://forrt.org/flora">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Validation</span></li>
+  </ul>
+</li>
+
 <li class="contributor-group">
   <h3 class="contributor-name">Farid Anvari</h3>
   <ul class="contributions-list">
@@ -672,6 +679,13 @@ FORRT is driven by a **large and diverse community of contributors** that shape 
   <h3 class="contributor-name"><a href="https://orcid.org/0009-0000-6796-9287">Raymond Becker</a></h3>
   <ul class="contributions-list">
     <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="data-curation"><a href="https://forrt.org/flora">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Data curation</span></li>
+  </ul>
+</li>
+
+<li class="contributor-group" id="0000-0003-4069-5575">
+  <h3 class="contributor-name"><a href="https://orcid.org/0000-0003-4069-5575">Anas Bedraoui</a></h3>
+  <ul class="contributions-list">
+    <li class="contribution" data-projects="rep-wikipedia" data-roles="data-curation,validation"><span class="contribution-project">Rep Wikipedia</span> <span class="contribution-roles">Data curation, Validation</span></li>
   </ul>
 </li>
 
@@ -1939,6 +1953,13 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
   <ul class="contributions-list">
     <li class="contribution" data-projects="team-website" data-roles="project-manager"><a href="https://forrt.org/">Team Website</a> <span class="contribution-roles">Project manager</span></li>
     <li class="contribution" data-projects="team-website" data-roles="resources"><a href="https://forrt.org/">Team Website</a> <span class="contribution-roles">Resources</span></li>
+  </ul>
+</li>
+
+<li class="contributor-group" id="0009-0004-3059-3633">
+  <h3 class="contributor-name"><a href="https://orcid.org/0009-0004-3059-3633">Sara Gorgzadeh</a></h3>
+  <ul class="contributions-list">
+    <li class="contribution" data-projects="rep-wikipedia" data-roles="data-curation,validation"><span class="contribution-project">Rep Wikipedia</span> <span class="contribution-roles">Data curation, Validation</span></li>
   </ul>
 </li>
 
@@ -3402,6 +3423,13 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
   </ul>
 </li>
 
+<li class="contributor-group" id="0009-0009-0908-1998">
+  <h3 class="contributor-name"><a href="https://orcid.org/0009-0009-0908-1998">Clarin Menezes</a></h3>
+  <ul class="contributions-list">
+    <li class="contribution" data-projects="rep-wikipedia" data-roles="data-curation,validation"><span class="contribution-project">Rep Wikipedia</span> <span class="contribution-roles">Data curation, Validation</span></li>
+  </ul>
+</li>
+
 <li class="contributor-group">
   <h3 class="contributor-name">Alessio Merighi</h3>
   <ul class="contributions-list">
@@ -4402,7 +4430,7 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
     <li class="contribution" data-projects="forrt-robustness-lighthouse" data-roles="conceptualization"><span class="contribution-project">FORRT Robustness Lighthouse</span> <span class="contribution-roles">Conceptualization</span></li>
   </ul>
   <details class="contributions-more">
-  <summary>+20 more projects</summary>
+  <summary>+21 more projects</summary>
   <ul class="contributions-list">
     <li class="contribution" data-projects="flora-notify-preprint-alerts" data-roles="conceptualization,funding-acquisition,software,supervision,writing-review-and-editing"><span class="contribution-project">FLoRA - Notify preprint alerts</span> <span class="contribution-roles">Conceptualization, Funding acquisition, Software, Supervision, Writing - review &amp; editing</span></li>
     <li class="contribution" data-projects="flora-explorer" data-roles="conceptualization,funding-acquisition,project-administration,validation"><span class="contribution-project">FLoRA Explorer</span> <span class="contribution-roles">Conceptualization, Funding acquisition, Project administration, Validation</span></li>
@@ -4418,6 +4446,7 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
     <li class="contribution" data-projects="german-teaching-network-grant" data-roles="funding-acquisition,resources,software"><span class="contribution-project">German teaching network grant</span> <span class="contribution-roles">Funding acquisition, Resources, Software</span></li>
     <li class="contribution" data-projects="guide-to-carrying-out-replication-studies" data-roles="conceptualization,project-administration,supervision,writing-original-draft,writing-review-and-editing"><a href="https://lukasroeseler.github.io/replicationresearch_mockup/">Guide to Carrying out Replication Studies</a> <span class="contribution-roles">Conceptualization, Project administration, Supervision, Writing - original draft, Writing - review &amp; editing</span></li>
     <li class="contribution" data-projects="pubpeer-repnote" data-roles="conceptualization"><span class="contribution-project">Pubpeer RepNote</span> <span class="contribution-roles">Conceptualization</span></li>
+    <li class="contribution" data-projects="rep-wikipedia" data-roles="conceptualization"><span class="contribution-project">Rep Wikipedia</span> <span class="contribution-roles">Conceptualization</span></li>
     <li class="contribution" data-projects="replication-research-journal-editorial-team" data-roles="conceptualization,data-curation,funding-acquisition,investigation,project-administration,resources,software,supervision,validation,visualization,writing-original-draft,writing-review-and-editing"><a href="http://replicationresearch.org">Replication Research Journal - Editorial Team</a> <span class="contribution-roles">Conceptualization, Data curation, Funding acquisition, Investigation, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing - original draft, Writing - review &amp; editing</span></li>
     <li class="contribution" data-projects="reprocrowd" data-roles="conceptualization,project-administration,resources,software,supervision,visualization"><span class="contribution-project">ReproCrowd</span> <span class="contribution-roles">Conceptualization, Project administration, Resources, Software, Supervision, Visualization</span></li>
     <li class="contribution" data-projects="reversals-and-replications" data-roles="project-manager,conceptualization,data-curation,funding-acquisition,investigation,software"><a href="https://forrt.org/reversals/">Reversals &amp; Replications</a> <span class="contribution-roles">Project manager, Conceptualization, Data curation, Funding acquisition, Investigation, Software</span></li>
@@ -5560,7 +5589,7 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
     <li class="contribution" data-projects="team-credit" data-roles="conceptualization,data-curation,resources,visualization"><a href="https://forrt.org/contributors/">Team Credit</a> <span class="contribution-roles">Conceptualization, Data curation, Resources, Visualization</span></li>
   </ul>
   <details class="contributions-more">
-  <summary>+22 more projects</summary>
+  <summary>+23 more projects</summary>
   <ul class="contributions-list">
     <li class="contribution" data-projects="team-replication-hub" data-roles="project-co-lead"><a href="https://forrt.org/replication-hub/">Team Replication Hub</a> <span class="contribution-roles">Project co-lead</span></li>
     <li class="contribution" data-projects="team-website" data-roles="project-co-lead"><a href="https://forrt.org/">Team Website</a> <span class="contribution-roles">Project co-lead</span></li>
@@ -5579,6 +5608,7 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
     <li class="contribution" data-projects="nwo-trackrep-grant" data-roles="conceptualization,writing-original-draft,writing-review-and-editing"><span class="contribution-project">NWO TRACKREP Grant</span> <span class="contribution-roles">Conceptualization, Writing - original draft, Writing - review &amp; editing</span></li>
     <li class="contribution" data-projects="oscars-grant-application" data-roles="conceptualization,resources,writing-original-draft,writing-review-and-editing"><span class="contribution-project">OSCARS Grant Application</span> <span class="contribution-roles">Conceptualization, Resources, Writing - original draft, Writing - review &amp; editing</span></li>
     <li class="contribution" data-projects="pubpeer-repnote" data-roles="conceptualization,validation,writing-review-and-editing"><span class="contribution-project">Pubpeer RepNote</span> <span class="contribution-roles">Conceptualization, Validation, Writing - review &amp; editing</span></li>
+    <li class="contribution" data-projects="rep-wikipedia" data-roles="conceptualization,data-curation,software,validation"><span class="contribution-project">Rep Wikipedia</span> <span class="contribution-roles">Conceptualization, Data curation, Software, Validation</span></li>
     <li class="contribution" data-projects="replication-research-journal-editorial-team" data-roles="conceptualization,data-curation,resources,supervision,validation,writing-original-draft,writing-review-and-editing"><a href="http://replicationresearch.org">Replication Research Journal - Editorial Team</a> <span class="contribution-roles">Conceptualization, Data curation, Resources, Supervision, Validation, Writing - original draft, Writing - review &amp; editing</span></li>
     <li class="contribution" data-projects="reprocrowd" data-roles="conceptualization,project-administration,resources,software,supervision,visualization"><span class="contribution-project">ReproCrowd</span> <span class="contribution-roles">Conceptualization, Project administration, Resources, Software, Supervision, Visualization</span></li>
     <li class="contribution" data-projects="reversals-and-replications" data-roles="project-manager,conceptualization,data-curation,funding-acquisition,investigation,project-administration,software"><a href="https://forrt.org/reversals/">Reversals &amp; Replications</a> <span class="contribution-roles">Project manager, Conceptualization, Data curation, Funding acquisition, Investigation, Project administration, Software</span></li>

@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-12",
   "summary": {
-    "total_contributors": 671,
-    "contributors_with_orcid": 538,
-    "mapped_contributors": 517,
+    "total_contributors": 675,
+    "contributors_with_orcid": 542,
+    "mapped_contributors": 521,
     "country_only_contributors": 4,
     "unresolved_orcid_contributors": 17,
     "coverage_pct": 77,
     "orcid_coverage_pct": 96,
-    "cities": 257,
-    "countries": 56,
-    "city_countries": 56,
+    "cities": 259,
+    "countries": 57,
+    "city_countries": 57,
     "continents": 6,
     "sources": {
-      "orcid_current": 432,
-      "openalex": 78,
-      "orcid_past": 7
+      "orcid_current": 434,
+      "openalex": 79,
+      "orcid_past": 8
     }
   },
   "cities": [
@@ -200,6 +200,15 @@
       "lon": 6.95
     },
     {
+      "city": "Marburg",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Marburg, Germany",
+      "count": 5,
+      "lat": 50.80904,
+      "lon": 8.77069
+    },
+    {
       "city": "Ottawa",
       "country": "Canada",
       "country_code": "CA",
@@ -245,13 +254,13 @@
       "lon": 15.44197
     },
     {
-      "city": "Marburg",
-      "country": "Germany",
-      "country_code": "DE",
-      "label": "Marburg, Germany",
+      "city": "Rotterdam",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "label": "Rotterdam, Netherlands",
       "count": 4,
-      "lat": 50.80904,
-      "lon": 8.77069
+      "lat": 51.9225,
+      "lon": 4.47917
     },
     {
       "city": "York",
@@ -405,15 +414,6 @@
       "count": 3,
       "lat": -22.90642,
       "lon": -43.18223
-    },
-    {
-      "city": "Rotterdam",
-      "country": "Netherlands",
-      "country_code": "NL",
-      "label": "Rotterdam, Netherlands",
-      "count": 3,
-      "lat": 51.9225,
-      "lon": 4.47917
     },
     {
       "city": "Sydney",
@@ -999,6 +999,15 @@
       "count": 1,
       "lat": 46.49067,
       "lon": 11.33982
+    },
+    {
+      "city": "Bonn",
+      "country": "Germany",
+      "country_code": "DE",
+      "label": "Bonn, Germany",
+      "count": 1,
+      "lat": 50.73438,
+      "lon": 7.09549
     },
     {
       "city": "Bragança Paulista",
@@ -1602,6 +1611,15 @@
       "count": 1,
       "lat": 49.4891,
       "lon": 8.46694
+    },
+    {
+      "city": "Marrakesh",
+      "country": "Morocco",
+      "country_code": "MA",
+      "label": "Marrakesh, Morocco",
+      "count": 1,
+      "lat": 31.63416,
+      "lon": -7.99994
     },
     {
       "city": "Maynooth",
