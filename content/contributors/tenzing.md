@@ -4597,6 +4597,13 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
   </ul>
 </li>
 
+<li class="contributor-group" id="0009-0009-8035-3685">
+  <h3 class="contributor-name"><a href="https://orcid.org/0009-0009-8035-3685">Hannes Schätzle</a></h3>
+  <ul class="contributions-list">
+    <li class="contribution" data-projects="rep-wikipedia" data-roles="data-curation,validation"><span class="contribution-project">Rep Wikipedia</span> <span class="contribution-roles">Data curation, Validation</span></li>
+  </ul>
+</li>
+
 <li class="contributor-group" id="0000-0003-4503-3853">
   <h3 class="contributor-name"><a href="https://orcid.org/0000-0003-4503-3853">Guido Scherp</a></h3>
   <ul class="contributions-list">

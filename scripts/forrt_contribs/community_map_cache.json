@@ -5328,6 +5328,16 @@
       "lat": 51.9225,
       "lon": 4.47917,
       "checked": "2026-12-12"
+    },
+    "0009-0009-8035-3685": {
+      "status": "city",
+      "source": "orcid_current_education",
+      "city": "Paris",
+      "country": "France",
+      "country_code": "FR",
+      "lat": 48.85341,
+      "lon": 2.3488,
+      "checked": "2026-12-13"
     }
   },
   "geo": {
@@ -7991,6 +8001,20 @@
         "country_code": "MA",
         "lat": 31.63416,
         "lon": -7.99994
+      },
+      "https://ror.org/02en5vm52": {
+        "city": "Paris",
+        "country": "France",
+        "country_code": "FR",
+        "lat": 48.85341,
+        "lon": 2.3488
+      },
+      "https://ror.org/05f82e368": {
+        "city": "Paris",
+        "country": "France",
+        "country_code": "FR",
+        "lat": 48.85341,
+        "lon": 2.3488
       }
     },
     "grid": {

@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-13",
   "summary": {
-    "total_contributors": 675,
-    "contributors_with_orcid": 542,
-    "mapped_contributors": 521,
+    "total_contributors": 676,
+    "contributors_with_orcid": 543,
+    "mapped_contributors": 522,
     "country_only_contributors": 4,
     "unresolved_orcid_contributors": 17,
     "coverage_pct": 77,
@@ -13,7 +13,7 @@
     "city_countries": 57,
     "continents": 6,
     "sources": {
-      "orcid_current": 434,
+      "orcid_current": 435,
       "openalex": 79,
       "orcid_past": 8
     }
@@ -398,6 +398,15 @@
       "lon": 10.74609
     },
     {
+      "city": "Paris",
+      "country": "France",
+      "country_code": "FR",
+      "label": "Paris, France",
+      "count": 3,
+      "lat": 48.85341,
+      "lon": 2.3488
+    },
+    {
       "city": "Prague",
       "country": "Czechia",
       "country_code": "CZ",
@@ -774,15 +783,6 @@
       "count": 2,
       "lat": 44.4583,
       "lon": -93.1616
-    },
-    {
-      "city": "Paris",
-      "country": "France",
-      "country_code": "FR",
-      "label": "Paris, France",
-      "count": 2,
-      "lat": 48.85341,
-      "lon": 2.3488
     },
     {
       "city": "Saarbrücken",
