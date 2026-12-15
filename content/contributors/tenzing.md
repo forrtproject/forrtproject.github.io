@@ -918,6 +918,13 @@ FORRT is driven by a **large and diverse community of contributors** that shape 
   </ul>
 </li>
 
+<li class="contributor-group" id="0000-0003-4901-115X">
+  <h3 class="contributor-name"><a href="https://orcid.org/0000-0003-4901-115X">Anna Butters</a></h3>
+  <ul class="contributions-list">
+    <li class="contribution" data-projects="rep-wikipedia" data-roles="data-curation,validation"><span class="contribution-project">Rep Wikipedia</span> <span class="contribution-roles">Data curation, Validation</span></li>
+  </ul>
+</li>
+
 <li class="contributor-group" id="0000-0003-4332-8789">
   <h3 class="contributor-name"><a href="https://orcid.org/0000-0003-4332-8789">Katherine Button</a></h3>
   <ul class="contributions-list">
@@ -4225,6 +4232,7 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
   <ul class="contributions-list">
     <li class="contribution" data-projects="team-credit" data-roles="project-manager"><a href="https://forrt.org/contributors/">Team Credit</a> <span class="contribution-roles">Project manager</span></li>
     <li class="contribution" data-projects="forrt-lighthouse" data-roles="software"><a href="https://www.lighthouse.forrt.org/">FORRT Lighthouse</a> <span class="contribution-roles">Software</span></li>
+    <li class="contribution" data-projects="rep-wikipedia" data-roles="conceptualization,project-administration,software,validation"><span class="contribution-project">Rep Wikipedia</span> <span class="contribution-roles">Conceptualization, Project administration, Software, Validation</span></li>
     <li class="contribution" data-projects="team-credit" data-roles="formal-analysis,resources,software,visualization"><a href="https://forrt.org/contributors/">Team Credit</a> <span class="contribution-roles">Formal analysis, Resources, Software, Visualization</span></li>
     <li class="contribution" data-projects="team-website" data-roles="software"><a href="https://forrt.org/">Team Website</a> <span class="contribution-roles">Software</span></li>
   </ul>
@@ -5268,6 +5276,13 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
   <ul class="contributions-list">
     <li class="contribution" data-projects="educators-corner" data-roles="writing-original-draft,writing-review-and-editing"><a href="https://forrt.org/educators-corner/">Educators' Corner</a> <span class="contribution-roles">Writing - original draft, Writing - review &amp; editing</span></li>
     <li class="contribution" data-projects="impact-on-students" data-roles="writing-review-and-editing"><a href="https://forrt.org/impact/">Impact on students</a> <span class="contribution-roles">Writing - review &amp; editing</span></li>
+  </ul>
+</li>
+
+<li class="contributor-group" id="0009-0008-6418-7106">
+  <h3 class="contributor-name"><a href="https://orcid.org/0009-0008-6418-7106">Zuzanna Tymczenko</a></h3>
+  <ul class="contributions-list">
+    <li class="contribution" data-projects="rep-wikipedia" data-roles="data-curation,validation"><span class="contribution-project">Rep Wikipedia</span> <span class="contribution-roles">Data curation, Validation</span></li>
   </ul>
 </li>
 

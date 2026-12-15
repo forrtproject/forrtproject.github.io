@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-15",
   "summary": {
-    "total_contributors": 676,
-    "contributors_with_orcid": 543,
-    "mapped_contributors": 522,
+    "total_contributors": 678,
+    "contributors_with_orcid": 545,
+    "mapped_contributors": 524,
     "country_only_contributors": 4,
     "unresolved_orcid_contributors": 17,
     "coverage_pct": 77,
     "orcid_coverage_pct": 96,
-    "cities": 259,
+    "cities": 260,
     "countries": 57,
     "city_countries": 57,
     "continents": 6,
     "sources": {
-      "orcid_current": 435,
+      "orcid_current": 437,
       "openalex": 79,
       "orcid_past": 8
     }
@@ -254,6 +254,15 @@
       "lon": 15.44197
     },
     {
+      "city": "Paris",
+      "country": "France",
+      "country_code": "FR",
+      "label": "Paris, France",
+      "count": 4,
+      "lat": 48.85341,
+      "lon": 2.3488
+    },
+    {
       "city": "Rotterdam",
       "country": "Netherlands",
       "country_code": "NL",
@@ -396,15 +405,6 @@
       "count": 3,
       "lat": 59.91273,
       "lon": 10.74609
-    },
-    {
-      "city": "Paris",
-      "country": "France",
-      "country_code": "FR",
-      "label": "Paris, France",
-      "count": 3,
-      "lat": 48.85341,
-      "lon": 2.3488
     },
     {
       "city": "Prague",
@@ -2070,6 +2070,15 @@
       "count": 1,
       "lat": 31.22222,
       "lon": 121.45806
+    },
+    {
+      "city": "Sheffield",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "label": "Sheffield, United Kingdom",
+      "count": 1,
+      "lat": 53.38297,
+      "lon": -1.4659
     },
     {
       "city": "Siegen",

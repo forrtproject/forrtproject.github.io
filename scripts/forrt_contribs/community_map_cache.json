@@ -5338,6 +5338,26 @@
       "lat": 48.85341,
       "lon": 2.3488,
       "checked": "2026-12-13"
+    },
+    "0000-0003-4901-115X": {
+      "status": "city",
+      "source": "orcid_current_employment",
+      "city": "Sheffield",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "lat": 53.38297,
+      "lon": -1.4659,
+      "checked": "2026-12-15"
+    },
+    "0009-0008-6418-7106": {
+      "status": "city",
+      "source": "orcid_current_employment",
+      "city": "Paris",
+      "country": "France",
+      "country_code": "FR",
+      "lat": 48.85341,
+      "lon": 2.3488,
+      "checked": "2026-12-15"
     }
   },
   "geo": {
@@ -8015,6 +8035,13 @@
         "country_code": "FR",
         "lat": 48.85341,
         "lon": 2.3488
+      },
+      "https://ror.org/05krs5044": {
+        "city": "Sheffield",
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "lat": 53.38297,
+        "lon": -1.4659
       }
     },
     "grid": {
@@ -8171,6 +8198,13 @@
         "country_code": "DE",
         "lat": 53.55073,
         "lon": 9.99302
+      },
+      "grid.11835.3e": {
+        "city": "Sheffield",
+        "country": "United Kingdom",
+        "country_code": "GB",
+        "lat": 53.38297,
+        "lon": -1.4659
       }
     },
     "fundref": {
