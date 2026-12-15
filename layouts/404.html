@@ -63,6 +63,17 @@
   }
 
   var redirects = [
+    // Removed PDFs: each goes to the page that replaced it, and the three papers to their
+    // open-access versions at the publisher (checked with Unpaywall, December 2026).
+    // These come first so the broader /summaries/ rule below does not catch the syllabus.
+    { pattern: /^\/(summaries|clusters)\/FORRT_O(&|%26)R_101_Syllabus\.pdf$/i, target: base + '/syllabus/' },
+    { pattern: /^\/files\/FORRT_cv_v2\.pdf$/i, target: base + '/cv/' },
+    { pattern: /^\/files\/(FORRT_CoP|FORRT_Presentation_SPSP)\.pdf$/i, target: base + '/booklet/' },
+    { pattern: /^\/os-developing-world\/Open_Science_Developing_Countries\.pdf$/i, target: base + '/os-developing-world/' },
+    { pattern: /^\/publications\/Azevedo_et\.al\._FORRT_Pedagogical_Communities\.pdf$/i, target: 'https://doi.org/10.1186/s13104-022-05944-1' },
+    { pattern: /^\/publications\/Korbmacher-et-al-positive-structural-procedural-and-community-changes\.pdf$/i, target: 'https://doi.org/10.1038/s44271-023-00003-2' },
+    { pattern: /^\/publications\/Parsons_Azevedo_Elsherif_FORRT_Glossary_Community_Sourced_Glossary_Open_Scholarship_Terms\.pdf$/i, target: 'https://doi.org/10.1038/s41562-021-01269-4' },
+    { pattern: /^\/apps\/os_map\.html$/i, target: base + '/mapping-os/' },
     { pattern: /^\/curated_resources\/.+/, target: base + '/resources/' },
     { pattern: /^\/educators-corner\/page\/\d+\/?$/, target: base + '/educators-corner/' },
     { pattern: /^\/glossary\/([^/]+)\/.+/, target: base + '/glossary/$1/' },
