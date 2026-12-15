@@ -146,6 +146,8 @@ Browse all lesson plans | The full collection in FORRT's OSF repository | https:
   <span class="lesson-plan-texts">Companion text: [Autism in Adulthood](https://doi.org/10.1089/aut.2020.0014)</span>
 - [How can Open Scholarship address structural ableism and racism?](../neurodiversity-lessonbank/Lesson_Plans/How_can_we_Open%20Scholarship_to_address_the%20structural_ableism_and_racism_in_our_society.pdf)
   <span class="lesson-plan-texts">Companion texts: [Psychological Science Agenda](https://web.archive.org/web/20210603040606/https://www.apa.org/science/about/psa/2019/02/open-science) · [Disability and Rehabilitation](https://doi.org/10.1080/09638288.2023.2173315)</span>
+- [Diversity in open scholarship from a neurodivergent perspective](../neurodiversity-lessonbank/Lesson_Plans/Diversity_open%20scholarship_with_a_neurodivergent_perspective.pdf)
+  <span class="lesson-plan-texts">Companion text: [Bridging Neurodiversity and Open Scholarship (MetaArXiv)](https://doi.org/10.31222/osf.io/k7a9p)</span>
 
 </div>
 </div>

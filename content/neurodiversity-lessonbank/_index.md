@@ -26,7 +26,7 @@ Teaching materials created by FORRT's Team Neurodiversity for university courses
 
 ## Lessons
 
-<p class="lesson-grid-note">Lessons 1–6 include online lesson pages with activities; Lessons 7–10 provide downloadable lesson plans and companion readings. Lesson plans and external texts open in a new tab.</p>
+<p class="lesson-grid-note">Lessons 1–6 include online lesson pages with activities; Lessons 7–11 provide downloadable lesson plans and companion readings. Each lesson plan comes as a PDF and as a Word file you can adapt. PDFs and external texts open in a new tab.</p>
 
 <ol class="lesson-grid">
 <li class="lesson-card lesson-card-online">
@@ -35,7 +35,9 @@ Teaching materials created by FORRT's Team Neurodiversity for university courses
   <p class="lesson-summary">Critical reading of deficit approaches to left-handedness and neurodivergence, participatory research, and ableist language.</p>
   <ul class="lesson-materials">
     <li><a href="./Lesson_Plans/implicit_bias_lesson_plan.pdf" target="_blank" rel="noopener">Lesson plan, part 1 (PDF)</a></li>
+    <li><a href="./Lesson%20plans/implicit%20bias%20lesson%20plan.docx">Lesson plan, part 1 (Word)</a></li>
     <li><a href="./Lesson_Plans/Implicit_Bias_part_2.pdf" target="_blank" rel="noopener">Lesson plan, part 2 (PDF)</a></li>
+    <li><a href="./Lesson%20plans/Implicit%20Bias%20part%202.docx">Lesson plan, part 2 (Word)</a></li>
   </ul>
 </li>
 <li class="lesson-card lesson-card-online">
@@ -44,6 +46,7 @@ Teaching materials created by FORRT's Team Neurodiversity for university courses
   <p class="lesson-summary">Cultural humility, dimensions of diversity, intersectionality, and reflecting with the Academic Wheel of Privilege.</p>
   <ul class="lesson-materials">
     <li><a href="./Lesson_Plans/Diversity_as_a_corevalue_of_Open%20Science.pdf" target="_blank" rel="noopener">Lesson plan (PDF)</a></li>
+    <li><a href="./Lesson%20plans/Diversity%20as%20a%20core%20value%20of%20Open%20Science.docx">Lesson plan (Word)</a></li>
   </ul>
 </li>
 <li class="lesson-card lesson-card-online">
@@ -52,6 +55,7 @@ Teaching materials created by FORRT's Team Neurodiversity for university courses
   <p class="lesson-summary">Power dynamics in research, participatory action research, cultural humility, and Open Science values.</p>
   <ul class="lesson-materials">
     <li><a href="./Lesson_Plans/Diversity_and_Research.pdf" target="_blank" rel="noopener">Lesson plan (PDF)</a></li>
+    <li><a href="./Lesson%20plans/Diversity%20and%20Research.docx">Lesson plan (Word)</a></li>
   </ul>
 </li>
 <li class="lesson-card lesson-card-online">
@@ -66,6 +70,7 @@ Teaching materials created by FORRT's Team Neurodiversity for university courses
   <p class="lesson-summary">Research methods case studies examining sampling and design flaws, clinical implications, and mitigation strategies.</p>
   <ul class="lesson-materials">
     <li><a href="./Lesson_Plans/generalizability.pdf" target="_blank" rel="noopener">Lesson plan (PDF)</a></li>
+    <li><a href="./Lesson%20plans/generalizability.docx">Lesson plan (Word)</a></li>
   </ul>
 </li>
 <li class="lesson-card">
@@ -75,6 +80,7 @@ Teaching materials created by FORRT's Team Neurodiversity for university courses
     <li><a href="https://journalofethics.ama-assn.org/article/myth-normal-brain-embracing-neurodiversity/2015-04" target="_blank" rel="noopener">Text 1 <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></li>
     <li><a href="https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/abs/generalizability-crisis/AD386115BA539A759ACB3093760F4824" target="_blank" rel="noopener">Text 2 <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></li>
     <li><a href="./Lesson_Plans/The_myth_of_the_normality_How_neurodiversity_dismantles_the_generalisability_crisis.pdf" target="_blank" rel="noopener">Lesson plan (PDF)</a></li>
+    <li><a href="./Lesson%20plans/The%20myth%20of%20the%20normality%20How%20neurodiversity%20dismantles%20the%20generalisability%20crisis.docx">Lesson plan (Word)</a></li>
   </ul>
 </li>
 <li class="lesson-card">
@@ -83,6 +89,7 @@ Teaching materials created by FORRT's Team Neurodiversity for university courses
   <ul class="lesson-materials">
     <li><a href="http://web.archive.org/web/20240802211120/https://www.rapidintellect.com/AEQweb/ed-5971.pdf" target="_blank" rel="noopener">Text <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></li>
     <li><a href="./Lesson_Plans/Neuro_para.pdf" target="_blank" rel="noopener">Lesson plan (PDF)</a></li>
+    <li><a href="./Lesson%20plans/Neuro_para.docx">Lesson plan (Word)</a></li>
   </ul>
 </li>
 <li class="lesson-card">
@@ -91,6 +98,7 @@ Teaching materials created by FORRT's Team Neurodiversity for university courses
   <ul class="lesson-materials">
     <li><a href="https://doi.org/10.1089/aut.2020.0014" target="_blank" rel="noopener">Text <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></li>
     <li><a href="./Lesson_Plans/Avoiding_ableist%20language_to_diversify_open_scholarship.pdf" target="_blank" rel="noopener">Lesson plan (PDF)</a></li>
+    <li><a href="./Lesson%20plans/Avoiding%20ableist%20language%20to%20diversify%20open%20scholarship.docx">Lesson plan (Word)</a></li>
   </ul>
 </li>
 <li class="lesson-card">
@@ -100,6 +108,16 @@ Teaching materials created by FORRT's Team Neurodiversity for university courses
     <li><a href="https://web.archive.org/web/20210603040606/https://www.apa.org/science/about/psa/2019/02/open-science" target="_blank" rel="noopener">Text 1 <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></li>
     <li><a href="https://doi.org/10.1080/09638288.2023.2173315" target="_blank" rel="noopener">Text 2 <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></li>
     <li><a href="./Lesson_Plans/How_can_we_Open%20Scholarship_to_address_the%20structural_ableism_and_racism_in_our_society.pdf" target="_blank" rel="noopener">Lesson plan (PDF)</a></li>
+    <li><a href="./Lesson%20plans/How%20can%20we%20Open%20Scholarship%20to%20address%20the%20structural%20ableism%20and%20racism%20in%20our%20society.docx">Lesson plan (Word)</a></li>
+  </ul>
+</li>
+<li class="lesson-card">
+  <p class="lesson-num">Lesson 11 · Lesson plan and reading</p>
+  <h3>Diversity in open scholarship from a neurodivergent perspective</h3>
+  <ul class="lesson-materials">
+    <li><a href="https://doi.org/10.31222/osf.io/k7a9p" target="_blank" rel="noopener">Text <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></li>
+    <li><a href="./Lesson_Plans/Diversity_open%20scholarship_with_a_neurodivergent_perspective.pdf" target="_blank" rel="noopener">Lesson plan (PDF)</a></li>
+    <li><a href="./Lesson%20plans/Diversity%20open%20scholarship%20with%20a%20neurodivergent%20perspective.docx">Lesson plan (Word)</a></li>
   </ul>
 </li>
 </ol>
