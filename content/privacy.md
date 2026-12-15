@@ -43,6 +43,7 @@ Posit, Salesforce (including Heroku) and Altmetric's US affiliate each state tha
 | Cookie | Set by | Purpose | Lifetime | Basis |
 |---|---|---|---|---|
 | `forrt_analytics_choice` | forrt.org | Remembers whether you allowed or declined analytics | 1 year | Necessary to honour your choice |
+| `forrt_survey_2027` | forrt.org, in your browser's local storage | Remembers that you closed or completed the survey invitation | Until the survey ends | Necessary to honour your choice |
 | `_ga`, `_ga_2BTFVS6SPM` | Google Analytics | Distinguish visitors and sessions | Up to 2 years, shorter in some browsers | Your consent |
 
 Embedded services may set their own cookies once you load them, and so may Google reCAPTCHA when you subscribe to the [newsletter](#newsletter).

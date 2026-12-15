@@ -1,0 +1,74 @@
+{{/* The website survey, drawn with the site's form styles (assets/css/gform.css). assets/js/survey.js sends the
+     answers to FORRT's feedback script (.feedback-appscript/Code.js, type "site_survey"), which adds them to the
+     "site_survey" tab. The form asks for nothing that identifies a visitor.
+
+     Usage: {{< site_survey >}} */}}
+{{ $reasons := slice "Teaching materials" "Learning about open science" "Replication research, such as FReD or FLoRA" "The glossary" "Joining or contributing to FORRT" }}
+{{ $found := slice "Yes" "Partly" "No" "I was just browsing" }}
+{{ $roles := slice "Student" "Educator or teacher" "Researcher" "Research support or library staff" "Other" }}
+<form class="gform site-survey" data-survey-key="{{ site.Params.survey.key }}">
+  <div class="gform-body">
+    <fieldset class="gform-question">
+      <legend class="gform-title">1. What brought you to forrt.org today?</legend>
+      <p class="gform-help">Tick all that apply.</p>
+      {{ range $reasons }}
+      <label class="gform-option"><input type="checkbox" name="reasons" value="{{ . }}"><span>{{ . }}</span></label>
+      {{ end }}
+      <div class="gform-option gform-other">
+        <label><input type="checkbox" name="reasons" value="Other"><span>Other:</span></label>
+        <input class="gform-input" type="text" name="reasons_other" aria-label="Other reason" maxlength="500">
+      </div>
+    </fieldset>
+
+    <fieldset class="gform-question">
+      <legend class="gform-title">2. Did you find what you were looking for? <span class="gform-required">*</span></legend>
+      {{ range $found }}
+      <label class="gform-option"><input type="radio" name="found" value="{{ . }}" required><span>{{ . }}</span></label>
+      {{ end }}
+    </fieldset>
+
+    <div class="gform-question">
+      <label class="gform-title" for="survey-looking-for">What were you looking for?</label>
+      <textarea class="gform-input" id="survey-looking-for" name="looking_for" rows="2" maxlength="2000"></textarea>
+    </div>
+
+    <fieldset class="gform-question">
+      <legend class="gform-title">3. How easy was the site to use?</legend>
+      <div class="survey-scale">
+        {{ range $i, $label := slice "1 Very difficult" "2" "3" "4" "5 Very easy" }}
+        <label class="gform-option"><input type="radio" name="ease" value="{{ add $i 1 }}"><span>{{ $label }}</span></label>
+        {{ end }}
+      </div>
+      <button class="gform-clear" type="button" hidden>Clear selection</button>
+    </fieldset>
+
+    <div class="gform-question">
+      <label class="gform-title" for="survey-difficulties">4. Was anything hard to use, confusing or inaccessible?</label>
+      <p class="gform-help" id="survey-difficulties-help">Mention any assistive technology you use, if you are happy to.</p>
+      <textarea class="gform-input" id="survey-difficulties" name="difficulties" rows="3" maxlength="4000" aria-describedby="survey-difficulties-help"></textarea>
+    </div>
+
+    <fieldset class="gform-question">
+      <legend class="gform-title">5. What best describes you?</legend>
+      {{ range $roles }}
+      <label class="gform-option"><input type="radio" name="role" value="{{ . }}"><span>{{ . }}</span></label>
+      {{ end }}
+      <button class="gform-clear" type="button" hidden>Clear selection</button>
+    </fieldset>
+
+    <div class="gform-question">
+      <label class="gform-title" for="survey-anything-else">6. Anything else you would like to tell us?</label>
+      <textarea class="gform-input" id="survey-anything-else" name="anything_else" rows="3" maxlength="4000"></textarea>
+    </div>
+
+    {{/* Left empty by people, who never see it; most bots fill in every field. */}}
+    <div class="survey-hp" aria-hidden="true">
+      <label for="survey-website">Website</label>
+      <input type="text" id="survey-website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button class="gform-submit" type="submit" disabled>Submit</button>
+    <noscript><p class="gform-note">This survey needs JavaScript. You can send us your thoughts at <a href="mailto:info@forrt.org?subject=Website%20feedback">info@forrt.org</a> instead.</p></noscript>
+  </div>
+  <p class="gform-status" role="status" tabindex="-1"></p>
+</form>
