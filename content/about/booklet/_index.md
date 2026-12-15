@@ -40,7 +40,9 @@ FORRT raises awareness of the pedagogical implications of open and reproducible 
 
 FORRT's curated resources database now hosts over 1400 open science materials, organized according to the framework of [FORRT's clusters](/clusters/).
 
-You can contribute to the database by adding missing resources yourself. [Browse the curated resources](/resources/)
+You can add missing resources to the database yourself.
+
+[Browse the curated resources](/resources/)
 
 ### Glossary
 
@@ -48,7 +50,9 @@ Open scholarship has transformed research practices, but new terminology can be 
 
 This crowdsourced initiative brings together over 110 contributors who have defined more than 250 terms using clear, jargon-free language and relevant references. The glossary clarifies terminology across disciplines, reduces barriers for newcomers to open scholarship, and facilitates efficient communication in teaching and mentoring.
 
-You can contribute to the glossary by adding terms, improving definitions and adding translations. [Open the glossary](/glossary/)
+You can contribute to the glossary by adding terms, improving definitions and adding translations.
+
+[Open the glossary](/glossary/)
 
 ### Lesson plans
 
@@ -56,7 +60,9 @@ FORRT's lesson plans help address the challenge that pedagogical resources are r
 
 Each lesson plan and activity is sorted by theme, learning outcome and delivery method, so educators can quickly find what works best for them.
 
-You can contribute by giving your feedback on the lesson plans or by adding your own ideas to the [Table of Activities (Google Sheets)](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit). [Find a lesson plan](/lesson-plans/)
+You can contribute by giving your feedback on the lesson plans or by adding your own ideas to the [Table of Activities (Google Sheets)](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit).
+
+[Find a lesson plan](/lesson-plans/)
 
 ### Open Research Games Portal
 
@@ -64,7 +70,9 @@ The Open Research Games Portal is a free, community-curated directory of games r
 
 The Portal is unique in its inclusion of practical implementation notes and user testimonials, highlighting user experiences and the different ways the games can be used in education.
 
-You can contribute by sharing your own game, suggesting games you've discovered, or adding information and reviews to existing entries. [Explore the games](/open-research-games-portal/)
+You can share your own game, suggest games you've discovered, or add information and reviews to existing entries.
+
+[Explore the games](/open-research-games-portal/)
 
 ### JUST-OS
 
@@ -90,19 +98,25 @@ The [FORRT Library of Reproduction and Replication Attempts (FLoRA)](/replicatio
 
 Our handbook enables researchers to conduct high-quality reproductions and replications across social science disciplines. Repeatability is essential for building reliable scientific knowledge. By repeatedly testing claims with the same or new data, the limits of generalizability can be identified, and researchers and practitioners can better decide whether to build on a previous finding. The guide walks researchers through the entire process of conducting rigorous replications and reproductions, from selecting a target study to publishing the findings.
 
-You can contribute by giving your feedback on the current version. [Read the handbook](https://forrt.org/replication-handbook/)
+You can contribute by giving your feedback on the current version.
+
+[Read the handbook](https://forrt.org/replication-handbook/)
 
 ### Impact of open science on students
 
 In the last ten years, "the credibility revolution" has transformed academic practices. However, these practices remain under-integrated into teaching and mentoring. FORRT reviewed the evidence on teaching open and reproducible scholarship to students. The findings show that integrating these principles into higher education improves scientific literacy, engagement with science and attitudes towards science.
 
-If you want to know more, or need help convincing colleagues to integrate more open scholarship in their teaching, have a look at the published manuscript. If you know of more studies on this topic, reach out by email or on Slack. [Read about the review](/impact/)
+If you want to know more, or need help convincing colleagues to integrate more open scholarship in their teaching, have a look at the published manuscript. If you know of more studies on this topic, reach out by email or on Slack.
+
+[Read about the review](/impact/)
 
 ### Replication Research (R2) journal
 
 Replication Research (R2) is a free-to-read, free-to-publish, researcher-led, multidisciplinary, diamond open access journal. It was developed in collaboration with the Münster Center for Open Science (MüCOS) and is hosted by the University of Münster. It publishes replication studies, reproductions and interdisciplinary discussions. These types of work have traditionally been undervalued and difficult to publish, despite being crucial for science. R2 is changing that by sharing rigorous replications, whether they reanalyse existing data or test claims with new data, through transparent peer review and at no cost to authors and readers.
 
-You can contribute by submitting your own replication research to the journal or by applying to join the R2 editorial team. [Visit replicationresearch.org](https://replicationresearch.org)
+You can submit your own replication research to the journal or apply to join the R2 editorial team.
+
+[Visit replicationresearch.org](https://replicationresearch.org)
 {{% /booklet/area %}}
 
 {{% booklet/area jus %}}
@@ -116,13 +130,17 @@ Authorship order determines research impact and career advancement in academia, 
 
 To address this, Team Neurodiversity developed the Academic Wheel of Privilege (AWoP), an interactive app that assesses academic privilege through an intersectional framework and can help guide decisions on author order, among other applications. By integrating accessibility, inclusivity, diversity, equity and social justice, AWoP helps the academic community build a research culture that values diverse backgrounds and experiences.
 
-Explore the AWoP toolkit yourself, and let us know if you have ideas for improving its accessibility or any other aspect. [Open the Academic Wheel of Privilege](/awop/)
+Explore the AWoP toolkit yourself, and let us know if you have ideas for improving its accessibility or any other aspect.
+
+[Open the Academic Wheel of Privilege](/awop/)
 
 ### Citation politics
 
 Higher citation counts supposedly indicate higher quality, but in reality, citation practices often reproduce existing power structures. The Citational Justice Toolkit offers individuals ways to encourage a conscientious, and more just, citation practice.
 
-There are many ways to contribute to the toolkit: have a look at the website to see how you can help promote equity and justice in academia. [Use the Citational Justice Toolkit](/citation-politics/)
+There are many ways to contribute to the toolkit: have a look at the website to see how you can help promote equity and justice in academia.
+
+[Use the Citational Justice Toolkit](/citation-politics/)
 
 ### Team Neurodiversity
 
@@ -134,7 +152,9 @@ Team Neurodiversity explores how open scholarship can support the neurodiversity
 
 Team Neurodiversity does diverse work, including creating inclusive curricular resources, producing discourse on the benefits of an inclusive academia, creating an annotated reading list on neurodiversity, and developing practical tools such as the Academic Wheel of Privilege.
 
-Team Neurodiversity always welcomes new members, and there are many projects you can contribute to. You do not need to be neurodivergent to take part. [Meet Team Neurodiversity](/neurodiversity/)
+Team Neurodiversity always welcomes new members, and there are many projects you can contribute to. You do not need to be neurodivergent to take part.
+
+[Meet Team Neurodiversity](/neurodiversity/)
 {{% /booklet/area %}}
 
 {{% booklet/area com %}}
@@ -142,18 +162,20 @@ Team Neurodiversity always welcomes new members, and there are many projects you
 
 ### Credit and contributorship
 
-Within FORRT, we use Tenzing, an online app and R package, to track and report the contributions of each team member using CRediT (Contributor Roles Taxonomy), documenting who did what on each project. This ensures that contributions are properly recognized and credited, which is especially important for early-career scholars and others who rely on FORRT for professional development, mentorship and resources. Through responsible leadership and clear documentation, we maximize the impact of our collective efforts. [See FORRT's contributors](/contributors/)
+Within FORRT, we use Tenzing, an online app and R package, to track and report the contributions of each team member using CRediT (Contributor Roles Taxonomy), documenting who did what on each project. This ensures that contributions are properly recognized and credited, which is especially important for early-career scholars and others who rely on FORRT for professional development, mentorship and resources. Through responsible leadership and clear documentation, we maximize the impact of our collective efforts.
+
+[See FORRT's contributors](/contributors/)
 
 ### How projects work
 
-In the name of transparency, here is how FORRT projects work. Everyone can propose new ideas on our Slack. If an idea is approved, it gets a project leader and its own Slack channel. We share the project to reach more people, organize meetings and work together to complete it. Finished projects are published on our website and social media. When relevant, community members collaborate to write a paper, which the FORRT community reviews before it is submitted to a journal.
+In the name of transparency, here is how FORRT projects work:
 
-1. Idea
-2. A project leader
-3. Inviting collaborators
-4. Meetings and teamwork
-5. Sharing on the website
-6. Writing an academic paper
+1. Anyone can propose a new idea on our Slack.
+2. If the idea is approved, it gets a project leader and its own Slack channel.
+3. We share the project to invite collaborators and reach more people.
+4. We organize meetings and work together to complete it.
+5. Finished projects are published on our website and social media.
+6. When relevant, community members write a paper together, which the FORRT community reviews before it is submitted to a journal.
 
 ### FAIR and CARE
 
@@ -177,11 +199,15 @@ FORRT applies the [FAIR](/glossary/english/fair_principles/) and CARE principles
 
 FORRT is a welcoming, worldwide, volunteer-based community. We are committed to fostering an open, inclusive environment where everyone, regardless of background, identity or experience, can contribute to advancing open and reproducible research education. We value respectful collaboration, diverse perspectives and mutual support.
 
-Most of FORRT's work happens on our Slack. We use it to keep everyone up to date, coordinate teams and discuss our projects. You can join the Slack and find other ways to get involved. [Get involved](/about/get-involved/)
+Most of FORRT's work happens on our Slack. We use it to keep everyone up to date, coordinate teams and discuss our projects. You can join the Slack and find other ways to get involved.
+
+[Get involved](/about/get-involved/)
 
 ### Community map
 
-The FORRT Community Map shows the global reach and diversity of the FORRT community. It reflects FORRT's dedication to inclusivity and to building a diverse network of scholars, educators and researchers united in advancing open science principles worldwide. [See the community map](/community-map/)
+The FORRT Community Map shows the global reach and diversity of the FORRT community. It reflects FORRT's dedication to inclusivity and to building a diverse network of scholars, educators and researchers united in advancing open science principles worldwide.
+
+[See the community map](/community-map/)
 {{% /booklet/area %}}
 
 {{% booklet/area %}}
@@ -205,18 +231,22 @@ FORRT's vision for the Replication Hub is a one-stop resource for everything rel
 
 What sets the Replication Hub apart is its ongoing dedication to openness and teamwork. By making replication a key part of research culture and evaluation, we aim to boost public trust and make sure that solid findings help move science forward.
 
-There are many projects in the works for the Replication Hub. Join the Slack and look at the website to see what you can do. [Visit the Replication Hub](/replication-hub/)
+There are many projects in the works for the Replication Hub. Join the Slack and look at the website to see what you can do.
+
+[Visit the Replication Hub](/replication-hub/)
 {{% /booklet/area %}}
 
 ## Partners, collaborations and cooperations
 
-FORRT works with these organizations, and is a member of the UNESCO Global Open Science Partnership. [Read about FORRT's partnerships](/about/partnerships/)
+FORRT works with these organizations, and is a member of the UNESCO Global Open Science Partnership.
+
+[Read about FORRT's partnerships](/about/partnerships/)
 
 {{< booklet/partners >}}
 
 ## About this booklet
 
-{{< booklet/figure src="cover.webp" alt="The printed booklet's cover." >}}
+{{< booklet/figure src="cover.webp" alt="The printed booklet's cover." side="right" >}}
 
 The booklet was created by Iris Smal (University of Amsterdam, [ORCID](https://orcid.org/0000-0003-4511-9008)), with writing, editing and reviewing by Flavio Azevedo (Utrecht University, [ORCID](https://orcid.org/0000-0001-9000-8513)), writing by Sofie Smal, and reviewing by Sarah Sauve (University of Lincoln, [ORCID](https://orcid.org/0000-0003-1194-0113)), Lukas Röseler (University of Münster, [ORCID](https://orcid.org/0000-0002-6446-1901)), John Shaw (Edge Hill University, [ORCID](https://orcid.org/0000-0003-3190-6772)) and Sara Middleton (Utrecht University, [ORCID](https://orcid.org/0000-0001-5307-8029)).
 

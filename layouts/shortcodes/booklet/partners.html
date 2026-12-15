@@ -1,7 +1,26 @@
-{{/* FORRT's partners in the booklet, by name, each linked to its website. From data/partners.json, the source of the
-     Partnerships page, so the booklet stays current with it. */}}
+{{/* FORRT's partners in the booklet, by name under the Partnerships page's groups, each linked to its website. From
+     data/partners.json, the source of the Partnerships page, so the booklet stays current with it. A partner in a
+     group not listed here goes under "Other partners". */}}
+{{ $groups := slice
+  (dict "cluster" "Global Intergovernmental Organizations" "title" "Global intergovernmental organizations")
+  (dict "cluster" "Open Science Infrastructure" "title" "Open science infrastructure")
+  (dict "cluster" "Reproducibility Networks" "title" "Reproducibility networks")
+  (dict "cluster" "Open Research Communities" "title" "Open research communities")
+  (dict "cluster" "Education & Training" "title" "Education and training")
+  (dict "cluster" "Open Research & Equity" "title" "Open research and equity")
+  (dict "cluster" "Higher Education Partners" "title" "Higher education partners") }}
+{{ $known := slice }}{{ range $groups }}{{ $known = $known | append .cluster }}{{ end }}
+{{ $groups = $groups | append (dict "cluster" "" "title" "Other partners") }}
+{{ range $groups }}
+  {{ $g := . }}
+  {{ $items := where hugo.Data.partners "cluster" "not in" $known }}
+  {{ if $g.cluster }}{{ $items = where hugo.Data.partners "cluster" $g.cluster }}{{ end }}
+  {{ if $items }}
+<h3 class="bk-partner-group">{{ $g.title }}</h3>
 <ul class="bk-partners">
-  {{ range sort hugo.Data.partners "name" }}
+  {{ range sort $items "name" }}
   <li>{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</li>
   {{ end }}
 </ul>
+  {{ end }}
+{{ end }}
