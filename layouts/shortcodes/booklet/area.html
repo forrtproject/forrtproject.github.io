@@ -1,0 +1,11 @@
+{{/* One of FORRT's four areas in the booklet (content/about/booklet/_index.md): the Markdown inside, on the area's pale
+     ground with its headings in the area's colour. Use the % form, so the headings join the page's contents:
+     {{% booklet/area edu %}} ## Education & Pedagogy … {{% /booklet/area %}}. Areas: edu, res, jus, com; none for a
+     plain panel (Vision). A numbered list inside becomes a row of numbered steps. */}}
+{{ $area := .Get 0 | default "plain" }}
+{{ if not (in (slice "edu" "res" "jus" "com" "plain") $area) }}{{ errorf "booklet/area: unknown area %q in %s" $area .Position }}{{ end }}
+<div class="bk-area bk-area-{{ $area }}">
+
+{{ .Inner }}
+
+</div>

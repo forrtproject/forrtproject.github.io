@@ -1,0 +1,13 @@
+{{/* A picture beside a project's text in the booklet: {{< booklet/figure src="neurodiversity-wheel.webp" alt="…" >}}.
+     `src` is a file beside the booklet page, or, with `page` (e.g. page="/awop"), a file beside that page, so a picture
+     is kept in one place. On a wide screen it floats to the right of the text; on a phone it sits above it. */}}
+{{ $owner := .Page }}
+{{ with .Get "page" }}{{ $owner = site.GetPage . }}{{ end }}
+{{ $img := "" }}
+{{ with $owner }}{{ $img = .Resources.Get ($.Get "src") }}{{ end }}
+{{ with $img }}
+  {{ if gt .Width 640 }}{{ $img = .Resize "640x webp q82" }}{{ end }}
+  <figure class="bk-figure"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Get "alt" }}" loading="lazy"></figure>
+{{ else }}
+  {{ errorf "booklet/figure: no picture %q beside %q in %s" (.Get "src") (.Get "page" | default "this page") .Position }}
+{{ end }}

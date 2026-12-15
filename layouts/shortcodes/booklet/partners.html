@@ -1,0 +1,7 @@
+{{/* FORRT's partners in the booklet, by name, each linked to its website. From data/partners.json, the source of the
+     Partnerships page, so the booklet stays current with it. */}}
+<ul class="bk-partners">
+  {{ range sort hugo.Data.partners "name" }}
+  <li>{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</li>
+  {{ end }}
+</ul>
