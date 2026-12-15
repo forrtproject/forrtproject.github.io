@@ -53,7 +53,7 @@
   {{ if and .IsPage (eq .Section "neurodiversity-lessonbank") (or .Params.lesson_plans .Params.feedback_url) }}
   <div class="lesson-quick-bar">
     {{ range .Params.lesson_plans }}
-      {{/* A Word file downloads, so it needs no new tab. */}}<a class="lesson-quick-link" href="{{ .url }}"{{ if not (strings.HasSuffix .url ".docx") }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>
+      {{/* Only other websites open in a new tab: Word files download and plans are on this page. */}}<a class="lesson-quick-link" href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>
     {{ end }}
     {{ with .Params.feedback_url }}
       <a class="lesson-quick-link" href="{{ . }}" target="_blank" rel="noopener">Share feedback <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a>

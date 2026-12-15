@@ -75,9 +75,9 @@ This seminar activity works best when students have a basic understanding of rep
 <li>10 minute introduction to ‘Original Study 2’.</li>
 <li>10 minutes student discussion time, groups of 3-6</li>
 <li>10 minute discussion</li>
-</ul>
-<p>[please note, you can repeat these activities as many times as you would like, using different original studies and their associated RRRs - I find that two works well within a 30 minute period and keeps students engaged]</p></th>
-<td role="cell" data-label="Activity"><strong>Prediction markets: Do the results from Mazar et al. (2008) replicate?</strong></td>
+</ul></th>
+<td role="cell" data-label="Activity"><p><strong>Prediction markets: Do the results from Mazar et al. (2008) replicate?</strong></p>
+<p>[please note, you can repeat these activities as many times as you would like, using different original studies and their associated RRRs - I find that two works well within a 30 minute period and keeps students engaged]</p></td>
 <td role="cell" data-label="Instructor notes"><p>“Psychology students also took part in a second study. The second study aimed to replicate a finding from Mazar, Amir and Ariely (2008), which examined whether priming people with moral values influenced honesty.</p>
 <p>Students were asked to complete a series of problems with a chance of winning £10 (REALLY!) for each successfully completed task. The tasks were in fact very difficult or impossible, tempting people to cheat.</p>
 <p>Prior to providing this information, half of the participants were asked to list the 10 commandments (moral reminder) and half were asked to recall a list of books (no moral reminder).</p>

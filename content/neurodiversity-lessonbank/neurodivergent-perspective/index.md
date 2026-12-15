@@ -71,7 +71,3 @@ description: "Seminar lesson plan on celebrating diverse voices in psychology an
 </tr>
 </tbody>
 </table>
-
-## References {#references}
-
-Elsherif, M., Middleton, S., Phan, J. M., Azevedo, F., Iley, B., Grose-Hodge, M., Tyler, S., Kapp, S. K., Gourdon-Kanhukamwe, A., Grafton-Clarke, D., Yeung, S. K., Shaw, J. J., Hartmann, H., & Dokovova, M. (2022). Bridging Neurodiversity and Open Scholarship: How Shared Values Can Guide Best Practices for Research Integrity, Social Justice, and Principled Education. *MetaArXiv*. [https://doi.org/10.31222/osf.io/k7a9p](https://doi.org/10.31222/osf.io/k7a9p)

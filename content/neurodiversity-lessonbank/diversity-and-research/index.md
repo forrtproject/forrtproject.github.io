@@ -8,6 +8,8 @@ date: 2023-10-03
 lesson_order: 3
 lesson_number: Lesson 4
 lesson_plans:
+  - label: Lesson plan
+    url: "#lesson-plan"
   - label: Lesson plan (Word)
     url: ../Lesson%20plans/Diversity%20and%20Research.docx
 description: "Lesson on power dynamics in research, participatory action research, cultural humility, and how Open Scholarship promotes diversity."

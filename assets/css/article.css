@@ -444,6 +444,8 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
   .article-layout .lesson-quick-bar{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;padding:10px 14px;background:var(--jus-bg);border-radius:var(--r-small)}
   .article-layout .lesson-quick-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--jus);text-decoration:underline;text-underline-offset:3px}
   .article-layout .lesson-quick-link:hover{color:var(--ink)}
+  /* With no byline the head has no bottom margin, so the bar would touch the contents panel. */
+  .article-layout .article-head:has(.byline:empty):has(.lesson-quick-bar){margin-bottom:22px}
 }
 .article-type-neurodiversity-lessonbank .article-style blockquote{background:var(--jus-bg)}
 .article-layout .article-style .lesson-objectives{margin:0 0 28px;padding:18px 22px;background:var(--plan-bg);border-inline-start:4px solid var(--plan);border-radius:var(--r-small)}

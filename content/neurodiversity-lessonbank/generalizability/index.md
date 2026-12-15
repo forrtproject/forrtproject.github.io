@@ -9,6 +9,8 @@ lesson_order: 5
 lesson_number: Lesson 6
 lesson_duration: 60 minutes
 lesson_plans:
+  - label: Lesson plan
+    url: "#lesson-plan"
   - label: Lesson plan (Word)
     url: ../Lesson%20plans/generalizability.docx
 description: "Research methods lesson examining sampling and design flaws behind the generalizability crisis, their clinical implications, and mitigation strategies."
@@ -90,7 +92,6 @@ Look back at the case studies and discuss / reflect on how these flaws could be 
 <div><dt>Suitable context</dt><dd>Undergraduate/postgraduate-introduce the generalizability crisis and discuss implication (an introduction to generalizability and neurodiversity in OS).</dd></div>
 <div><dt>Total time</dt><dd>~ 1 hour</dd></div>
 <div><dt>Pre-requisites</dt><dd>The basic concept of Open Scholarship, especially in relation to transparency, replicability and reproducibility) and its connection to Neurodiversity.</dd></div>
-<div><dt>Related resources</dt><dd></dd></div>
 <div><dt>Learning outcomes</dt><dd><ul>
 <li>Understand the concept of generalizability in research</li>
 <li>Recognize the factors that contribute to the generalizability crisis</li>
@@ -137,7 +138,7 @@ Look back at the case studies and discuss / reflect on how these flaws could be 
 <th scope="row" role="rowheader">15 minutes</th>
 <td role="cell" data-label="Activity"><p>Strategies for mitigating the crisis:</p>
 <p>Undergraduates:</p>
-<p>If students have little experience with research – choose the following instead of the ones presented to the right:</p>
+<p>If students have little experience with research – choose the following instead of the ones presented in the instructor notes:</p>
 <p>Increasing sample size: A larger sample size can increase the generalizability of the study.</p>
 <p>Using stratified sampling: This involves selecting participants from different subgroups of the population to ensure a more representative sample.</p>
 <p>Ensuring diversity in the sample: Including participants from different demographic groups can increase the generalizability of the study.</p>

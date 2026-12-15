@@ -9,8 +9,12 @@ lesson_order: 1
 lesson_number: Lessons 1 and 2
 feedback_url: https://docs.google.com/document/d/1UJYUTK_zbcoJTt6DjRQVrjvnfa6quCnqfYCEV2HtcDM/edit?usp=sharing
 lesson_plans:
+  - label: Lesson plan, part 1
+    url: "#lesson-plan-part-1"
   - label: Lesson plan, part 1 (Word)
     url: ../Lesson%20plans/implicit%20bias%20lesson%20plan.docx
+  - label: Lesson plan, part 2
+    url: "#lesson-plan-part-2"
   - label: Lesson plan, part 2 (Word)
     url: ../Lesson%20plans/Implicit%20Bias%20part%202.docx
 description: "Lesson on critical reading of deficit approaches to left-handedness and neurodivergence in scientific papers, participatory research, and ableist language."
@@ -400,7 +404,7 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 <p>Ask students look at two sources that focus on neurodiversity. They can be found <a href="https://msgrose-hodge.github.io/ND/implicitbias.html">here</a> (Activity 3) and below:</p>
 <p><a href="https://www.psychologicalscience.org/observer/gs-navigating-academia-as-neurodivergent-researchers"><em>Azevedo, F., Middleton, S., Mai Phan, J., Kapp, S. K., Gourdon-Kanhukamwe, A., Iley, B., Elsherif, M. M., &amp; Shaw, J. J. (2022). Navigating academia as neurodivergent researchers: promoting neurodiversity within open scholarship. Observer.</em></a></p>
 <p><a href="https://twitter.com/FORRTproject/status/1547570517137207296">FORRT neurodiversity tweet</a></p>
-<p>How is neurodiversity presented in these sources? What is neurodiversity / neurodivergence? – see more questions in the column to the right —-&gt;&gt;</p>
+<p>How is neurodiversity presented in these sources? What is neurodiversity / neurodivergence? – see more questions in the instructor notes —-&gt;&gt;</p>
 <p>Ask students whether these sources are reliable - ask them to research FORRT and decide what makes these sources reliable (collaboration of researchers / publications and outlets (peer reviewed) / formal institutional partnerships / awards / authors and their profiles etc.)</p>
 <p><a href="https://forrt.org/educators-corner/010-neurodiversity/">FORRT website</a></p>
 <p>Talk about online sources and discuss how to evaluate them (authorship / affiliation, accountability, relevance, currency etc.) If you think your students may benefit from this, introduce the CRAAP test.</p></td>

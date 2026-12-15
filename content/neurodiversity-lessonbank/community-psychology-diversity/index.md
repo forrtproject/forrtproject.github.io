@@ -9,6 +9,8 @@ lesson_order: 2
 lesson_number: Lesson 3
 feedback_url: https://docs.google.com/document/d/1UJYUTK_zbcoJTt6DjRQVrjvnfa6quCnqfYCEV2HtcDM/edit?usp=sharing
 lesson_plans:
+  - label: Lesson plan
+    url: "#lesson-plan"
   - label: Lesson plan (Word)
     url: ../Lesson%20plans/Diversity%20as%20a%20core%20value%20of%20Open%20Science.docx
 description: "Lesson on cultural humility, dimensions of diversity, intersectionality, and reflecting on privilege using the Academic Wheel of Privilege."
