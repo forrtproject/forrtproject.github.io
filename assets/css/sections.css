@@ -1013,10 +1013,10 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 .article-layout .article-style .bk-area h2+h3{margin-top:14px}
 .article-layout .article-style .bk-area blockquote{margin:18px 0;padding:2px 0 2px 18px;background:none;border-left:4px solid var(--tone);border-radius:0}
 .article-layout .article-style .bk-area p:last-child{margin-bottom:0}
-.article-layout .article-style .bk-figure{max-width:min(560px,calc(var(--w,560px) + 28px));margin:18px auto 22px}
-.article-layout .article-style .bk-figure-side{float:right;width:min(42%,250px);margin:6px 0 14px 26px}
+.article-layout .article-style .bk-figure{max-width:560px;margin:18px auto 22px;padding:14px 14px 10px;background:#fff;border-radius:var(--r-small)}
+.article-layout .article-style .bk-figure-side{float:right;width:min(42%,250px);margin:6px 0 14px 26px;padding:0;background:none}
 .bk-figure img{display:block;width:100%;height:auto}
-.bk-figure:not(.bk-figure-side) img{box-sizing:border-box;padding:14px;background:#fff;border-radius:var(--r-small)}
+.bk-figure:not(.bk-figure-side) img{max-width:var(--w);margin-inline:auto}
 .article-layout .article-style .bk-figure figcaption{margin:8px 0 0;font-size:16px;text-align:center}
 /* The contents list the booklet's parts, not every project, so they stay short in the side card and on a phone. */
 .article-layout:has(.bk-area) .article-toc ul ul{display:none}
@@ -1030,6 +1030,7 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 @media(max-width:760px){
   .bk-area{margin:32px 0;padding:2px 18px 20px}
   .article-layout .article-style .bk-figure-side{float:none;width:min(100%,260px);margin:8px auto 16px}
+  .article-layout .article-style .bk-figure:not(.bk-figure-side){padding:10px 10px 8px}
   .article-layout .article-style .bk-partners li{padding:0}
   .article-layout .article-style .bk-partners a{display:flex;align-items:center;min-height:44px}
 }

@@ -104,7 +104,7 @@ The [Replication Hub](/replication-hub/) has FORRT's other replication projects.
 
 Our handbook enables researchers to conduct high-quality reproductions and replications across social science disciplines. Repeatability is essential for building reliable scientific knowledge. By repeatedly testing claims with the same or new data, the limits of generalizability can be identified, and researchers and practitioners can better decide whether to build on a previous finding. The guide walks researchers through the entire process of conducting rigorous replications and reproductions, from selecting a target study to publishing the findings.
 
-You can contribute by giving your feedback on the current version.
+You can give feedback on the current version.
 
 [Read the handbook](https://forrt.org/replication-handbook/)
 
@@ -225,9 +225,9 @@ FORRT's mission is to create a comprehensive, open resource hub that empowers ed
 
 Our vision centres on a Curriculum Hub organized by thematic [clusters](/clusters/), offering foundational knowledge (readings, glossary entries, curated resources), teaching materials (lesson plans, slides, games, syllabi) and pedagogical support (exemplary teaching practices, activity descriptions, didactic guidance).
 
-What makes FORRT unique is our community-driven, iterative approach. We actively gather feedback, testimonials and real-world experiences from educators and learners. A clear process enables community members and others to submit suggestions, contribute materials and help refine resources continuously.
+What makes FORRT unique is our community-driven, iterative approach. We actively gather feedback, testimonials and real-world experiences from educators and learners. A clear process enables community members and others to submit suggestions and materials and help refine resources continuously.
 
-You can help to realize this vision by contributing your expertise, feedback and resources to build this learning hub.
+You can help to realize this vision by sharing your expertise, feedback and resources to build this learning hub.
 
 ### Replication Hub
 
