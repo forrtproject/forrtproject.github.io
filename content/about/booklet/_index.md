@@ -56,7 +56,7 @@ FORRT's lesson plans help address the challenge that pedagogical resources are r
 
 Each lesson plan and activity is sorted by theme, learning outcome and delivery method, so educators can quickly find what works best for them.
 
-You can contribute by giving your feedback on the lesson plans or by adding your own ideas to the [Table of Activities](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit). [Find a lesson plan](/lesson-plans/)
+You can contribute by giving your feedback on the lesson plans or by adding your own ideas to the [Table of Activities (Google Sheets)](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit). [Find a lesson plan](/lesson-plans/)
 
 ### Open Research Games Portal
 
@@ -78,13 +78,13 @@ Meet JUST-OS, the friendly AI jellyfish companion designed to guide you through 
 {{% booklet/area res %}}
 ## Metascience & Research
 
-### Replications: FReD and the FReD Annotator
+### Replications: FReD, FLoRA and the FLoRA Annotator
 
 Replications are central to open scholarship, but keeping track of which findings hold up can be challenging as replication efforts grow. FORRT's Replication Database (FReD) provides a central location where anyone can explore past replication efforts. The database makes replication data more accessible, promotes transparency, and encourages new replications by showing what has already been tested and discovered.
 
-The FReD Annotator takes this further: input a reference, and it shows you whether that work has been replicated. This practical tool helps researchers and educators make informed choices about which work to cite and teach, avoiding the perpetuation of findings that haven't held up under scrutiny.
+The [FORRT Library of Reproduction and Replication Attempts (FLoRA)](/replication-hub/flora/) goes wider: it tracks reproduction and replication attempts across the sciences and humanities, without the statistics FReD holds. The FLoRA Annotator builds on it: input a reference, and it shows you whether that work has been reproduced or replicated. This practical tool helps researchers and educators make informed choices about which work to cite and teach, avoiding the perpetuation of findings that haven't held up under scrutiny.
 
-[Explore replications in FReD](/explorer/), [try the FReD Annotator](/annotator/) or [submit your own replication study](/submit/). The [Replication Hub](/replication-hub/) has FORRT's other replication projects.
+[Explore replications in FReD](/explorer/), [try the FLoRA Annotator](/annotator/) or [submit your own replication study](/submit/). The [Replication Hub](/replication-hub/) has FORRT's other replication projects.
 
 ### Handbook for reproduction and replication studies
 
