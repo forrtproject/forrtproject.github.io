@@ -23,7 +23,6 @@ description: "Seminar lesson plan on celebrating diverse voices in psychology an
 </section>
 
 <dl class="plan-facts">
-<div><dt>Name of the class</dt><dd>Diversity Open Scholarship with a neurodivergent perspective</dd></div>
 <div><dt>Suitable context</dt><dd>Undergraduate/postgraduate- suitable to discuss open scholarship and the challenges within our field on how the concept of ‘normality’ has made it difficult to replicate findings by categorising groups, as opposed to including everyone to assess generalisability crisis, leading to challenges.</dd></div>
 <div><dt>Total time</dt><dd>~ 1 hour</dd></div>
 <div><dt>Pre-requisites</dt><dd>The basic concept of Open Scholarship, especially in relation to transparency, replicability and reproducibility)</dd></div>

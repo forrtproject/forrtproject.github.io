@@ -45,7 +45,7 @@ description: "A 30-minute seminar plan in which students predict whether two cla
 
 ## Activities {#activities}
 
-<table class="plan-table" role="table">
+<table class="plan-table plan-table-wide-time" role="table">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Time</th><th scope="col" role="columnheader">Activity</th><th scope="col" role="columnheader">Instructor notes</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row">
@@ -60,7 +60,7 @@ This seminar activity works best when students have a basic understanding of rep
 <p>Provide students with an overview of the first original study - we will focus here on Srull &amp; Wyer (1979). You can do this either with PowerPoint slides (or similar), or by giving each group of students the original study to briefly read (a print out shared between 2 students works best, with students split into groups of 3-6).</p>
 <p>“Psychology students took part in two replications of classic social psychological studies. The first study aimed to replicate Srull and Wyer (1979), who showed that exposure to aggressive stimuli increases perceived aggression. Participants were asked to complete a sentence unscrambling task which differed in the number of aggressive sentences that were included (they either read 80% or 20% of aggressive scrambled sentences). They were then asked to read about a man named Donald”.</p>
 <p>“The original study found that participants exposed to the higher number of aggressive sentences would consider Donald’s behaviour more aggressive.”</p>
-<p><img src="srull-wyer-1979.webp" width="1289" height="310" loading="lazy" alt="Slide in three steps joined by arrows: “Aggression prime (80/20%)” over a list of scrambled sentences (“child the punish torture”, “shoot I’ll you hurt”, “the man child hang”); “Morally ambiguous situation” over a photo of a person in a clown costume pointing a gun; “Increased perceived aggression” over a photo of a scowling judge with a gavel."></p>
+<p><img src="srull-wyer-1979.webp" width="1289" height="310" loading="lazy" alt="Slide in three steps joined by arrows: “Aggression prime (80/20%)” over a list of scrambled sentences (“child the punish torture”, “shoot I’ll you hurt”, “the man child hang”); “Morally ambiguous situation” over a photo of a person in a clown costume pointing a gun; “Increased perceived aggression” over a photo of a scowling judge with a gavel."><a href="srull-wyer-1979.webp">Open the slide at full size</a></p>
 <p><strong>Discuss the following in groups:</strong></p>
 <ol>
 <li>Do you think this study replicated?</li>
@@ -82,7 +82,7 @@ This seminar activity works best when students have a basic understanding of rep
 <p>Students were asked to complete a series of problems with a chance of winning £10 (REALLY!) for each successfully completed task. The tasks were in fact very difficult or impossible, tempting people to cheat.</p>
 <p>Prior to providing this information, half of the participants were asked to list the 10 commandments (moral reminder) and half were asked to recall a list of books (no moral reminder).</p>
 <p>According to the original study, the moral reminder should have encouraged participants to report their results more accurately (cheat less).”</p>
-<p><img src="mazar-et-al-2008.webp" width="1322" height="348" loading="lazy" alt="Slide in three steps joined by arrows: “Win money” over a grid of decimal numbers with a “Got it” box; “Moral Prime” over a picture of two tablets listing the Ten Commandments; “Reduced cheating” over a round badge with the word “Cheating” crossed out."></p>
+<p><img src="mazar-et-al-2008.webp" width="1322" height="348" loading="lazy" alt="Slide in three steps joined by arrows: “Win money” over a grid of decimal numbers with a “Got it” box; “Moral Prime” over a picture of two tablets listing the Ten Commandments; “Reduced cheating” over a round badge with the word “Cheating” crossed out."><a href="mazar-et-al-2008.webp">Open the slide at full size</a></p>
 <p><strong>Discuss the following in groups:</strong></p>
 <ol>
 <li>Do you think this study replicated?</li>

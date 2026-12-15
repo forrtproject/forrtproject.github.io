@@ -85,18 +85,13 @@ Look back at the case studies and discuss / reflect on how these flaws could be 
 
 ## Lesson plan {#lesson-plan}
 
-<p class="plan-intro">Timings and instructor notes for teaching this lesson in class.</p>
+<p class="plan-intro">Timings and instructor notes for teaching this lesson in class. The <a href="../Lesson%20plans/generalizability.docx">lesson plan (Word)</a> has the same plan to adapt.</p>
 
 <dl class="plan-facts">
 <div><dt>Name of the class</dt><dd>Research Methods: The Generalizability Crisis</dd></div>
 <div><dt>Suitable context</dt><dd>Undergraduate/postgraduate-introduce the generalizability crisis and discuss implication (an introduction to generalizability and neurodiversity in OS).</dd></div>
 <div><dt>Total time</dt><dd>~ 1 hour</dd></div>
 <div><dt>Pre-requisites</dt><dd>The basic concept of Open Scholarship, especially in relation to transparency, replicability and reproducibility) and its connection to Neurodiversity.</dd></div>
-<div><dt>Learning outcomes</dt><dd><ul>
-<li>Understand the concept of generalizability in research</li>
-<li>Recognize the factors that contribute to the generalizability crisis</li>
-<li>Discuss the implications of the generalizability crisis in various fields</li>
-</ul></dd></div>
 </dl>
 
 <table class="plan-table" role="table">

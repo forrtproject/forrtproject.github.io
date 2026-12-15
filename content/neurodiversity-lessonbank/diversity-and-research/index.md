@@ -77,7 +77,7 @@ Check what you have learnt on diversity and research by taking the chapter quiz.
 
 ## Lesson plan {#lesson-plan}
 
-<p class="plan-intro">Timings and instructor notes for teaching this lesson in class.</p>
+<p class="plan-intro">Timings and instructor notes for teaching this lesson in class. The <a href="../Lesson%20plans/Diversity%20and%20Research.docx">lesson plan (Word)</a> has the same plan to adapt.</p>
 
 <dl class="plan-facts">
 <div><dt>Name of the class</dt><dd>Diversity and Research</dd></div>
@@ -87,11 +87,6 @@ Check what you have learnt on diversity and research by taking the chapter quiz.
 <div><dt>Related resources</dt><dd><p>Lesson materials: <a href="https://msgrose-hodge.github.io/ND/Diversity%20and%20Research.html">https://msgrose-hodge.github.io/ND/Diversity%20and%20Research.html</a></p>
 <p>Intro to OS: <a href="https://www.youtube.com/watch?v=axiZhCkMiDc">https://www.youtube.com/watch?v=axiZhCkMiDc</a></p>
 <p>Quiz: <a href="https://press.rebus.community/introductiontocommunitypsychology/chapter/chapter-8-quiz/">https://press.rebus.community/introductiontocommunitypsychology/chapter/chapter-8-quiz/</a></p></dd></div>
-<div><dt>Learning outcomes</dt><dd><ul>
-<li>Understand that research needs to acknowledge the implications of power dynamics</li>
-<li>Reflect on the importance of participatory research and cultural humility in relation to diversity in science</li>
-<li>Understand how Open Scholarship promotes diversity in research</li>
-</ul></dd></div>
 </dl>
 
 <table class="plan-table" role="table">

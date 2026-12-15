@@ -264,7 +264,7 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 
 ## Lesson plan, part 1 {#lesson-plan-part-1}
 
-<p class="plan-intro">Timings and instructor notes for teaching this lesson in class.</p>
+<p class="plan-intro">Timings and instructor notes for teaching this lesson in class. The <a href="../Lesson%20plans/implicit%20bias%20lesson%20plan.docx">lesson plan (Word)</a> has the same plan to adapt.</p>
 
 <dl class="plan-facts">
 <div><dt>Name of the class</dt><dd>Detecting implicit bias in academic papers (part 1) – towards diversifying Open Scholarship</dd></div>
@@ -362,7 +362,7 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 
 ## Lesson plan, part 2 {#lesson-plan-part-2}
 
-<p class="plan-intro">Timings and instructor notes for teaching this lesson in class.</p>
+<p class="plan-intro">Timings and instructor notes for teaching this lesson in class. The <a href="../Lesson%20plans/Implicit%20Bias%20part%202.docx">lesson plan (Word)</a> has the same plan to adapt.</p>
 
 <dl class="plan-facts">
 <div><dt>Name of the class</dt><dd>Detecting implicit bias in academic papers (part 2) – towards diversifying Open Scholarship (continuation)</dd></div>

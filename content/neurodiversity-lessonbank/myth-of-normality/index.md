@@ -23,7 +23,6 @@ description: "Seminar lesson plan on how the neurodiversity paradigm challenges 
 </section>
 
 <dl class="plan-facts">
-<div><dt>Name of the class</dt><dd>The myth of the normality? How neurodiversity dismantles the generalisability crisis.</dd></div>
 <div><dt>Suitable context</dt><dd>Undergraduate/postgraduate- suitable to discuss reasonable adjustments.</dd></div>
 <div><dt>Total time</dt><dd>~ 2 hour</dd></div>
 <div><dt>Pre-requisites</dt><dd>The basic concept of Neurodiversity and generalisability crisis.</dd></div>

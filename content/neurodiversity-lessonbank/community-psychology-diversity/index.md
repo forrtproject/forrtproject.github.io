@@ -130,7 +130,7 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 
 ## Lesson plan {#lesson-plan}
 
-<p class="plan-intro">Timings and instructor notes for teaching this lesson in class.</p>
+<p class="plan-intro">Timings and instructor notes for teaching this lesson in class. The <a href="../Lesson%20plans/Diversity%20as%20a%20core%20value%20of%20Open%20Science.docx">lesson plan (Word)</a> has the same plan to adapt.</p>
 
 <dl class="plan-facts">
 <div><dt>Name of the class</dt><dd>Diversity as a core value of Open Science</dd></div>
@@ -142,11 +142,6 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 <li>Jason, Leonard A.; Glantsman, Olya; O'Brien, Jack F.; and Ramian, Kaitlyn N., "Introduction to Community Psychology: Becoming an Agent of Change" (2019). <em>College of Science and Health Full Text Publications</em>. 1.</li>
 </ol>
 <p><a href="https://via.library.depaul.edu/cshtextbooks/1">https://via.library.depaul.edu/cshtextbooks/1</a>, Chapter 8: Respect for Diversity</p></dd></div>
-<div><dt>Learning outcomes</dt><dd><ol>
-<li>To understand cultural humility as an approach to diversity</li>
-<li>To define and discuss dimensions of diversity.</li>
-<li>To understand privilege and intersectionality, and reflect on own privilege using the wheel of privilege</li>
-</ol></dd></div>
 </dl>
 
 <table class="plan-table" role="table">

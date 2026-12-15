@@ -540,7 +540,8 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout .article-style .plan-table thead th:first-child{width:8.5em}
 .article-layout .article-style .plan-table tbody th{font-weight:600;color:var(--plan)}
 /* A time cell that holds a list of steps or a note reads as text, not as one long label. */
-.article-layout .article-style .plan-table tbody th :is(li,p){font-weight:400;color:var(--ink)}
+.article-layout .article-style .plan-table tbody th :is(li,p){font-weight:400}
+.article-layout .article-style .plan-table-wide-time thead th:first-child{width:13em}
 .article-layout .article-style .plan-table :is(p,li){font-size:inherit;line-height:inherit;max-width:none}
 .article-layout .article-style .plan-table p{margin:0 0 10px}
 .article-layout .article-style .plan-table :is(ul,ol){margin:0 0 10px;padding-inline-start:1.2em;max-width:none}
@@ -548,7 +549,7 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout .article-style .plan-table td>:last-child{margin-bottom:0}
 .article-layout .article-style .plan-table blockquote{margin:0 0 10px;padding:10px 14px;font-size:inherit;background:var(--surface)}
 .article-layout .article-style .plan-table a{overflow-wrap:anywhere}
-.article-layout .article-style .plan-table img{display:block;width:100%;max-width:560px;height:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:var(--r-small);background:#fff}
+.article-layout .article-style .plan-table img{display:block;width:100%;max-width:560px;height:auto;margin:6px 0 4px;border:1px solid var(--line);border-radius:var(--r-small);background:#fff}
 @media(min-width:1061px){
   /* The reading layout is 980 px wide and centred, so the table may run into the margin beyond it. */
   .article-layout .article-style .plan-table{width:calc(100% + min(240px,(100vw - 980px) / 2 - 48px))}

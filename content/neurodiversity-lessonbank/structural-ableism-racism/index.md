@@ -23,7 +23,6 @@ description: "Seminar lesson plan on what Open Scholarship can and cannot do aga
 </section>
 
 <dl class="plan-facts">
-<div><dt>Name of the class</dt><dd>How can we Open Scholarship to address the structural ableism and racism in our society?</dd></div>
 <div><dt>Suitable context</dt><dd>Undergraduate/postgraduate- suitable to discuss open scholarship and the language used to promote inequality within an open scholarship sphere.</dd></div>
 <div><dt>Total time</dt><dd>~ 1 hour</dd></div>
 <div><dt>Pre-requisites</dt><dd>The basic concept of Open Scholarship, especially in relation to transparency, replicability and reproducibility) and its connection to Neurodiversity.</dd></div>
