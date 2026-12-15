@@ -1031,6 +1031,8 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
   .bk-area{margin:32px 0;padding:2px 18px 20px}
   .article-layout .article-style .bk-figure-side{float:none;width:min(100%,260px);margin:8px auto 16px}
   .article-layout .article-style .bk-figure:not(.bk-figure-side){padding:10px 10px 8px}
+  /* A larger, invisible tap area for the links in the text (DESIGN.md §9); padding on an inline link leaves the lines as they are. */
+  .article-layout .article-style .bk-area p a,.article-layout .article-style .bk-figure figcaption a{padding-block:10px}
   .article-layout .article-style .bk-partners li{padding:0}
   .article-layout .article-style .bk-partners a{display:flex;align-items:center;min-height:44px;padding:6px 0;box-sizing:border-box}
 }
