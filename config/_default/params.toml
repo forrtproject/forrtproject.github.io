@@ -218,7 +218,7 @@ plugins_js  = []
 # Website survey (/website-survey/). While `enabled` is true and `until` (inclusive) has not passed, every
 # page shows a small invitation above its content (layouts/partials/survey_invitation.html). The invitation
 # stores `key` in the visitor's browser only once they close it or submit the survey, and the key is removed
-# after `until`. A new survey needs a new key; content/privacy.md names the key, so update it there too.
+# after `until`. A new survey needs a new key.
 [survey]
   enabled = true
   until = "2027-03-31"
