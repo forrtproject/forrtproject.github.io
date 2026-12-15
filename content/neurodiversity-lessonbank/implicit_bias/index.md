@@ -404,7 +404,7 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 <p>Ask students look at two sources that focus on neurodiversity. They can be found <a href="https://msgrose-hodge.github.io/ND/implicitbias.html">here</a> (Activity 3) and below:</p>
 <p><a href="https://www.psychologicalscience.org/observer/gs-navigating-academia-as-neurodivergent-researchers"><em>Azevedo, F., Middleton, S., Mai Phan, J., Kapp, S. K., Gourdon-Kanhukamwe, A., Iley, B., Elsherif, M. M., &amp; Shaw, J. J. (2022). Navigating academia as neurodivergent researchers: promoting neurodiversity within open scholarship. Observer.</em></a></p>
 <p><a href="https://twitter.com/FORRTproject/status/1547570517137207296">FORRT neurodiversity tweet</a></p>
-<p>How is neurodiversity presented in these sources? What is neurodiversity / neurodivergence? – see more questions in the instructor notes —-&gt;&gt;</p>
+<p>How is neurodiversity presented in these sources? What is neurodiversity / neurodivergence? – see more questions in the instructor notes</p>
 <p>Ask students whether these sources are reliable - ask them to research FORRT and decide what makes these sources reliable (collaboration of researchers / publications and outlets (peer reviewed) / formal institutional partnerships / awards / authors and their profiles etc.)</p>
 <p><a href="https://forrt.org/educators-corner/010-neurodiversity/">FORRT website</a></p>
 <p>Talk about online sources and discuss how to evaluate them (authorship / affiliation, accountability, relevance, currency etc.) If you think your students may benefit from this, introduce the CRAAP test.</p></td>
