@@ -8,8 +8,8 @@ date: 2023-10-03
 lesson_order: 3
 lesson_number: Lesson 4
 lesson_plans:
-  - label: Lesson plan (PDF)
-    url: ../Lesson_Plans/Diversity_and_Research.pdf
+  - label: Lesson plan (Word)
+    url: ../Lesson%20plans/Diversity%20and%20Research.docx
 description: "Lesson on power dynamics in research, participatory action research, cultural humility, and how Open Scholarship promotes diversity."
 ---
 
@@ -72,3 +72,62 @@ Check what you have learnt on diversity and research by taking the chapter quiz.
 - [Respect for Diversity in Community Psychology](https://press.rebus.community/introductiontocommunitypsychology/chapter/respect-for-diversity/)
 
 </section>
+
+## Lesson plan {#lesson-plan}
+
+<p class="plan-intro">Timings and instructor notes for teaching this lesson in class.</p>
+
+<dl class="plan-facts">
+<div><dt>Name of the class</dt><dd>Diversity and Research</dd></div>
+<div><dt>Suitable context</dt><dd>Undergraduate/postgraduate students, especially those preparing to start their own research</dd></div>
+<div><dt>Total time</dt><dd>~ 1 hour</dd></div>
+<div><dt>Pre-requisites</dt><dd>Cover Lesson 3 first to provide the framework and introduction: <a href="https://msgrose-hodge.github.io/ND/Community%20Psychology%20-%20Diversity.html">https://msgrose-hodge.github.io/ND/Community%20Psychology%20-%20Diversity.html</a></dd></div>
+<div><dt>Related resources</dt><dd><p>Lesson materials: <a href="https://msgrose-hodge.github.io/ND/Diversity%20and%20Research.html">https://msgrose-hodge.github.io/ND/Diversity%20and%20Research.html</a></p>
+<p>Intro to OS: <a href="https://www.youtube.com/watch?v=axiZhCkMiDc">https://www.youtube.com/watch?v=axiZhCkMiDc</a></p>
+<p>Quiz: <a href="https://press.rebus.community/introductiontocommunitypsychology/chapter/chapter-8-quiz/">https://press.rebus.community/introductiontocommunitypsychology/chapter/chapter-8-quiz/</a></p></dd></div>
+<div><dt>Learning outcomes</dt><dd><ul>
+<li>Understand that research needs to acknowledge the implications of power dynamics</li>
+<li>Reflect on the importance of participatory research and cultural humility in relation to diversity in science</li>
+<li>Understand how Open Scholarship promotes diversity in research</li>
+</ul></dd></div>
+</dl>
+
+<table class="plan-table" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Time</th><th scope="col" role="columnheader">Activity</th><th scope="col" role="columnheader">Instructor notes</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th scope="row" role="rowheader">10 minutes</th>
+<td role="cell" data-label="Activity">Recap main concepts from Lesson 3 (Diversity). These include: Privilege, Dimensions of Diversity, Intersectionality, Cultural Humility, Wheel of Privilege.</td>
+<td role="cell" data-label="Instructor notes"><p>You can use the following ppt presentation to review these:</p>
+<p><a href="https://press.rebus.community/introductiontocommunitypsychology/chapter/chapter-8-lecture-slides/">https://press.rebus.community/introductiontocommunitypsychology/chapter/chapter-8-lecture-slides/</a></p></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">10 mins</th>
+<td role="cell" data-label="Activity"><p>Activity 1</p>
+<p>Reading – intro</p></td>
+<td role="cell" data-label="Instructor notes"><p>Students read the passage and discuss what participatory research is. Link other concepts they have covered.</p>
+<p>Draw students’ attention to this sentence: <strong>Marginalized groups are often compared to a majority group, but these comparisons may not always acknowledge the implications of power dynamics present in such comparisons.</strong> </p>
+<p>And ask them to think of examples. How is this reflected in language?</p></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">15 minutes</th>
+<td role="cell" data-label="Activity">Activity 2 – Open Science Presentation</td>
+<td role="cell" data-label="Instructor notes">Elicit existing knowledge relating to OS. Ask students about its values and discuss how diversity is connected to those. Ask students to watch the presentation and take notes. Ask them to summarise the content.</td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">10 minutes</th>
+<td role="cell" data-label="Activity">Quiz: <a href="https://press.rebus.community/introductiontocommunitypsychology/chapter/chapter-8-quiz/">https://press.rebus.community/introductiontocommunitypsychology/chapter/chapter-8-quiz/</a></td>
+<td role="cell" data-label="Instructor notes">Ask students to take the quiz (it covers material from lesson 3 and 4). Discuss any concepts that remain difficult.</td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">15 mins</th>
+<td role="cell" data-label="Activity">Extra reading</td>
+<td role="cell" data-label="Instructor notes"><p>Ask students to skim through one of the texts at the bottom of the page and note down main points. You can ask them to do a follow-up activity at home:</p>
+<p>Prepare a resource on Open Science. This could be either:</p>
+<p>a power point presentation</p>
+<p>a mindmap</p>
+<p>a 5-min (recorded) talk</p>
+<p>a “cheat sheet”</p></td>
+</tr>
+</tbody>
+</table>

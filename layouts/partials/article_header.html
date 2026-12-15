@@ -9,11 +9,12 @@
     {{ $label := index (partialCached "menu_labels" . "menu-labels") (strings.Trim .Path "/") | default .LinkTitle }}
     <span aria-hidden="true">/</span> <a href="{{ .RelPermalink | default (printf "/%s/" (strings.Trim .Path "/") | relLangURL) }}">{{ $label }}</a>
     {{ else }}
-    {{/* A page at the top of the site takes its section from the main menu, or from crumb_parent. */}}
+    {{/* A page at the top of the site takes its section from the main menu, or from crumb_parent, which may also name
+         an entry of a submenu ("Lesson Plans"). */}}
     {{ $here := strings.TrimSuffix "/" $page.RelPermalink }}
     {{ $section := "" }}
     {{ range site.Menus.main }}{{ $top := . }}{{ range .Children }}{{ if and (not $section) (eq (strings.TrimSuffix "/" (.URL | relLangURL)) $here) }}{{ $section = $top }}{{ end }}{{ end }}{{ end }}
-    {{ if not $section }}{{ with $page.Params.crumb_parent }}{{ $name := . }}{{ range site.Menus.main }}{{ if eq .Name $name }}{{ $section = . }}{{ end }}{{ end }}{{ end }}{{ end }}
+    {{ if not $section }}{{ with $page.Params.crumb_parent }}{{ $name := . }}{{ range site.Menus.main }}{{ if eq .Name $name }}{{ $section = . }}{{ end }}{{ range .Children }}{{ if eq .Name $name }}{{ $section = . }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
     {{ with $section }}<span aria-hidden="true">/</span> {{ if .URL }}<a href="{{ .URL | relLangURL }}">{{ .Name }}</a>{{ else }}{{ .Name }}{{ end }}{{ end }}
     {{ end }}{{ end }}
     {{/* The trail ends with the page itself, as on every other template (crumbs.html). */}}
@@ -52,7 +53,7 @@
   {{ if and .IsPage (eq .Section "neurodiversity-lessonbank") (or .Params.lesson_plans .Params.feedback_url) }}
   <div class="lesson-quick-bar">
     {{ range .Params.lesson_plans }}
-      <a class="lesson-quick-link" href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>
+      {{/* A Word file downloads, so it needs no new tab. */}}<a class="lesson-quick-link" href="{{ .url }}"{{ if not (strings.HasSuffix .url ".docx") }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>
     {{ end }}
     {{ with .Params.feedback_url }}
       <a class="lesson-quick-link" href="{{ . }}" target="_blank" rel="noopener">Share feedback <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a>

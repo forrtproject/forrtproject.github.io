@@ -9,8 +9,8 @@ lesson_order: 5
 lesson_number: Lesson 6
 lesson_duration: 60 minutes
 lesson_plans:
-  - label: Lesson plan (PDF)
-    url: ../Lesson_Plans/generalizability.pdf
+  - label: Lesson plan (Word)
+    url: ../Lesson%20plans/generalizability.docx
 description: "Research methods lesson examining sampling and design flaws behind the generalizability crisis, their clinical implications, and mitigation strategies."
 ---
 
@@ -80,3 +80,121 @@ Here are some specific examples of problems caused by the generalizability crisi
 ## Activity 4: Strategies to address the problem
 
 Look back at the case studies and discuss / reflect on how these flaws could be addressed. Brainstorm how the problem can be mitigated in your field.
+
+## Lesson plan {#lesson-plan}
+
+<p class="plan-intro">Timings and instructor notes for teaching this lesson in class.</p>
+
+<dl class="plan-facts">
+<div><dt>Name of the class</dt><dd>Research Methods: The Generalizability Crisis</dd></div>
+<div><dt>Suitable context</dt><dd>Undergraduate/postgraduate-introduce the generalizability crisis and discuss implication (an introduction to generalizability and neurodiversity in OS).</dd></div>
+<div><dt>Total time</dt><dd>~ 1 hour</dd></div>
+<div><dt>Pre-requisites</dt><dd>The basic concept of Open Scholarship, especially in relation to transparency, replicability and reproducibility) and its connection to Neurodiversity.</dd></div>
+<div><dt>Related resources</dt><dd></dd></div>
+<div><dt>Learning outcomes</dt><dd><ul>
+<li>Understand the concept of generalizability in research</li>
+<li>Recognize the factors that contribute to the generalizability crisis</li>
+<li>Discuss the implications of the generalizability crisis in various fields</li>
+</ul></dd></div>
+</dl>
+
+<table class="plan-table" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Time</th><th scope="col" role="columnheader">Activity</th><th scope="col" role="columnheader">Instructor notes</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th scope="row" role="rowheader">5 minutes</th>
+<td role="cell" data-label="Activity">Begin by introducing the concept of generalizability in research. Then explain that generalizability refers to the extent to which the results of a study can be applied to the larger population. Ask the students to share their understanding of generalizability in research.</td>
+<td role="cell" data-label="Instructor notes">Students may need a moment to think / brainstorm ideas.</td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">20 minutes</th>
+<td role="cell" data-label="Activity"><p>Activity 1 and 2:</p>
+<p>Factors contributing to the generalizability crisis – matching and case studies.</p>
+<p>Answers to the case studies task:</p>
+<ol>
+<li>Study sample not representative of the population of interest</li>
+<li>Study sample not diverse enough</li>
+<li>Study conducted in a single geographic location</li>
+<li>Study conducted in a single cultural context</li>
+<li>Study conducted using a single method or measurement tool</li>
+<li>Study conducted at a single point in time</li>
+<li>Study results not sufficiently robust or consistent across different settings</li>
+</ol></td>
+<td role="cell" data-label="Instructor notes"><p>Discuss factors that contribute to the generalizability crisis including sampling bias, lack of diversity in the sample, measurement error, and lack of ecological validity. Get students to do the matching activity. Provide examples and discuss how these factors impact the generalizability of research.</p>
+<p>Ask students too look at the case studies and explain what problems relating to study design they can see.</p></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">15 minutes</th>
+<td role="cell" data-label="Activity"><p>Consequences</p>
+<p>Based on the case studies ask the students to discuss the potential harms this may lead to.</p></td>
+<td role="cell" data-label="Instructor notes"><p>Here are some examples of what could be discussed (make it specific to students’ field).</p>
+<p>Implications of the generalizability crisis in different fields:</p>
+<p>Medicine: If a treatment is found to be effective in a homogenous sample, but not generalizable to a more diverse population, it can lead to harmful medical practices.</p>
+<p>Psychology: Studies conducted in a single culture may not be generalizable to other cultures, leading to inaccurate conclusions about human behavior.</p>
+<p>Sociology: Studies conducted on a single community may not be generalizable to other communities, leading to inadequate policies and interventions.</p></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">15 minutes</th>
+<td role="cell" data-label="Activity"><p>Strategies for mitigating the crisis:</p>
+<p>Undergraduates:</p>
+<p>If students have little experience with research – choose the following instead of the ones presented to the right:</p>
+<p>Increasing sample size: A larger sample size can increase the generalizability of the study.</p>
+<p>Using stratified sampling: This involves selecting participants from different subgroups of the population to ensure a more representative sample.</p>
+<p>Ensuring diversity in the sample: Including participants from different demographic groups can increase the generalizability of the study.</p>
+<p>Improving the measurement tools: Using reliable and valid measurement tools can increase the accuracy of the results and improve generalizability.</p>
+<p>Enhancing ecological validity: This involves making sure that the conditions of the study resemble the real-world situations that the study is meant to represent, thereby increasing generalizability.</p></td>
+<td role="cell" data-label="Instructor notes"><p>Strategies for mitigating the crisis:</p>
+<p>Graduates:</p>
+<ul>
+<li>Increase sample size
+<ul>
+<li>Explain how increasing the sample size can help to improve generalizability</li>
+<li>Provide examples of studies where a small sample size may have limited generalizability</li>
+<li>Discuss potential challenges with increasing sample size (e.g., cost, feasibility)</li>
+</ul></li>
+<li>Improve sample representativeness
+<ul>
+<li>Discuss the importance of ensuring that study samples are representative of the population of interest</li>
+<li>Provide examples of studies where the sample may not have been representative</li>
+<li>Discuss potential strategies for improving sample representativeness (e.g., stratified sampling, oversampling)</li>
+</ul></li>
+<li>Increase sample diversity
+<ul>
+<li>Discuss the importance of diversity in study samples for improving generalizability</li>
+<li>Provide examples of studies where the sample may have lacked diversity</li>
+<li>Discuss potential strategies for increasing sample diversity (e.g., targeted recruitment efforts, collaborations with community organizations)</li>
+</ul></li>
+<li>Conduct multi-site studies
+<ul>
+<li>Discuss how conducting studies across multiple sites can help to improve generalizability</li>
+<li>Provide examples of studies where a single-site design may have limited generalizability</li>
+<li>Discuss potential challenges with conducting multi-site studies (e.g., coordinating data collection, ensuring consistency across sites)</li>
+</ul></li>
+<li>Conduct meta-analyses
+<ul>
+<li>Discuss how meta-analyses can help to improve generalizability by synthesizing data from multiple studies</li>
+<li>Provide examples of studies where a single study may not provide a comprehensive picture of the phenomenon of interest</li>
+<li>Discuss potential challenges with conducting meta-analyses (e.g., variability in study design and quality)</li>
+</ul></li>
+<li>Conduct replication studies
+<ul>
+<li>Discuss how replication studies can help to improve generalizability by providing evidence that the findings are consistent across different contexts and populations</li>
+<li>Provide examples of studies where replication would be particularly important</li>
+<li>Discuss potential challenges with conducting replication studies (e.g., difficulty securing funding, time constraints)</li>
+</ul></li>
+<li>Use mixed-methods approaches
+<ul>
+<li>Discuss how mixed-methods approaches can help to improve generalizability by providing a more comprehensive understanding of the phenomenon of interest</li>
+<li>Provide examples of studies where a single method may not provide a complete picture</li>
+<li>Discuss potential challenges with using mixed-methods approaches (e.g., requiring expertise in multiple methods)</li>
+</ul></li>
+</ul></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">Final: ~ 3 minutes</th>
+<td role="cell" data-label="Activity">End with a recap of contributing factors, implications and strategies to address the problem.</td>
+<td role="cell" data-label="Instructor notes"><p>Close the discussion:</p>
+<p>Generalizability is an important concept in research, and it is important to consider factors that contribute to the generalizability crisis. By employing strategies for addressing generalizability issues in research design and interpretation, researchers can increase the accuracy and generalizability of their findings.</p></td>
+</tr>
+</tbody>
+</table>

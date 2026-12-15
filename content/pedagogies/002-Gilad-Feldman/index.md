@@ -35,8 +35,6 @@ links:
   url: https://mgto.org/core-team
 - name: Video Interview
   url: https://youtu.be/kDEGwrz4V-E
-- name: Interview (pdf)
-  url: GF-interview.pdf
 url_code: ""
 url_pdf: ""
 url_slides: ""
@@ -159,7 +157,6 @@ In my PhD, I just remember a lot of interactions between students and professors
 * A list of [collaborative and open resources:](https://mgto.org/resources/) guides and tutorials, examples of students’ work, templates, open projects for early-career researchers 
 * Resources about [Open Science and the Science Reform](https://mgto.org/open-science/)
 * [Collaborative Open-science and meta REsearch:](https://mgto.org/core-team) information on the project, mass replications and extensions, the team and how to get involved 
-* [The .pdf version of this page, with Gilad's answers to the community's question](GF-interview.pdf)
 
 <br>
 

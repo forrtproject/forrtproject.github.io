@@ -9,8 +9,8 @@ lesson_order: 2
 lesson_number: Lesson 3
 feedback_url: https://docs.google.com/document/d/1UJYUTK_zbcoJTt6DjRQVrjvnfa6quCnqfYCEV2HtcDM/edit?usp=sharing
 lesson_plans:
-  - label: Lesson plan (PDF)
-    url: ../Lesson_Plans/Diversity_as_a_corevalue_of_Open%20Science.pdf
+  - label: Lesson plan (Word)
+    url: ../Lesson%20plans/Diversity%20as%20a%20core%20value%20of%20Open%20Science.docx
 description: "Lesson on cultural humility, dimensions of diversity, intersectionality, and reflecting on privilege using the Academic Wheel of Privilege."
 ---
 
@@ -125,3 +125,79 @@ Flavio Azevedo, Sara Middleton, Jenny Mai Phan, Steven Kapp, Amélie Gourdon-Kan
 Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-Hodge, M., … Dokovova, M. (2022, June 20). Bridging Neurodiversity and Open Scholarship: How Shared Values Can Guide Best Practices for Research Integrity, Social Justice, and Principled Education.
 
 </section>
+
+## Lesson plan {#lesson-plan}
+
+<p class="plan-intro">Timings and instructor notes for teaching this lesson in class.</p>
+
+<dl class="plan-facts">
+<div><dt>Name of the class</dt><dd>Diversity as a core value of Open Science</dd></div>
+<div><dt>Suitable context</dt><dd>Undergraduate/postgraduate- suitable to discuss one of the core values of Open Science - diversity, and reflect on privilege and intersectionality.</dd></div>
+<div><dt>Total time</dt><dd>~ 1 hour</dd></div>
+<div><dt>Pre-requisites</dt><dd>Some understanding of diversity and inclusivity. The lesson may be difficult as discussing privilege can be challenging and evoke strong feelings. Privilege is normalised and it may be difficult for individuals to recognise it at first. It may be uncomfortable so plan in advance how you can address student responses. It is important to discuss some of this with students in advance and set expectations. Here is a helpful resource that can help lecturers think of possible issued and responses in advance: <a href="https://web.archive.org/web/20241004083845/https://sites.lsa.umich.edu/inclusive-teaching/wp-content/uploads/sites/853/2021/08/An-Instructors-Guide-to-Understanding-Privilege-Draft.pdf">https://sites.lsa.umich.edu/inclusive-teaching/wp-content/uploads/sites/853/2021/08/An-Instructors-Guide-to-Understanding-Privilege-Draft.pdf</a></dd></div>
+<div><dt>Related resources</dt><dd><ol>
+<li>The Wheel of Priviledge, FORRT Presentation by Bethan Iley: <a href="https://youtu.be/mzEdTyA06cU">https://youtu.be/mzEdTyA06cU</a> and the tool: <a href="https://twitter.com/FORRTproject/status/1547570498879442945/photo/2">https://twitter.com/FORRTproject/status/1547570498879442945/photo/2</a></li>
+<li>Jason, Leonard A.; Glantsman, Olya; O'Brien, Jack F.; and Ramian, Kaitlyn N., "Introduction to Community Psychology: Becoming an Agent of Change" (2019). <em>College of Science and Health Full Text Publications</em>. 1.</li>
+</ol>
+<p><a href="https://via.library.depaul.edu/cshtextbooks/1">https://via.library.depaul.edu/cshtextbooks/1</a>, Chapter 8: Respect for Diversity</p></dd></div>
+<div><dt>Learning outcomes</dt><dd><ol>
+<li>To understand cultural humility as an approach to diversity</li>
+<li>To define and discuss dimensions of diversity.</li>
+<li>To understand privilege and intersectionality, and reflect on own privilege using the wheel of privilege</li>
+</ol></dd></div>
+</dl>
+
+<table class="plan-table" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Time</th><th scope="col" role="columnheader">Activity</th><th scope="col" role="columnheader">Instructor notes</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th scope="row" role="rowheader">5 minutes</th>
+<td role="cell" data-label="Activity"><p>Lead in</p>
+<p>Check understanding of the concept and controversies related to it in the field of Psychology.</p></td>
+<td role="cell" data-label="Instructor notes">See notes above on challenges that you may face as an instructor. Listen to students’ responses and gauge how difficult discussions about diversity and privilege may be. Address any issues and emotions as they arise and remind your students that emotions are natural but we choose whether we act on them or not. Model compassion and empathy but introduce explicit rules if necessary to protect all students and facilitate constructive discussion.</td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">5 minutes</th>
+<td role="cell" data-label="Activity"><p>Introduction</p>
+<p>Students Read an introductory paragraph and look at the concepts related to the topic of the lesson - ask students to work in pairs or individually. They can either discuss or note down what their existing understanding is.</p></td>
+<td role="cell" data-label="Instructor notes">Try to engage students from less privileged backgrounds but do not put them on the spot or rely on them to explain the problem in any way. They may be very aware of the issues and tired of explaining their position. At this point, do not elicit answers - let students discuss these informally in small groups. Again, monitor reactions and language used. If necessary, remind your students of the expectations of an academic debate.</td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">20 minutes</th>
+<td role="cell" data-label="Activity"><p>Jigsaw reading or poster (mind map)</p>
+<p>Tell students they will be able to choose the activity they would like to focus on and refer them to instructions. After they make their decisions, sit those who would like to work on option a. Check if they have understood the task and divided the content of the article between members of the group. Ask them to read and take notes and then summarise the content to the rest of the group.</p>
+<p>Students who chose activity b and prefer to work individually focus on reading the text and creating a mind map or an infographic. Allow them to choose whether they want to do it individually or in pairs.</p>
+<p>Text: <a href="https://press.rebus.community/introductiontocommunitypsychology/chapter/respect-for-diversity/">https://press.rebus.community/introductiontocommunitypsychology/chapter/respect-for-diversity/</a></p></td>
+<td role="cell" data-label="Instructor notes"><p>Monitor the groups and encourage sharing of information. set time limits and monitor time. If necessary, appoint leaders to monitor timing.</p>
+<p>Walk around and ask additional questions to extend your students and encourage critical thinking.</p>
+<p>Some questions you may ask:</p>
+<ol>
+<li>How would you explain the differences between cultural humility and cultural competence? Why is cultural humility more beneficial for understanding diversity?</li>
+<li>How do race and ethnicity differ? How is race socially constructed?</li>
+<li>What gender norms are present in today’s society? Would you say these gender norms are beneficial or not? Why?</li>
+<li>Why is it important to focus more research on the spectrum of sexual identities?</li>
+<li>Although disability involves a physical/biological reality, it is also a social construction. How is disability a social construction?</li>
+<li>What is intersectionality and how does it impact a person’s experiences?</li>
+</ol></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">10 minutes</th>
+<td role="cell" data-label="Activity"><p>Check understanding</p>
+<p>Allow students to summarise main concepts or look at the posters and mindmaps to initiate discussion.</p>
+<p>You can use slides available here to quickly go through the concepts.</p></td>
+<td role="cell" data-label="Instructor notes">Discuss privilege and intersectionality. These may be difficult to understand and discuss so you may need to lead a longer discussion if necessary. Monitor reactions and refer to planned strategies (see above).</td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">15 minutes</th>
+<td role="cell" data-label="Activity"><p>The Academic Wheel of Privilege</p>
+<p>Students Watch a video where the Academic Wheel is Introduced.</p>
+<p>Then discuss the dimensions and encourage students to use the tool to reflect on their own privilege. They may or may not want to share the results. The aim is to reflect and see that people’s experiences are different. Do not make students share their results.</p></td>
+<td role="cell" data-label="Instructor notes">Ask students what they think about this and why it is important to “check our privilege”. Ask them to look at the dimensions of the wheel and compare them to the dimensions you have discussed so far. Check if they understand all dimensions. Neurodiversity is not a term that everyone may be familiar with so it may be good to define this and focus on it a little. See the following definition and explanation by FORRT: <a href="https://twitter.com/FORRTproject/status/1547570498879442945/photo/1">https://twitter.com/FORRTproject/status/1547570498879442945/photo/1</a></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">Final: ~ 3 minutes</th>
+<td role="cell" data-label="Activity">Sum up and reflect on the lesson. Reiterate once again that this tool is to allow us understand that our experiences are different and to raise awareness of challenges people may be facing (which may not be visible to us). Draw back to Open Science and its values.</td>
+<td role="cell" data-label="Instructor notes"></td>
+</tr>
+</tbody>
+</table>

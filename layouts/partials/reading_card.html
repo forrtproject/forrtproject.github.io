@@ -26,7 +26,7 @@
   <div class="lesson-card-meta">
     {{ with $p.Params.lesson_plans }}
     <ul class="lesson-card-links">
-      {{ range . }}<li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a></li>{{ end }}
+      {{ range . }}<li><a href="{{ .url }}"{{ if not (strings.HasSuffix .url ".docx") }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a></li>{{ end }}
     </ul>
     {{ end }}
     {{ with $p.Params.feedback_url }}
