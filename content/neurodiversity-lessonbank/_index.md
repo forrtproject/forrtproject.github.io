@@ -26,7 +26,7 @@ Teaching materials created by FORRT's Team Neurodiversity for university courses
 
 ## Lessons
 
-<p class="lesson-grid-note">Lessons 1–6 are online lessons with activities; Lessons 7–11 are lesson plans with companion readings. Every lesson’s page has its lesson plan for instructors, which also comes as a Word file you can adapt. External texts open in a new tab.</p>
+<p class="lesson-grid-note">Lessons 1–6 are online lessons with activities; Lessons 7–11 are lesson plans with companion readings. Each lesson plan for instructors is on its lesson’s page and comes as a Word file you can adapt. External texts open in a new tab.</p>
 
 <ol class="lesson-grid">
 <li class="lesson-card lesson-card-online">
