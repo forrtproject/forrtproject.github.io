@@ -1016,8 +1016,8 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 .article-layout .article-style .bk-figure{max-width:min(560px,calc(var(--w,560px) + 28px));margin:18px auto 22px}
 .article-layout .article-style .bk-figure-side{float:right;width:min(42%,250px);margin:6px 0 14px 26px}
 .bk-figure img{display:block;width:100%;height:auto}
-.bk-figure:not(.bk-figure-side) a{padding:14px;background:#fff}
-.bk-figure a{display:block;border-radius:var(--r-small);overflow:hidden}
+.bk-figure:not(.bk-figure-side) img{box-sizing:border-box;padding:14px;background:#fff;border-radius:var(--r-small)}
+.article-layout .article-style .bk-figure figcaption{margin:8px 0 0;font-size:16px;text-align:center}
 /* The contents list the booklet's parts, not every project, so they stay short in the side card and on a phone. */
 .article-layout:has(.bk-area) .article-toc ul ul{display:none}
 .article-layout .article-style .bk-partner-group{margin:26px 0 4px;font-size:20px}

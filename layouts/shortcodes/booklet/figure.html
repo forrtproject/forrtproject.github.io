@@ -1,15 +1,17 @@
-{{/* A picture beside a project's text in the booklet: {{< booklet/figure src="neurodiversity-wheel.webp" alt="…" >}}.
+{{/* A picture in the booklet: {{< booklet/figure src="neurodiversity-wheel.webp" alt="…" >}}.
      `src` is a file beside the booklet page, or, with `page` (e.g. page="/awop"), a file beside that page, so a picture
-     is kept in one place. A diagram takes the column's width, on a white ground, and links to its full size, where small labels can be read;
-     side="right" floats a small picture (the cover) beside the text on a wide screen. */}}
+     is kept in one place. A diagram takes the column's width on a white ground, with a link under it to its full size,
+     where small labels can be read (`link`, default "Open the full-size diagram"). side="right" floats a small
+     picture, such as the cover, beside the text on a wide screen, with no link. */}}
 {{ $owner := .Page }}
 {{ with .Get "page" }}{{ $owner = site.GetPage . }}{{ end }}
 {{ $img := "" }}
 {{ with $owner }}{{ $img = .Resources.Get ($.Get "src") }}{{ end }}
+{{ $side := eq (.Get "side") "right" }}
 {{ with $img }}
   {{ $full := .RelPermalink }}
   {{ if gt .Width 640 }}{{ $img = .Resize "640x webp q82" }}{{ end }}
-  <figure class="bk-figure{{ if eq ($.Get "side") "right" }} bk-figure-side{{ end }}" style="--w:{{ $img.Width }}px"><a href="{{ $full }}"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Get "alt" }}" loading="lazy"><span class="visually-hidden"> (full size)</span></a></figure>
+  <figure class="bk-figure{{ if $side }} bk-figure-side{{ end }}" style="--w:{{ $img.Width }}px"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Get "alt" }}" loading="lazy">{{ if not $side }}<figcaption><a href="{{ $full }}">{{ $.Get "link" | default "Open the full-size diagram" }}</a></figcaption>{{ end }}</figure>
 {{ else }}
   {{ errorf "booklet/figure: no picture %q beside %q in %s" (.Get "src") (.Get "page" | default "this page") .Position }}
 {{ end }}
