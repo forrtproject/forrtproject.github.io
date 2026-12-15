@@ -537,6 +537,8 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout .article-style .plan-table thead th:last-child{border-start-end-radius:var(--r-small)}
 .article-layout .article-style .plan-table thead th:first-child{width:8.5em}
 .article-layout .article-style .plan-table tbody th{font-weight:600;color:var(--plan)}
+/* A time cell that holds a list of steps or a note reads as text, not as one long label. */
+.article-layout .article-style .plan-table tbody th :is(li,p){font-weight:400;color:var(--ink)}
 .article-layout .article-style .plan-table :is(p,li){font-size:inherit;line-height:inherit;max-width:none}
 .article-layout .article-style .plan-table p{margin:0 0 10px}
 .article-layout .article-style .plan-table :is(ul,ol){margin:0 0 10px;padding-inline-start:1.2em;max-width:none}
