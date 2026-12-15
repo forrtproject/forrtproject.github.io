@@ -229,6 +229,8 @@ What makes FORRT unique is our community-driven, iterative approach. We actively
 
 You can help to realize this vision by sharing your expertise, feedback and resources to build this learning hub.
 
+[Submit a teaching resource](/submit/)
+
 ### Replication Hub
 
 {{< booklet/figure page="/replication-hub" src="rep_hub_framework.webp" alt="The Replication Hub at the centre of three overlapping circles: searching for replications, conducting replication research and publishing replications, each listing FORRT's tools for that stage." >}}

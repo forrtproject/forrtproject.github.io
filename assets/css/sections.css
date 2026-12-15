@@ -1032,7 +1032,7 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
   .article-layout .article-style .bk-figure-side{float:none;width:min(100%,260px);margin:8px auto 16px}
   .article-layout .article-style .bk-figure:not(.bk-figure-side){padding:10px 10px 8px}
   .article-layout .article-style .bk-partners li{padding:0}
-  .article-layout .article-style .bk-partners a{display:flex;align-items:center;min-height:44px}
+  .article-layout .article-style .bk-partners a{display:flex;align-items:center;min-height:44px;padding:6px 0;box-sizing:border-box}
 }
 /* 44 px targets on phones for the lesson plans' links (DESIGN.md §9). */
 @media(max-width:760px){
