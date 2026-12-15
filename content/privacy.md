@@ -80,6 +80,10 @@ Videos use the `youtube-nocookie.com` player.
 
 **Email.** If you email us, we use your message and address to reply (Art. 6(1)(f) GDPR). Google Mail hosts our email. We keep messages for as long as we need them to deal with your request.
 
+## FORRT Lens {#lens}
+
+[FORRT Lens](https://forrt.org/map-community/) shows statistics about the FORRT community, website traffic, contributions, partnerships and outputs. It is built from FORRT's own records: the contribution records shown on our contributors page, the partner list, our publications, our impact evidence register, public GitHub repositories, public OpenAlex author records for contributors who gave an ORCID iD (counted by institution and research field), aggregate Google Analytics data, and counts from our Slack workspace. Slack data is processed only to produce counts and is never published. FORRT Lens publishes no email addresses, ORCID iDs or account identifiers; contributors' names appear in its contributor network as they do on our contributors page. The legal basis is our legitimate interest in describing FORRT's work (Art. 6(1)(f) GDPR). To ask for a correction or removal, write to [info@forrt.org](mailto:info@forrt.org).
+
 ## Your rights
 
 You have the right to access your data, to have it corrected or deleted, to restrict its processing and to receive it in a portable format (Arts. 15-18 and 20 GDPR). Where processing rests on legitimate interests, you can object to it (Art. 21 GDPR). Where it rests on consent, you can withdraw that consent at any time for the future (Art. 7(3) GDPR).
