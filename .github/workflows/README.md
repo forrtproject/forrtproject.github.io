@@ -69,12 +69,13 @@ Processes:
 - Newsletter archive: new EmailOctopus issues are copied, with their images, to `static/newsletters/` and listed in `data/newsletters.json` (needs the `EMAILOCTOPUS_API_KEY` secret; earlier copies are restored from `build-resources`)
 
 **Failure Reporting:**
-- Automatically creates GitHub issues when critical data processing steps fail
+- A failed step opens an issue. Subsequent failures add a comment to the oldest open issue with that exact title.
+- If the lookup fails, the workflow logs the error and skips the write to avoid duplicate issues.
 - Each issue includes:
   - Failed step name
   - Error details
   - Workflow run URL for debugging
-  - Automated labels: `bug`, `data-processing`, `automated`
+  - Labels `bug` and `data-processing`
 - Monitored steps include: Contributor Analysis, Curated Resources, GA Data, FReD Citation, Google Scholar, and more
 
 Triggers `deploy.yaml` after successful processing via `repository_dispatch`.

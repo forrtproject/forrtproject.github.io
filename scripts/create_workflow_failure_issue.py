@@ -127,7 +127,7 @@ Please investigate the failure and fix any issues with the data sources, scripts
         command = ['gh', 'issue', 'create',
                    '--title', title,
                    '--body', body,
-                   '--label', 'bug,data-processing,automated']
+                   '--label', 'bug,data-processing']
         action = "Issue created"
 
     try:
