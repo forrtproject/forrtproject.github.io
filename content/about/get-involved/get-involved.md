@@ -15,7 +15,7 @@ subtitle = ""
   padding = ["60px", "0", "60px", "0"]
 +++
 
-These projects are looking for collaborators now. [Join FORRT's Slack](https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ), then contact the person named on the project.
+These projects are looking for collaborators. Use the email button if there is one. Otherwise, [join FORRT's Slack](https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ) to contact the person listed.
 
 <nav class="gi-jumps" aria-label="On this page">
   <a href="#gi-teams">Running FORRT</a>
