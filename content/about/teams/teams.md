@@ -52,7 +52,7 @@ subtitle = "---"
   buttonurl = "https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ"
   buttondescr = "Join Us"
   name = "Team Credit" # Title
-  description = "Aims to ensure all contributions are accurately and appropriately recognised at FORRT."
+  description = "Makes sure all contributions to FORRT are recognised accurately and appropriately."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
@@ -114,7 +114,7 @@ subtitle = "---"
   buttonurl = "https://forrt.slack.com/archives/C018495G37Y"
   buttondescr = "Join Us"
   name = "Team Ethics" # Title
-  description = "Team responsible for FORRT's Code of Conduct, Diversity, Equity and Inclusivity at FORRT, and dealing with any CoC issues."
+  description = "Looks after FORRT's Code of Conduct and its diversity, equity and inclusion work, and handles any breaches of the Code."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
@@ -140,7 +140,7 @@ subtitle = "---"
   buttonurl = "https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ"
   buttondescr = "Join Us"
   name = "Team Glossary | Phase 2 | Translation" # Title
-  description = "Aims to translate the glossary project which contains terms from the open science literature."
+  description = "Translates the FORRT glossary of open science terms into other languages."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
@@ -153,7 +153,7 @@ subtitle = "---"
   buttonurl = "https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ"
   buttondescr = "Join Us"
   name = "Team JUST-OS" # Title
-  description = "Aims to develop an AI-based chatbot to help researchers navigate Open Science resources more efficiently, and is a collaboration between researchers at the University of Groningen and FORRT."
+  description = "Develops an AI-based chatbot that helps researchers navigate Open Science resources, in collaboration with researchers at the University of Groningen."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
@@ -166,7 +166,7 @@ subtitle = "---"
   buttonurl = "https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ"
   buttondescr = "Join Us"
   name = "Team Landscape" # Title
-  description = "Aims to map the open science literature, and anticipated outputs include an open science literature database and systematic/qualitative reviews."
+  description = "Maps the open science literature; planned outputs include an open science literature database and systematic and qualitative reviews."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
@@ -179,7 +179,7 @@ subtitle = "---"
   buttonurl = "https://forrt.slack.com/archives/C01Q8FF9EF6"
   buttondescr = "Join " # leave empty if you don't want a button
   name = "Team Lesson Plans" # Title
-  description = "Team enriching the FORRT summaries with pedagogical and didactic teaching materials so teachers can readily use them in their classes."
+  description = "Adds pedagogical and didactic materials to the FORRT summaries, so teachers can use them directly in their classes."
   color = "#395875" # Background color under the image
 
 [[featurealt]]
@@ -192,7 +192,7 @@ subtitle = "---"
   buttonurl = "https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ"
   buttondescr = "Join Us"
   name = "Team Lesson Plans | Phase 2 | Expansion" # Title
-  description = "Aims to build upon the original lesson plans project, which was developed to enrich the FORRT summaries with pedagogical and didactic teaching materials so teachers can readily use them in their classes."
+  description = "Builds on the original lesson plans project by adding more lesson plans for the FORRT summaries."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
@@ -205,7 +205,7 @@ subtitle = "---"
   buttonurl = "https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ"
   buttondescr = "Join Us"
   name = "Team Mapping Open Science Communities" # Title
-  description = "Aims to systematically identify, map, and connect Open Science (OS) organizations across disciplines and regions."
+  description = "Systematically identifies, maps and connects Open Science (OS) organizations across disciplines and regions."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
@@ -232,7 +232,7 @@ subtitle = "---"
   buttonurl = "https://forrt.slack.com/archives/C0184989HHC" 
   buttondescr = "Join Us" # leave empty if you don't want a button
   name = "Team Ideas" # Title
-  description = "Team to whom new projects are pitched, a centralized place to discuss several aspects of a new idea, project, initiative, changes, etc. The main responsibilities of the team are: integration with existing projects teams & initiatives; assessment of fit with FORRT's mission and ongoing initiatives; evaluating feasibility  (capacity within the FORRT community); considerations about long-term strategy (e.g., allocation of resources fulfilling FORRT main priorities); and connecting ideas and people’s interest (sorting)."
+  description = "New ideas, projects, initiatives and changes are pitched to this team and discussed here. The team checks each idea's fit with FORRT's mission and ongoing initiatives, its feasibility given the community's capacity, and its place in FORRT's long-term strategy, including how resources are allocated to FORRT's main priorities; links it to existing projects and teams; and connects ideas with the people interested in them."
   color = "#395855" # Background color under the image
 
 
@@ -246,7 +246,7 @@ subtitle = "---"
   buttonurl = "https://forrt.slack.com/archives/C0184989HHC"
   buttondescr = "Join Us" 
   name = "Team Impact" # Title
-  description = "Team writing a review/position paper synthesizing the literature on how open and reproducible science may impact students."
+  description = "Writes a review/position paper synthesizing the literature on how open and reproducible science may affect students."
   color = "#395855" # Background color under the image
 
 
@@ -288,7 +288,7 @@ subtitle = "---"
   buttonurl = "https://forrt.slack.com/archives/C0184989HHC"
   buttondescr = "Join Us"
   name = "Team Outreach and Impact" # Title
-  description = "Team hoping to disseminate information about FORRT activities, initiatives & accomplishments to the public (i.e., on social media like Bluesky/FB), develop a newsletter, dissemination materials (e.g., community-wide videos about FORRT’s goals, values, principles, products)."
+  description = "Shares FORRT’s activities, initiatives and achievements with the public on social media such as Bluesky and Facebook, and develops the newsletter and other materials, such as community-wide videos about FORRT’s goals, values, principles and products."
   color = "#395855" # Background color under the image
 
 
@@ -302,7 +302,7 @@ subtitle = "---"
   buttonurl = "https://forrt.slack.com/archives/C018B76FP1R"
   buttondescr = "Join Us" # leave empty if you don't want a button
   name = "Team Pedagogies" # Title
-  description = "Team dedicated to further refine FORRT pedagogies, and collect and catalog instances in which principled education are implemented  across social sciences and humanities – in teaching, mentoring, and openness of educational materials."
+  description = "Refines FORRT pedagogies, and collects and catalogs examples of principled education across the social sciences and humanities – in teaching, mentoring and the openness of educational materials."
   color = "#395855" # Background color under the image
 
 
@@ -316,7 +316,7 @@ subtitle = "---"
   buttonurl = "https://forrt.slack.com/archives/C0119V8KC5U"
   buttondescr = "Join us"
   name = "Team Summaries" # Title
-  description = "Team dedicated to the coordination and organization of [FORRT’s Open and Reproducible Science Literature Summaries.](/summaries)"
+  description = "Coordinates and organizes [FORRT’s Open and Reproducible Science Literature Summaries](/summaries)."
   color = "#395855" # Background color under the image
 
 
@@ -330,7 +330,7 @@ subtitle = "---"
   buttonurl = "https://forrt.slack.com/archives/C080N39QRJ9"
   buttondescr = "Join Us"
   name = "Team Website" # Title
-  description = "Team responsible for any and all issues related to the website (e.g., maintenance, add/change content, ideas about pages or blogs, inclusion of recently produced content, correction of typos, etc.)."
+  description = "Maintains forrt.org and handles its content, from ideas for new pages and blog posts to adding newly produced material and correcting typos."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
@@ -343,7 +343,7 @@ subtitle = "---"
   buttonurl = "https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ"
   buttondescr = "Join Us"
   name = "Team Replication Hub" # Title
-  description = "A collection of research projects, services, and resources surrounding replication research maintained by FORRT and the Münster Center for Open Science."
+  description = "Runs the Replication Hub with the Münster Center for Open Science. The Hub collects research projects, services and resources on replication research."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
@@ -356,7 +356,7 @@ subtitle = "---"
   buttonurl = "https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ"
   buttondescr = "Join Us"
   name = "Team Reversals and Replication" # Title
-  description = "Aims to compile a comprehensive, community-driven collection of studies in the social sciences that were subjected to replication claims."
+  description = "Compiles a comprehensive, community-driven collection of social-science studies that have been the subject of replication claims."
   color = "#395855" # Background color under the image
 
 [[featurealt]]

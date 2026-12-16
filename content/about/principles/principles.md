@@ -38,7 +38,7 @@ We believe it is of utmost importance to communicate the facts of science relati
 
 {{< expand "More on the responsibilities of principled teaching" >}}
 
-An increasing number of scholars have incorporated reproducible, transparent, and open principles to their research pipeline. However, the associated social and ethical responsibilities towards the teaching of these principles is yet to be realized. It is still common practice to teach subject matters, at undergraduate and graduate levels, for quantitative and qualitative science, without resolutely emphasizing that scientific claims should be taken in light of epistemic uncertainty – i.e., the intrinsic incertitude about the validity of truth claims (including scientific). This has the unfortunate consequence of teaching students a false sense of certainty about ‘the facts’ of science, which can be thought of as misleading, if not unethical.
+An increasing number of scholars have incorporated reproducible, transparent, and open principles to their research pipeline. However, the associated social and ethical responsibilities towards the teaching of these principles are yet to be realized. It is still common to teach undergraduate and graduate courses, in both quantitative and qualitative sciences, without emphasizing epistemic uncertainty—giving students a false and arguably unethical sense of certainty.
 
 {{< /expand >}}
 

@@ -34,7 +34,7 @@ weight = 20
 [[area]]
   key = "jus"
   title = "Social Justice & DEIA"
-  blurb = "Scientific excellence and social justice, inseparable."
+  blurb = "Explore research and resources on equity, privilege and neurodiversity in academia."
   image = "area-justice"
   alt = "The FORRT tower with its upper courses built in Pride colours."
   links = [
@@ -48,7 +48,7 @@ weight = 20
 [[area]]
   key = "com"
   title = "Community & Sustainability"
-  blurb = "From a culture of competition to one of community."
+  blurb = "Meet FORRT’s teams and contributors, and find ways to take part."
   image = "area-community"
   alt = "Three brick figures working together at a table, with an empty stool for one more."
   links = [

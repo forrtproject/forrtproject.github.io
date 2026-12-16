@@ -55,11 +55,7 @@ A 9-week seminar series built around [FORRT’s cluster framework](/clusters/), 
 
 ## Motivation {#motivation .nx-syl-lead-heading}
 
-To provide educators with an example of how they can draw resources from FORRT’s educational nexus to integrate open scholarship into their teaching, FORRT has developed an Open and Reproducible Science 101 syllabus.
-
-FORRT’s syllabus was developed as a seminar series covering 9 weeks of teaching. In an attempt to be comprehensive of the open scholarship literature, the syllabus builds on [FORRT’s cluster framework](/clusters/). As such, the proposed topic for each week is one of FORRT’s clusters and its related literature. For each week, there are suggestions of core and additional readings. The syllabus is comprised of a series of assignments and proposed activities for students.
-
-Importantly, this syllabus is not intended to be a “one size fits all” approach. While educators are welcome to use this syllabus in its current format, they can also adapt it to meet their current courses and needs. We hope it can serve as a starting point for your class.
+FORRT wrote this syllabus to show how educators can build a course from FORRT’s resources. Each week covers one [FORRT cluster](/clusters/) and its literature.
 
 </div>
 
