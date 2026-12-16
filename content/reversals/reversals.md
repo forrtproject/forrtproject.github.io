@@ -51,7 +51,7 @@ subtitle = ""
  css_class = ""
 +++
 
-FORRT's Replications and Reversals project collected replications of effects in the social sciences, especially reversals: effects whose direction flipped when they were replicated. It was a crowd-sourced, community-driven collection to help scholars and educators keep up with which effects in their field replicate and which do not.
+FORRT's Replications and Reversals project collected replications of effects in the social sciences, especially reversals: effects whose direction flipped when they were replicated. It was a crowd-sourced collection to help scholars and educators see which effects in their field replicate and which do not.
 
 {{% alert note %}}
 
@@ -300,9 +300,9 @@ The effects below are all the entries the project completed. Its [spreadsheet](h
 {{< spoiler text="Statistics" >}}
 * Status: not replicated/[retracted](https://www.buzzfeednews.com/article/stephaniemlee/dan-ariely-honesty-study-retraction)
 * Original paper: ‘[Signing at the Beginning Makes Ethics Salient and Decreases Dishonest Self-reports in Comparison to Signing at the End](https://doi.org/10.1073/pnas.1209746109)’, Shu et al., 2012; lab and field experiments, Study 1: n = 101; Study 2: n = 60; Study 3: n = 13.488. [citations=465 (GS, February 2022)]​.
-* Critiques: Paper retracted due to evidence of fraud by [Uri, Joe and Leif, 2021](http://datacolada.org/98) [n=NA, citations=2 (GS, March 2023)].​
-* Original effect size: χ<sup>2</sup> (2, n = 101) = 12.58, _p_ = 0.002; χ<sup>2</sup> (1, n = 60) = 4.27, _p_ &lt; 0.04; _F_(1, 13,485) = 128.63, _p_ &lt; 0.001.
-* Replication effect size: NA.
+* Critiques: Paper retracted due to evidence of fraud by [Uri, Joe and Leif, 2021](http://datacolada.org/98) [n=NA, citations=2 (GS, March 2023)].​ [Kristal et al. 2020](https://doi.org/10.1073/pnas.1911695117) [five conceptual replications, n = 4,559, and one highly powered, preregistered, direct replication, n = 1,235, citations=62 (GS, April 2023)].
+* Original effect size: χ<sup>2</sup> (2, n = 101) = 12.58, _p_ = 0.002; χ<sup>2</sup> (1, n = 60) = 4.27, _p_ &lt; 0.04; _F_(1, 13,485) = 128.63, _p_ &lt; 0.001; _d_ = -1.05 (Study 1); _d_ = -.53 (Study 2); _d_ = -.20 (Study 3).
+* Replication effect size: Kristal et al.: no effect of signing first on honest reporting; _d_ = .11 (Study 1); _d_ = -.01 (Study 2); _d_ = .05 (Study 3); _d_ = -.05 (Study 4); _d_ = .01 (Study 5); _d_ = -.04 (Study 6).
 {{< /spoiler >}}
 
 * **Social class on prosocial behaviour**. Individuals from a high social class are more likely to exhibit prosocial behavior than those from a low social class, but there is a U-shaped curve between social class and prosocial behavior that sometimes appears. The final study in the critique section below reported two pre-registered replications of Piff et al., 2010 with different results. There are more studies than those described here, but these should provide a good sense of the current state of the science.
@@ -3359,15 +3359,6 @@ The effects below are all the entries the project completed. Its [spreadsheet](h
 * Replication effect size: Study 1a: _η<sub>p<sup>2</sup> </sub>_= 0.06, Study 1b: _η<sub>p<sup>2</sup> </sub>_= 0.21; Study 1c: _η<sub>p<sup>2</sup> </sub>_= 0.13. 
 {{< /spoiler >}}
 
-* **Signing at the top and dishonesty**. Signing a veracity statement at the top, instead of at the end, of a form/document encourages honest reporting. 
-{{< spoiler text="Statistics" >}}
-* Status: not replicated
-* Original paper: ‘[Signing at the beginning makes ethics salient and decreases dishonest self-reports in comparison to signing at the end](https://doi.org/10.1073/pnas.1209746109)’, Shu et al.2012 (Retracted 09/2021); 3 experiments with Study 1: n = 101, Study 2: n = 60, Study 3: n = 13,488. [citations=482 (GS, June 2022)].
-* Critiques: [Kristal et al. 2020](https://doi.org/10.1073/pnas.1911695117) [ five conceptual replications, n = 4,559, and one highly powered, preregistered, direct replication, n = 1,235, citations=62 (GS, April 2023)]​. [Data Colada](http://datacolada.org/98) post about evidence of fraud in the data for study 3 of original paper.
-* Original effect size: _d_ = -1.05 (Study 1); _d_ = -.53 (Study 2); _d_ = -.20 (Study 3).
-* Replication effect size: Kristal et al.: no effect of signing first on honest reporting; _d_ = .11 (Study 1); _d_ = -.01 (Study 2); _d_ = .05 (Study 3); _d_ = -.05 (Study 4); _d_ = .01 (Study 5); _d_ = -.04 (Study 6).
-{{< /spoiler >}}
-
 * **Loss aversion**. The subjective value of losses exceeds the subjective values of gains. This phenomenon can denote a stronger preference for avoiding losses rather than acquiring gains. Loss aversion is still mostly replicable but with weaker effects for some people and in some situations (see [Mrkva et al., 2020](https://www.alexandria.unisg.ch/260559/2/jcpy.1156.pdf)).
 {{< spoiler text="Statistics" >}}
 * Status: mixed
@@ -5453,18 +5444,7 @@ Contributors are listed at [forrt.org/contributors](/contributors/).
 
 ### **Motivation**
 
-The purpose of collating these reversal effects in social science is to encourage educators to incorporate replications of these effects into their students' project (e.g., third-year, thesis, course work) to provide them the opportunity to experience the research process directly, assess their ability to perform and report scientific research, and to help evaluate the robustness of the original study, thereby also helping them become good consumers of research. The below crowdsourced and community-curated resource aims to satisfy three of [FORRT’s Goals](https://forrt.org/about/mission/):
-
-* Support scholars in their efforts to learn and stay up-to-date on best practices regarding open and reproducible research;
-* Facilitating conversations about the ethics and social impact of teaching substantive topics with due regard to scientific openness, epistemic uncertainty and the credibility revolution;
-* Foster social justice through the democratization of scientific educational resources and its pedagogies.
-
-and four of [FORRT’s Mission](https://forrt.org/about/mission/):
-
-* Dismantling hierarchies surrounding research, teaching, and service;
-* Building community among educators and various non-academic communities working to improve scientific communication and literacy across academia and the general public;
-* Building capacity for advocacy; and
-* Advocacy for the creation and maintenance of educational resources.
+The list was compiled so that educators could build replications of these effects into student projects.
 
 <br>
 
@@ -5482,7 +5462,7 @@ The project began in 2021 by bringing [Gavin Leech's collection](https://www.gle
 
 ### **How to contribute?**
 
-This specific reversals project has concluded, and its work has been integrated into the broader [FORRT Replication Hub](https://forrt.org/replication-hub/). To contribute replication data, please submit new entries through the [Replication Hub](/replication-hub/submit/) or contact Lukas Röseler at lukas.roeseler@uni-muenster.de for any questions.
+Submit new replications through the [Replication Hub](/replication-hub/submit/), or [email Lukas Röseler](mailto:lukas.roeseler@uni-muenster.de) with questions.
 
 All **past or current project contributors** are listed at the [bottom of this page](#contributors).
 

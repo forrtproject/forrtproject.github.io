@@ -1,6 +1,6 @@
 ---
 title: Pedagogies
-subtitle: FORRT aims to collect and catalogue exemplary instances of principled education - i.e., successful pedagogies in teaching or mentoring of open and reproducible principles. FORRT pedagogies are detailed examples of the processes by which ideals in teaching, mentoring, and openness of these materials come to materialize.
+subtitle: Educators describe how they teach or mentor open and reproducible research, and share their materials.
 # View.
 #   1 = List
 #   2 = Compact
