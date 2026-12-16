@@ -1,7 +1,7 @@
 ---
 title: "Meaningful results for meaningful hypotheses"
 subtitle: "A tutorial on meaningful hypothesis testing with Bayes factors using ROPEs"
-summary: "A tutorial on testing whether an effect is meaningful, not just different from zero, using Bayes factors for interval hypotheses that the Savage-Dickey approximation makes cheap to compute."
+summary: "A tutorial on testing whether an effect is meaningful, not just different from zero, with Bayes factors for interval hypotheses, computed cheaply with the Savage-Dickey approximation."
 authors: ['Timo B. Roettger','Michael Franke', 'Flavio Azevedo', 'Dora Butkovic', 'Vladislava Trashlieva']
 tags: []
 categories: []

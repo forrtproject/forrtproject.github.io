@@ -90,6 +90,6 @@ FORRT's Educational Nexus brings together FORRT's teaching resources so that edu
 * Curate and enrich open educational resources on an easy-to-use, searchable and FAIR platform for teaching and mentoring.
 * Offer educators of all stripes a platform to share their experiences, successes and hardships in teaching and mentoring.
 * Foster social justice by opening scientific and educational resources to people who would otherwise be shut out of them.
-* Equip instructors with pedagogies that have worked in practice, which they can adapt to ease their move to open research and reduce their workload.
+* Equip instructors with open and reproducible research pedagogies that have worked in practice, which they can adapt to ease their move to open research and reduce their workload.
 
 Ideas or criticism? Email [info@forrt.org](mailto:info@forrt.org), reach us via [Bluesky](https://bsky.app/profile/forrt.bsky.social), or [join our Slack community](https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ).
