@@ -3,13 +3,14 @@
 .site-head,#just-os-widget{display:none}
 .booklet{
   --navy:#19344c;--bar:clamp(66px,9svh,94px);
-  --height:calc(100svh - 2 * var(--bar));
+  --height:calc(100svh - var(--consent) - 2 * var(--bar));
   --width:min(1120px,calc(100% - 120px),max(920px,126svh));
   position:relative;isolation:isolate;background:var(--navy);color:white;
   line-height:1.35;overflow-wrap:anywhere;min-height:100svh;
   --consent:0px;overflow-x:clip
 }
-body:has(.cc-window:not(.cc-invisible)) .booklet{--consent:var(--banner,0px)}
+body:has(.cc-window:not(.cc-invisible)) .booklet{--consent:var(--banner,0px);--bar:68px}
+body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .booklet::before,.paper::before{content:"";position:absolute;inset:0;background:var(--feathers) center/740px;opacity:.12;z-index:-1;pointer-events:none}
 .book-tools,.binding{width:var(--width);margin-inline:auto}
 .book-tools,.book-nav{display:flex;align-items:center;gap:10px 26px;min-height:var(--bar);font-size:17px;font-weight:600;flex-wrap:wrap}
@@ -29,7 +30,11 @@ body:has(.cc-window:not(.cc-invisible)) .booklet{--consent:var(--banner,0px)}
 .book-nav .forward:is(:hover,:focus-visible){background:var(--foot)}
 .book-nav .position{margin-left:auto;font-variant-numeric:tabular-nums}
 .book-nav :is(.show-index,.show-cover){display:none}
-@media(width>56.25em){#education .book-nav a[href="#contents"]{display:none}}
+@media(width>56.25em){
+  section .book-nav{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
+  .book-nav .back{display:flex;gap:12px}
+  #education .book-nav a[href="#contents"]{display:none}
+}
 
 /* Fragment links are the reader. Without :has(), show every spread in order. */
 .binding{position:relative}
@@ -91,6 +96,7 @@ body:has(.cc-window:not(.cc-invisible)) .booklet{--consent:var(--banner,0px)}
   .book-tools a,.book-nav a{gap:4px}
   .book-nav a{padding:6px 13px}
   .book-nav{justify-content:space-between}
+  .book-nav .back{display:contents}
   .book-nav .position,.book-nav .forward{margin-left:0}
   .book-nav .position{order:-1;flex-basis:100%;text-align:center;font-size:15px}
   .book-nav .show-index,#cover:has(#contents:target) .show-cover{display:inline-flex}
@@ -109,6 +115,9 @@ body:has(.cc-window:not(.cc-invisible)) .booklet{--consent:var(--banner,0px)}
   #cover h2{font-size:clamp(36px,10.8vw,52px);hyphens:none}
   #cover p{font-size:17px}
   #cover .front p{font-size:16px}
+  body:has(.cc-window:not(.cc-invisible)) #cover .scene{width:min(100%,30svh)}
+  #credits .projects p a{display:flex;width:fit-content}
+  #credits .projects p{margin-bottom:6px}
   .entry{font-size:21px;gap:10px}
   .entry small{font-size:15px}
   .entry:has(img) .ordinal{position:static;min-width:30px;min-height:38px;border-radius:4px;box-shadow:none;font-size:16px}

@@ -84,9 +84,11 @@
         </div>
       </div>
       <nav class="book-nav" aria-label="{{ .title }} navigation">
-        {{ if $i }}{{ with index $spreads (sub $i 1) }}<a class="previous" href="#{{ .id }}"><span aria-hidden="true">←</span> Previous</a>{{ end }}
-        {{ else }}<a class="previous" href="#cover"><span aria-hidden="true">←</span> Cover</a>{{ end }}
-        <a href="#contents">Contents</a>
+        <div class="back">
+          {{ if $i }}{{ with index $spreads (sub $i 1) }}<a class="previous" href="#{{ .id }}"><span aria-hidden="true">←</span> Previous</a>{{ end }}
+          {{ else }}<a class="previous" href="#cover"><span aria-hidden="true">←</span> Cover</a>{{ end }}
+          <a href="#contents">Contents</a>
+        </div>
         <span class="position">{{ add $i 1 }} of {{ len $spreads }}</span>
         {{ with index $spreads (add $i 1) }}<a class="forward" href="#{{ .id }}">Next <span aria-hidden="true">→</span></a>
         {{ else }}<a class="forward" href="#cover">Cover <span aria-hidden="true">↺</span></a>{{ end }}
