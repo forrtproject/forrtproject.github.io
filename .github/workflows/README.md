@@ -68,7 +68,10 @@ Processes:
 - Nowhere Lab map: `scripts/build_nowherelab_map.py` reads the Nowhere Lab members-by-country Google Sheet and writes `static/data/nowherelab_members.json` for `/nowherelab/` (keeps the committed file if the sheet is unreachable)
 - Newsletter archive: new EmailOctopus issues are copied, with their images, to `static/newsletters/` and listed in `data/newsletters.json` (needs the `EMAILOCTOPUS_API_KEY` secret; earlier copies are restored from `build-resources`)
 
-**Failure Reporting:**
+**Failure reporting**
+
+The rules below apply to `scripts/create_workflow_failure_issue.py`. Tenzing import failures use a separate script in `scripts/forrt_contribs/`.
+
 - A failed step opens an issue. Subsequent failures add a comment to the oldest open issue with that exact title.
 - If the lookup fails, the workflow logs the error and skips the write to avoid duplicate issues.
 - Each issue includes:
