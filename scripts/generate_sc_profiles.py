@@ -715,6 +715,7 @@ def main():
     # Add Frontmatter and wrap in rawhtml shortcode to prevent Hugo escaping
     full_content = f"""---
 title: Steering Committee
+summary: "The people who lead, run and advise FORRT, by role."
 type: page
 layout: single
 ---

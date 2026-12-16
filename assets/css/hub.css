@@ -122,7 +122,6 @@
 .rh-field-pill{min-height:44px;padding:6px 14px;background:#fff;border:1.5px solid var(--res);border-radius:999px;color:var(--ink);font:600 15px/1.3 var(--text);cursor:pointer}
 .rh-field-pill:hover{background:color-mix(in srgb,var(--res) 10%,#fff)}
 .rh-field-pill.is-active{background:var(--res);color:#fff}
-.rh-lsrp-body>p:first-child{display:none}
 .rh-lsrp-body table[hidden]{display:none}
 .rh-lsrp-groups{display:grid;gap:34px}
 .rh-lsrp-groups[hidden]{display:none}

@@ -9,7 +9,7 @@ active = true  # Activate this widget? true/false
 weight = 20  # Order that this section will appear.
 
 title = "Institutional partnerships"
-subtitle = "FORRT is indebted to many organizations which lent their support to our organization. We list below our formal partners, which not only are sources of inspiration but share our mission to help promote systemic change towards integration of open and reproducible science into higher education."
+subtitle = "Organisations that support FORRT and share its aim of integrating open and reproducible science into higher education."
 
 classtitle = "text-center"
 
@@ -54,27 +54,27 @@ classtitle = "text-center"
 
 {{< partner_filters >}}
 
-{{< partner_list cluster="Global Intergovernmental Organizations" title="Global intergovernmental organizations" description="Major international bodies partnering with FORRT to advance open science globally." >}}
+{{< partner_list cluster="Global Intergovernmental Organizations" title="Global intergovernmental organizations" >}}
 
 <br>
 
-{{< partner_list cluster="Open Science Infrastructure" title="Open science infrastructure" description="Organizations providing tools, platforms, and infrastructure to support open science practices." >}}
+{{< partner_list cluster="Open Science Infrastructure" title="Open science infrastructure" >}}
 
 <br>
 
-{{< partner_list cluster="Reproducibility Networks" title="Reproducibility networks" description="National and regional networks dedicated to improving research reproducibility and transparency." >}}
+{{< partner_list cluster="Reproducibility Networks" title="Reproducibility networks" >}}
 
 <br>
 
-{{< partner_list cluster="Open Research Communities" title="Open research communities" description="Networks and groups bringing researchers together to improve scientific practices." >}}
+{{< partner_list cluster="Open Research Communities" title="Open research communities" >}}
 
 <br>
 
-{{< partner_list cluster="Education & Training" title="Education and training" description="Organizations focused on teaching open science principles and building research skills." >}}
+{{< partner_list cluster="Education & Training" title="Education and training" >}}
 
 <br>
 
-{{< partner_list cluster="Open Research & Equity" title="Open research and equity" description="Organizations supporting early career researchers and promoting equity, diversity, and inclusion in science." >}}
+{{< partner_list cluster="Open Research & Equity" title="Open research and equity" >}}
 
 <br>
 
@@ -94,8 +94,8 @@ classtitle = "text-center"
 
 ### Meta-psychology special issue
 
-We have partnered with the journal [Meta-Psychology](https://open.lnu.se/index.php/metapsychology) and the [Psychological Science Accelerator](https://psysciacc.org/) to work on a recurring special issue. The call will request teaching materials, including pedagogical considerations, for the Educational NEXUS. This also sets the stage for our vision of academia in which the creation and maintenance of teaching resources are more valued - changing the publication's structure to include these excellent and open resources.
+We have partnered with the journal [Meta-Psychology](https://open.lnu.se/index.php/metapsychology) and the [Psychological Science Accelerator](https://psysciacc.org/) to work on a recurring special issue. The call will request teaching materials, including pedagogical considerations, for the Educational NEXUS.
 
 ### Center for Open Science: OSKB and COSGN
 
-We are partnering up with [OSKB](https://cos.io/oskb) ([Open Science Knowledge Base](https://cos.io/oskb)) to coordinate the alignment of our meta-data on educational materials so that we share our resources and community. To that end, FORRT will have a community in OSKB's home ([OER Commons](https://www.oercommons.org/)) and enrich data and reduce redundant work. FORRT also joined COS network-of-networks or [Community of Open Scholarship Grassroots Networks](https://groups.google.com/a/cos.io/forum/#!topic/network-of-open-science-grassroots-networks/1OWtx9VDSwo) ([COSGN](https://groups.google.com/a/cos.io/forum/#!topic/network-of-open-science-grassroots-networks/1OWtx9VDSwo)). These partnerships aim to help build a community of existing educational initiatives, strengthen our missions, and streamline the advancement of open and reproducible educational practices.
+We are partnering up with [OSKB](https://cos.io/oskb) ([Open Science Knowledge Base](https://cos.io/oskb)) to coordinate the alignment of our meta-data on educational materials so that we share our resources and community. To that end, FORRT will have a community in OSKB's home ([OER Commons](https://www.oercommons.org/)) and enrich data and reduce redundant work. FORRT also joined COS network-of-networks or [Community of Open Scholarship Grassroots Networks](https://groups.google.com/a/cos.io/forum/#!topic/network-of-open-science-grassroots-networks/1OWtx9VDSwo) ([COSGN](https://groups.google.com/a/cos.io/forum/#!topic/network-of-open-science-grassroots-networks/1OWtx9VDSwo)).

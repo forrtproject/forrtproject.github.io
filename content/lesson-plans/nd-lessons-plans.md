@@ -62,9 +62,7 @@ subtitle = ""
 
 ## Topics
 
-You can find *all lesson plans* in FORRT's OSF repository, and here's one example about [Interpreting effect sizes and confidence intervals](/lesson-plans/effect-sizes-confidence-intervals/) and another on [Prediction Markets](/lesson-plans/prediction-markets/).
-
-Each has suitable context: (e.g., entry-level/undergraduate/postgraduate), total time: (e.g., 1 hour, 2 hours, 1 day, etc.), pre-requisites, related resources (e.g. slides, assignment materials, lecture recordings, etc), learning outcomes, broken down per activity length (10min, 30min, etc.). Here are all the topics for which we have prepared Lesson Plans so far:
+Each plan gives the level, total time, prerequisites, related materials and learning outcomes, with timings for each activity. The full set is in FORRT's OSF repository; two examples are [interpreting effect sizes and confidence intervals](/lesson-plans/effect-sizes-confidence-intervals/) and [prediction markets](/lesson-plans/prediction-markets/).
 
 </div>
 <aside class="lesson-plan-routes" aria-label="Ways in">
@@ -180,14 +178,12 @@ Browse all lesson plans | The full collection in FORRT's OSF repository | https:
 
 You can contribute to the collection of Lesson Plans by adding your ideas to the [Activities tab of our Google sheet](https://docs.google.com/spreadsheets/d/1LGdBFlOCFqyfV7NUx11oUjkqR-aVZpWVGCn8RTiQQuk/edit#gid=0). Furthermore, if you would like your lesson plans to be included among the several others [in this OSF repository](https://osf.io/th254/), please use the [Lesson Plan's template](https://docs.google.com/document/d/1OMyhKBUUceJHvZRJ0lNSclDXBcoYpQQDCn-zJ_2teXI/edit) and contact Madeleine Pownall or Flavio Azevedo at FORRT's slack channel. Or feel free to email [info@forrt.org](mailto:info@forrt.org).
 
-We hope to keep producing more Lesson Plans, so please check this space. Your ideas help empower educators and stakeholders with high quality and accessible lesson plans (and educational materials) to accelerate institutional change towards the integration of open and reproducible science into Higher Education curricula!
-
 </div>
 <div class="lesson-plan-panel">
 
 ## Feedback
 
-Please consider [giving us your feedback (critical or otherwise) when using these materials so that we can learn how to improve these resources](https://docs.google.com/forms/d/e/1FAIpQLSckPkeCR6_hsmxqV9yQ66oLgLOhnnHBrk4ejgIBTsOQ0mZ6gg/viewform?usp=sf_link). 
+Used a plan? Tell us how it went below, or [open the form on Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSckPkeCR6_hsmxqV9yQ66oLgLOhnnHBrk4ejgIBTsOQ0mZ6gg/viewform?usp=sf_link).
 
 {{< gform src="1FAIpQLSckPkeCR6_hsmxqV9yQ66oLgLOhnnHBrk4ejgIBTsOQ0mZ6gg" width="100%" height="700px" alt="Loading..." >}}
 
@@ -218,7 +214,7 @@ Suggest an activity in [FORRT's Table of Activities (Google Sheets)](https://doc
 
 ### Contributorship
 
-In line with principles enshrined in FORRT, this google-sheet is an open online contributorship project. The work of all contributors is valued and formally recognized. With this, we hope to expand the scope and diversity of FORRT’s mission and its team.
+Anyone can add to the Table of Activities, and contributors are credited.
 
 These resources were created as part of the Society for Improving Psychological Science (SIPS) hackathon at the 2021 Annual Conference, and we detail this collaborative process in the [article](https://doi.org/10.1037/stl0000307).
 
