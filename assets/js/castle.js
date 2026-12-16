@@ -3,7 +3,11 @@
    then owns playback: pause, hover and tap, and suspension when off screen, in a hidden tab or behind
    the tower game. It also opens that game.
    A visitor who paused on an earlier visit keeps the still until they press play. */
-import { isPaused, onMotionChange, prefersReduced } from './motion.js';
+import { isPaused as motionPaused, onMotionChange as onMotion, prefersReduced } from './motion.js';
+
+// The castle's own pause, separate from the quotes'.
+const isPaused = () => motionPaused('castle');
+const onMotionChange = (listener) => onMotion('castle', listener);
 
 const script = document.currentScript;
 const stage = document.querySelector('.castle-stage');
