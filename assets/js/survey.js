@@ -6,6 +6,31 @@
 const FEEDBACK_URL = window.FORRT_FEEDBACK_URL
   || 'https://script.google.com/macros/s/AKfycbz0fGz3iLkkUOuO_r4o8_f-oHzgBzFVbBALJsy92GFijddYCTZ_Zav4kin6hVDMN6O-/exec';
 
+// In place of a captcha, an invisible check that runs in the browser: it finds a number whose SHA-256 hash, together
+// with a random salt, starts with POW_BITS zero bits. That takes about a second, and starts when the visitor first
+// touches the form. The feedback script checks the result and accepts each salt once, so a script posting in bulk
+// pays in computing time. Nothing is loaded from elsewhere and nothing about the visitor is sent.
+const POW_BITS = 16; // keep in step with .feedback-appscript/Code.js
+
+const zeroBits = (bytes) => {
+  let bits = 0;
+  for (const byte of bytes) {
+    if (byte) return bits + Math.clz32(byte) - 24;
+    bits += 8;
+  }
+  return bits;
+};
+
+const solve = async () => {
+  const random = [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const salt = `${Date.now()}.${random}`;
+  const encoder = new TextEncoder();
+  for (let nonce = 0; ; nonce += 1) {
+    const hash = await crypto.subtle.digest('SHA-256', encoder.encode(`${salt}:${nonce}`));
+    if (zeroBits(new Uint8Array(hash)) >= POW_BITS) return { pow_salt: salt, pow_nonce: nonce };
+  }
+};
+
 const remember = (key, value) => {
   if (!key) return;
   try { localStorage.setItem(key, value); } catch { /* storage blocked: the invitation returns on the next page */ }
@@ -36,6 +61,9 @@ if (form) {
   const other = form.querySelector('input[name=reasons][value=Other]');
   const text = (name) => form.elements[name].value.trim();
   const from = fromPage();
+  let proof;
+  const prove = () => (proof ??= solve());
+  form.addEventListener('focusin', prove, { once: true });
 
   const refresh = () => {
     form.querySelectorAll('.gform-clear').forEach((clear) => {
@@ -82,12 +110,14 @@ if (form) {
     status.classList.remove('is-error');
     status.textContent = 'Sending…';
     try {
+      const check = await prove();
+      proof = null; // a retry gets a fresh salt, since the script accepts each one once
       // Plain text keeps this a simple request, which the script accepts without a preflight; its reply
       // cannot be read from here, so a sent request counts as received.
       await fetch(FEEDBACK_URL, {
         method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(answers()),
+        body: JSON.stringify({ ...answers(), ...check }),
         signal: AbortSignal.timeout(60000),
       });
       body.hidden = true;

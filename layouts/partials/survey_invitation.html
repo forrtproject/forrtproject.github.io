@@ -8,7 +8,7 @@
     {{ if and .enabled (ne $.RelPermalink "/website-survey/") }}
 <aside class="survey-invite" aria-label="Website survey" lang="en" dir="ltr" data-survey-key="{{ .key }}" data-survey-until="{{ .until }}" hidden>
   <div class="wrap survey-invite-inner">
-    <p class="survey-invite-text">We have redesigned forrt.org. Tell us how it works for you in a two-minute survey.</p>
+    <p class="survey-invite-text">We have redesigned forrt.org. Tell us how it works for you in a one-minute survey.</p>
     <div class="survey-invite-actions">
       <a class="survey-invite-go" href="{{ "website-survey/" | relURL }}">Take the survey</a>
       <button class="survey-invite-close" type="button">No thanks</button>

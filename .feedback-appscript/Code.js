@@ -17,7 +17,8 @@
  *
  *   - Website survey (`type: "site_survey"`, /website-survey/):
  *     sheet "site_survey" — { from_page, reasons:[], reasons_other, found,
- *     looking_for, ease, difficulties, role, anything_else, ts }.
+ *     looking_for, ease, difficulties, role, anything_else, ts, pow_salt,
+ *     pow_nonce }. Rows without a valid proof of work are dropped (_validProof).
  *
  * Sheets are created automatically (with headers) on first submission.
  */
@@ -117,6 +118,7 @@ function _handleAdoptingFeedback(data) {
 }
 
 function _handleSiteSurvey(data) {
+  if (!_validProof(data)) return _json({ ok: false, error: 'proof of work missing or reused' });
   var sheet = _getOrCreateSheet(SURVEY_SHEET_NAME, [
     'received_at', 'ts', 'from_page', 'reasons', 'reasons_other', 'found', 'looking_for',
     'ease', 'difficulties', 'role', 'anything_else',
@@ -137,6 +139,32 @@ function _handleSiteSurvey(data) {
   ]);
 
   return _json({ ok: true });
+}
+
+// The survey's stand-in for a captcha (assets/js/survey.js): SHA-256 of
+// "<salt>:<nonce>" must start with POW_BITS zero bits, the salt must be at most
+// six hours old, and each salt counts once (remembered for six hours, the
+// longest the script cache keeps anything).
+var POW_BITS = 16; // keep in step with assets/js/survey.js
+function _validProof(data) {
+  var salt = String(data.pow_salt || '');
+  var nonce = String(data.pow_nonce);
+  var match = /^(\d{13})\.[0-9a-f]{16}$/.exec(salt);
+  if (!match || !/^\d{1,9}$/.test(nonce)) return false;
+  var age = Date.now() - Number(match[1]);
+  if (age < -5 * 60000 || age > 6 * 3600000) return false;
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + ':' + nonce, Utilities.Charset.UTF_8);
+  var bits = 0;
+  for (var i = 0; i < bytes.length; i++) {
+    var b = bytes[i] & 255; // Apps Script bytes are signed
+    if (b) { bits += Math.clz32(b) - 24; break; }
+    bits += 8;
+  }
+  if (bits < POW_BITS) return false;
+  var cache = CacheService.getScriptCache();
+  if (cache.get('pow:' + salt)) return false;
+  cache.put('pow:' + salt, '1', 21600);
+  return true;
 }
 
 // Anyone can post to the survey, so its answers are capped in length and never
