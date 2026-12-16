@@ -308,7 +308,7 @@
 
 [[main]]
   name = "Games Portal"
-  url = "games"
+  url = "open-research-games-portal"
   weight = 45
   parent = "nexus"
   [main.params]

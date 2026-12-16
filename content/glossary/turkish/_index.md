@@ -22,8 +22,6 @@ language: turkish
 en_title: "Glossary"
 ---
 
-{{< glossary_language_switcher current="turkish" >}}
-
 ### Arka Plan
 
 Son on yılda Açık Bilim hareketi, araştırma uygulamalarında birçok yenilik getirmiş ve mevcut uygulamaları dönüştürmüştür. Bu girişimlerin kapsamı oldukça geniştir ve bu konulara yönelik anlaşılır ve sindirilebilir giriş metinleri değer taşımaktadır (örn., Crüwell ve ark., 2019; Kathawalla, Silverstein ve Syed, 2020). Bu girişimlerin amaçlarına dair ortak bir anlayış oluşturmak, her bir uygulamanın güçlü ve zayıf yönlerinin tartışılmasını kolaylaştırır ve nihayetinde bizi bir araştırma ütopyasına doğru ilerletir (Nosek ve Bar-Anan, 2012).
