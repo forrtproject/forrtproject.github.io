@@ -63,15 +63,15 @@ function _handleChatFeedback(data) {
 
   sheet.appendRow([
     new Date(),                 // received_at (server time)
-    data.ts || '',              // ts (client epoch ms)
-    data.turn_id || '',
-    data.rho_exp,               // +1 | -1 | 0
+    _cell(data.ts),              // ts (client epoch ms)
+    _cell(data.turn_id),
+    _cell(data.rho_exp),               // +1 | -1 | 0
     signals.copy ? 1 : '',
     signals.followup ? 1 : '',
     signals.fast_exit ? 1 : '',
-    data.comment || '',
-    data.query || '',
-    data.response || '',
+    _cell(data.comment, 45000),
+    _cell(data.query, 45000),
+    _cell(data.response, 45000),
   ]);
 
   return _json({ ok: true });
@@ -84,13 +84,13 @@ function _handleGlossaryFeedback(data) {
 
   sheet.appendRow([
     new Date(),                 // received_at (server time)
-    data.ts || '',              // ts (client epoch ms)
-    data.term || '',
-    data.url || '',
-    data.language || '',
-    data.feedback_type || '',
-    data.message || '',
-    data.email || '',
+    _cell(data.ts),              // ts (client epoch ms)
+    _cell(data.term),
+    _cell(data.url),
+    _cell(data.language),
+    _cell(data.feedback_type),
+    _cell(data.message),
+    _cell(data.email),
   ]);
 
   return _json({ ok: true });
@@ -103,15 +103,15 @@ function _handleAdoptingFeedback(data) {
 
   sheet.appendRow([
     new Date(),                        // received_at (server time)
-    data.ts || '',                     // ts (client epoch ms)
-    data.tips_used || '',
-    data.what_worked || '',
+    _cell(data.ts),                     // ts (client epoch ms)
+    _cell(data.tips_used),
+    _cell(data.what_worked),
     // Demographics arrive as an array of checked values; flattened to a
     // single string since a spreadsheet cell can't hold a list.
-    (data.demographics || []).join(', '),
-    data.demographics_other || '',
-    data.additional_comments || '',
-    data.url || '',
+    _cell((data.demographics || []).join(', ')),
+    _cell(data.demographics_other),
+    _cell(data.additional_comments),
+    _cell(data.url),
   ]);
 
   return _json({ ok: true });
@@ -126,7 +126,7 @@ function _handleSiteSurvey(data) {
 
   sheet.appendRow([
     new Date(),                        // received_at (server time)
-    data.ts || '',                     // ts (client epoch ms)
+    _cell(data.ts),                    // ts (client epoch ms)
     _cell(data.from_page),             // path of the forrt.org page the visitor came from, if any
     _cell((data.reasons || []).join(', ')),
     _cell(data.reasons_other),
@@ -167,10 +167,13 @@ function _validProof(data) {
   return true;
 }
 
-// Anyone can post to the survey, so its answers are capped in length and never
-// read as formulas: a leading =, +, - or @ gets a quote mark, which Sheets hides.
-function _cell(value) {
-  var text = String(value == null ? '' : value).slice(0, 5000);
+// Anyone can post to this script, so every value from the client is capped in
+// length (long chat answers get a higher cap; Sheets allows 50,000 characters)
+// and never read as a formula: a leading =, +, - or @ gets a quote mark, which
+// Sheets hides. Numbers stay numbers.
+function _cell(value, max) {
+  if (typeof value === 'number' && isFinite(value)) return value;
+  var text = String(value == null ? '' : value).slice(0, max || 5000);
   return /^[=+\-@]/.test(text) ? "'" + text : text;
 }
 
