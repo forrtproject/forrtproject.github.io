@@ -58,6 +58,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      issues: write
     env:
       PYTHON_VERSION: "3.11"
     steps:

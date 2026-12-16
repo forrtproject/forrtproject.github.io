@@ -1,7 +1,7 @@
 ---
 title: "From Awareness to Action"
 subtitle: "Using active learning strategies to support open research practices among PhD researchers"
-summary: "A 90-minute workshop combined reflective group discussions, expert narratives and live demonstrations to help postgraduate researchers move from awareness of open research practices to action-oriented ownership. This post describes the workshop design, what participants said about it, and the role of the wider research ecosystem; the lesson plan is available on FORRT's Lesson Plans page."
+summary: "A 90-minute workshop combined reflective group discussions, expert narratives and live demonstrations to help postgraduate researchers move from awareness of open research practices to action-oriented ownership."
 authors: ['Abbie Cahoon']
 tags: []
 categories: []

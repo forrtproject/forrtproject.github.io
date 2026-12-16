@@ -14,6 +14,11 @@
     This has been done correctly at least once: the archive.org replacements from
     PR #838 survive because the sheet cells were updated to match. The glossary
     equivalents were not, and reverted on the next build.
+
+    Rows submitted before the cutoff (APPROVAL_START) are
+    published unless marked in "Exclude". Later rows, and rows without a
+    readable Timestamp, are published only once a curator marks them TRUE in
+    "Approved". Exclude always wins.
 """
 
 import html
@@ -65,14 +70,19 @@ def import_data(url: str):
     return pd.read_csv(url)
 
 
+def flag_column(df, name):
+    """The column whose stripped, lower-cased header is `name`, or None."""
+    return next((c for c in df.columns if c.strip().lower() == name), None)
+
+
 def drop_excluded(df):
     '''
     Remove rows flagged for exclusion via the first "Exclude" column in the
-    source sheet. A truthy marker (TRUE/1/yes/y/x, case-insensitive) marks the
-    row for removal so the resource file is not regenerated; blank cells are
-    kept. Returns the DataFrame without the Exclude column.
+    source sheet. A truthy marker marks the row for removal so the resource
+    file is not regenerated; blank cells are kept. Returns the DataFrame
+    without the Exclude column.
     '''
-    exclude_col = next((c for c in df.columns if c.strip().lower() == 'exclude'), None)
+    exclude_col = flag_column(df, 'exclude')
     if exclude_col is None:
         return df
 
@@ -80,6 +90,62 @@ def drop_excluded(df):
     flag = df[exclude_col].fillna('').astype(str).str.strip().str.lower()
     keep = ~flag.isin(truthy)
     return df[keep].drop(columns=[exclude_col]).reset_index(drop=True)
+
+
+# First day on which new submissions need a curator's approval.
+APPROVAL_START = '2026-10-06'
+
+
+class ApprovalCheckError(Exception):
+    """The sheet cannot be checked for approval, so nothing is rewritten."""
+
+
+def hold_unapproved(df):
+    '''
+    Keep rows submitted before APPROVAL_START and rows marked in "Approved";
+    hold the rest. A missing Approved column approves nothing. The column is
+    dropped so it does not reach the generated files, where an extra key
+    would reset every resource's `lastmod`.
+
+    Raises if no row predates APPROVAL_START (for instance a missing or
+    reformatted Timestamp column), as that would unpublish every resource.
+    '''
+    timestamp_col = flag_column(df, 'timestamp')
+    if timestamp_col is None:
+        raise ApprovalCheckError('the sheet has no "Timestamp" column')
+    legacy = df[timestamp_col].map(
+        lambda t: (submission_date(t) or APPROVAL_START) < APPROVAL_START)
+    if not legacy.any():
+        raise ApprovalCheckError(f'no row has a Timestamp before {APPROVAL_START}')
+
+    approved_col = flag_column(df, 'approved')
+    if approved_col is None:
+        keep = legacy
+    else:
+        approved = df[approved_col].astype(str).str.strip().str.lower().eq('true')
+        keep = legacy | approved
+        df = df.drop(columns=[approved_col])
+    print(f'Holding {int((~keep).sum())} rows awaiting approval.')
+    return df[keep].reset_index(drop=True)
+
+
+def keep_previous_files(fpath: Path):
+    """Put the previous run's files back after a failed approval check.
+
+    Otherwise the daily workflow would publish the checkout's seed copy,
+    which lags the sheet. Local runs have no previous directory and leave
+    the checkout as it is.
+    """
+    previous = previous_directory(fpath)
+    saved = [path for path in previous.glob('*.md') if path.name != '_index.md']
+    # A snapshot containing only the index represents an empty collection.
+    if previous == fpath or (not saved and not (previous / '_index.md').is_file()):
+        return
+    for path in fpath.glob('*.md'):
+        if path.name != '_index.md':
+            path.unlink()
+    for path in saved:
+        (fpath / path.name).write_bytes(path.read_bytes())
 
 
 def wrangle_data(df):
@@ -291,7 +357,16 @@ def main():
 
     FORRT = import_data(URL_FORRT)
 
+    f_path = Path.cwd() / 'content' / 'curated_resources'
+
+    # Two independent filters, so Approved never overrides Exclude.
     FORRT = drop_excluded(FORRT)
+    try:
+        FORRT = hold_unapproved(FORRT)
+    except ApprovalCheckError as error:
+        keep_previous_files(f_path)
+        sys.exit(f'Curated resources not regenerated: {error}. '
+                 'The existing files were kept.')
 
     wrangle_data(FORRT)
 
@@ -305,8 +380,6 @@ def main():
     canonical_tags(FORRT)
 
     # Create files
-
-    f_path = Path.cwd() / 'content' / 'curated_resources'
 
     convert_row_to_file(FORRT, fpath = f_path)
 

@@ -1,5 +1,6 @@
 ---
 title: Imprint
+summary: "Legal notice for forrt.org: service provider, responsible person and contact."
 date: 2025-09-12
 ---
 

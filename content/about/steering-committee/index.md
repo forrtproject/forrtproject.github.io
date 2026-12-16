@@ -1,5 +1,6 @@
 ---
 title: Steering Committee
+summary: "The people who lead, run and advise FORRT, by role."
 type: page
 layout: single
 ---
