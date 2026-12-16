@@ -769,6 +769,7 @@
         countEl: section.querySelector('.acc-count-match'),
         countWrap: countWrap,
         totalCount: (countWrap && parseInt(countWrap.getAttribute('data-total'), 10)) || cards.length,
+        narrowCount: cards.filter(function (cd) { return cd.spec === 'narrow'; }).length,
         header: header,
         body: body,
         chevron: header ? header.querySelector('.acc-chevron') : null,
@@ -992,12 +993,21 @@
         if (sec.countWrap) {
           if (isFiltered) {
             sec.countWrap.textContent = res.matchCount + ' of ' + sec.totalCount + ' shown';
+            sec.countWrap.style.whiteSpace = '';
             sec.countWrap.title = 'References shown with the current filters, of all in this group';
+          } else if (specCheckbox && !showNarrow && sec.narrowCount && res.matchCount + sec.narrowCount === sec.totalCount) {
+            /* Only the specialist toggle hides cards here, so say how many it hides. This longer count
+               may wrap: on a phone it has its own row, which enlarged text would otherwise overflow. */
+            sec.countWrap.textContent = res.matchCount + (res.matchCount === 1 ? ' reference' : ' references') + ' (' + sec.narrowCount + ' specialist hidden)';
+            sec.countWrap.style.whiteSpace = 'normal';
+            sec.countWrap.title = 'Tick "Show specialist resources" above to include specialist references';
           } else if (res.matchCount < sec.totalCount) {
             sec.countWrap.textContent = res.matchCount + ' of ' + sec.totalCount + (sec.totalCount === 1 ? ' reference' : ' references');
+            sec.countWrap.style.whiteSpace = '';
             sec.countWrap.title = 'Tick "Show specialist resources" above to include specialist references';
           } else {
             sec.countWrap.textContent = sec.totalCount + (sec.totalCount === 1 ? ' reference' : ' references');
+            sec.countWrap.style.whiteSpace = '';
             sec.countWrap.removeAttribute('title');
           }
         } else if (sec.countEl) {
