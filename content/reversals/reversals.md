@@ -301,7 +301,7 @@ The effects below are all the entries the project completed. Its [spreadsheet](h
 * Status: not replicated/[retracted](https://www.buzzfeednews.com/article/stephaniemlee/dan-ariely-honesty-study-retraction)
 * Original paper: ‘[Signing at the Beginning Makes Ethics Salient and Decreases Dishonest Self-reports in Comparison to Signing at the End](https://doi.org/10.1073/pnas.1209746109)’, Shu et al., 2012; lab and field experiments, Study 1: n = 101; Study 2: n = 60; Study 3: n = 13.488. [citations=465 (GS, February 2022)]​.
 * Critiques: Paper retracted due to evidence of fraud by [Uri, Joe and Leif, 2021](http://datacolada.org/98) [n=NA, citations=2 (GS, March 2023)].​ [Kristal et al. 2020](https://doi.org/10.1073/pnas.1911695117) [five conceptual replications, n = 4,559, and one highly powered, preregistered, direct replication, n = 1,235, citations=62 (GS, April 2023)].
-* Original effect size: χ<sup>2</sup> (2, n = 101) = 12.58, _p_ = 0.002; χ<sup>2</sup> (1, n = 60) = 4.27, _p_ &lt; 0.04; _F_(1, 13,485) = 128.63, _p_ &lt; 0.001.
+* Original effect size: χ<sup>2</sup> (2, n = 101) = 12.58, _p_ = 0.002; χ<sup>2</sup> (1, n = 60) = 4.27, _p_ &lt; 0.04; _F_(1, 13,485) = 128.63, _p_ &lt; 0.001; _d_ = -1.05 (Study 1); _d_ = -.53 (Study 2); _d_ = -.20 (Study 3).
 * Replication effect size: Kristal et al.: no effect of signing first on honest reporting; _d_ = .11 (Study 1); _d_ = -.01 (Study 2); _d_ = .05 (Study 3); _d_ = -.05 (Study 4); _d_ = .01 (Study 5); _d_ = -.04 (Study 6).
 {{< /spoiler >}}
 
