@@ -300,9 +300,9 @@ The effects below are all the entries the project completed. Its [spreadsheet](h
 {{< spoiler text="Statistics" >}}
 * Status: not replicated/[retracted](https://www.buzzfeednews.com/article/stephaniemlee/dan-ariely-honesty-study-retraction)
 * Original paper: ‘[Signing at the Beginning Makes Ethics Salient and Decreases Dishonest Self-reports in Comparison to Signing at the End](https://doi.org/10.1073/pnas.1209746109)’, Shu et al., 2012; lab and field experiments, Study 1: n = 101; Study 2: n = 60; Study 3: n = 13.488. [citations=465 (GS, February 2022)]​.
-* Critiques: Paper retracted due to evidence of fraud by [Uri, Joe and Leif, 2021](http://datacolada.org/98) [n=NA, citations=2 (GS, March 2023)].​
+* Critiques: Paper retracted due to evidence of fraud by [Uri, Joe and Leif, 2021](http://datacolada.org/98) [n=NA, citations=2 (GS, March 2023)].​ [Kristal et al. 2020](https://doi.org/10.1073/pnas.1911695117) [five conceptual replications, n = 4,559, and one highly powered, preregistered, direct replication, n = 1,235, citations=62 (GS, April 2023)].
 * Original effect size: χ<sup>2</sup> (2, n = 101) = 12.58, _p_ = 0.002; χ<sup>2</sup> (1, n = 60) = 4.27, _p_ &lt; 0.04; _F_(1, 13,485) = 128.63, _p_ &lt; 0.001.
-* Replication effect size: NA.
+* Replication effect size: Kristal et al.: no effect of signing first on honest reporting; _d_ = .11 (Study 1); _d_ = -.01 (Study 2); _d_ = .05 (Study 3); _d_ = -.05 (Study 4); _d_ = .01 (Study 5); _d_ = -.04 (Study 6).
 {{< /spoiler >}}
 
 * **Social class on prosocial behaviour**. Individuals from a high social class are more likely to exhibit prosocial behavior than those from a low social class, but there is a U-shaped curve between social class and prosocial behavior that sometimes appears. The final study in the critique section below reported two pre-registered replications of Piff et al., 2010 with different results. There are more studies than those described here, but these should provide a good sense of the current state of the science.
@@ -3357,15 +3357,6 @@ The effects below are all the entries the project completed. Its [spreadsheet](h
 * Critique: [Ziano et al. 2021](https://doi.org/10.1016/j.jesp.2021.104222) [n=4799, citations = 0 (GS, December 2021)].
 * Original Study 1 effect size: _: η<sub>p<sup>2</sup> </sub>= _0.14
 * Replication effect size: Study 1a: _η<sub>p<sup>2</sup> </sub>_= 0.06, Study 1b: _η<sub>p<sup>2</sup> </sub>_= 0.21; Study 1c: _η<sub>p<sup>2</sup> </sub>_= 0.13. 
-{{< /spoiler >}}
-
-* **Signing at the top and dishonesty**. Signing a veracity statement at the top, instead of at the end, of a form/document encourages honest reporting. 
-{{< spoiler text="Statistics" >}}
-* Status: not replicated
-* Original paper: ‘[Signing at the beginning makes ethics salient and decreases dishonest self-reports in comparison to signing at the end](https://doi.org/10.1073/pnas.1209746109)’, Shu et al.2012 (Retracted 09/2021); 3 experiments with Study 1: n = 101, Study 2: n = 60, Study 3: n = 13,488. [citations=482 (GS, June 2022)].
-* Critiques: [Kristal et al. 2020](https://doi.org/10.1073/pnas.1911695117) [ five conceptual replications, n = 4,559, and one highly powered, preregistered, direct replication, n = 1,235, citations=62 (GS, April 2023)]​. [Data Colada](http://datacolada.org/98) post about evidence of fraud in the data for study 3 of original paper.
-* Original effect size: _d_ = -1.05 (Study 1); _d_ = -.53 (Study 2); _d_ = -.20 (Study 3).
-* Replication effect size: Kristal et al.: no effect of signing first on honest reporting; _d_ = .11 (Study 1); _d_ = -.01 (Study 2); _d_ = .05 (Study 3); _d_ = -.05 (Study 4); _d_ = .01 (Study 5); _d_ = -.04 (Study 6).
 {{< /spoiler >}}
 
 * **Loss aversion**. The subjective value of losses exceeds the subjective values of gains. This phenomenon can denote a stronger preference for avoiding losses rather than acquiring gains. Loss aversion is still mostly replicable but with weaker effects for some people and in some situations (see [Mrkva et al., 2020](https://www.alexandria.unisg.ch/260559/2/jcpy.1156.pdf)).
