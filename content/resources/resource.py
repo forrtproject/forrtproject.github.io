@@ -138,7 +138,8 @@ def keep_previous_files(fpath: Path):
     """
     previous = previous_directory(fpath)
     saved = [path for path in previous.glob('*.md') if path.name != '_index.md']
-    if previous == fpath or not saved:
+    # A snapshot containing only the index represents an empty collection.
+    if previous == fpath or (not saved and not (previous / '_index.md').is_file()):
         return
     for path in fpath.glob('*.md'):
         if path.name != '_index.md':
