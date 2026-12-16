@@ -22,15 +22,10 @@ FORRT provides a pedagogical infrastructure and open educational resources desig
 - [Read our publications](/publications): meta-scientific papers and policies
 - [Find teaching resources](/nexus) in our Educational Nexus
 - [Open the booklet](/booklet/): a 20-page introduction to FORRT
-
-See also:
-
-- [our manifesto on the OSF](https://osf.io/bnh7p)
-- [FORRT Pedagogies](/pedagogies)
-- our [Code of Conduct](/coc)
-- [Principled Teaching and Mentoring](/about/principles)
-- the institutions and initiatives with which [we are partners](/about/partnerships)
-- [our community members](/about/community)
+- [Read our manifesto](https://osf.io/bnh7p) on the OSF
+- [Read our Code of Conduct](/coc)
+- [Read our principles](/about/principles) for teaching and mentoring
+- [Meet our community members](/about/community)
 
 Would you like to help us be or do better? Give us (anonymous) feedback in our [feedback page](/feedback).
 

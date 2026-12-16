@@ -55,7 +55,7 @@ classtitle = "text-center"
 
 ---
 
-In a nutshell, FORRT is a ***F***ramework for ***O***pen and ***R***eproducible ***R***esearch ***T***raining which is advancing research transparency, reproducibility, rigor, and ethics through pedagogical reform and meta-scientific research. 
+FORRT, the ***F***ramework for ***O***pen and ***R***eproducible ***R***esearch ***T***raining, advances research transparency, reproducibility, rigor and ethics through pedagogical reform and meta-scientific research. 
 
 ## Here's a 5-minute introduction to FORRT
 
