@@ -83,7 +83,7 @@ Check what you have learnt on diversity and research by taking the chapter quiz.
 <div><dt>Name of the class</dt><dd>Diversity and Research</dd></div>
 <div><dt>Suitable context</dt><dd>Undergraduate/postgraduate students, especially those preparing to start their own research</dd></div>
 <div><dt>Total time</dt><dd>~ 1 hour</dd></div>
-<div><dt>Pre-requisites</dt><dd>Cover Lesson 3 first to provide the framework and introduction: <a href="https://msgrose-hodge.github.io/ND/Community%20Psychology%20-%20Diversity.html">https://msgrose-hodge.github.io/ND/Community%20Psychology%20-%20Diversity.html</a></dd></div>
+<div><dt>Pre-requisites</dt><dd>Cover <a href="../community-psychology-diversity/">Lesson 3</a> first to provide the framework and introduction.</dd></div>
 <div><dt>Related resources</dt><dd><p>Lesson materials: <a href="https://msgrose-hodge.github.io/ND/Diversity%20and%20Research.html">https://msgrose-hodge.github.io/ND/Diversity%20and%20Research.html</a></p>
 <p>Intro to OS: <a href="https://www.youtube.com/watch?v=axiZhCkMiDc">https://www.youtube.com/watch?v=axiZhCkMiDc</a></p>
 <p>Quiz: <a href="https://press.rebus.community/introductiontocommunitypsychology/chapter/chapter-8-quiz/">https://press.rebus.community/introductiontocommunitypsychology/chapter/chapter-8-quiz/</a></p></dd></div>

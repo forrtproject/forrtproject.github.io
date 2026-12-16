@@ -47,7 +47,7 @@ description: "Seminar lesson plan on recognising ableist language in research an
 <tr role="row">
 <th scope="row" role="rowheader">15 minutes</th>
 <td role="cell" data-label="Activity">Discuss the paper</td>
-<td role="cell" data-label="Instructor notes"><p>Instructors should go around class and gather arguments and reactions from students. This can be any form such as mind mapping, identifying challenges, also to ask them about their privileges as described in their paper.</p>
+<td role="cell" data-label="Instructor notes"><p>Instructors should go around the class and gather arguments and reactions from students. This can be any form such as mind mapping, identifying challenges, also to ask them about their privileges as described in their paper.</p>
 <p>Instructors should ask their students to consider implications of language culture and ask students to discuss the implications together. Bring in the Sapir-Whorf hypothesis to connect it to cognitive psychology. Discussion should be on more diverse, critical and inclusive voices within open scholarship, highlighting the ableist language is the result of one voice stating how neurodiverse populations should be viewed as <em>objects</em>, not <em>subjects</em>. How it impacts society as a whole. When we should world makers of our own research.</p>
 <p>When preparing to ask students remember to ask under-represented minorities first, especially Neurodivergent Black, Indigenous and women of colour.</p></td>
 </tr>

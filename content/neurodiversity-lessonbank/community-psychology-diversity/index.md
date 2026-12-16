@@ -181,7 +181,7 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 <th scope="row" role="rowheader">10 minutes</th>
 <td role="cell" data-label="Activity"><p>Check understanding</p>
 <p>Allow students to summarise main concepts or look at the posters and mindmaps to initiate discussion.</p>
-<p>You can use slides available here to quickly go through the concepts.</p></td>
+<p>You can use slides available <a href="https://press.rebus.community/introductiontocommunitypsychology/chapter/chapter-8-lecture-slides/">here</a> to quickly go through the concepts.</p></td>
 <td role="cell" data-label="Instructor notes">Discuss privilege and intersectionality. These may be difficult to understand and discuss so you may need to lead a longer discussion if necessary. Monitor reactions and refer to planned strategies (see above).</td>
 </tr>
 <tr role="row">

@@ -49,7 +49,7 @@ description: "Seminar lesson plan on how the neurodiversity paradigm can inform 
 <tr role="row">
 <th scope="row" role="rowheader">30 minutes</th>
 <td role="cell" data-label="Activity">Discuss the papers</td>
-<td role="cell" data-label="Instructor notes"><p>Instructors should go around class and gather arguments and reactions from students. This can be any form such as mind mapping, identifying challenges, also to ask them about their privileges as described in their paper.</p>
+<td role="cell" data-label="Instructor notes"><p>Instructors should go around the class and gather arguments and reactions from students. This can be any form such as mind mapping, identifying challenges, also to ask them about their privileges as described in their paper.</p>
 <p>Instructors should ask their students to consider implications of language culture and ask students to discuss the implications together. Discussion should be on more diverse, critical and inclusive voices, highlighting the benefits of including neurodivergent students in the conversation and how instructors should compensate for their time and effort.</p>
 <p>When preparing to ask students remember to ask under-represented minorities first, especially Neurodivergent Black, Indigenous and women of colour.</p></td>
 </tr>

@@ -271,7 +271,7 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 <div><dt>Suitable context</dt><dd>Undergraduate/postgraduate- suitable to discuss open scholarship, participatory research and the language used to promote inequality within an open scholarship sphere.</dd></div>
 <div><dt>Total time</dt><dd>~ 1 hour</dd></div>
 <div><dt>Pre-requisites</dt><dd><p>The basic concept of Open Scholarship, especially in relation to inclusivity, participatory research, replicability and reproducibility, and its connection to Neurodiversity. Basic understanding of epistemology.</p>
-<p>Part 2 of the lesson can be found <a href="https://docs.google.com/document/d/1gJU1gxPxw_sWGOns5IvbYhfaH6hoxBMYSbeFPj1WB2E/edit">here</a>.</p></dd></div>
+<p>Part 2 of the lesson can be found <a href="#lesson-plan-part-2">here</a>.</p></dd></div>
 <div><dt>Related resources</dt><dd><ul>
 <li><em><strong>Interactive materials to be used in class can be accessed <a href="https://msgrose-hodge.github.io/ND/implicitbias.html">here</a>.</strong></em></li>
 <li>Lombroso, C. (1903). Left-handedness and left-sidedness. <em>The North American Review</em>, <em>177</em>(562), 440-444. <a href="https://www.jstor.org/stable/25119452">https://www.jstor.org/stable/25119452</a></li>
@@ -438,7 +438,7 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 <th scope="row" role="rowheader">5 mins</th>
 <td role="cell" data-label="Activity"><p><strong>Introduce extension reading:</strong></p>
 <p>Refer students to the following paper:</p>
-<p><em>Bottema-Beutel, K., Kapp, S. K., Lester, J. N., Sasson, N. J., &amp; Hand, B. N. (2021). Avoiding Ableist Language: Suggestions for Autism Researchers. Autism in adulthood : challenges and management, 3(1), 18–29. https://doi.org/10.1089/aut.2020.0014</em></p>
+<p><em>Bottema-Beutel, K., Kapp, S. K., Lester, J. N., Sasson, N. J., &amp; Hand, B. N. (2021). Avoiding Ableist Language: Suggestions for Autism Researchers. Autism in adulthood : challenges and management, 3(1), 18–29. <a href="https://doi.org/10.1089/aut.2020.0014">https://doi.org/10.1089/aut.2020.0014</a></em></p>
 <p>and ask them to compare the language presented in both columns. Ask for feedback.</p></td>
 <td role="cell" data-label="Instructor notes">How could the papers from jigsaw reading avoid biassed language?</td>
 </tr>

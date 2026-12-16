@@ -114,7 +114,10 @@
         // append the literal string "undefined" to the target.
         target = target.replace('$' + j, match[j] || '');
       }
-      window.location.replace(target + window.location.search + window.location.hash);
+      var cut = target.indexOf('#');
+      window.location.replace(cut < 0
+        ? target + window.location.search + window.location.hash
+        : target.slice(0, cut) + window.location.search + target.slice(cut));
       return;
     }
   }

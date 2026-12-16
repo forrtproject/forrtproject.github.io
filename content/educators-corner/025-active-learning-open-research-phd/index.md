@@ -44,7 +44,7 @@ As a result, several changes were implemented, including the expansion of ORP po
 
 ## Resources
 
-- The lesson plan for this workshop is available on FORRT's [Lesson Plans page](/lesson-plans/open-research-phd/) ([editable Word version](/lesson-plans/LessonPlan_OpenResearchPhD.docx)).
+- The [lesson plan for this workshop](/lesson-plans/open-research-phd/) is on FORRT's website ([editable Word version](/lesson-plans/LessonPlan_OpenResearchPhD.docx)).
 - The project and workshop slides are on [OSF](https://osf.io/82t9c/overview).
 
 ## References
