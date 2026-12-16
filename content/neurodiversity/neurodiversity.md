@@ -74,8 +74,6 @@ Explore our community-built teaching materials, published position paper and equ
 
 ## Our resources
 
-Our work falls into several general areas. Here, you can find resources related to each.
-
 </div>
 
 <div class="nx-card nx-card--featured" id="teaching--training-resources">
@@ -92,8 +90,6 @@ In 2023, members of Team Neurodiversity created a series of lesson plans and edu
 </div>
 
 {{< spoiler text="Browse the 10 lesson topics" >}}
-
-The resources can be accessed via [Neurodiversify your Curriculum Page](../neurodiversity-lessonbank).
 
 The lessons cover the following topics:
 * Lesson 1 & 2: Implicit bias
@@ -164,7 +160,7 @@ Gourdon-Kanhukamwe, A., Kalandadze, T., Yeung, S.K., Azevedo, F., Iley, B., Phan
 
 ### [Academic Wheel of Privilege](/awop/)
 
-Explore the Academic Wheel of Privilege tool on our [/awop](/awop) page, including rationale, guidance, and the latest materials. The Wheel has been featured in NASA’s Transformation To Open Science initiative, the UK Research Integrity Office’s EDI resources, and the diversity statement for the journal Global Environmental Psychology.
+Explore the Academic Wheel of Privilege tool on our [Academic Wheel of Privilege page](/awop/), including rationale, guidance, and the latest materials. The Wheel has been featured in NASA’s Transformation To Open Science initiative, the UK Research Integrity Office’s EDI resources, and the diversity statement for the journal Global Environmental Psychology.
 
 </article>
 
@@ -220,8 +216,6 @@ So far, we have created content for:
 
 ## What we’re about
 
-Choose the plain-language introduction for everyone or the version tailored to academic audiences.
-
 </div>
 
 <div class="nx-grid-2 nx-spoiler-full">
@@ -258,7 +252,7 @@ We are developing a lot of resources about neurodiversity in academia. Right now
 
 ### For academics
 
-{{< expand "Expand to read what we do and why. Please note that this is tailored to academic audiences." >}}
+{{< expand "Expand to read what we do and why" >}}
 
 #### What is Neurodiversity? {#what-is-neurodiversity-academics}
 

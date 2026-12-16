@@ -58,7 +58,7 @@ classtitle = "text-center"
 
 The Confidential Advisor and Ombuds roles within FORRT exist to support members by providing independent, fair, and confidential support when concerns arise regarding conduct, collaboration, or community practices within FORRT. While the two roles have distinct responsibilities, they work together to help maintain a respectful, inclusive, and professional community.
 
-Depending on the nature of a concern, matters raised with one role may be discussed or referred to the other (anonymously wherever possible), unless the individual explicitly requests otherwise, to ensure that issues are addressed appropriately and that opportunities for learning and improvement are identified. Below is a brief introduction to both roles.
+Depending on the nature of a concern, matters raised with one role may be discussed or referred to the other (anonymously wherever possible), unless the individual explicitly requests otherwise, to ensure that issues are addressed appropriately and that opportunities for learning and improvement are identified.
 
 ## Confidential Advisor
 

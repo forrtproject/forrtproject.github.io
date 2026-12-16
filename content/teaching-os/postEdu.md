@@ -38,7 +38,7 @@ The next generation of researchers and consumers of science must be equipped wit
 
 ### Project Description: This project has 3 main phases.
 
-<h3 style="color:#38673F"> 🚨 <strong> Phase 1 (June - October 2024): Launch Events
+<h3 style="color:#38673F"> <strong> Phase 1 (June - October 2024): Launch Events
  </strong> </h3>
 
 We employ a participatory approach to identify the challenges and opportunities educators face when incorporating different aspects of Open Science into their teaching and mentoring. To this end, we held launch events to explain the project and to have interesting conversations with educators about what they envision for the three modules.
@@ -49,7 +49,7 @@ You can watch the recording of a part of one of the launch events, where the pro
 
 <br>
 
-<h3 style="color:#38673F"> 🚨 <strong> Phase 2 (October 2024 - April 2025): Module Development
+<h3 style="color:#38673F"> <strong> Phase 2 (October 2024 - April 2025): Module Development
  </strong> </h3>
 
 Using insights from the launch events and following FORRT’s comprehensive [clusters](/clusters/), we will develop content for a self-guided program targeting educators interested in incorporating Open Science into their teaching/mentoring. We will develop three modules, each including active reflections on incorporating the ethos of Open Science and utilising existing open educational resources within different disciplines.
@@ -63,7 +63,7 @@ Students and participants as active members of knowledge production (student-led
 - **Module 3 - “An inclusive lens”** (Module coordinator: Dr. Helena Hartmann) <br>
 Teaching Open Science incorporating concepts of diversity, inclusion, accessibility, qualitative research, reflexivity and positionality, critical feminism and neurodiversity.
 
-<h3 style="color:#38673F"> 🚨 <strong> Phase 3 (April & May 2025): Dissemination
+<h3 style="color:#38673F"> <strong> Phase 3 (April & May 2025): Dissemination
  </strong> </h3>
 Disseminate the program, elicit user feedback and engage in sustainable revision. More details to be announced. 
 

@@ -226,7 +226,6 @@
   .pub-intro{grid-template-columns:minmax(0,1fr) 240px;gap:0 64px}
   .article-layout .article-style .pub-intro .citation-container{grid-row:1/span 3}
   .pub-intro>.pub-filters{grid-column:1}
-  .pub-intro>.pub-intro-text{max-width:540px}
 }
 /* The citation chart (shortcodes/citation_chart.html): the total in display type, then a bar for each year in the
    link colour, its count above it and the year below; the year still running is lighter. */
@@ -1215,7 +1214,6 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 
 /* Impact & achievements: the heading in the year column, the points in two aligned columns of a grid. */
 .article-layout .article-style .awards-impact-title{margin:0;font-size:26px;line-height:1.15}
-.article-layout-wide .article-style .awards-impact-intro{margin:0 0 14px;font-size:18px}
 .article-layout-wide .article-style ul.awards-impact-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px;max-width:none;margin:0;padding:0;list-style:none}
 @media(min-width:1001px){.article-layout-wide .article-style ul.awards-impact-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .article-layout-wide .article-style ul.awards-impact-list li{max-width:30em;margin:0;padding:14px 0;font-size:17px;line-height:1.5;border-top:1px solid var(--line)}
@@ -1282,15 +1280,10 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
   .article-layout-wide .article-style .story-body p:not(.story-closing){grid-column:2}
   .article-layout-wide .article-style .story-body p.story-closing{grid-column:3;grid-row:2/span 8;align-self:start;margin:0;padding:18px 20px;font-size:17px;line-height:1.55}
 }
-.stories-invite{padding:26px 28px;background:var(--com-bg);border-radius:var(--r-large);border-top:4px solid var(--com)}
-.article-layout .article-style .stories-invite h2{margin:0 0 10px;font-size:26px}
-.article-layout-wide .article-style .stories-invite p{max-width:29em;margin:0 0 16px;font-size:18px;line-height:1.55}
-.article-layout-wide .article-style .stories-invite-actions{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;max-width:none;margin:0}
 @media(max-width:760px){
   .stories-jump{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .article-layout .article-style .stories-jump a{padding:6px 8px;font-size:15px}
   .article-layout .article-style .stories-jump img{width:34px;height:34px}
-  .stories-invite{padding:18px 16px}
 }
 
 /* Community (widgets/people.html). The introduction and "Find a person" (the search, its count and the surname

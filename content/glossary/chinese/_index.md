@@ -22,8 +22,6 @@ language: chinese
 en_title: "Glossary"
 ---
 
-{{< glossary_language_switcher current="chinese" >}}
-
 ### 简介
 
 过去十年间，开放科学运动引入并改进了许多研究实践。这些举措的涉及面之广、数量之繁多，令人应接不暇。因此，一份清晰易懂的入门介绍显得尤为重要 (例如，Crüwell et al. 2019; Kathawalla, Silverstein, & Syed, 2020)。只有对这些举措的目标形成共识，我们才能更有效地讨论各类实践的优势与局限，并最终朝着理想的学术生态迈进 (Nosek & Bar-Anan, 2012)。

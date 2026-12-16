@@ -66,6 +66,10 @@ IMG_SRC = re.compile(r"""(<img\b[^>]*?\ssrc\s*=\s*)(["'])(.*?)\2""", re.IGNORECA
 # Markup an email never needs; an issue containing any of it is not published.
 EXECUTABLE = re.compile(r"<\s*(script|iframe|object|embed|form)\b|\son\w+\s*=|javascript:", re.IGNORECASE)
 IMG_TAG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
+# Preview text that only says the email is FORRT's newsletter ("This is FORRT's newsletter informing the
+# larger community about our activities") is left out of the meta description.
+STOCK_PREVIEW = re.compile(r"newsletter\b.*\binform", re.IGNORECASE)
+DESCRIPTION = re.compile(r'(<meta name="description" content="The FORRT newsletter for \w+ \d{4}\.) ([^"]*)(">)')
 
 
 class ArchiveError(Exception):
@@ -214,7 +218,7 @@ def finish_page(page, year, month, preview, root):
 
     title = "FORRT Newsletter, %s" % label
     description = "The FORRT newsletter for %s." % label
-    if preview:
+    if preview and not STOCK_PREVIEW.search(preview):
         description += " " + preview
     url = "%s/newsletters/%04d-%02d/" % (SITE, year, month)
     head = (
@@ -368,6 +372,8 @@ def larger_type(match):
 def archive_page(page):
     """Give an archived email the site's page parts. Safe to apply more than once."""
     page = OLD_STYLE.sub("", page)
+    page = DESCRIPTION.sub(lambda m: m.group(1) + m.group(3) if STOCK_PREVIEW.search(m.group(2)) else m.group(0),
+                           page, count=1)
     page = re.sub(r"</head>", ARCHIVE_STYLE + "</head>", page, count=1, flags=re.IGNORECASE)
     bar = (
         '<a class="forrt-skip" href="#main">Skip to the newsletter</a>'

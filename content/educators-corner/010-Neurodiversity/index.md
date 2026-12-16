@@ -3,7 +3,7 @@
 
 title: "Navigating Open scholarship for neurodivergent researchers"
 subtitle: "Introducing the Neurodiversity group at FORRT."
-summary: ""
+summary: "FORRT's neurodiversity team on what open scholarship and the neurodiversity movement can offer each other, and what the team is working on."
 authors: ['Mahmoud Elsherif', 'Amelie Gourdon', 'Bethan Iley', "Aoife OMahony", "Sara Middleton", "John Shaw", 'Magdalena Grose', 'Flavio Azevedo', 'Siu Kit Yeung', "Samantha Tyler", 'FORRT']
 tags: []
 categories: []
@@ -29,8 +29,6 @@ projects: []
 ---
 
 <br>
-
-## Navigating Open scholarship for neurodivergent researchers
 
 ### Who we are and why is this important?
 

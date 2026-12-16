@@ -51,7 +51,7 @@ subtitle = ""
  css_class = ""
 +++
 
-FORRT's Replications and Reversals project collected replications of effects in the social sciences, especially reversals: effects whose direction flipped when they were replicated. It was a crowd-sourced, community-driven collection to help scholars and educators keep up with which effects in their field replicate and which do not.
+FORRT's Replications and Reversals project collected replications of effects in the social sciences, especially reversals: effects whose direction flipped when they were replicated. It was a crowd-sourced collection to help scholars and educators see which effects in their field replicate and which do not.
 
 {{% alert note %}}
 
@@ -5453,18 +5453,7 @@ Contributors are listed at [forrt.org/contributors](/contributors/).
 
 ### **Motivation**
 
-The purpose of collating these reversal effects in social science is to encourage educators to incorporate replications of these effects into their students' project (e.g., third-year, thesis, course work) to provide them the opportunity to experience the research process directly, assess their ability to perform and report scientific research, and to help evaluate the robustness of the original study, thereby also helping them become good consumers of research. The below crowdsourced and community-curated resource aims to satisfy three of [FORRT’s Goals](https://forrt.org/about/mission/):
-
-* Support scholars in their efforts to learn and stay up-to-date on best practices regarding open and reproducible research;
-* Facilitating conversations about the ethics and social impact of teaching substantive topics with due regard to scientific openness, epistemic uncertainty and the credibility revolution;
-* Foster social justice through the democratization of scientific educational resources and its pedagogies.
-
-and four of [FORRT’s Mission](https://forrt.org/about/mission/):
-
-* Dismantling hierarchies surrounding research, teaching, and service;
-* Building community among educators and various non-academic communities working to improve scientific communication and literacy across academia and the general public;
-* Building capacity for advocacy; and
-* Advocacy for the creation and maintenance of educational resources.
+The list was compiled so that educators could build replications of these effects into student projects.
 
 <br>
 
@@ -5482,7 +5471,7 @@ The project began in 2021 by bringing [Gavin Leech's collection](https://www.gle
 
 ### **How to contribute?**
 
-This specific reversals project has concluded, and its work has been integrated into the broader [FORRT Replication Hub](https://forrt.org/replication-hub/). To contribute replication data, please submit new entries through the [Replication Hub](/replication-hub/submit/) or contact Lukas Röseler at lukas.roeseler@uni-muenster.de for any questions.
+Submit new replications through the [Replication Hub](/replication-hub/submit/), or [email Lukas Röseler](mailto:lukas.roeseler@uni-muenster.de) with questions.
 
 All **past or current project contributors** are listed at the [bottom of this page](#contributors).
 

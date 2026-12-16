@@ -1,6 +1,7 @@
 ---
 summary: "Citations can be thought of as a currency in the academy, where more citations equals more prestige. While the system assumes a meritocracy—where higher citation counts supposedly indicate higher quality because a work is deemed valuable and legitimate by peers—this perspective ignores inherent biases and systemic inequalities."
 type: citation_politics
+title: "Towards Citational Justice"
 heading_title: "Towards Citational Justice"
 subtitle: "A toolkit to encourage thoughtful citation"
 url: "/citation-politics/"
