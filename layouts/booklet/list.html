@@ -62,7 +62,7 @@
                 <div class="book-links">
                   {{ range . }}
                     {{ $host := strings.TrimPrefix "www." (urls.Parse .url).Host }}
-                    <a href="{{ .url }}">{{ .title }}{{ if and $host (ne $host site.Params.doors.host) }} <span class="fas fa-external-link-alt" aria-hidden="true"></span><span class="visually-hidden"> (external site)</span>{{ end }}</a>
+                    <a href="{{ .url }}">{{ .title }}{{ if and $host (ne $host site.Params.doors.host) }} <span class="fas fa-external-link-alt" aria-hidden="true"></span><span class="visually-hidden"> (another website)</span>{{ end }}</a>
                   {{ end }}
                 </div>
               {{ end }}

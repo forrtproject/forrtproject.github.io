@@ -62,16 +62,16 @@ spreads:
     sections:
       - title: The same story in different labs
         text: |
-          In 2018, researchers reported results from 7,373 participants who read about a man named Donald. In some labs, people who had seen more hostile sentences judged him more harshly. In others, the difference went the other way. Across the labs, the average effect was close to zero.
+          The 2018 replication project involved 7,373 people in total. In some labs, people who had seen more hostile sentences judged the man in the story, Donald, more harshly. In others, the difference went the other way. Across the labs, the average effect was close to zero.
 
           That changes the lesson. A teacher can put the two results side by side and ask the class how confident they now feel about the original claim.
 
           How would you find out whether someone had tested a paper on your own reading list? Paste the reference into FORRT’s FLoRA Annotator. For a closer look, the FORRT Replication Database (FReD) pairs individual findings with the results of attempts to replicate them.
         links:
+          - title: Read the 2018 report
+            url: https://doi.org/10.1177/2515245918777487
           - title: Check a reference
             url: /annotator/
-          - title: Compare findings in FReD
-            url: /explorer/
       - expand: How do researchers check a finding?
         text: |
           To **reproduce** a result, researchers go back to the original data and repeat the analysis. To **replicate** it, they test the claim with new data. Trying the same study in another setting can help us understand how far the finding travels.
@@ -80,6 +80,8 @@ spreads:
         links:
           - title: Browse FLoRA
             url: /replication-hub/flora/
+          - title: Compare findings in FReD
+            url: /explorer/
           - title: How FReD works
             url: /replication-hub/fred/
           - title: Replications and reversals

@@ -83,6 +83,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .projects .fas{margin-left:8px;font-size:15px}
 .projects summary{min-height:44px;padding:10px 0;font-weight:600;color:var(--tone,var(--link));font-size:17px}
 .projects details{border-top:1px solid var(--line)}
+.projects details>p:last-child{margin-bottom:12px}
 .projects figure{margin:10px 0 20px}
 .projects figure a{display:block}
 .projects figcaption{margin-bottom:10px;font-weight:600}
