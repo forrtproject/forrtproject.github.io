@@ -769,6 +769,7 @@
         countEl: section.querySelector('.acc-count-match'),
         countWrap: countWrap,
         totalCount: (countWrap && parseInt(countWrap.getAttribute('data-total'), 10)) || cards.length,
+        narrowCount: cards.filter(function (cd) { return cd.spec === 'narrow'; }).length,
         header: header,
         body: body,
         chevron: header ? header.querySelector('.acc-chevron') : null,
@@ -993,6 +994,10 @@
           if (isFiltered) {
             sec.countWrap.textContent = res.matchCount + ' of ' + sec.totalCount + ' shown';
             sec.countWrap.title = 'References shown with the current filters, of all in this group';
+          } else if (specCheckbox && !showNarrow && sec.narrowCount && res.matchCount + sec.narrowCount === sec.totalCount) {
+            /* Only the specialist toggle hides cards here, so say how many it hides (clusters.css lets it wrap). */
+            sec.countWrap.textContent = res.matchCount + (res.matchCount === 1 ? ' reference' : ' references') + ' (' + sec.narrowCount + ' specialist hidden)';
+            sec.countWrap.title = 'Tick "Show specialist resources" above to include specialist references';
           } else if (res.matchCount < sec.totalCount) {
             sec.countWrap.textContent = res.matchCount + ' of ' + sec.totalCount + (sec.totalCount === 1 ? ' reference' : ' references');
             sec.countWrap.title = 'Tick "Show specialist resources" above to include specialist references';

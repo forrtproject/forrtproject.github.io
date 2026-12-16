@@ -14,7 +14,6 @@ draft: false
 # To use, add an image named `featured.webp/png` to your page's folder.
 # Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: "Meaningful results for meaningful hypotheses"
   focal_point: "Center"
   preview_only: true
 

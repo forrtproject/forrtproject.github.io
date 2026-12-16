@@ -210,7 +210,7 @@ not reportable.
   `layouts/partials/disciplines/intro.html`.
 - Page title / SEO copy / sharing metadata are in `_index.md` here.
   If the field or discipline counts change substantially, update the
-  numbers in `summary`, `description`, and `sharing_description`.
+  numbers in `summary`.
 
 ## When something goes wrong
 
