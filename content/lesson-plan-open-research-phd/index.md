@@ -120,7 +120,7 @@ description: "A two-hour workshop plan that takes PhD researchers from reflectin
 <p>Practical, step-by-step overview of how-to pre-register a study via OSF.</p>
 <p>Walkthrough different templates for pre-registration with live Q&amp;A.</p></td>
 <td role="cell" data-label="Instructor notes"><p>The intentional timing at the end of the workshop ensures attendees have an established mindset for ORP. Live demonstrations can then build on these foundations practically.</p>
-<p>Live demonstrations have been shown to reduce anxiety, built confidence and clarity through observations before independent ORP occur.</p>
+<p>Live demonstrations have been shown to reduce anxiety, build confidence and clarity through observations before independent ORP occur.</p>
 <p>For reassurance, remind attendees that they can use existing materials (e.g., content within ethics applications) when creating their pre-registration.</p>
 <p>To enhance the experience, organise a longer live demonstration that is more interactive. Ask attendees for specific demonstrations that they want covered.</p></td>
 </tr>
@@ -165,7 +165,7 @@ Open Science Collaboration, 2015. Estimating the reproducibility of psychologica
 
 Pennington, C. 2023. A student's guide to open science: Using the replication crisis to reform psychology. McGraw-Hill Education (UK).
 
-Schijen, M., Scheel, A., & Lakens, D. 2019. Positive result rates in psychology: Registered Reports compared to the conventional literature. Open Science 2019, Trier, Germany. [osf. io/854zr](https://osf.io/854zr).
+Schijen, M., Scheel, A., & Lakens, D. 2019. Positive result rates in psychology: Registered Reports compared to the conventional literature. Open Science 2019, Trier, Germany. [osf.io/854zr](https://osf.io/854zr).
 
 Ulrich, R. and Miller, J., 2020. Questionable research practices may have little effect on replicability. Elife, 9, p.e58237. [https://doi.org/10.7554/eLife.58237](https://doi.org/10.7554/eLife.58237)
 

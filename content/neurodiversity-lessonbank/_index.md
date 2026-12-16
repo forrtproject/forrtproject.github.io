@@ -104,7 +104,7 @@ Teaching materials created by FORRT's Team Neurodiversity for university courses
   <ul class="lesson-materials">
     <li><a href="https://web.archive.org/web/20210603040606/https://www.apa.org/science/about/psa/2019/02/open-science" target="_blank" rel="noopener">Text 1 <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></li>
     <li><a href="https://doi.org/10.1080/09638288.2023.2173315" target="_blank" rel="noopener">Text 2 <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></li>
-    <li><a href="./Lesson%20plans/How%20can%20we%20Open%20Scholarship%20to%20address%20the%20structural%20ableism%20and%20racism%20in%20our%20society.docx">Lesson plan (Word)</a></li>
+    <li><a href="./Lesson%20plans/How%20can%20we%20use%20Open%20Scholarship%20to%20address%20the%20structural%20ableism%20and%20racism%20in%20our%20society.docx">Lesson plan (Word)</a></li>
   </ul>
 </li>
 <li class="lesson-card lesson-card-online">

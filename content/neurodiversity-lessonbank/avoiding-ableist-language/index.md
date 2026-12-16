@@ -41,13 +41,13 @@ description: "Seminar lesson plan on recognising ableist language in research an
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader">15 minutes</th>
-<td role="cell" data-label="Activity">In the seminar, ask students to read Bottema-Beutel et al.’s “). Avoiding ableist language: Suggestions for autism researchers” manuscript and make notes, highlight reactions and thoughts.</td>
-<td role="cell" data-label="Instructor notes">Instructions should provide questions such as this is argued for autism research but could you think of how it could be applied to toher disciplines such as speech-language therapy and to support people who stutter. To state that this is a short paper but provides interesting commentary on how language can affect individuals’ voices and how it should interlocks with open scholarship? Do you think Open Scholarship can benefit a avoiding language paper? Does it surprise you that open scholarship does not consider this movement?</td>
+<td role="cell" data-label="Activity">In the seminar, ask students to read Bottema-Beutel et al.’s “Avoiding ableist language: Suggestions for autism researchers” manuscript and make notes, highlight reactions and thoughts.</td>
+<td role="cell" data-label="Instructor notes">Instructions should provide questions such as this is argued for autism research but could you think of how it could be applied to other disciplines such as speech-language therapy and to support people who stutter. To state that this is a short paper but provides interesting commentary on how language can affect individuals’ voices and how it should interlock with open scholarship? Do you think Open Scholarship can benefit a avoiding language paper? Does it surprise you that open scholarship does not consider this movement?</td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader">15 minutes</th>
 <td role="cell" data-label="Activity">Discuss the paper</td>
-<td role="cell" data-label="Instructor notes"><p>Instructions should around class and gather arguments and reactions from students. This can be any form such as mind mapping, identifying challenges, also to ask them about their privileges as described in their paper.</p>
+<td role="cell" data-label="Instructor notes"><p>Instructors should go around class and gather arguments and reactions from students. This can be any form such as mind mapping, identifying challenges, also to ask them about their privileges as described in their paper.</p>
 <p>Instructors should ask their students to consider implications of language culture and ask students to discuss the implications together. Bring in the Sapir-Whorf hypothesis to connect it to cognitive psychology. Discussion should be on more diverse, critical and inclusive voices within open scholarship, highlighting the ableist language is the result of one voice stating how neurodiverse populations should be viewed as <em>objects</em>, not <em>subjects</em>. How it impacts society as a whole. When we should world makers of our own research.</p>
 <p>When preparing to ask students remember to ask under-represented minorities first, especially Neurodivergent Black, Indigenous and women of colour.</p></td>
 </tr>

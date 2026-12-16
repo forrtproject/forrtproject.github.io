@@ -146,7 +146,7 @@ Read the statements about the text below. Are they true or false? Select each st
 
 ## Participatory research
 
-Do you think anyone left-handed, non-white or female has been involved in the production of Lambroso's paper or the design of the researcher's studies?
+Do you think anyone left-handed, non-white or female has been involved in the production of Lombroso's paper or the design of the researcher's studies?
 
 Do you think this paper would be well-received today?
 
@@ -329,9 +329,9 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 <td role="cell" data-label="Activity"><p><strong>Participatory Research</strong></p>
 <p><a href="/glossary/english/participatory_research/">Definition</a></p>
 <p>Ask students the following questions:</p>
-<p>Do you think anyone left-handed, non-white or female has been involved in the production of Lambroso's paper or the design of the researcher's studies?</p>
+<p>Do you think anyone left-handed, non-white or female has been involved in the production of Lombroso's paper or the design of the researcher's studies?</p>
 <p>What are the dangers of conducting research into communities, cultures, or groups of people that we do not identify with?</p>
-<p>Can you think of claims that have been made about different groups of people based on conclusions from studies that did not involve members of the researched communities in the design of the studies? Why are there so any instances of science pathologising minorities?</p>
+<p>Can you think of claims that have been made about different groups of people based on conclusions from studies that did not involve members of the researched communities in the design of the studies? Why are there so many instances of science pathologising minorities?</p>
 <p>How can focusing on participatory research contribute to social justice within the Open Scholarship framework?</p></td>
 <td role="cell" data-label="Instructor notes"><p>Introduce the idea of participatory research and guide students through the discussion questions.</p>
 <p>Discuss how participatory research contributes to epistemic diversity and minimises bias.</p>
@@ -415,14 +415,14 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 <th scope="row" role="rowheader">20 minutes</th>
 <td role="cell" data-label="Activity"><p><strong>Neurodiversity – looking at examples of ableist language, noticing implicit bias and discrimination embedded in the language. Noticing the default deficit approach to neurodivergence.</strong></p>
 <p>Jigsaw reading</p>
-<p>Divide students in pairs. Student A skims article 1 and student B skims article B. Emphasise that they have only 5-7 minutes and should focus on identifying the authors’ perceptions of Neurodiversity. How do they see neurodivergent folks?</p>
+<p>Divide students in pairs. Student A skims article 1 and student B skims article 2. Emphasise that they have only 5-7 minutes and should focus on identifying the authors’ perceptions of Neurodiversity. How do they see neurodivergent folks?</p>
 <ul>
 <li><em><strong>Article 1</strong> - Zwaigenbaum, L., &amp; Penner, M. (2018). Autism spectrum disorder: advances in diagnosis and evaluation. BMJ: British Medical Journal, 361. <a href="https://www.jstor.org/stable/26959693">https://www.jstor.org/stable/26959693</a></em></li>
 <li><em><strong>Article 2</strong> -</em> Faras, H., Al Ateeqi, N., &amp; Tidmarsh, L. (2010). Autism spectrum disorders. <em>Annals of Saudi medicine</em>, <em>30</em>(4), 295–300. <a href="https://doi.org/10.4103/0256-4947.65261">https://doi.org/10.4103/0256-4947.65261</a></li>
 </ul>
 <p>Ask questions about the language and perceptions of the authors regarding ND (see questions on the handout)</p></td>
 <td role="cell" data-label="Instructor notes"><p>Monitor student reactions – it is very likely that some of your students are neurodivergent and may be triggered by these articles.</p>
-<p>Draw similarities between these articles and the one from 1904 discussed in Part 1 of the lesson.</p>
+<p>Draw similarities between these articles and the one from 1903 discussed in Part 1 of the lesson.</p>
 <p>Talk about how the use of language deepens discrimination and influences the methods used by scientists + influences results.</p>
 <p>If time allows, discuss scientific objectivity / subjectivity</p></td>
 </tr>

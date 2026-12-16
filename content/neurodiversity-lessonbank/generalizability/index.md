@@ -117,7 +117,7 @@ Look back at the case studies and discuss / reflect on how these flaws could be 
 <li>Study results not sufficiently robust or consistent across different settings</li>
 </ol></td>
 <td role="cell" data-label="Instructor notes"><p>Discuss factors that contribute to the generalizability crisis including sampling bias, lack of diversity in the sample, measurement error, and lack of ecological validity. Get students to do the matching activity. Provide examples and discuss how these factors impact the generalizability of research.</p>
-<p>Ask students too look at the case studies and explain what problems relating to study design they can see.</p></td>
+<p>Ask students to look at the case studies and explain what problems relating to study design they can see.</p></td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader">15 minutes</th>

@@ -8,7 +8,7 @@ lesson_number: Lesson 10
 lesson_duration: 1 hour
 lesson_plans:
   - label: Lesson plan (Word)
-    url: ../Lesson%20plans/How%20can%20we%20Open%20Scholarship%20to%20address%20the%20structural%20ableism%20and%20racism%20in%20our%20society.docx
+    url: ../Lesson%20plans/How%20can%20we%20use%20Open%20Scholarship%20to%20address%20the%20structural%20ableism%20and%20racism%20in%20our%20society.docx
 description: "Seminar lesson plan on what Open Scholarship can and cannot do against ableism and racism in employment, and how intersectionality and open scholarship meet."
 ---
 
@@ -49,7 +49,7 @@ description: "Seminar lesson plan on what Open Scholarship can and cannot do aga
 <tr role="row">
 <th scope="row" role="rowheader">30 minutes</th>
 <td role="cell" data-label="Activity">Discuss the papers</td>
-<td role="cell" data-label="Instructor notes"><p>Instructions should around class and gather arguments and reactions from students. This can be any form such as mind mapping, identifying challenges, also to ask them about their privileges as described in their paper.</p>
+<td role="cell" data-label="Instructor notes"><p>Instructors should go around class and gather arguments and reactions from students. This can be any form such as mind mapping, identifying challenges, also to ask them about their privileges as described in their paper.</p>
 <p>Instructors should ask their students to consider implications of language culture and ask students to discuss the implications together. Discussion should be on more diverse, critical and inclusive voices within open scholarship, highlighting the double discrimination and how it impacts not only academia but society as a whole.</p>
 <p>When preparing to ask students remember to ask under-represented minorities first, especially Neurodivergent Black, Indigenous and women of colour.</p></td>
 </tr>

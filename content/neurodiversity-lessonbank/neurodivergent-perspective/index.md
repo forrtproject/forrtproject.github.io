@@ -41,13 +41,13 @@ description: "Seminar lesson plan on celebrating diverse voices in psychology an
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader">15 minutes</th>
-<td role="cell" data-label="Activity">In the seminar, ask students to read Elsherif et al.’s “Navigating Open Scholarship in neurodivergent voices” preprint and make notes, highlight reactions and thoughts.</td>
-<td role="cell" data-label="Instructor notes">Instructions should provide questions such as do you agree with Elsherif et al. ‘s argument and although it is a long read, it provides interesting commentary about the concept of neurodiversity and how it interlocks with open scholarship? Do you see how open scholarship benefit from neurodiversity? Does it surprise you that open scholarship does not consider this movement ? To what extent is open scholarship ableist in nature?</td>
+<td role="cell" data-label="Activity">In the seminar, ask students to read Elsherif et al.’s “Bridging Neurodiversity and Open Scholarship” preprint and make notes, highlight reactions and thoughts.</td>
+<td role="cell" data-label="Instructor notes">Instructions should provide questions such as do you agree with Elsherif et al.’s argument and although it is a long read, it provides interesting commentary about the concept of neurodiversity and how it interlocks with open scholarship? Do you see how open scholarship benefits from neurodiversity? Does it surprise you that open scholarship does not consider this movement ? To what extent is open scholarship ableist in nature?</td>
 </tr>
 <tr role="row">
 <th scope="row" role="rowheader">15 minutes</th>
 <td role="cell" data-label="Activity">Discuss the paper</td>
-<td role="cell" data-label="Instructor notes"><p>Instructions should around class and gather arguments and reactions from students. This can be any form such as mind mapping, identifying challenges, also to ask them about their privileges as described in their paper.</p>
+<td role="cell" data-label="Instructor notes"><p>Instructors should go around class and gather arguments and reactions from students. This can be any form such as mind mapping, identifying challenges, also to ask them about their privileges as described in their paper.</p>
 <p>Instructors should ask their students to consider implications of this ableist culture and ask students to discuss the implications together. Discussion should be on more diverse, critical and inclusive voices within open scholarship, highlighting the challenges of just one voice being dominant and how it affects science, promotes racism, ableism heteronormative and sexism.</p>
 <p>When preparing to ask students remember to ask under-represented minorities first, especially Neurodivergent Black, Indigenous and women of colour.</p></td>
 </tr>

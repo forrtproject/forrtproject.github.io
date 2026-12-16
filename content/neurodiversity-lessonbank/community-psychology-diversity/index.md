@@ -136,9 +136,9 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 <div><dt>Name of the class</dt><dd>Diversity as a core value of Open Science</dd></div>
 <div><dt>Suitable context</dt><dd>Undergraduate/postgraduate- suitable to discuss one of the core values of Open Science - diversity, and reflect on privilege and intersectionality.</dd></div>
 <div><dt>Total time</dt><dd>~ 1 hour</dd></div>
-<div><dt>Pre-requisites</dt><dd>Some understanding of diversity and inclusivity. The lesson may be difficult as discussing privilege can be challenging and evoke strong feelings. Privilege is normalised and it may be difficult for individuals to recognise it at first. It may be uncomfortable so plan in advance how you can address student responses. It is important to discuss some of this with students in advance and set expectations. Here is a helpful resource that can help lecturers think of possible issued and responses in advance: <a href="https://web.archive.org/web/20241004083845/https://sites.lsa.umich.edu/inclusive-teaching/wp-content/uploads/sites/853/2021/08/An-Instructors-Guide-to-Understanding-Privilege-Draft.pdf">https://sites.lsa.umich.edu/inclusive-teaching/wp-content/uploads/sites/853/2021/08/An-Instructors-Guide-to-Understanding-Privilege-Draft.pdf</a></dd></div>
+<div><dt>Pre-requisites</dt><dd>Some understanding of diversity and inclusivity. The lesson may be difficult as discussing privilege can be challenging and evoke strong feelings. Privilege is normalised and it may be difficult for individuals to recognise it at first. It may be uncomfortable so plan in advance how you can address student responses. It is important to discuss some of this with students in advance and set expectations. Here is a helpful resource that can help lecturers think of possible issues and responses in advance: <a href="https://web.archive.org/web/20241004083845/https://sites.lsa.umich.edu/inclusive-teaching/wp-content/uploads/sites/853/2021/08/An-Instructors-Guide-to-Understanding-Privilege-Draft.pdf">https://sites.lsa.umich.edu/inclusive-teaching/wp-content/uploads/sites/853/2021/08/An-Instructors-Guide-to-Understanding-Privilege-Draft.pdf</a></dd></div>
 <div><dt>Related resources</dt><dd><ol>
-<li>The Wheel of Priviledge, FORRT Presentation by Bethan Iley: <a href="https://youtu.be/mzEdTyA06cU">https://youtu.be/mzEdTyA06cU</a> and the tool: <a href="https://twitter.com/FORRTproject/status/1547570498879442945/photo/2">https://twitter.com/FORRTproject/status/1547570498879442945/photo/2</a></li>
+<li>The Wheel of Privilege, FORRT Presentation by Bethan Iley: <a href="https://youtu.be/mzEdTyA06cU">https://youtu.be/mzEdTyA06cU</a> and the tool: <a href="https://twitter.com/FORRTproject/status/1547570498879442945/photo/2">https://twitter.com/FORRTproject/status/1547570498879442945/photo/2</a></li>
 <li>Jason, Leonard A.; Glantsman, Olya; O'Brien, Jack F.; and Ramian, Kaitlyn N., "Introduction to Community Psychology: Becoming an Agent of Change" (2019). <em>College of Science and Health Full Text Publications</em>. 1.</li>
 </ol>
 <p><a href="https://via.library.depaul.edu/cshtextbooks/1">https://via.library.depaul.edu/cshtextbooks/1</a>, Chapter 8: Respect for Diversity</p></dd></div>
@@ -156,7 +156,7 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 <tr role="row">
 <th scope="row" role="rowheader">5 minutes</th>
 <td role="cell" data-label="Activity"><p>Introduction</p>
-<p>Students Read an introductory paragraph and look at the concepts related to the topic of the lesson - ask students to work in pairs or individually. They can either discuss or note down what their existing understanding is.</p></td>
+<p>Students read an introductory paragraph and look at the concepts related to the topic of the lesson - ask students to work in pairs or individually. They can either discuss or note down what their existing understanding is.</p></td>
 <td role="cell" data-label="Instructor notes">Try to engage students from less privileged backgrounds but do not put them on the spot or rely on them to explain the problem in any way. They may be very aware of the issues and tired of explaining their position. At this point, do not elicit answers - let students discuss these informally in small groups. Again, monitor reactions and language used. If necessary, remind your students of the expectations of an academic debate.</td>
 </tr>
 <tr role="row">
@@ -187,7 +187,7 @@ Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-
 <tr role="row">
 <th scope="row" role="rowheader">15 minutes</th>
 <td role="cell" data-label="Activity"><p>The Academic Wheel of Privilege</p>
-<p>Students Watch a video where the Academic Wheel is Introduced.</p>
+<p>Students watch a video where the Academic Wheel is introduced.</p>
 <p>Then discuss the dimensions and encourage students to use the tool to reflect on their own privilege. They may or may not want to share the results. The aim is to reflect and see that people’s experiences are different. Do not make students share their results.</p></td>
 <td role="cell" data-label="Instructor notes">Ask students what they think about this and why it is important to “check our privilege”. Ask them to look at the dimensions of the wheel and compare them to the dimensions you have discussed so far. Check if they understand all dimensions. Neurodiversity is not a term that everyone may be familiar with so it may be good to define this and focus on it a little. See the following definition and explanation by FORRT: <a href="https://twitter.com/FORRTproject/status/1547570498879442945/photo/1">https://twitter.com/FORRTproject/status/1547570498879442945/photo/1</a></td>
 </tr>

@@ -64,7 +64,7 @@ description: "A one-hour lesson plan on effect sizes and confidence intervals, w
 <td role="cell" data-label="Activity">Introduction to confidence intervals (when to include them, how to interpret, e.g. <a href="https://www.youtube.com/watch?v=tFWsuO9f74o">https://www.youtube.com/watch?v=tFWsuO9f74o</a>)</td>
 <td role="cell" data-label="Instructor notes"><ul>
 <li>What are confidence intervals? (adds margin of error to the p-value)</li>
-<li>What do confidence intervals tell you that p-values do not? (see Cummings, 2014 for an overview of the “Dance of the CIs”)</li>
+<li>What do confidence intervals tell you that p-values do not? (see Cumming, 2014 for an overview of the “Dance of the CIs”)</li>
 <li>How to calculate and interpret confidence intervals (e.g. using bootstrapping)</li>
 </ul></td>
 </tr>
@@ -104,6 +104,6 @@ description: "A one-hour lesson plan on effect sizes and confidence intervals, w
 
 Kirk, R. E. (1996). Practical significance: A concept whose time has come. *Educational and psychological measurement, 56*(5), 746-759. [https://doi.org/10.1177/0013164496056005002](https://doi.org/10.1177/0013164496056005002)
 
-Cumming, G. (2014). The new statistics: Why and how. *Psychological science, 25*(3), 7-29. [https://doi.org/10.1177/0956797613504966](https://doi.org/10.1177/0956797613504966)
+Cumming, G. (2014). The new statistics: Why and how. *Psychological science, 25*(1), 7-29. [https://doi.org/10.1177/0956797613504966](https://doi.org/10.1177/0956797613504966)
 
 </section>
