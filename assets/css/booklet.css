@@ -20,7 +20,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .book-tools button{border:0;background:none;padding:0;justify-content:center;min-width:44px}
 .book-tools button[aria-pressed=true]{text-decoration:underline}
 .book-tools :is(a,button):is(:hover,:focus-visible),.entry:is(:hover,:focus-visible)>span:first-of-type,
-.projects :is(.book-links a,p a,summary):is(:hover,:focus-visible){text-decoration:underline var(--u-thick-hover);text-underline-offset:var(--u-offset)}
+.projects :is(.book-links a,p a):is(:hover,:focus-visible),.book-figure:is(:hover,:focus-visible) span{text-decoration:underline var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .book-tools :focus-visible,.book-nav :focus-visible{outline-color:white}
 .book-tools a span,.book-nav a span{font-size:22px;line-height:1}
 .book-nav{gap:12px;padding-top:8px}
@@ -33,7 +33,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 @media(width>56.25em){
   section .book-nav{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
   .book-nav .back{display:flex;gap:12px}
-  #education .book-nav a[href="#contents"]{display:none}
+  #about .book-nav a[href="#contents"]{display:none}
 }
 
 /* Fragment links are the reader. Without :has(), show every spread in order. */
@@ -69,10 +69,10 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .scene img:first-child{width:82%;left:8%;top:-6%}
 .scene img:nth-child(2){width:33%;left:3%;bottom:3%}
 .scene img:last-child{width:44%;right:0;bottom:6%}
-.book-index p{font-size:20px;margin:14px 0 24px;text-wrap:pretty}
-.entry{position:relative;display:flex;align-items:center;gap:14px;color:var(--tone,var(--navy));font:500 clamp(22px,1.8vw,27px)/1.08 var(--display);min-height:54px;padding:10px 0;border-bottom:1px solid var(--line)}
+.book-index p{font-size:18px;margin:12px 0 16px;text-wrap:pretty}
+.entry{position:relative;display:flex;align-items:center;gap:14px;color:var(--tone,var(--navy));font:500 clamp(21px,1.7vw,25px)/1.08 var(--display);min-height:46px;padding:7px 0;border-bottom:1px solid var(--line)}
 .entry small{display:block;color:var(--ink);font:400 17px/1.35 var(--text);margin-top:4px}
-.entry img{width:13%;height:clamp(48px,7svh,68px);object-fit:contain}
+.entry img{width:13%;height:clamp(46px,6svh,58px);object-fit:contain}
 .ordinal{display:grid;place-items:center;margin-left:auto;font:600 18px var(--text);font-variant-numeric:tabular-nums}
 .entry:has(img) .ordinal{position:absolute;left:109.5%;min-width:44px;min-height:48px;color:white;background:var(--tone);border-radius:0 6px 6px 0;box-shadow:3px 4px 5px #0003}
 .projects h3{font-size:32px;line-height:1.1;color:var(--tone,var(--navy));margin:0 0 16px;text-wrap:balance}
@@ -81,12 +81,20 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .book-links{display:flex;gap:0 22px;flex-wrap:wrap;margin:6px 0}
 .book-links a{color:var(--tone,var(--link));font-weight:600;font-size:17px;text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
 .projects .fas{margin-left:8px;font-size:15px}
-.projects summary{min-height:44px;padding:10px 0;font-weight:600;color:var(--tone,var(--link));font-size:17px}
-.projects details{border-top:1px solid var(--line)}
-.projects details>p:last-child{margin-bottom:12px}
-.projects figure{margin:10px 0 20px}
-.projects figure a{display:block}
-.projects figcaption{margin-bottom:10px;font-weight:600}
+.projects>div+div{margin-top:16px}
+.leaves ul{list-style:disc;margin:0 0 16px;padding-left:1.2em;line-height:1.4}
+.leaves li+li{margin-top:8px}
+.leaves li::marker{color:var(--tone,var(--navy))}
+.paper.long-copy{align-items:start;text-align:left}
+.long-copy .model{height:clamp(124px,18svh,200px);margin-bottom:16px}
+.long-copy h2{font-size:clamp(32px,3vw,45px)}
+.long-copy p{font-size:18px;line-height:1.45;max-width:none}
+.book-figure{display:block;margin-bottom:18px;color:var(--tone,var(--link));font-size:16px}
+.book-figure img{width:100%;height:clamp(210px,32svh,330px);object-fit:contain}
+.book-figure span{display:block;padding:10px 0;text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
+#fair-care strong{display:block;color:var(--tone)}
+#partners ul{margin:14px 0 0;font-size:17px}
+#partners li+li{margin-top:5px}
 #credits .projects{gap:10px}
 #credits .projects h3{font-size:25px;margin:0;color:var(--ink)}
 #credits .projects :is(h3,p){min-height:44px;align-content:center;margin-top:0}
@@ -110,6 +118,11 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   .leaves>div,.book-index{padding:24px}
   .leaves .paper{border-radius:9px 9px 0 0;box-shadow:none;display:grid;grid-template-columns:27% minmax(0,1fr);gap:16px;text-align:left}
   .paper .model{height:94px;margin:0}
+  .book-figure{grid-column:1/-1;margin:0 auto}
+  .book-figure img{height:200px}
+  .paper:not(:has(.model)) h2,.paper ul{grid-column:1/-1}
+  #partners ul{margin:0}
+  .paper.long-copy{align-items:center}
   .leaves h2{font-size:clamp(26px,7vw,38px);hyphens:auto}
   .paper p{grid-column:1/-1;margin:0;font-size:18px}
   .leaves .projects{border-radius:0 0 9px 9px;box-shadow:inset 0 18px 18px -24px #262d3540}
@@ -120,6 +133,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   #cover .imprint{width:48%;max-width:175px}
   #cover h2{font-size:clamp(36px,10.8vw,52px);hyphens:none}
   #cover p{font-size:17px}
+  .book-index{padding-block:18px}
   #cover .front p{font-size:16px}
   /* Let the PDF label wrap within its row. With a banner, size the cover to
      the space above it and keep the controls reachable even on short phones. */
@@ -133,8 +147,8 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   }
   #credits .projects p a{display:flex;width:fit-content}
   #credits .projects p{margin-bottom:6px}
-  .entry{font-size:21px;gap:10px}
-  .entry small{font-size:15px}
+  .entry{font-size:20px;gap:10px;padding:4px 0}
+  .entry small{font-size:15px;line-height:1.2}
   .entry:has(img) .ordinal{position:static;min-width:30px;min-height:38px;border-radius:4px;box-shadow:none;font-size:16px}
   @supports selector(:has(*)){
     @media screen{
@@ -165,5 +179,5 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   .leaves{transform-origin:top}
   section .book-nav{position:sticky;bottom:var(--consent);background:var(--navy);z-index:3;padding:6px 0;gap:4px}
   @media(max-height:32.5em){section .book-nav{position:static}}
-  .booklet section :is(a,summary),.book-index a{scroll-margin-bottom:100px}
+  .booklet section a,.book-index a{scroll-margin-bottom:100px}
 }

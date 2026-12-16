@@ -25,6 +25,7 @@
           <h2 id="inside">{{ .Title }}</h2>
           <p>{{ .Params.intro }}</p>
           {{ range $i, $s := $spreads }}
+            {{ if not .contents }}{{ continue }}{{ end }}
             <a href="#{{ .id }}" class="entry{{ with .area }} paper-{{ . }}{{ end }}">
               {{ if .area }}
                 {{ with resources.Get (printf "images/area-%s-bricks.webp" .id) }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">{{ end }}
@@ -45,18 +46,34 @@
     {{ range $i, $spread := $spreads }}
     <section class="spread{{ with .area }} paper-{{ . }}{{ end }}" id="{{ .id }}" tabindex="-1" aria-labelledby="{{ .id }}-title">
       <div class="leaves">
-        <div class="paper">
-          {{ $img := resources.Get "images/castle-still.webp" }}
-          {{ if .area }}{{ $img = resources.Get (printf "images/area-%s-bricks.webp" .id) }}{{ end }}
-          {{ with .cover }}{{ $img = $.Resources.GetMatch . }}{{ end }}
-          <img class="model" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
+        <div class="paper{{ if .left }} long-copy{{ end }}">
+          {{ if .diagram }}
+            {{ $source := $ }}
+            {{ with .page }}{{ $source = site.GetPage . }}{{ end }}
+            {{ $figure := $source.Resources.GetMatch .diagram }}
+            {{ $thumb := $figure.Fit "820x640 webp" }}
+            <a class="book-figure" href="{{ $figure.RelPermalink }}">
+              <img loading="lazy" src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ .alt }}">
+              <span>View full-size diagram</span>
+            </a>
+          {{ else if ne .art "none" }}
+            {{ $art := .art | default "castle-still" }}
+            {{ if and .area (not .art) }}
+              {{ $area := index (dict "edu" "education" "res" "research" "jus" "justice" "com" "community") .area }}
+              {{ $art = printf "area-%s-bricks" $area }}
+            {{ end }}
+            {{ $img := resources.Get (printf "images/%s.webp" $art) }}
+            {{ with .cover }}{{ $img = $.Resources.GetMatch . }}{{ end }}
+            <img class="model" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
+          {{ end }}
           <h2 id="{{ .id }}-title">{{ .title }}</h2>
           <p>{{ .lead }}</p>
+          {{ with .left }}{{ $.RenderString (dict "display" "block") . }}{{ end }}
         </div>
         <div class="projects">
           {{ range .sections }}
-            {{ if .expand }}<details><summary>{{ .expand }}</summary>
-            {{ else }}<div><h3>{{ .title }}</h3>{{ end }}
+            <div>
+              {{ with .title }}<h3>{{ . }}</h3>{{ end }}
               {{ $.RenderString (dict "display" "block") .text }}
               {{ with .links }}
                 <div class="book-links">
@@ -66,21 +83,7 @@
                   {{ end }}
                 </div>
               {{ end }}
-            {{ if .expand }}</details>{{ else }}</div>{{ end }}
-          {{ end }}
-          {{ with .figures }}
-            <details>
-              <summary>{{ if eq (len .) 1 }}View diagram{{ else }}View diagrams{{ end }}</summary>
-              {{ range . }}
-                {{ $source := $ }}
-                {{ with .page }}{{ $source = site.GetPage . }}{{ end }}
-                {{ $figure := $source.Resources.GetMatch .figure }}
-                <figure>
-                  <figcaption>{{ .title }}</figcaption>
-                  <a href="{{ $figure.RelPermalink }}"><img loading="lazy" src="{{ $figure.RelPermalink }}" width="{{ $figure.Width }}" height="{{ $figure.Height }}" alt="{{ .alt }}"><span class="visually-hidden"> Open full size</span></a>
-                </figure>
-              {{ end }}
-            </details>
+            </div>
           {{ end }}
           <a class="book-action" href="{{ .url }}">{{ .action }}</a>
         </div>
