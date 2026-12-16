@@ -2420,9 +2420,9 @@ body.clusters-mobile-nav-open .clusters-back-to-top{display:none}
   .acc-header .acc-copy-link{order:2}
   .acc-header .acc-count{order:3;flex-basis:100%;margin-left:24px}
 }
-/* A cluster row's count can be long ("25 references (2 specialist hidden)"), so it wraps rather than overflow
-   with enlarged text; beside the title it keeps to under half the row. */
+/* On phones the count starts 24px in from the left. Beside the title, it gets at most 45% of the row. */
 .clusters-layout:not(#disciplines-layout) .acc-header .acc-count{white-space:normal}
+@media(max-width:760px){.clusters-layout:not(#disciplines-layout) .acc-header .acc-count{flex-basis:calc(100% - 24px)}}
 @media(min-width:761px){.clusters-layout:not(#disciplines-layout) .acc-header .acc-count{max-width:45%;text-align:right}}
 /* Between 761 and 1439 px the chat button floats in the bottom corner (launcher.css); back to top sits clear of its 44 px touch dismiss target.
    On phones (<=760 px) the corner launcher is hidden, so back to top keeps its 44 px tap target at the bottom corner. */
