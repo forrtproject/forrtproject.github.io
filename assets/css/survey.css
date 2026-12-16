@@ -19,5 +19,7 @@
 /* The ease scale: its five points in one row, or one under the other on a phone. */
 form.gform.gform .survey-scale{display:flex;flex-wrap:wrap;gap:0 22px}
 @media(max-width:760px){form.gform.gform .survey-scale{display:block}}
+/* The follow-up to question 2 waits for "Partly" or "No". */
+form.gform.gform .gform-question[hidden]{display:none}
 /* The honeypot field stays out of sight. */
 .survey-hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

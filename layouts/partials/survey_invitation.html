@@ -1,6 +1,7 @@
 {{/* An invitation to the website survey (/website-survey/, config: [survey] in params.toml). It sits in the page,
-     above the content, and never covers it. It renders hidden; the script after it shows it unless the visitor
-     has closed it or answered (assets/js/survey.js stores that, and only then). After the end date, here or in the
+     above the content, and never covers it. It renders hidden; the script after it shows it only on a visitor's
+     second or later page (the browser's referrer is another forrt.org page, so nothing needs storing to count
+     pages), and not once they have closed it or answered (assets/js/survey.js stores that, and only then). After the end date, here or in the
      visitor's browser, the stored key is removed so nothing outlasts the survey. */}}
 {{ with site.Params.survey }}
   {{ $end := time (printf "%sT23:59:59Z" .until) }}
@@ -15,7 +16,7 @@
     </div>
   </div>
 </aside>
-<script>(function(){var s=document.currentScript.previousElementSibling,k=s.dataset.surveyKey;if(Date.now()>Date.parse(s.dataset.surveyUntil+"T23:59:59Z")){try{localStorage.removeItem(k)}catch(e){}return}try{if(localStorage.getItem(k))return}catch(e){}s.hidden=false})();</script>
+<script>(function(){var s=document.currentScript.previousElementSibling,k=s.dataset.surveyKey;if(Date.now()>Date.parse(s.dataset.surveyUntil+"T23:59:59Z")){try{localStorage.removeItem(k)}catch(e){}return}try{if(new URL(document.referrer).host!==location.host)return}catch(e){return}try{if(localStorage.getItem(k))return}catch(e){}s.hidden=false})();</script>
     {{ end }}
   {{ else }}
 <script>try{localStorage.removeItem({{ .key }})}catch(e){}</script>

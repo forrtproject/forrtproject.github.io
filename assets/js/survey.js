@@ -64,7 +64,9 @@ if (form) {
   const prove = () => (proof ??= solve());
   form.addEventListener('focusin', prove, { once: true });
 
+  const details = form.querySelector('.survey-found-details');
   const refresh = () => {
+    details.hidden = !['Partly', 'No'].includes(form.elements.found.value);
     form.querySelectorAll('.gform-clear').forEach((clear) => {
       clear.hidden = !clear.closest('fieldset').querySelector('input[type=radio]:checked');
     });
@@ -75,10 +77,11 @@ if (form) {
     ts: Date.now(),
     from_page: from,
     found: form.elements.found.value,
+    found_details: details.hidden ? '' : text('found_details'),
     looking_for: text('looking_for'),
     ease: form.elements.ease.value,
     difficulties: text('difficulties'),
-    role: form.elements.role.value,
+    role: [...form.querySelectorAll('input[name=role]:checked')].map((box) => box.value),
     anything_else: text('anything_else'),
   });
 

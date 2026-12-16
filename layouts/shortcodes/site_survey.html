@@ -19,6 +19,12 @@
       {{ end }}
     </fieldset>
 
+    {{/* Shown after "Partly" or "No" (assets/js/survey.js). */}}
+    <div class="gform-question survey-found-details" hidden>
+      <label class="gform-title" for="survey-found-details">Can you share some details?</label>
+      <textarea class="gform-input" id="survey-found-details" name="found_details" rows="3" maxlength="4000"></textarea>
+    </div>
+
     <fieldset class="gform-question">
       <legend class="gform-title">3. How easy was the site to use?</legend>
       <div class="survey-scale">
@@ -30,17 +36,17 @@
     </fieldset>
 
     <div class="gform-question">
-      <label class="gform-title" for="survey-difficulties">4. Was anything hard to use, confusing or inaccessible?</label>
+      <label class="gform-title" for="survey-difficulties">4. Was anything confusing or inaccessible?</label>
       <p class="gform-help" id="survey-difficulties-help">Mention any assistive technology you use, if you are happy to.</p>
       <textarea class="gform-input" id="survey-difficulties" name="difficulties" rows="3" maxlength="4000" aria-describedby="survey-difficulties-help"></textarea>
     </div>
 
     <fieldset class="gform-question">
       <legend class="gform-title">5. What best describes you?</legend>
+      <p class="gform-help">Tick all that apply.</p>
       {{ range $roles }}
-      <label class="gform-option"><input type="radio" name="role" value="{{ . }}"><span>{{ . }}</span></label>
+      <label class="gform-option"><input type="checkbox" name="role" value="{{ . }}"><span>{{ . }}</span></label>
       {{ end }}
-      <button class="gform-clear" type="button" hidden>Clear selection</button>
     </fieldset>
 
     <div class="gform-question">
