@@ -114,7 +114,7 @@ subtitle = "---"
   buttonurl = "https://forrt.slack.com/archives/C018495G37Y"
   buttondescr = "Join Us"
   name = "Team Ethics" # Title
-  description = "Looks after FORRT's Code of Conduct and diversity, equity and inclusion at FORRT, and handles any Code of Conduct issues."
+  description = "Looks after FORRT's Code of Conduct and its diversity, equity and inclusion work, and handles any breaches of the Code."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
@@ -153,7 +153,7 @@ subtitle = "---"
   buttonurl = "https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ"
   buttondescr = "Join Us"
   name = "Team JUST-OS" # Title
-  description = "Develops an AI-based chatbot that helps researchers navigate Open Science resources, in a collaboration between researchers at the University of Groningen and FORRT."
+  description = "Develops an AI-based chatbot that helps researchers navigate Open Science resources, in collaboration with researchers at the University of Groningen."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
