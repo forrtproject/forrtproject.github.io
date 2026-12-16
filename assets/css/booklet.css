@@ -115,7 +115,16 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   #cover h2{font-size:clamp(36px,10.8vw,52px);hyphens:none}
   #cover p{font-size:17px}
   #cover .front p{font-size:16px}
-  body:has(.cc-window:not(.cc-invisible)) #cover .scene{width:min(100%,30svh)}
+  /* Let the PDF label wrap within its row. With a banner, size the cover to
+     the space above it and keep the controls reachable even on short phones. */
+  .book-tools a[download]{max-width:calc(100% - 136px);text-wrap:balance}
+  body:has(.cc-window:not(.cc-invisible)) #cover .front{padding-block:12px;gap:clamp(10px,.03 * var(--height),14px)}
+  body:has(.cc-window:not(.cc-invisible)) #cover h2{font-size:clamp(28px,.08 * var(--height),min(10.8vw,52px))}
+  body:has(.cc-window:not(.cc-invisible)) #cover .scene{width:min(100%,30svh,max(128px,.48 * var(--height)))}
+  body:has(.cc-window:not(.cc-invisible)) #cover .book-nav{
+    position:sticky;bottom:var(--consent);background:var(--navy);z-index:3;
+    margin-top:8px;padding-top:0;min-height:calc(var(--bar) - 8px)
+  }
   #credits .projects p a{display:flex;width:fit-content}
   #credits .projects p{margin-bottom:6px}
   .entry{font-size:21px;gap:10px}
@@ -150,5 +159,5 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   .leaves{transform-origin:top}
   section .book-nav{position:sticky;bottom:var(--consent);background:var(--navy);z-index:3;padding:6px 0;gap:4px}
   @media(max-height:32.5em){section .book-nav{position:static}}
-  .booklet section :is(a,summary){scroll-margin-bottom:100px}
+  .booklet section :is(a,summary),.book-index a{scroll-margin-bottom:100px}
 }
