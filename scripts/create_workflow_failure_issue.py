@@ -31,29 +31,34 @@ def sanitize_string(s):
     return s.strip()
 
 def find_open_issue(title):
-    """Return the number of the open issue titled exactly `title`, None if
-    there is none, or raise RuntimeError if the lookup fails.
+    """Return the lowest number among open issues titled exactly `title`, None
+    if there is none, or raise RuntimeError if the lookup fails.
 
-    The search only narrows the list: it matches words, so near titles such as
-    "Curated Resources Processing" and "Curated Resources Validation" are both
-    returned, and the exact comparison below picks the right one.
+    Reads every page of open issues from the REST API rather than the search
+    index, which can lag behind a just-opened issue and caps results at 100.
+    The REST list includes pull requests, so those are skipped.
     """
     result = subprocess.run(
-        ['gh', 'issue', 'list',
-         '--state', 'open',
-         '--search', f'"{title}" in:title',
-         '--json', 'number,title',
-         '--limit', '100'],
+        ['gh', 'api', '--paginate', '--slurp',
+         'repos/{owner}/{repo}/issues?state=open&per_page=100'],
         capture_output=True,
         text=True,
     )
     if result.returncode != 0:
-        raise RuntimeError(f"gh issue list exited {result.returncode}: {result.stderr.strip()}")
+        raise RuntimeError(f"gh api exited {result.returncode}: {result.stderr.strip()}")
     try:
-        issues = json.loads(result.stdout)
-        matches = [issue['number'] for issue in issues if issue['title'] == title]
-    except (ValueError, TypeError, KeyError) as e:
-        raise RuntimeError(f"unexpected gh issue list output: {e}") from e
+        pages = json.loads(result.stdout)
+    except ValueError as e:
+        raise RuntimeError(f"gh api returned invalid JSON: {e}") from e
+    if not isinstance(pages, list) or not all(isinstance(page, list) for page in pages):
+        raise RuntimeError("gh api did not return a list of issue pages")
+    matches = []
+    for issue in (issue for page in pages for issue in page):
+        if not (isinstance(issue, dict) and isinstance(issue.get('number'), int)
+                and isinstance(issue.get('title'), str)):
+            raise RuntimeError(f"unexpected issue in gh api output: {str(issue)[:200]}")
+        if 'pull_request' not in issue and issue['title'] == title:
+            matches.append(issue['number'])
     return min(matches) if matches else None
 
 
