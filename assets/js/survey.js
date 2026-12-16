@@ -58,7 +58,6 @@ if (form) {
   const body = form.querySelector('.gform-body');
   const button = form.querySelector('.gform-submit');
   const status = form.querySelector('.gform-status');
-  const other = form.querySelector('input[name=reasons][value=Other]');
   const text = (name) => form.elements[name].value.trim();
   const from = fromPage();
   let proof;
@@ -71,28 +70,19 @@ if (form) {
     });
   };
 
-  const answers = () => {
-    const reasons = [...form.querySelectorAll('input[name=reasons]:checked')].map((box) => box.value);
-    return {
-      type: 'site_survey',
-      ts: Date.now(),
-      from_page: from,
-      reasons,
-      reasons_other: other.checked ? text('reasons_other') : '',
-      found: form.elements.found.value,
-      looking_for: text('looking_for'),
-      ease: form.elements.ease.value,
-      difficulties: text('difficulties'),
-      role: form.elements.role.value,
-      anything_else: text('anything_else'),
-    };
-  };
-
-  form.addEventListener('input', (event) => {
-    // Typing another reason ticks "Other".
-    if (event.target.name === 'reasons_other' && event.target.value.trim()) other.checked = true;
-    refresh();
+  const answers = () => ({
+    type: 'site_survey',
+    ts: Date.now(),
+    from_page: from,
+    found: form.elements.found.value,
+    looking_for: text('looking_for'),
+    ease: form.elements.ease.value,
+    difficulties: text('difficulties'),
+    role: form.elements.role.value,
+    anything_else: text('anything_else'),
   });
+
+  form.addEventListener('input', refresh);
 
   form.addEventListener('click', (event) => {
     if (!event.target.matches('.gform-clear')) return;

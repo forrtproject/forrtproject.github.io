@@ -3,22 +3,14 @@
      "site_survey" tab. The form asks for nothing that identifies a visitor.
 
      Usage: {{< site_survey >}} */}}
-{{ $reasons := slice "Teaching materials" "Learning about open science" "Replication research, such as FReD or FLoRA" "The glossary" "Joining or contributing to FORRT" }}
 {{ $found := slice "Yes" "Partly" "No" "I was just browsing" }}
 {{ $roles := slice "Student" "Educator or teacher" "Researcher" "Research support or library staff" "Other" }}
 <form class="gform site-survey" data-survey-key="{{ site.Params.survey.key }}">
   <div class="gform-body">
-    <fieldset class="gform-question">
-      <legend class="gform-title">1. What brought you to forrt.org today?</legend>
-      <p class="gform-help">Tick all that apply.</p>
-      {{ range $reasons }}
-      <label class="gform-option"><input type="checkbox" name="reasons" value="{{ . }}"><span>{{ . }}</span></label>
-      {{ end }}
-      <div class="gform-option gform-other">
-        <label><input type="checkbox" name="reasons" value="Other"><span>Other:</span></label>
-        <input class="gform-input" type="text" name="reasons_other" aria-label="Other reason" maxlength="500">
-      </div>
-    </fieldset>
+    <div class="gform-question">
+      <label class="gform-title" for="survey-looking-for">1. What brought you to forrt.org today? What were you looking for?</label>
+      <textarea class="gform-input" id="survey-looking-for" name="looking_for" rows="3" maxlength="2000"></textarea>
+    </div>
 
     <fieldset class="gform-question">
       <legend class="gform-title">2. Did you find what you were looking for? <span class="gform-required">*</span></legend>
@@ -26,11 +18,6 @@
       <label class="gform-option"><input type="radio" name="found" value="{{ . }}" required><span>{{ . }}</span></label>
       {{ end }}
     </fieldset>
-
-    <div class="gform-question">
-      <label class="gform-title" for="survey-looking-for">What were you looking for?</label>
-      <textarea class="gform-input" id="survey-looking-for" name="looking_for" rows="2" maxlength="2000"></textarea>
-    </div>
 
     <fieldset class="gform-question">
       <legend class="gform-title">3. How easy was the site to use?</legend>

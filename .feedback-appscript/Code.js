@@ -16,8 +16,7 @@
  *     demographics_other, additional_comments, url, ts }.
  *
  *   - Website survey (`type: "site_survey"`, /website-survey/):
- *     sheet "site_survey" — { from_page, reasons:[], reasons_other, found,
- *     looking_for, ease, difficulties, role, anything_else, ts, pow_salt,
+ *     sheet "site_survey" — { from_page, looking_for, found, ease, difficulties, role, anything_else, ts, pow_salt,
  *     pow_nonce }. Rows without a valid proof of work are dropped (_validProof).
  *
  * Sheets are created automatically (with headers) on first submission.
@@ -120,7 +119,7 @@ function _handleAdoptingFeedback(data) {
 function _handleSiteSurvey(data) {
   if (!_validProof(data)) return _json({ ok: false, error: 'proof of work missing or reused' });
   var sheet = _getOrCreateSheet(SURVEY_SHEET_NAME, [
-    'received_at', 'ts', 'from_page', 'reasons', 'reasons_other', 'found', 'looking_for',
+    'received_at', 'ts', 'from_page', 'looking_for', 'found',
     'ease', 'difficulties', 'role', 'anything_else',
   ]);
 
@@ -128,10 +127,8 @@ function _handleSiteSurvey(data) {
     new Date(),                        // received_at (server time)
     _cell(data.ts),                    // ts (client epoch ms)
     _cell(data.from_page),             // path of the forrt.org page the visitor came from, if any
-    _cell((data.reasons || []).join(', ')),
-    _cell(data.reasons_other),
+    _cell(data.looking_for),           // what brought them and what they were looking for
     _cell(data.found),
-    _cell(data.looking_for),
     _cell(data.ease),                  // 1 (very difficult) to 5 (very easy)
     _cell(data.difficulties),
     _cell(data.role),
