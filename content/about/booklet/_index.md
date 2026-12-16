@@ -4,11 +4,14 @@ type: booklet
 url: /booklet/
 aliases: [/about/booklet/]
 summary: An illustrated introduction to FORRT’s work in open research, education, social justice and community building.
+cover_title: Integrating open science into education & research
+organisation: Framework for Open and Reproducible Research Training
+since: Since 2018
 intro: We’re a community of researchers and educators bringing open science into teaching and research.
 pdf: /files/FORRT_Booklet(A5).pdf
 
 # The web booklet is the working copy. Keep id stable for shared links.
-# An area gets a fold on the cover. Other spreads get a link below it.
+# The four areas have a numbered tab and an illustration named area-{id}-bricks.webp.
 # Each project has a short description and optional Markdown under "more".
 spreads:
   - id: education
@@ -145,20 +148,20 @@ spreads:
     lead: This is the current edition. The 2025 print version may differ.
     projects:
       - title: Created by
-        text: "[Iris Smal](https://orcid.org/0000-0003-4511-9008) (University of Amsterdam)"
+        text: "[Iris Smal on ORCID](https://orcid.org/0000-0003-4511-9008) (University of Amsterdam)"
       - title: Writing, editing and review
-        text: "[Flavio Azevedo](https://orcid.org/0000-0001-9000-8513) (Utrecht University)"
+        text: "[Flavio Azevedo on ORCID](https://orcid.org/0000-0001-9000-8513) (Utrecht University)"
       - title: Writing
         text: Sofie Smal
       - title: Review
         text: |
-          [Sarah Sauve](https://orcid.org/0000-0003-1194-0113) (University of Lincoln)
+          [Sarah Sauve on ORCID](https://orcid.org/0000-0003-1194-0113) (University of Lincoln)
 
-          [Lukas Röseler](https://orcid.org/0000-0002-6446-1901) (University of Münster)
+          [Lukas Röseler on ORCID](https://orcid.org/0000-0002-6446-1901) (University of Münster)
 
-          [John Shaw](https://orcid.org/0000-0003-3190-6772) (Edge Hill University)
+          [John Shaw on ORCID](https://orcid.org/0000-0003-3190-6772) (Edge Hill University)
 
-          [Sara Middleton](https://orcid.org/0000-0001-5307-8029) (Utrecht University)
+          [Sara Middleton on ORCID](https://orcid.org/0000-0001-5307-8029) (Utrecht University)
     action: Send feedback on the booklet
     url: /submit/
 ---

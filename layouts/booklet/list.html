@@ -1,47 +1,62 @@
 {{ define "main" }}
 {{ $spreads := .Params.spreads }}
-<div class="booklet" id="cover">
-  <h1>{{ .Title }}</h1>
-  <div class="book-cover">
-    <p>{{ .Params.intro }}</p>
-    <nav class="folds" aria-label="FORRT’s four areas">
-      {{ range where $spreads "area" "!=" nil }}
-        {{ $img := resources.Get (printf "images/area-%s-bricks.webp" .id) }}
-        <a class="paper paper-{{ .area }}" href="#{{ .id }}">
-          <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
-          <span class="fold-title">{{ .title }}</span>
-          <span class="fold-preview">{{ .preview }}</span>
-          <span class="fold-arrow" aria-hidden="true">→</span>
-        </a>
-      {{ end }}
-    </nav>
-    <nav class="book-links" aria-label="More in the booklet">
-      {{ range where $spreads "area" nil }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}
-      <a href="{{ .Params.pdf }}" download>2025 print version (PDF)</a>
-    </nav>
-  </div>
-
-  {{ range $i, $spread := $spreads }}
-    <section class="spread{{ with .area }} paper-{{ . }}{{ end }}" id="{{ .id }}" tabindex="-1" aria-labelledby="{{ .id }}-title">
-      <nav class="book-nav" aria-label="Booklet pages">
-        <a href="#cover"><span aria-hidden="true">←</span> All areas</a>
-        <span>{{ add $i 1 }} of {{ len $spreads }}</span>
-        {{ with index $spreads (add $i 1) }}<a href="#{{ .id }}">Next <span aria-hidden="true">→</span></a>
-        {{ else }}<a href="{{ $.Params.pdf }}" download>2025 PDF ↓</a>{{ end }}
+{{ $feathers := .Resources.GetMatch "feathers.webp" }}
+<div class="booklet" style="--feathers:url('{{ $feathers.RelPermalink }}')">
+  <nav class="book-tools" aria-label="Booklet tools">
+    <a href="{{ "" | relLangURL }}"><span aria-hidden="true">←</span> forrt.org</a>
+    <a href="{{ .Params.pdf }}" download><span aria-hidden="true">↓</span> 2025 print version (PDF)</a>
+    <button type="button" hidden aria-label="Full screen" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg><span>Full screen</span></button>
+  </nav>
+  <h1 class="visually-hidden">{{ .Title }}</h1>
+  <div class="binding">
+    <div class="spread" id="cover" tabindex="-1">
+      <div class="leaves">
+        <div class="paper front">
+          {{ with resources.Get "images/logo-row.webp" }}<img class="imprint" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="FORRT">{{ end }}
+          <h2>{{ .Params.cover_title }}</h2>
+          <div class="scene">
+            {{ range slice "castle-still" "area-education-bricks" "area-community-bricks" }}
+              {{ with resources.Get (printf "images/%s.webp" .) }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">{{ end }}
+            {{ end }}
+          </div>
+          <p>{{ .Params.organisation }}<br>{{ .Params.since }}</p>
+        </div>
+        <nav class="book-index" id="contents" tabindex="-1" aria-labelledby="inside">
+          <h2 id="inside">{{ .Title }}</h2>
+          <p>{{ .Params.intro }}</p>
+          {{ range $i, $s := $spreads }}
+            <a href="#{{ .id }}" class="entry{{ with .area }} paper-{{ . }}{{ end }}">
+              {{ if .area }}
+                {{ with resources.Get (printf "images/area-%s-bricks.webp" .id) }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">{{ end }}
+              {{ end }}
+              <span>{{ .title }}{{ with .preview }}<small>{{ . }}</small>{{ end }}</span>
+              <span class="ordinal">{{ add $i 1 }}</span>
+            </a>
+          {{ end }}
+        </nav>
+      </div>
+      <nav class="book-nav" aria-label="Open the booklet">
+        <a class="show-index" href="#contents">Contents</a>
+        <a class="show-cover" href="#cover">Cover</a>
+        <a class="forward" href="#{{ (index $spreads 0).id }}">Start reading <span aria-hidden="true">→</span></a>
       </nav>
+    </div>
+
+    {{ range $i, $spread := $spreads }}
+    <section class="spread{{ with .area }} paper-{{ . }}{{ end }}" id="{{ .id }}" tabindex="-1" aria-labelledby="{{ .id }}-title">
       <div class="leaves">
         <div class="paper">
           {{ $img := resources.Get "images/castle-still.webp" }}
           {{ if .area }}{{ $img = resources.Get (printf "images/area-%s-bricks.webp" .id) }}{{ end }}
           {{ with .cover }}{{ $img = $.Resources.GetMatch . }}{{ end }}
-          <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
+          <img class="model" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
           <h2 id="{{ .id }}-title">{{ .title }}</h2>
           <p>{{ .lead }}</p>
         </div>
         <div class="projects">
           {{ range .projects }}
             <div>
-              {{ $host := (urls.Parse (.url | default "")).Host }}
+              {{ $host := strings.TrimPrefix "www." (urls.Parse (.url | default "")).Host }}
               <h3>
                 {{ if .url }}
                   <a href="{{ .url }}">{{ .title }}{{ if and $host (ne $host site.Params.doors.host) }} <span class="fas fa-external-link-alt" aria-hidden="true"></span><span class="visually-hidden"> (external site)</span>{{ end }}</a>
@@ -68,13 +83,18 @@
           <a class="book-action" href="{{ .url }}">{{ .action }}</a>
         </div>
       </div>
-      <nav class="book-nav" aria-label="Other chapters">
-        {{ if $i }}{{ with index $spreads (sub $i 1) }}<a href="#{{ .id }}"><span aria-hidden="true">←</span> {{ .title }}</a>{{ end }}
-        {{ else }}<a href="#cover"><span aria-hidden="true">←</span> All areas</a>{{ end }}
-        {{ with index $spreads (add $i 1) }}<a href="#{{ .id }}">{{ .title }} <span aria-hidden="true">→</span></a>
-        {{ else }}<a href="#cover">All areas <span aria-hidden="true">→</span></a>{{ end }}
+      <nav class="book-nav" aria-label="{{ .title }} navigation">
+        {{ if $i }}{{ with index $spreads (sub $i 1) }}<a class="previous" href="#{{ .id }}"><span aria-hidden="true">←</span> Previous</a>{{ end }}
+        {{ else }}<a class="previous" href="#cover"><span aria-hidden="true">←</span> Cover</a>{{ end }}
+        <a href="#contents">Contents</a>
+        <span class="position">{{ add $i 1 }} of {{ len $spreads }}</span>
+        {{ with index $spreads (add $i 1) }}<a class="forward" href="#{{ .id }}">Next <span aria-hidden="true">→</span></a>
+        {{ else }}<a class="forward" href="#cover">Cover <span aria-hidden="true">↺</span></a>{{ end }}
       </nav>
     </section>
-  {{ end }}
+    {{ end }}
+  </div>
 </div>
+{{ $js := resources.Get "js/booklet.js" | js.Build (dict "minify" true "target" "es2019") | fingerprint "md5" }}
+<script src="{{ $js.RelPermalink }}" defer></script>
 {{ end }}
