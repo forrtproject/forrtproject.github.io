@@ -27,7 +27,7 @@ FReD draws on published replication projects, community submissions, and literat
 
 Use the Explorer to compare effect sizes, view forest plots, and see how the same replication can be classified under different definitions of success. The codebook explains how the authors’ reported outcomes and statistical information are represented. The [guide to assessing replication success](https://forrt.org/fred/articles/success_criteria.html) explains what each criterion measures.
 
-Rows can share the same sample or original effect, so account for dependencies when combining results. The entries reflect the studies and effects the collection process found and selected. Replication rates calculated from these entries describe the collection.
+Rows can share the same sample or original effect, so account for dependencies when combining results. Replication rates calculated from FReD describe the studies collected, not the literature as a whole.
 
 ## How to cite
 

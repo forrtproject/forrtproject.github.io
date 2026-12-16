@@ -1,6 +1,6 @@
 ---
 title: "FORWARD: A UNESCO Decade of Science Programme"
-subtitle: "FORRT: Framework for Open and Reproducible Research Training"
+subtitle: "FORRT for World Development"
 summary: "FORRT is one of the few initiatives worldwide to be formally endorsed as a Programme of the International Decade of Sciences for Sustainable Development (IDSSD, 2024–2033), led by UNESCO and the United Nations (UN). This endorsement reflects the highest level of UN policy recognition and positions FORRT’s work in Education & Pedagogy (Curriculum Hub), Metascience & Research (Replication Hub) and Social Justice & DEIA as an essential contribution to the UN’s strategy for achieving the Sustainable Development Goals (SDGs)."
 authors: ['FORRT']
 tags: []
@@ -38,5 +38,3 @@ The FORRT community is already hard at work producing tools, guidelines, recomme
 <a href="https://www.un-sciences-decade.org/en/endorsed-activities/forward-forrt-world-development-fostering-open-research-reproducibility-worldwide-accessible?hub=63" class="" style="font-size:0.7rem;">
   Read the Official Announcement of FORWARD by the UNESCO Science Decade
 </a>
-
-![FORWARD](unesco_recognition.webp)

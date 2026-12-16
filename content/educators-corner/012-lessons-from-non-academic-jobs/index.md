@@ -57,4 +57,4 @@ I originally went into academia because I loved this process of learning and dev
 
 ***
 
-*Editor's note: The present text is an adapted and expanded version of the widely shared [Twitter thread](https://twitter.com/karo_urb/status/1529784303885885441) by Karolina which resonated with so many of us. We invited the author if she would be willing to adapt & expand her thread to an Open Scholarship audience.* 
+*Editor's note: Adapted and expanded from a [Twitter thread](https://twitter.com/karo_urb/status/1529784303885885441) by Karolina Urbanska.* 

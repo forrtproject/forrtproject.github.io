@@ -8,14 +8,12 @@ phone_toc: false
 <div class="lessonbank-flow">
 <div class="lessonbank-intro">
 
-This lesson bank has been developed by FORRT (Framework for Open and Reproducible Research) in order to promote {{< term "Open Scholarship" >}} and Neurodiversity in academia. The materials raise awareness of some of the most recent debates relating to science and invite students engage in epistemological discussions and to reflect on the core values of {{< term "Open Science" >}}.
+This lesson bank has been developed by FORRT (Framework for Open and Reproducible Research Training) in order to promote {{< term "Open Scholarship" >}} and Neurodiversity in academia. The materials raise awareness of some of the most recent debates relating to science and invite students to engage in epistemological discussions and to reflect on the core values of {{< term "Open Science" >}}.
 
 </div>
 <div class="lessonbank-aside">
 
 ## Created by Team Neurodiversity
-
-Teaching materials created by FORRT's Team Neurodiversity for university courses and seminars.
 
 <ul class="lessonbank-aside-links">
   <li><a href="../neurodiversity/">Explore Team Neurodiversity</a></li>

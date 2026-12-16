@@ -2,9 +2,8 @@
 title: "List of Large-Scale Replication Projects"
 url: "/replication-hub/large-scale-replication-projects/"
 date: 2023-09-09
+summary: "Completed and ongoing large-scale projects summarising replication and computational reproducibility efforts across sciences and humanities."
 ---
-
-Here you can find a list of completed and ongoing projects that summarize replication efforts throughout sciences and humanities.
 
 <table>
   <thead>
