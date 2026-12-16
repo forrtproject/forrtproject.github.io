@@ -35,8 +35,6 @@ links:
   url: https://www.youtube.com/watch?v=k4MJkLR-rvw
 - name: Course technicals
   url: https://youtu.be/vi1BxZ1MIaE
-- name: Interview (pdf)
-  url: JS-interview.pdf
 url_code: ""
 url_pdf: ""
 url_slides: ""
@@ -133,7 +131,6 @@ See Julia’s response to all these technical questions in this great video she 
 * [OSF Component in Pedagogies with all Julia's course materials and assignments](https://osf.io/zpb8a/)
 * [YouTube video on technical details of her course](https://youtu.be/vi1BxZ1MIaE)
 * [Teaser for Julia’s Psychology course on “Psychology's credibility revolution](https://www.youtube.com/watch?v=k4MJkLR-rvw)
-* [The .pdf version of this page, with Julia's answers from the community's question](JS-interview.pdf)
 
 <br>
 

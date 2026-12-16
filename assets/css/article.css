@@ -444,9 +444,11 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
   .article-layout .lesson-quick-bar{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;padding:10px 14px;background:var(--jus-bg);border-radius:var(--r-small)}
   .article-layout .lesson-quick-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--jus);text-decoration:underline;text-underline-offset:3px}
   .article-layout .lesson-quick-link:hover{color:var(--ink)}
+  /* With no byline the head has no bottom margin, so the bar would touch the contents panel. */
+  .article-layout .article-head:has(.byline:empty):has(.lesson-quick-bar){margin-bottom:22px}
 }
 .article-type-neurodiversity-lessonbank .article-style blockquote{background:var(--jus-bg)}
-.article-layout .article-style .lesson-objectives{margin:0 0 28px;padding:18px 22px;background:var(--jus-bg);border-inline-start:4px solid var(--jus);border-radius:var(--r-small)}
+.article-layout .article-style .lesson-objectives{margin:0 0 28px;padding:18px 22px;background:var(--plan-bg);border-inline-start:4px solid var(--plan);border-radius:var(--r-small)}
 .article-layout .article-style .lesson-objectives h2{margin:0 0 10px;font-size:22px;line-height:1.2}
 .article-layout .article-style .lesson-objectives ul{margin:0;padding-inline-start:1.3em}
 .article-layout .article-style .lesson-objectives li:last-child{margin-bottom:0}
@@ -515,6 +517,56 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 .article-layout .article-style .lesson-reading p,.article-layout .article-style .lesson-reading li{font-size:16px;line-height:1.5;overflow-wrap:anywhere}
 .article-layout .article-style .lesson-reading p:last-child,.article-layout .article-style .lesson-reading ul:last-child{margin-bottom:0}
 .article-layout .post-nav-lesson{margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
+
+/* A lesson plan, in the lesson bank or among the lesson plans: its facts as label and value, then its activities as a
+   table of time, activity and instructor notes. On a wide screen the table also takes the room beside the reading
+   column; on phones and tablets each row stacks, its time first. Education's colour, or social justice's in the lesson bank. */
+.article-layout{--plan:var(--edu);--plan-bg:var(--edu-bg)}
+.article-type-neurodiversity-lessonbank{--plan:var(--jus);--plan-bg:var(--jus-bg)}
+.article-layout .article-style .plan-intro{margin:-6px 0 18px;font-size:17px;color:var(--soft)}
+.article-layout .article-style .plan-facts{margin:0 0 28px;max-width:calc(var(--measure) + 2.6em);font-size:17px;line-height:1.5}
+.article-layout .article-style .plan-facts>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.article-layout .article-style .plan-facts>div:last-child{border-bottom:1px solid var(--line)}
+.article-layout .article-style .plan-facts dt{margin:0;font-weight:600;color:var(--plan)}
+.article-layout .article-style .plan-facts dd{margin:0;overflow-wrap:anywhere}
+.article-layout .article-style .plan-facts :is(p,li){font-size:inherit;line-height:inherit;max-width:none}
+.article-layout .article-style .plan-facts :is(ul,ol){margin:0 0 8px;padding-inline-start:1.2em;max-width:none}
+.article-layout .article-style .plan-facts dd>:last-child{margin-bottom:0}
+.article-layout .article-style .plan-table{display:table;table-layout:fixed;width:100%;max-width:none;margin:0 0 32px;overflow:visible;font-size:16px;line-height:1.5;border-collapse:collapse}
+.article-layout .article-style .plan-table :is(th,td){padding:12px 14px;vertical-align:top;text-align:start;border:0;border-bottom:1px solid var(--line)}
+.article-layout .article-style .plan-table thead th{padding-block:10px;background:var(--plan-bg);font-weight:600;color:var(--ink)}
+.article-layout .article-style .plan-table thead th:first-child{border-start-start-radius:var(--r-small)}
+.article-layout .article-style .plan-table thead th:last-child{border-start-end-radius:var(--r-small)}
+.article-layout .article-style .plan-table thead th:first-child{width:8.5em}
+.article-layout .article-style .plan-table tbody th{font-weight:600;color:var(--plan)}
+/* A time cell that holds a list of steps or a note reads as text, not as one long label. */
+.article-layout .article-style .plan-table tbody th :is(li,p){font-weight:400}
+.article-layout .article-style .plan-table-wide-time thead th:first-child{width:13em}
+.article-layout .article-style .plan-table :is(p,li){font-size:inherit;line-height:inherit;max-width:none}
+.article-layout .article-style .plan-table p{margin:0 0 10px}
+.article-layout .article-style .plan-table :is(ul,ol){margin:0 0 10px;padding-inline-start:1.2em;max-width:none}
+.article-layout .article-style .plan-table li{margin:0 0 4px}
+.article-layout .article-style .plan-table td>:last-child{margin-bottom:0}
+.article-layout .article-style .plan-table blockquote{margin:0 0 10px;padding:10px 14px;font-size:inherit;background:var(--surface)}
+.article-layout .article-style .plan-table a{overflow-wrap:anywhere}
+.article-layout .article-style .plan-table img{display:block;width:100%;max-width:560px;height:auto;margin:6px 0 4px;border:1px solid var(--line);border-radius:var(--r-small);background:#fff}
+@media(min-width:1061px){
+  /* The reading layout is 980 px wide and centred, so the table may run into the margin beyond it. */
+  .article-layout .article-style .plan-table{width:calc(100% + min(240px,(100vw - 980px) / 2 - 48px))}
+}
+@media(max-width:1000px){
+  .article-layout .article-style .plan-table,.article-layout .article-style .plan-table :is(tbody,tr,th,td){display:block;width:auto}
+  .article-layout .article-style .plan-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .article-layout .article-style .plan-table tr{margin:0 0 16px;padding:14px 16px;background:var(--surface);border-inline-start:4px solid var(--plan);border-radius:var(--r-small)}
+  .article-layout .article-style .plan-table :is(th,td){padding:0;border:0}
+  .article-layout .article-style .plan-table tbody th{margin:0 0 8px;font-size:17px}
+  .article-layout .article-style .plan-table td+td{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .article-layout .article-style .plan-table td:empty{display:none}
+  .article-layout .article-style .plan-table td::before{content:attr(data-label);content:attr(data-label) / "";display:block;margin:0 0 4px;font-size:15px;font-weight:600;color:var(--soft)}
+}
+@media(max-width:560px){
+  .article-layout .article-style .plan-facts>div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
 
 /* A tool page's direct actions, under its title (page_actions). */
 .article-layout .page-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}

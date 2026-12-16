@@ -5,8 +5,6 @@ build:
   list: never
 ---
 
-The full guide is also available as a [PDF download](/files/NowhereLab_PhD_Survival_Guide.pdf).
-
 ## Introduction
 
 This guide has been written by [Nowhere Lab](/nowherelab/). Nowhere Lab is an online community for people who would like the lab meeting experience but don't currently have one. We hold weekly meetings and have an active Slack. We have members from across all populated continents and career stages: masters students, PhD students, postdocs, faculty members, and people working outside of academia. We often have conversations where people who have done a PhD share advice with members who are considering one. We decided to share this advice openly, in the hope that it will help people who are considering embarking on a PhD or have just started. The diversity of Nowhere Lab makes our advice broadly applicable to a variety of situations, and so many of the points would also be relevant to those considering/doing a masters too, or other early career researchers. Some points will be useful to anyone who is working or studying! So, in short — if this guide is useful for you, then it's for you.

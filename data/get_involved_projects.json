@@ -30,7 +30,7 @@
     {
       "order": 40,
       "name": "Re-SearchTerms",
-      "link": "/apps/re-searchterms.html",
+      "link": "/re-searchterms/",
       "description": "Re-SearchTerms is an interactive app that helps researchers and educators explore open-science terms and their various definitions across multiple sources. We welcome contributors to help expand the database, enrich the app's features, and refine the interface.",
       "slack": "",
       "contact_name": "Anna Leung",
@@ -38,8 +38,8 @@
     },
     {
       "order": 50,
-      "name": "Mapping Open Science Initiatives",
-      "link": "/mapping_os/",
+      "name": "Mapping Open Science Communities",
+      "link": "/mapping-os/",
       "description": "A global effort to systematically identify, map, and connect Open Science organisations across disciplines and regions. Volunteers help with desk research, taxonomy work, and visualisation.",
       "slack": "",
       "contact_name": "Flavio Azevedo",
@@ -69,7 +69,7 @@
       "link": "",
       "description": "Team Feedback is developing a community-maintained e-book mapping and critically evaluating feedback mechanisms across disciplines and regions.",
       "slack": "",
-      "contact_name": "Thomas Rhys-Evans",
+      "contact_name": "Thomas Rhys Evans",
       "contact_email": "thomas.evans@greenwich.ac.uk"
     },
     {

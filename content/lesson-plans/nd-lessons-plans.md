@@ -54,7 +54,7 @@ subtitle = ""
 <!-- Layout (assets/css/sections.css, "Lesson plans"): on a wide screen the introduction, with a pale education
      panel beside it holding the way into the whole collection and the quieter routes for writing a plan and for
      feedback; on a phone the lessons follow the introduction straight away and that panel comes after them. The
-     effect sizes plan leads the OSF plans with its teaching sequence, taken from LessonPlans1.pdf, and its first page.
+     effect sizes plan leads the OSF plans with its teaching sequence, taken from its lesson plan page, and the first page of its original PDF.
      Then the external plans beside the PhD workshop, contributing beside feedback, the filterable pedagogical
      activities with their credit and additional resources, and the background. -->
 <div class="lesson-plan-top">
@@ -62,7 +62,7 @@ subtitle = ""
 
 ## Topics
 
-You can find *all lesson plans* in FORRT's OSF repository, and here's one example about [Interpreting effect sizes and confidence intervals](LessonPlans1.pdf) and another on [Prediction Markets](LessonPlans2.pdf).
+You can find *all lesson plans* in FORRT's OSF repository, and here's one example about [Interpreting effect sizes and confidence intervals](/lesson-plans/effect-sizes-confidence-intervals/) and another on [Prediction Markets](/lesson-plans/prediction-markets/).
 
 Each has suitable context: (e.g., entry-level/undergraduate/postgraduate), total time: (e.g., 1 hour, 2 hours, 1 day, etc.), pre-requisites, related resources (e.g. slides, assignment materials, lecture recordings, etc), learning outcomes, broken down per activity length (10min, 30min, etc.). Here are all the topics for which we have prepared Lesson Plans so far:
 
@@ -92,7 +92,7 @@ Browse all lesson plans | The full collection in FORRT's OSF repository | https:
 <div><dt>Suitable context</dt><dd>Undergraduate students/possibly postgraduate</dd></div>
 <div><dt>Total time</dt><dd>~ 1 hour</dd></div>
 </dl>
-<p class="lesson-plan-open"><a href="LessonPlans1.pdf">Open the whole plan (PDF)</a></p>
+<p class="lesson-plan-open"><a href="/lesson-plans/effect-sizes-confidence-intervals/">Open the whole plan</a></p>
 </div>
 <div class="lesson-plan-sequence">
 <h4>Teaching sequence</h4>
@@ -104,7 +104,7 @@ Browse all lesson plans | The full collection in FORRT's OSF repository | https:
 </ol>
 <p class="lesson-plan-extra"><strong>Extra seminar (e.g. 1 hour):</strong> Tutorial on how to compute Cohen’s d and confidence intervals in R</p>
 </div>
-<figure class="lesson-plan-sample"><a href="LessonPlans1.pdf"><img src="LessonPlansTemplate.webp" alt="The first page of the lesson plan on interpreting effect sizes and confidence intervals: a table giving the suitable context, total time, prerequisites, related resources and learning outcomes, then the activities with their timings and instructor notes." width="1218" height="1530" loading="lazy"></a><figcaption>The first page, in the template’s format.</figcaption></figure>
+<figure class="lesson-plan-sample"><a href="/lesson-plans/effect-sizes-confidence-intervals/"><img src="LessonPlansTemplate.webp" alt="The first page of the lesson plan on interpreting effect sizes and confidence intervals: a table giving the suitable context, total time, prerequisites, related resources and learning outcomes, then the activities with their timings and instructor notes." width="1218" height="1530" loading="lazy"></a><figcaption>The first page, in the template’s format.</figcaption></figure>
 </div>
 
 - [Registered Replication Report](https://osf.io/2znr4/)
@@ -136,16 +136,18 @@ Browse all lesson plans | The full collection in FORRT's OSF repository | https:
 </div>
 <div class="lesson-plan-nd-pdfs">
 
-#### Lesson plans (PDF) with companion texts
+#### Lesson plans with companion texts
 
-- [The myth of the normality: How neurodiversity dismantles the generalisability crisis](../neurodiversity-lessonbank/Lesson_Plans/The_myth_of_the_normality_How_neurodiversity_dismantles_the_generalisability_crisis.pdf)
+- [The myth of the normality: How neurodiversity dismantles the generalisability crisis](../neurodiversity-lessonbank/myth-of-normality/)
   <span class="lesson-plan-texts">Companion texts: [AMA Journal of Ethics](https://journalofethics.ama-assn.org/article/myth-normal-brain-embracing-neurodiversity/2015-04) · [Behavioral and Brain Sciences](https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/abs/generalizability-crisis/AD386115BA539A759ACB3093760F4824)</span>
-- [Neurodiversity Culture and Teaching](../neurodiversity-lessonbank/Lesson_Plans/Neuro_para.pdf)
+- [Neurodiversity Culture and Teaching](../neurodiversity-lessonbank/neurodiversity-culture-teaching/)
   <span class="lesson-plan-texts">Companion text: [Academic Exchange Quarterly](http://web.archive.org/web/20240802211120/https://www.rapidintellect.com/AEQweb/ed-5971.pdf)</span>
-- [Avoiding ableist language to diversify OS](../neurodiversity-lessonbank/Lesson_Plans/Avoiding_ableist%20language_to_diversify_open_scholarship.pdf)
+- [Avoiding ableist language to diversify OS](../neurodiversity-lessonbank/avoiding-ableist-language/)
   <span class="lesson-plan-texts">Companion text: [Autism in Adulthood](https://doi.org/10.1089/aut.2020.0014)</span>
-- [How can Open Scholarship address structural ableism and racism?](../neurodiversity-lessonbank/Lesson_Plans/How_can_we_Open%20Scholarship_to_address_the%20structural_ableism_and_racism_in_our_society.pdf)
+- [How can Open Scholarship address structural ableism and racism?](../neurodiversity-lessonbank/structural-ableism-racism/)
   <span class="lesson-plan-texts">Companion texts: [Psychological Science Agenda](https://web.archive.org/web/20210603040606/https://www.apa.org/science/about/psa/2019/02/open-science) · [Disability and Rehabilitation](https://doi.org/10.1080/09638288.2023.2173315)</span>
+- [Diversity in open scholarship from a neurodivergent perspective](../neurodiversity-lessonbank/neurodivergent-perspective/)
+  <span class="lesson-plan-texts">Companion text: [Bridging Neurodiversity and Open Scholarship (MetaArXiv)](https://doi.org/10.31222/osf.io/k7a9p)</span>
 
 </div>
 </div>
@@ -156,7 +158,7 @@ Browse all lesson plans | The full collection in FORRT's OSF repository | https:
 
 ### For PhD researchers
 
-- [Open Research in Practice: Building Confidence to Act, Community to Thrive and Skills for Life](LessonPlan_OpenResearchPhD.pdf) <span class="lesson-plan-kind">Lesson plan (PDF)</span>
+- [Open Research in Practice: Building Confidence to Act, Community to Thrive and Skills for Life](/lesson-plans/open-research-phd/)
   <span class="lesson-plan-texts">Also: [editable Word version](LessonPlan_OpenResearchPhD.docx) · [workshop slides on OSF](https://osf.io/82t9c/overview) · Abbie Cahoon describes how the workshop was designed and evaluated in [an Educators' Corner post](/educators-corner/025-active-learning-open-research-phd/)</span>
 
 </section>
