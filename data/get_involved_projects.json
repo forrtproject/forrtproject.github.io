@@ -30,7 +30,7 @@
     {
       "order": 40,
       "name": "Re-SearchTerms",
-      "link": "/apps/re-searchterms.html",
+      "link": "/re-searchterms/",
       "description": "Re-SearchTerms is an interactive app that helps researchers and educators explore open-science terms and their various definitions across multiple sources. We welcome contributors to help expand the database, enrich the app's features, and refine the interface.",
       "slack": "",
       "contact_name": "Anna Leung",

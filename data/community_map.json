@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "summary": {
-    "total_contributors": 678,
-    "contributors_with_orcid": 545,
-    "mapped_contributors": 524,
+    "total_contributors": 679,
+    "contributors_with_orcid": 546,
+    "mapped_contributors": 525,
     "country_only_contributors": 4,
     "unresolved_orcid_contributors": 17,
     "coverage_pct": 77,
@@ -13,7 +13,7 @@
     "city_countries": 57,
     "continents": 6,
     "sources": {
-      "orcid_current": 437,
+      "orcid_current": 438,
       "openalex": 79,
       "orcid_past": 8
     }
@@ -792,6 +792,15 @@
       "count": 2,
       "lat": 49.23262,
       "lon": 7.00982
+    },
+    {
+      "city": "Seville",
+      "country": "Spain",
+      "country_code": "ES",
+      "label": "Seville, Spain",
+      "count": 2,
+      "lat": 37.38283,
+      "lon": -5.97317
     },
     {
       "city": "St Louis",
@@ -2052,15 +2061,6 @@
       "count": 1,
       "lat": 2.9516,
       "lon": 101.843
-    },
-    {
-      "city": "Seville",
-      "country": "Spain",
-      "country_code": "ES",
-      "label": "Seville, Spain",
-      "count": 1,
-      "lat": 37.38283,
-      "lon": -5.97317
     },
     {
       "city": "Shanghai",

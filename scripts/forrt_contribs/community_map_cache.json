@@ -5358,6 +5358,16 @@
       "lat": 48.85341,
       "lon": 2.3488,
       "checked": "2026-12-15"
+    },
+    "0009-0005-7864-0651": {
+      "status": "city",
+      "source": "orcid_current_employment",
+      "city": "Seville",
+      "country": "Spain",
+      "country_code": "ES",
+      "lat": 37.38283,
+      "lon": -5.97317,
+      "checked": "2026-12-16"
     }
   },
   "geo": {
@@ -8042,6 +8052,13 @@
         "country_code": "GB",
         "lat": 53.38297,
         "lon": -1.4659
+      },
+      "https://ror.org/03yxnpp24": {
+        "city": "Seville",
+        "country": "Spain",
+        "country_code": "ES",
+        "lat": 37.38283,
+        "lon": -5.97317
       }
     },
     "grid": {
