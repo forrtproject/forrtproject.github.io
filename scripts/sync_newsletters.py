@@ -68,7 +68,7 @@ EXECUTABLE = re.compile(r"<\s*(script|iframe|object|embed|form)\b|\son\w+\s*=|ja
 IMG_TAG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
 # Preview text that only says the email is FORRT's newsletter ("This is FORRT's newsletter informing the
 # larger community about our activities") is left out of the meta description.
-STOCK_PREVIEW = re.compile(r"newsletter\b.*\binform", re.IGNORECASE)
+STOCK_PREVIEW = re.compile(r"newsletter (?:informing|to inform) the larger community about our activities", re.IGNORECASE)
 DESCRIPTION = re.compile(r'(<meta name="description" content="The FORRT newsletter for \w+ \d{4}\.) ([^"]*)(">)')
 
 

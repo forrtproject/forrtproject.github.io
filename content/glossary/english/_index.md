@@ -1,6 +1,6 @@
 ---
 title: Glossary
-# Meta description: the lede in layouts/glossary/list.html.
+# Meta description: this front-matter description (kept separately from the lede in layouts/glossary/list.html).
 description: "Community-written definitions of open scholarship terms."
 toc: true
 # View.

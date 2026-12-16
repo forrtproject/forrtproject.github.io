@@ -24,6 +24,8 @@ def summarise(desc: str) -> str:
     """The description's leading sentences that fit in SUMMARY_MAX characters; if the first sentence
     is longer, its first clause, else a cut on a word boundary."""
     plain = " ".join(desc.replace("​", "").split())
+    if not plain:
+        return ""
     out = ""
     for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z\"“(])", plain):
         joined = f"{out} {sentence}".strip()

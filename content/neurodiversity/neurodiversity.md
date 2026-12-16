@@ -252,7 +252,7 @@ We are developing a lot of resources about neurodiversity in academia. Right now
 
 ### For academics
 
-{{< expand "Expand to read what we do and why" >}}
+{{< expand "Expand to read what we do and why (for academic audiences)" >}}
 
 #### What is Neurodiversity? {#what-is-neurodiversity-academics}
 

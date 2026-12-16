@@ -21,7 +21,7 @@
   status: "Published"
   journal_name: "Royal Society Open Science"
   authors: "Skubera, M., Korbmacher, M., Evans, T. R., Azevedo, F. & Pennington, C. R."
-  abstract: "The global landscape of Open Science initiatives within psychology. This postprint provides a systematic review of *187 initiatives*, categorized into procedural, structural, and community-based changes."
+  abstract: "The review outlines the global landscape of Open Science initiatives within psychology. This postprint covers *187 initiatives*, categorized into procedural, structural, and community-based changes."
   citation: "Skubera, M., Korbmacher, M., Evans, T. R., Azevedo, F. & Pennington, C. R. (2025). <strong>International initiatives to enhance awareness and uptake of open research in psychology: a systematic mapping review.</strong> <em>R. Soc. Open Sci.</em>, 12, 241726. https://doi.org/10.1098/rsos.241726"
   links:
     doi: "https://doi.org/10.1098/rsos.241726"
@@ -160,7 +160,7 @@
   status: "Published"
   journal_name: "BMC Research Notes"
   authors: "Azevedo, F., Liu, M., Pennington, C. R., Pownall, M., Evans, T. R., Parsons, S., Elsherif, M. M., Micheli, L., ... & FORRT"
-  abstract: "The need to integrate open scholarship principles into research training within higher education."
+  abstract: "This manuscript describes the need to integrate open scholarship principles into research training within higher education."
   citation: "Azevedo, F., Liu, M., Pennington, C. R., Pownall, M., Evans, T. R., Parsons, S., Elsherif, M. M., Micheli, L., ... & FORRT (2022). <strong>Towards a culture of open scholarship: The role of pedagogical communities.</strong> <em>BMC Research Notes</em>, 15(1), 1-5. https://doi.org/10.1186/s13104-022-05944-1"
   links:
     doi: "https://doi.org/10.1186/s13104-022-05944-1"
@@ -252,7 +252,7 @@
   status: "preprint"
   journal_name: "OSF Preprints"
   authors: "Azevedo, F., Parsons, S., Micheli, L., Strand, J. F., Rinke, E. M., Guay, S., Elsherif, M. M., Quinn, K. A., ... & FORRT"
-  abstract: "The importance of integrating open scholarship into higher education."
+  abstract: "This manuscript describes the importance of integrating open scholarship into higher education."
   citation: "Azevedo, F., Parsons, S., Micheli, L., Strand, J. F., Rinke, E. M., Guay, S., Elsherif, M. M., Quinn, K. A., ... & FORRT (2019). <strong>Introducing a framework for open and reproducible research training (FORRT).</strong> <em>OSF Preprints</em>. https://doi.org/10.31219/osf.io/bnh7p"
   links:
     doi: "https://doi.org/10.31219/osf.io/bnh7p"
