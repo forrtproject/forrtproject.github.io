@@ -48,7 +48,11 @@ spreads:
         url: /annotator/
         text: Check a reference against FORRT’s Library of Reproduction and Replication Attempts across the sciences and humanities.
         more: |
-          [FLoRA](/replication-hub/flora/) links papers to attempts to reproduce their results with the original data or replicate them with new data. [The FReD database](/replication-hub/fred/) records statistics for individual findings, mainly in psychology and related fields.
+          FLoRA links papers to attempts to reproduce their results with the original data or replicate them with new data. FReD records statistics for individual findings, mainly in psychology and related fields.
+
+          [Browse the FLoRA library](/replication-hub/flora/)
+
+          [Explore the FReD database](/replication-hub/fred/)
       - title: Replication handbook
         url: https://forrt.org/replication-handbook/
         text: Plan your own reproduction or replication, from choosing a study to publishing the results.

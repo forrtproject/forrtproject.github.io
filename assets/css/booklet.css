@@ -28,7 +28,7 @@
 .folds a:is(:focus-visible,:hover) .fold-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .book-links,.book-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
 .book-links{justify-content:center;margin-top:clamp(28px,4vh,52px)}
-.booklet :is(.book-links,.book-nav,h3,p) a,.book-action{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+.booklet :is(.book-links,.book-nav,h3) a,#credits p a,.projects details p a:only-child,.book-action{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
 .booklet :is(.book-links,p) a{text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
 .booklet :is(.book-links,.book-nav,h3,p) a:is(:hover,:focus-visible),.projects summary:is(:hover,:focus-visible){text-decoration:underline 2px;text-underline-offset:var(--u-offset)}
 
@@ -39,22 +39,25 @@
 .book-nav{justify-content:space-between;padding:8px 0;font-weight:600}
 .book-nav>a{gap:8px}
 .book-nav>a:last-child{margin-left:auto;text-align:right}
-.book-nav>span{margin:auto 0 auto auto;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}
+.book-nav:first-child{display:grid;grid-template-columns:1fr auto 1fr}
+.book-nav:first-child>a:first-child{justify-self:start}
+.book-nav>span{font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}
 .book-nav a span{font-size:24px}
-.leaves{display:grid;grid-template-columns:44% 56%;background:white;box-shadow:0 12px 24px #262d3514}
+.leaves{display:grid;grid-template-columns:44% 56%;filter:drop-shadow(0 10px 12px #262d351c)}
 .leaves .paper{padding:36px 9%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--ground,var(--foot));box-shadow:inset -24px 0 26px -30px #262d3552}
 .leaves img{object-fit:contain}
 .leaves .paper img{width:100%;height:clamp(210px,21vw,300px);filter:drop-shadow(0 10px 6px #262d3521)}
 .leaves h2{color:var(--tone);font-size:clamp(36px,3.8vw,56px);letter-spacing:-.03em;line-height:1.04;text-wrap:balance;margin:32px 0 14px}
 .leaves .paper p{margin:0;font-size:21px;text-wrap:pretty}
 .projects{background:white;box-shadow:inset 24px 0 26px -30px #262d3540;padding:clamp(24px,3vw,46px) 8%;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.projects h3{font-size:25px;color:var(--tone);margin:0;line-height:1.1}
+.projects h3{font-size:25px;margin:0;line-height:1.1}
+.projects h3,#credits .projects p{min-height:44px;align-content:center}
 .projects h3 a{color:var(--tone,var(--link));text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:.16em}
 .projects .fas{margin-left:8px;font-size:15px}
 .projects p{margin:0;text-wrap:pretty}
 .projects summary{min-height:44px;padding:10px 0;font-weight:600;color:var(--tone,var(--link));font-size:17px}
 .projects details p{margin-bottom:12px}
-.projects details a{display:block}
+.projects details>a{display:block}
 .book-action{align-self:flex-start;margin-top:10px;padding:10px 18px;border-radius:var(--r-small);background:var(--tone,var(--link));color:white;font-weight:600}
 .book-action:hover{color:white;background:var(--ink)}
 
@@ -100,10 +103,10 @@
   .folds img{transition:transform .22s}
   .folds a:is(:hover,:focus-visible) img{transform:translateY(-6px)}
   .spread:target .projects{transform-origin:left;animation:unfold .4s ease-out}
-  @keyframes unfold{from{transform:perspective(1400px) rotateY(62deg)}}
+  @keyframes unfold{from{transform:perspective(1400px) rotateY(54deg)}}
   @media(max-width:760px){
     .spread:target .projects{transform-origin:top;animation-name:unfold-down}
-    @keyframes unfold-down{from{transform:perspective(1800px) rotateX(-52deg)}}
+    @keyframes unfold-down{from{transform:perspective(1800px) rotateX(-28deg)}}
   }
 }
 @media print{

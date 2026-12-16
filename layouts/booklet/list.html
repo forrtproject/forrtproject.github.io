@@ -27,7 +27,7 @@
         <a href="#cover"><span aria-hidden="true">←</span> All areas</a>
         <span>{{ add $i 1 }} of {{ len $spreads }}</span>
         {{ with index $spreads (add $i 1) }}<a href="#{{ .id }}">Next <span aria-hidden="true">→</span></a>
-        {{ else }}<a href="{{ $.Params.pdf }}" download>2025 PDF</a>{{ end }}
+        {{ else }}<a href="{{ $.Params.pdf }}" download>2025 PDF ↓</a>{{ end }}
       </nav>
       <div class="leaves">
         <div class="paper">
