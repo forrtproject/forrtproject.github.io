@@ -69,7 +69,27 @@
     { pattern: /^\/author(\/|$)/, target: base + '/contributors/' },
     { pattern: /^\/summaries(\/|$)/, target: base + '/' },
     { pattern: /^\/reversals(\/|$)/, target: base + '/' },
-    { pattern: /^\/re-searchterms\/?$/, target: base + '/apps/re-searchterms.html' },
+    // Teaching materials whose PDFs became pages (December 2026). The Word files stay. Names with spaces
+    // arrive percent-encoded, so ( |%20) matches either form.
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/implicit_bias_lesson_plan\.pdf$/i, target: base + '/neurodiversity-lessonbank/implicit_bias/#lesson-plan-part-1' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Implicit_Bias_part_2\.pdf$/i, target: base + '/neurodiversity-lessonbank/implicit_bias/#lesson-plan-part-2' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Implicit_bias\.pdf$/i, target: base + '/neurodiversity-lessonbank/implicit_bias/' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Diversity_as_a_corevalue_of_Open( |%20)Science\.pdf$/i, target: base + '/neurodiversity-lessonbank/community-psychology-diversity/#lesson-plan' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Diversity_and_Research\.pdf$/i, target: base + '/neurodiversity-lessonbank/diversity-and-research/#lesson-plan' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/generalizability\.pdf$/i, target: base + '/neurodiversity-lessonbank/generalizability/#lesson-plan' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/The_myth_of_the_normality_How_neurodiversity_dismantles_the_generalisability_crisis\.pdf$/i, target: base + '/neurodiversity-lessonbank/myth-of-normality/' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Neuro_para\.pdf$/i, target: base + '/neurodiversity-lessonbank/neurodiversity-culture-teaching/' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Avoiding_ableist( |%20)language_to_diversify_open_scholarship\.pdf$/i, target: base + '/neurodiversity-lessonbank/avoiding-ableist-language/' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/How_can_we_Open( |%20)Scholarship_to_address_the( |%20)structural_ableism_and_racism_in_our_society\.pdf$/i, target: base + '/neurodiversity-lessonbank/structural-ableism-racism/' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Diversity_open( |%20)scholarship_with_a_neurodivergent_perspective\.pdf$/i, target: base + '/neurodiversity-lessonbank/neurodivergent-perspective/' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson( |%20)plans\/How( |%20)can( |%20)we( |%20)Open( |%20)Scholarship( |%20)to( |%20)address( |%20)the( |%20)structural( |%20)ableism( |%20)and( |%20)racism( |%20)in( |%20)our( |%20)society\.docx$/i, target: base + '/neurodiversity-lessonbank/Lesson%20plans/How%20can%20we%20use%20Open%20Scholarship%20to%20address%20the%20structural%20ableism%20and%20racism%20in%20our%20society.docx' },
+    { pattern: /^\/lesson-plans\/LessonPlans1\.pdf$/i, target: base + '/lesson-plans/effect-sizes-confidence-intervals/' },
+    { pattern: /^\/lesson-plans\/LessonPlans2\.pdf$/i, target: base + '/lesson-plans/prediction-markets/' },
+    { pattern: /^\/lesson-plans\/LessonPlan_OpenResearchPhD\.pdf$/i, target: base + '/lesson-plans/open-research-phd/' },
+    { pattern: /^\/pedagogies\/001-julia-strand\/JS-interview\.pdf$/i, target: base + '/pedagogies/001-julia-strand/' },
+    { pattern: /^\/pedagogies\/002-gilad-feldman\/GF-interview\.pdf$/i, target: base + '/pedagogies/002-gilad-feldman/' },
+    { pattern: /^\/pedagogies\/003-crep\/CREP-interview\.pdf$/i, target: base + '/pedagogies/003-crep/' },
+    { pattern: /^\/files\/NowhereLab_PhD_Survival_Guide\.pdf$/i, target: base + '/nowherelab/phd-survival-guide/' },
     // /flora/ and /FLoRA/ are aliases; this catches other capitalisations.
     { pattern: /^\/flora\/?$/i, target: base + '/replication-hub/flora/' },
 
@@ -94,7 +114,10 @@
         // append the literal string "undefined" to the target.
         target = target.replace('$' + j, match[j] || '');
       }
-      window.location.replace(target + window.location.search + window.location.hash);
+      var cut = target.indexOf('#');
+      window.location.replace(cut < 0
+        ? target + window.location.search + window.location.hash
+        : target.slice(0, cut) + window.location.search + target.slice(cut));
       return;
     }
   }
