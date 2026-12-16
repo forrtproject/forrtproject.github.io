@@ -33,8 +33,6 @@ links:
   url: https://www.youtube.com/playlist?list=PLECcejm-vUj-kOyCGXxN2TeAFTRFj1HU1 
 - name: Video Interview
   url: https://youtu.be/OLI_2UAapSc
-- name: Interview (pdf)
-  url: CREP-interview.pdf
 url_code: ""
 url_pdf: ""
 url_slides: ""
