@@ -261,10 +261,8 @@
   .article-layout-callouts .article-style .get-involved-projects{clear:both;width:calc(100% + 320px);grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* PDFs and the booklet are for looking at, so they take the width; their introductions do not. */
+/* PDFs are for looking at, so they take the width; their introductions do not. */
 .pdf-open{margin:0 0 12px}
-/* The flipbook fits a spread to its frame's width, so a frame wider than a spread clips the pages. */
-@media(min-width:761px){.article-style ._df_book{width:min(100%,calc(80vh*1.35));margin-inline:auto!important}}
 .pdf-viewer{display:block;width:100%;max-width:960px;border:1px solid var(--line);border-radius:var(--r-small)}
 
 /* CV template (content/cv/cv.md). The introduction keeps the reading measure, with the way to use the template beside
@@ -1001,65 +999,9 @@ html:has(.contributor-az:not([hidden])){scroll-padding-top:calc(var(--contributo
 }
 
 
-/* The booklet: the introduction; "Read full screen", which opens the flipbook full screen, and "Download the PDF"
-   (with, on a phone, a jump past the flipbook to the contents); the flipbook across the column on a pale panel, two
-   pages to a spread on a wide screen, so it reads and turns as a booklet; then the booklet's table of contents, area
-   by area: a heading in the area's colour over its pages, each a link to its page on the site with the booklet's page
-   number after a dotted leader (DESIGN.md §4: a plain list, not boxes). The page numbers turn the flipbook. */
-.booklet-open{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:22px 0 4px}
-.article-style .booklet-frame{background:var(--surface)!important;border-radius:var(--r-large)}
-.article-layout .article-style .booklet-inside-note{margin:0 0 14px;font-size:16px;color:var(--soft)}
-.booklet-inside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 36px;margin:12px 0 8px}
-.booklet-area{--tone:var(--edu);padding-top:10px;border-top:4px solid var(--tone)}
-.booklet-area-res{--tone:var(--res)}
-.booklet-area-jus{--tone:var(--jus)}
-.booklet-area-com{--tone:var(--com)}
-.article-layout .article-style .booklet-area h3{margin:0;font-size:22px;line-height:1.2;color:var(--tone)}
-.article-layout .article-style .booklet-area-pages{margin:2px 0 6px;font-size:15px}
-.article-layout .article-style .booklet-area ul{max-width:none;margin:0;padding:0;list-style:none}
-.article-layout .article-style .booklet-area li{display:flex;align-items:baseline;max-width:none;margin:0;padding:5px 0;font-size:17px;line-height:1.4}
-.booklet-entry{min-width:0}
-.booklet-leader{flex:1 1 32px;min-width:32px;margin:0 8px;border-bottom:2px dotted color-mix(in srgb,var(--tone) 45%,transparent);transform:translateY(-4px)}
-.article-layout .article-style .booklet-area a{color:var(--ink);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto;text-decoration-color:color-mix(in srgb,var(--tone) var(--u-mix),transparent)}
-.article-layout .article-style .booklet-area a.booklet-page{flex:none;color:var(--tone);font:600 17px/1.4 var(--text);font-variant-numeric:tabular-nums;text-decoration-color:var(--u-rest-color)}
-.article-layout .article-style .booklet-area a:is(:hover,:focus-visible){color:var(--tone);text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
-.article-layout .article-style .booklet-area li>a.booklet-page{min-width:1.6em;text-align:end}
-.article-layout .article-style .booklet-area-pages a.booklet-page{font-size:15px}
-/* The jump to the contents is a plain link after the two buttons (on a phone on its own line), a 44 px target; a wide screen shows the contents
-   soon after the flipbook and does without it. On a phone the two buttons share a row. */
-.article-layout .article-style .booklet-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-@media(min-width:1001px){.booklet-jump.d-wide-none{display:none}}
-@media(max-width:760px){.booklet-open .btn{padding-inline:14px}.article-layout .article-style .booklet-jump{flex-basis:100%}}
-}
-/* The flipbook's toolbar: 44 px buttons, Previous and Next in words and the page position in readable type, also on a
-   phone, where the library would hide the position; zoom and share give way there, since a phone pinches to zoom. */
-.article-style ._df_book .df-ui-controls{height:44px}
-.article-style ._df_book .df-ui-controls>.df-ui-btn{height:44px;padding-top:13px}
-.article-style ._df_book .df-ui-controls>:is(.df-ui-prev,.df-ui-next){width:auto;padding-inline:12px;font:600 16px/1 var(--text);color:var(--ink)}
-.article-style ._df_book .df-ui-controls>:is(.df-ui-prev,.df-ui-next)>span{display:inline;margin-inline-start:6px;font-size:16px;color:var(--ink)}
-.article-style ._df_book .df-ui-controls>:is(.df-ui-prev,.df-ui-next).disabled>span{color:#767676}
-.article-style ._df_book .df-ui-controls>.df-ui-next{display:flex;flex-direction:row-reverse;align-items:center;gap:6px}
-.article-style ._df_book .df-ui-controls>.df-ui-next>span{margin-inline-start:0}
-.article-style ._df_book .df-ui-controls>.df-ui-prev{display:flex;align-items:center}
-.article-layout .article-style ._df_book.df-container .df-ui-controls>.df-ui-btn.df-ui-page{display:inline-block!important;width:auto;min-width:92px;padding:0 8px}
-.article-style ._df_book label[for=df_book_page_number]{height:44px;padding-top:13px;font-size:16px!important}
-.article-style ._df_book label[for=df_book_page_number]::before{content:"Page "}
-.article-style ._df_book .df-ui-share{display:none!important}
-/* On a phone the toolbar keeps Previous, the page, Next and full screen, which fit its width: a phone pinches to
-   zoom, and the contents below stand in for the thumbnails. A wider screen has the library's whole toolbar. */
-@media(max-width:760px){.article-style ._df_book .df-ui-controls>:is(.df-ui-zoomin,.df-ui-zoomout,.df-ui-thumbnail,.df-ui-more){display:none!important}}
-.article-style ._df_book .df-ui-controls>.df-ui-fullscreen{width:44px}
-@media(max-width:760px){.article-style ._df_book .df-ui-controls>:is(.df-ui-prev,.df-ui-next){padding-inline:10px}}
-.article-style ._df_book .df-ui-controls>.df-ui-btn:not(.disabled)::before{color:var(--ink)!important}
-.article-style ._df_book .df-ui-controls>.df-ui-fullscreen::before{font-size:20px!important}
-/* 44 px targets on phones for the booklet's and lesson plans' links (DESIGN.md §9). */
 @media(max-width:760px){
-  .article-layout .article-style .booklet-area li{min-height:44px;padding:0;align-items:center}
-  .article-layout .article-style .booklet-area a.booklet-page{display:inline-flex;align-items:center;justify-content:flex-end;min-width:44px;min-height:44px}
-  .booklet-leader{transform:none;align-self:center}
-  .article-layout .article-style .booklet-area a,.article-layout .article-style .lesson-plan-group:not(.lesson-plan-external) ul>li>a:first-child{display:inline-flex;align-items:center;min-height:44px;padding:0}
+  .article-layout .article-style .lesson-plan-group:not(.lesson-plan-external) ul>li>a:first-child{display:inline-flex;align-items:center;min-height:44px;padding:0}
 }
-.booklet-area .fa-external-link-alt{margin-inline-start:2px;font-size:13px;color:var(--soft)}
 
 /* Callout rails pinned to the top of their section on desktop (Mission, Principles, Confidential Advisor &
    Ombuds): the rail sits at the end of the section in DOM so mobile leads with prose/contacts first, while

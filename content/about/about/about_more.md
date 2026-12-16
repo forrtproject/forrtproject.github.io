@@ -21,7 +21,7 @@ FORRT provides a pedagogical infrastructure and open educational resources desig
 
 - [Read our publications](/publications): meta-scientific papers and policies
 - [Find teaching resources](/nexus) in our Educational Nexus
-- [Open the booklet](/booklet/): a 20-page introduction to FORRT
+- [Open the booklet](/booklet/): an illustrated introduction to FORRT
 
 See also:
 

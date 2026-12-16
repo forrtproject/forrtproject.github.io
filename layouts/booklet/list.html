@@ -1,0 +1,80 @@
+{{ define "main" }}
+{{ $spreads := .Params.spreads }}
+<div class="booklet" id="cover">
+  <h1>{{ .Title }}</h1>
+  <div class="book-cover">
+    <p>{{ .Params.intro }}</p>
+    <nav class="folds" aria-label="FORRT’s four areas">
+      {{ range where $spreads "area" "!=" nil }}
+        {{ $img := resources.Get (printf "images/area-%s-bricks.webp" .id) }}
+        <a class="paper paper-{{ .area }}" href="#{{ .id }}">
+          <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
+          <span class="fold-title">{{ .title }}</span>
+          <span class="fold-preview">{{ .preview }}</span>
+          <span class="fold-arrow" aria-hidden="true">→</span>
+        </a>
+      {{ end }}
+    </nav>
+    <nav class="book-links" aria-label="More in the booklet">
+      {{ range where $spreads "area" nil }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}
+      <a href="{{ .Params.pdf }}" download>2025 print version (PDF)</a>
+    </nav>
+  </div>
+
+  {{ range $i, $spread := $spreads }}
+    <section class="spread{{ with .area }} paper-{{ . }}{{ end }}" id="{{ .id }}" tabindex="-1" aria-labelledby="{{ .id }}-title">
+      <nav class="book-nav" aria-label="Booklet pages">
+        <a href="#cover"><span aria-hidden="true">←</span> All areas</a>
+        <span>{{ add $i 1 }} of {{ len $spreads }}</span>
+        {{ with index $spreads (add $i 1) }}<a href="#{{ .id }}">Next <span aria-hidden="true">→</span></a>
+        {{ else }}<a href="{{ $.Params.pdf }}" download>2025 PDF</a>{{ end }}
+      </nav>
+      <div class="leaves">
+        <div class="paper">
+          {{ $img := resources.Get "images/castle-still.webp" }}
+          {{ if .area }}{{ $img = resources.Get (printf "images/area-%s-bricks.webp" .id) }}{{ end }}
+          {{ with .cover }}{{ $img = $.Resources.GetMatch . }}{{ end }}
+          <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
+          <h2 id="{{ .id }}-title">{{ .title }}</h2>
+          <p>{{ .lead }}</p>
+        </div>
+        <div class="projects">
+          {{ range .projects }}
+            <div>
+              {{ $host := (urls.Parse (.url | default "")).Host }}
+              <h3>
+                {{ if .url }}
+                  <a href="{{ .url }}">{{ .title }}{{ if and $host (ne $host site.Params.doors.host) }} <span class="fas fa-external-link-alt" aria-hidden="true"></span><span class="visually-hidden"> (external site)</span>{{ end }}</a>
+                {{ else }}{{ .title }}{{ end }}
+              </h3>
+              {{ $.RenderString (dict "display" "block") .text }}
+              {{ if .more }}
+                <details>
+                  <summary>Read more<span class="visually-hidden"> about {{ .title }}</span></summary>
+                  {{ $.RenderString (dict "display" "block") .more }}
+                </details>
+              {{ end }}
+              {{ if .figure }}
+                {{ $source := $ }}
+                {{ with .page }}{{ $source = site.GetPage . }}{{ end }}
+                {{ $figure := $source.Resources.GetMatch .figure }}
+                <details>
+                  <summary>View diagram<span class="visually-hidden"> for {{ .title }}</span></summary>
+                  <a href="{{ $figure.RelPermalink }}"><img loading="lazy" src="{{ $figure.RelPermalink }}" width="{{ $figure.Width }}" height="{{ $figure.Height }}" alt="{{ .alt }}"><span class="visually-hidden"> Open full size</span></a>
+                </details>
+              {{ end }}
+            </div>
+          {{ end }}
+          <a class="book-action" href="{{ .url }}">{{ .action }}</a>
+        </div>
+      </div>
+      <nav class="book-nav" aria-label="Other chapters">
+        {{ if $i }}{{ with index $spreads (sub $i 1) }}<a href="#{{ .id }}"><span aria-hidden="true">←</span> {{ .title }}</a>{{ end }}
+        {{ else }}<a href="#cover"><span aria-hidden="true">←</span> All areas</a>{{ end }}
+        {{ with index $spreads (add $i 1) }}<a href="#{{ .id }}">{{ .title }} <span aria-hidden="true">→</span></a>
+        {{ else }}<a href="#cover">All areas <span aria-hidden="true">→</span></a>{{ end }}
+      </nav>
+    </section>
+  {{ end }}
+</div>
+{{ end }}
