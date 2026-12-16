@@ -140,7 +140,7 @@ subtitle = "---"
   buttonurl = "https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ"
   buttondescr = "Join Us"
   name = "Team Glossary | Phase 2 | Translation" # Title
-  description = "Aims to translate the glossary project which contains terms from the open science literature."
+  description = "Translates the FORRT glossary of open science terms into other languages."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
@@ -192,7 +192,7 @@ subtitle = "---"
   buttonurl = "https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ"
   buttondescr = "Join Us"
   name = "Team Lesson Plans | Phase 2 | Expansion" # Title
-  description = "Aims to build upon the original lesson plans project, which was developed to enrich the FORRT summaries with pedagogical and didactic teaching materials so teachers can readily use them in their classes."
+  description = "Builds on the original lesson plans project by adding more lesson plans for the FORRT summaries."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
@@ -232,7 +232,7 @@ subtitle = "---"
   buttonurl = "https://forrt.slack.com/archives/C0184989HHC" 
   buttondescr = "Join Us" # leave empty if you don't want a button
   name = "Team Ideas" # Title
-  description = "Team to whom new projects are pitched, a centralized place to discuss several aspects of a new idea, project, initiative, changes, etc. The main responsibilities of the team are: integration with existing projects teams & initiatives; assessment of fit with FORRT's mission and ongoing initiatives; evaluating feasibility  (capacity within the FORRT community); considerations about long-term strategy (e.g., allocation of resources fulfilling FORRT main priorities); and connecting ideas and people’s interest (sorting)."
+  description = "New ideas, projects, initiatives and changes are pitched to this team and discussed here. The team checks each idea's fit with FORRT's mission and ongoing initiatives, its feasibility given the community's capacity, and its place in FORRT's long-term strategy, including how resources are allocated to FORRT's main priorities; links it to existing projects and teams; and connects ideas with the people interested in them."
   color = "#395855" # Background color under the image
 
 
@@ -288,7 +288,7 @@ subtitle = "---"
   buttonurl = "https://forrt.slack.com/archives/C0184989HHC"
   buttondescr = "Join Us"
   name = "Team Outreach and Impact" # Title
-  description = "Team hoping to disseminate information about FORRT activities, initiatives & accomplishments to the public (i.e., on social media like Bluesky/FB), develop a newsletter, dissemination materials (e.g., community-wide videos about FORRT’s goals, values, principles, products)."
+  description = "Shares FORRT’s activities, initiatives and achievements with the public on social media such as Bluesky and Facebook, and develops the newsletter and other materials, such as community-wide videos about FORRT’s goals, values, principles and products."
   color = "#395855" # Background color under the image
 
 
@@ -330,7 +330,7 @@ subtitle = "---"
   buttonurl = "https://forrt.slack.com/archives/C080N39QRJ9"
   buttondescr = "Join Us"
   name = "Team Website" # Title
-  description = "Team responsible for any and all issues related to the website (e.g., maintenance, add/change content, ideas about pages or blogs, inclusion of recently produced content, correction of typos, etc.)."
+  description = "Maintains forrt.org and handles its content, from ideas for new pages and blog posts to adding newly produced material and correcting typos."
   color = "#395855" # Background color under the image
 
 [[featurealt]]
@@ -343,7 +343,7 @@ subtitle = "---"
   buttonurl = "https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ"
   buttondescr = "Join Us"
   name = "Team Replication Hub" # Title
-  description = "A collection of research projects, services, and resources surrounding replication research maintained by FORRT and the Münster Center for Open Science."
+  description = "Runs the Replication Hub with the Münster Center for Open Science. The Hub collects research projects, services and resources on replication research."
   color = "#395855" # Background color under the image
 
 [[featurealt]]

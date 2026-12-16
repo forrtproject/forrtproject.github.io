@@ -15,5 +15,7 @@ header:
   image: ""
 ---
 
-To write for us, [email us your idea](mailto:info@forrt.org?subject=Educators%27%20Corner%3A%20article%20idea).
+<aside class="ec-note" aria-label="Write for Educators' Corner">
+<p>To write about your own teaching or mentoring, <a href="mailto:info@forrt.org?subject=Educators%27%20Corner%3A%20article%20idea">email us your idea</a>.</p>
+</aside>
 

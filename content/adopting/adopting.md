@@ -42,13 +42,6 @@ classtitle = "text-center"
 <a class="nx-btn-secondary" href="#adopting-feedback-form-section">Share your feedback</a>
 </div>
 
-<details class="spoiler" style="margin-top: 18px;">
-<summary>About this guide</summary>
-<div class="spoiler-body">
-<p>In this page, we describe easy ways to adopt principled teaching and mentoring practices. That is, (a) integrating open and reproducible science tenets into your teaching workflow; (b) striving to teach science (or scholarship) as a process of knowledge acquisition rather than a collection of scientific evidence, as doing so does not yield scientific literacy; (c) share publicly your teaching and mentoring (and Lab) materials so that other educators can make use of your excellent work, which also foster social justice through the democratization of scientific educational resources and pedagogies; (d) recognize that Higher Education is a profoundly unequal, non-inclusive and non-diverse environment due to a plethora of societal constraints, which also shapes academia itself, and which we as educators should try to address in class (whatever the subject taught) by integrating course content with topics of representation, diversity, equity, and inclusion. See below for 8 FORRT tips.</p>
-</div>
-</details>
-
 </div>
 
 <figure class="nx-figure nx-figure--white nx-figure--512">
@@ -95,7 +88,7 @@ classtitle = "text-center"
 
 <h2 id="1-evaluate-your-current-teaching-and-mentorship-practices"><span class="nx-tip-num">1</span><span>Evaluate your current teaching and mentorship practices</span></h2>
 
-A great first step is to reflect on your own current teaching and mentoring practices, and the extent to which they communicate the basic tenets of open and reproducible science.
+Start by checking how far your teaching and mentoring already convey the basic tenets of open and reproducible science.
 
 <details class="nx-how">
 <summary>How to evaluate your practices</summary>
@@ -111,7 +104,7 @@ A great first step is to reflect on your own current teaching and mentoring prac
 
 <h2 id="2-add-literature-or-assignments-to-your-syllabus-that-teach-open-science-concepts"><span class="nx-tip-num">2</span><span>Add literature or assignments to your syllabus that teach open science concepts</span></h2>
 
-Including sources in your syllabus that discuss open and transparent research can enrich students’ education by helping them think about research more critically. This can be a great addition to research methods courses or any other course that requires students to evaluate or synthesize knowledge.
+Readings on open and transparent research help students think about research more critically, in research methods courses or any course in which they evaluate or synthesize knowledge.
 
 <details class="nx-how">
 <summary>How to add open science to your syllabus</summary>
@@ -168,7 +161,7 @@ Including sources in your syllabus that discuss open and transparent research ca
 
 <h2 id="3-create-re-use-and-share-open-educational-materials"><span class="nx-tip-num">3</span><span>Create, re-use and share open educational materials</span></h2>
 
-Open educational resources allow community members to make contributions and continuously improve the materials. For example, they can enhance their documentation, add media (transcripts, voice, video), translate materials, improve accessibility, and much more. Educators can then reuse and adapt these materials for their own courses, thus reducing the need to produce high-quality materials on their own and saving time better used for teaching and mentoring.
+Anyone can improve open educational resources, for example by adding documentation, media (transcripts, voice, video) or translations, or by making them more accessible, and other educators can then reuse and adapt them instead of writing their own.
 
 <details class="nx-how">
 <summary>How to find, reuse and make materials FAIR</summary>
@@ -221,7 +214,7 @@ Open educational resources allow community members to make contributions and con
 <div class="nx-how-body">
 
 * Use one of the following pedagogical resources:
-  * [‘The 4-Step Robustness Check’](https://www.metascience2019.org/presentations/michele-nuijten/) breaks down concepts of reproducibility and replicability exceedingly well:
+  * [‘The 4-Step Robustness Check’](https://www.metascience2019.org/presentations/michele-nuijten/) breaks reproducibility and replicability down into four steps:
     * Checking the **internal consistency** of the statistical results.
     * **Reanalyzing the data** using the original analytical strategy.
     * Checking if the result is **robust to alternative analytical choices.**
@@ -260,7 +253,7 @@ Projects let students practise open methods and meet other researchers.
   * The [Collaborative Replications and Education Project in Psychology](https://osf.io/wfc6u/wiki) supports student-led replication studies in psychology, often for dissertations, in collaboration with other universities.
   * The Psychology Science Accelerator ([PSA](https://psysciacc.org/)) runs large-scale, multi-lab experiments that follow open science principles. Students can participate through dissertations, internships, or course projects.
 * Design Your Own Replication Project
-  * Encourage students to replicate a classic study as part of a class assignment. This helps them understand the importance of reproducibility and scientific integrity.
+  * Encourage students to replicate a classic study as part of a class assignment.
   * Helpful resources for classroom replication projects include:
     * [ReplicationWiki – Economics and social sciences](https://blog.repec.org/2020/08/04/a-replication-database-for-economics-and-social-sciences-the-replicationwiki/): A collaborative database documenting replication attempts, methods, and outcomes in economics and social science.
     * [Political Science Replication](https://politicalsciencereplication.wordpress.com/about/): A directory of replication studies focused on political science, promoting methodological transparency.
@@ -268,13 +261,13 @@ Projects let students practise open methods and meet other researchers.
     * [FORRT workshop: Teaching the why and how of replication studies](/educators-corner/004-teaching-why-how-replication/).
     * [Brian Dillon’s Linguistics class](https://people.umass.edu/bwdillon/project/linguist-609-2020/): A graduate-level course focusing on statistical methods for analyzing linguistic and experimental data.
     * [Replication Reports Templates](https://osf.io/8dkxc/): A collection of academic paper templates which integrate open science and replication concepts in disciplines such as Economics, Politics and Psychology.
-    * The [FORRT Replication Hub](/replication-hub/): A comprehensive collection of resources and tools designed to assist researchers in the identification, evaluation, execution, and publication of replication studies.
+    * The [FORRT Replication Hub](/replication-hub/): Resources and tools for finding, evaluating, running and publishing replication studies.
     * Resources from the [CORE Team](https://mgto.org/core-team/) led by Dr. Gilad Feldman
   * Helpful resources for reproduction/computational reproducibility include:
     * [Reproducible paper guidelines, AGILE Conference](https://osf.io/numa5): Guidelines on increasing computational reproducibility of scholarly manuscripts.
     * [Econometric Society: A checklist for replication packages](https://www.econometricsociety.org/uploads/reports%20Editorial/ES_Data_Editor_Website/Checklist.pdf).
     * [ACRE](https://bitss.github.io/ACRE/): Guide for Accelerating Computational Reproducibility in the Social Sciences (ACRE).
-    * [Reproducibility Report Checklist Example](https://osf.io/tndzk): A checklist for reproducibility practices, designed to help educators and researchers systematically integrate replication principles into teaching and research workflows.
+    * [Reproducibility Report Checklist Example](https://osf.io/tndzk): A checklist of reproducibility practices for teaching and research.
   * Helpful resources for overall robustness/validity include:
     * [A Protocol for Structured Robustness Reproductions and Replicability Assessments](https://econpapers.repec.org/paper/zbwi4rdps/143.htm): A list of three different reporting tools used to streamline the presentation of results and assess adherence to pre-analysis plans in the replicated papers, as well as to evaluate external and construct validity.
     * [Author Guidelines for Verification Reports](https://openpsychologydata.metajnl.com/verification-reports): Guidelines for evaluating claims in published research by reanalysing original study data.
@@ -311,8 +304,6 @@ Sharing your research openly helps others learn from your work. Educators can us
 <section class="nx-tip" id="tip-7">
 
 <h2 id="7-embed-diversity-equity-and-inclusion-dei-in-your-teaching-and-mentorship"><span class="nx-tip-num">7</span><span>Embed Diversity, Equity, and Inclusion (DEI) in your teaching and mentorship</span></h2>
-
-Higher education is still a profoundly inequitable, non-inclusive, and non-diverse environment shaped by deep-rooted societal constraints. Educators have the responsibility and opportunity to address these issues—regardless of the subject they teach—by integrating diversity, equity, and inclusion (DEI) principles into their teaching and mentoring practices.
 
 **Common structural barriers and how to address them:**
 
@@ -353,7 +344,7 @@ Higher education is still a profoundly inequitable, non-inclusive, and non-diver
 
 <h2 id="8-become-an-advocate-at-your-own-institutionprofessional-society"><span class="nx-tip-num">8</span><span>Become an advocate at your own institution/professional society</span></h2>
 
-A great way to adopt the values of principled education is to advocate in your own institution for incorporating the values of open science and transparent research into teaching.
+Make the case for teaching open science and transparent research, at your institution and in your professional society.
 
 <details class="nx-how">
 <summary>How to advocate at your institution or society</summary>
@@ -374,7 +365,7 @@ A great way to adopt the values of principled education is to advocate in your o
 * Connect with others who care about open research by joining networks such as:
   * [ABRIR](https://abrirpsy.org/): An international network of researchers and practitioners dedicated to promoting open, reproducible, and transparent research practices across disciplines.
   * [FORRT](/): A collaborative forum connecting educators and researchers who develop, share, and discuss resources for teaching open and reproducible science.
-  * [The repliCATS project](https://replicats.research.unimelb.edu.au/): A collaborative initiative that engages researchers in systematically assessing reproducibility and credibility in published research, fostering methodological reflection and community learning.
+  * [The repliCATS project](https://replicats.research.unimelb.edu.au/): A collaborative project in which researchers assess the reproducibility and credibility of published research.
   * [Quala Lab](https://qualalab.org/): Collaborative working group finding connections between the open science movement and qualitative and mixed methods research.
   * [Reproducibility Network](https://www.ukrn.org/global-networks/): National peer led consortium of researchers aiming to promote and ensure rigorous research practices.
   * [ReproducibiliTea](https://reproducibilitea.org/): A global journal club initiative that encourages students and staff to read and discuss journal articles related to open science.
