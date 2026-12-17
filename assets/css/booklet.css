@@ -115,6 +115,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 }
 /* A paragraph needs more separation than a row of padded links. */
 .projects>div:has(>p:last-child)+.book-action{margin-top:28px}
+#partners .book-action{align-self:center;margin:28px 0 0;text-align:center}
 #credits .book-action{margin-top:10px}
 .projects .book-action:hover{color:white;background:var(--ink)}
 .projects a:not(.book-action) .book-label{text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
