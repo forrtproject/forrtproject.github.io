@@ -3,8 +3,8 @@
 {{ $feathers := .Resources.GetMatch "feathers.webp" }}
 <div class="booklet" style="--feathers:url('{{ $feathers.RelPermalink }}')">
   <nav class="book-tools" aria-label="Booklet tools">
-    <a href="{{ "" | relLangURL }}"><span aria-hidden="true">←</span> forrt.org</a>
-    <a href="{{ .Params.pdf }}" download><span aria-hidden="true">↓</span> 2025 print version (PDF)</a>
+    {{ partial "booklet-link.html" (dict "url" ("" | relLangURL) "label" "forrt.org") }}
+    {{ partial "booklet-link.html" (dict "url" .Params.pdf "label" "2025 print version (PDF)" "download" true) }}
     <button type="button" hidden aria-label="Full screen" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg><span>Full screen</span></button>
   </nav>
   <h1 class="visually-hidden">{{ .Title }}</h1>
@@ -52,10 +52,8 @@
             {{ with .page }}{{ $source = site.GetPage . }}{{ end }}
             {{ $figure := $source.Resources.GetMatch .diagram }}
             {{ $thumb := $figure.Fit "820x640 webp" }}
-            <a class="book-figure" href="{{ $figure.RelPermalink }}">
-              <img loading="lazy" src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ .alt }}">
-              <span>View full-size diagram</span>
-            </a>
+            {{ partial "booklet-link.html" (dict "url" $figure.RelPermalink "class" "book-figure"
+                "image" $thumb "alt" .alt "label" "View full-size diagram") }}
           {{ else if ne .art "none" }}
             {{ $art := .art | default "castle-still" }}
             {{ if and .area (not .art) }}

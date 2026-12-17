@@ -19,10 +19,10 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .book-tools a:nth-child(2){margin-left:auto}
 .book-tools button{border:0;background:none;padding:0;justify-content:center;min-width:44px}
 .book-tools button[aria-pressed=true]{text-decoration:underline}
-.book-tools :is(a,button):is(:hover,:focus-visible),.entry:is(:hover,:focus-visible)>span:first-of-type,
-.projects a:is(:hover,:focus-visible):not(.book-action) .book-label,.book-figure:is(:hover,:focus-visible) span{text-decoration:underline var(--u-thick-hover);text-underline-offset:var(--u-offset)}
+.book-tools a:is(:hover,:focus-visible) .book-label,.book-tools button:is(:hover,:focus-visible),.entry:is(:hover,:focus-visible)>span:first-of-type,
+.projects a:is(:hover,:focus-visible):not(.book-action) .book-label,.book-figure:is(:hover,:focus-visible) .book-label{text-decoration:underline var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .book-tools :focus-visible,.book-nav :focus-visible{outline-color:white}
-.book-tools a span,.book-nav a span{font-size:22px;line-height:1}
+.book-nav a span{font-size:22px;line-height:1}
 .book-nav{gap:12px;padding-top:8px}
 .book-nav a{border:1px solid white;padding:8px 20px;border-radius:999px}
 .book-nav .forward{margin-left:auto}
@@ -86,7 +86,8 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 #citation-politics .projects p{text-wrap:balance}
 .book-links{display:flex;gap:0 22px;flex-wrap:wrap;margin:6px 0}
 .book-links a{color:var(--tone,var(--link));font-weight:600;font-size:17px}
-.projects .fas{margin-left:6px;font-size:.8em}
+.booklet .fa-external-link-alt{font-size:.8em;flex:none}
+.projects .fa-external-link-alt{margin-inline-start:6px}
 .projects>div+div{margin-top:16px}
 .leaves ul{list-style:disc;margin:0 0 16px;padding-left:1.2em;line-height:1.4}
 .leaves li+li{margin-top:8px}
@@ -96,19 +97,25 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .long-copy h2{font-size:clamp(32px,3vw,45px)}
 .long-copy p{font-size:18px;line-height:1.45;max-width:none}
 .book-figure{display:block;margin-bottom:18px;color:var(--tone,var(--link));font-size:16px}
-.book-figure img{width:100%;height:clamp(210px,32svh,330px);object-fit:contain}
-.book-figure span{display:block;padding:10px 0;text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
+.book-figure img{display:block;width:100%;height:clamp(210px,32svh,330px);object-fit:contain}
+.book-figure .book-label{display:inline-block;padding:10px 0;text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
 #fair-care strong{display:block;color:var(--tone)}
 #partners ul{margin:14px 0 0;font-size:17px}
 #partners li+li{margin-top:5px}
 #credits .projects{gap:10px}
 #credits .projects h3{font-size:25px;margin:0;color:var(--ink)}
 #credits .projects :is(h3,p){min-height:44px;align-content:center;margin-top:0}
-.book-action{align-self:flex-start;margin-top:10px;padding:10px 18px;border-radius:var(--r-small);background:var(--tone,var(--link));color:white;font-weight:600}
+/* Hang the button padding in the page margin so its label lines up with the prose. */
+.projects .book-action{
+  --pad:clamp(10px,4%,16px);
+  align-self:flex-start;margin-top:10px;margin-inline-start:calc(-1 * var(--pad));
+  max-width:calc(100% + 2 * var(--pad));padding:10px var(--pad);
+  border-radius:var(--r-small);background:var(--tone,var(--link));color:white;font-weight:600;text-wrap:balance
+}
 /* A paragraph needs more separation than a row of padded links. */
-.projects>div:has(>p:last-child)+.book-action{margin-top:24px}
+.projects>div:has(>p:last-child)+.book-action{margin-top:28px}
 #credits .book-action{margin-top:10px}
-.book-action:hover{color:white;background:var(--ink)}
+.projects .book-action:hover{color:white;background:var(--ink)}
 .projects a:not(.book-action) .book-label{text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
 
 @media(max-width:56.25em){
@@ -146,7 +153,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   #cover .front p{font-size:16px}
   /* Let the PDF label wrap within its row. With a banner, size the cover to
      the space above it and keep the controls reachable even on short phones. */
-  .book-tools a[download]{max-width:calc(100% - 136px);text-wrap:balance}
+  .book-tools a[download]{max-width:calc(100% - 136px);text-wrap:balance;text-align:end}
   body:has(.cc-window:not(.cc-invisible)) #cover .front{padding-block:12px;gap:clamp(10px,.03 * var(--height),14px)}
   body:has(.cc-window:not(.cc-invisible)) #cover h2{font-size:clamp(28px,.08 * var(--height),min(10.8vw,52px))}
   body:has(.cc-window:not(.cc-invisible)) #cover .scene{width:min(100%,30svh,max(128px,.48 * var(--height)))}
