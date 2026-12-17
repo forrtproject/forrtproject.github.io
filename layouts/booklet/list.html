@@ -94,8 +94,7 @@
           <a href="#contents">Contents</a>
         </div>
         <span class="position">{{ add $i 1 }} of {{ len $spreads }}</span>
-        {{ with index $spreads (add $i 1) }}<a class="forward" href="#{{ .id }}">Next <span aria-hidden="true">→</span></a>
-        {{ else }}<a class="forward" href="#cover">Cover <span aria-hidden="true">↺</span></a>{{ end }}
+        {{ with index $spreads (add $i 1) }}<a class="forward" href="#{{ .id }}">Next <span aria-hidden="true">→</span></a>{{ end }}
       </nav>
     </section>
     {{ end }}
