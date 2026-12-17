@@ -4,7 +4,7 @@
 <div class="booklet" style="--feathers:url('{{ $feathers.RelPermalink }}')">
   <nav class="book-tools" aria-label="Booklet tools">
     {{ partial "booklet-link.html" (dict "url" ("" | relLangURL) "label" "forrt.org") }}
-    {{ partial "booklet-link.html" (dict "url" .Params.pdf "label" "2025 print version (PDF)" "download" true) }}
+    {{ partial "booklet-link.html" (dict "url" .Params.pdf "class" "book-pdf" "label" "2025 print version (PDF)") }}
     <button type="button" hidden aria-label="Full screen" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg><span>Full screen</span></button>
   </nav>
   <h1 class="visually-hidden">{{ .Title }}</h1>
@@ -66,6 +66,9 @@
           {{ end }}
           <h2 id="{{ .id }}-title">{{ .title }}</h2>
           <p>{{ .lead }}</p>
+          {{ if .cover }}
+            <a class="book-download" href="{{ $.Params.pdf }}" download><span class="book-label">Download the 2025 PDF</span><span aria-hidden="true">↓</span></a>
+          {{ end }}
           {{ with .left }}{{ $.RenderString (dict "display" "block") . }}{{ end }}
         </div>
         <div class="projects">

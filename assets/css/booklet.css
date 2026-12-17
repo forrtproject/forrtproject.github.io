@@ -16,11 +16,11 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .book-tools,.book-nav{display:flex;align-items:center;gap:10px 26px;min-height:var(--bar);font-size:17px;font-weight:600;flex-wrap:wrap}
 .book-tools a,.book-tools button,.book-nav a,.book-action,.book-links a,#credits p a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
 .book-tools :is(a,button),.book-nav a{color:inherit;gap:8px}
-.book-tools a:nth-child(2){margin-left:auto}
+.book-tools .book-pdf{margin-left:auto}
 .book-tools button{border:0;background:none;padding:0;justify-content:center;min-width:44px}
 .book-tools button[aria-pressed=true]{text-decoration:underline}
 .book-tools a:is(:hover,:focus-visible) .book-label,.book-tools button:is(:hover,:focus-visible),.entry:is(:hover,:focus-visible)>span:first-of-type,
-.projects a:is(:hover,:focus-visible):not(.book-action) .book-label,.book-figure:is(:hover,:focus-visible) .book-label{text-decoration:underline var(--u-thick-hover);text-underline-offset:var(--u-offset)}
+.projects a:is(:hover,:focus-visible):not(.book-action) .book-label,.book-figure:is(:hover,:focus-visible) .book-label,.book-download:is(:hover,:focus-visible) .book-label{text-decoration:underline var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .book-tools :focus-visible,.book-nav :focus-visible{outline-color:white}
 .book-nav a span{font-size:22px;line-height:1}
 .book-nav{gap:12px;padding-top:8px}
@@ -98,7 +98,8 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .long-copy p{font-size:18px;line-height:1.45;max-width:none}
 .book-figure{display:block;margin-bottom:18px;color:var(--tone,var(--link));font-size:16px}
 .book-figure img{display:block;width:100%;height:clamp(210px,32svh,330px);object-fit:contain}
-.book-figure .book-label{display:inline-block;padding:10px 0;text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
+.book-figure .book-label,.book-download .book-label{display:inline-block;padding:10px 0;text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
+.book-download{grid-column:1/-1;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:17px}
 #fair-care strong{display:block;color:var(--tone)}
 #partners ul{margin:14px 0 0;font-size:17px}
 #partners li+li{margin-top:5px}
@@ -153,7 +154,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   #cover .front p{font-size:16px}
   /* Let the PDF label wrap within its row. With a banner, size the cover to
      the space above it and keep the controls reachable even on short phones. */
-  .book-tools a[download]{max-width:calc(100% - 136px);text-wrap:balance;text-align:end}
+  .book-tools .book-pdf{max-width:calc(100% - 136px);text-wrap:balance;text-align:end}
   body:has(.cc-window:not(.cc-invisible)) #cover .front{padding-block:12px;gap:clamp(10px,.03 * var(--height),14px)}
   body:has(.cc-window:not(.cc-invisible)) #cover h2{font-size:clamp(28px,.08 * var(--height),min(10.8vw,52px))}
   body:has(.cc-window:not(.cc-invisible)) #cover .scene{width:min(100%,30svh,max(128px,.48 * var(--height)))}

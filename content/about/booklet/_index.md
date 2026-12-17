@@ -150,7 +150,7 @@ spreads:
           Have a look at the Handbook yourself! You can give your feedback on the current version.
         links:
           - title: Give feedback
-            url: /submit/
+            url: /feedback/#form-feedback
     action: Read the handbook
     url: https://forrt.org/replication-handbook/
 
@@ -196,7 +196,7 @@ spreads:
           Explore the AWoP toolkit yourself and let us know if you have ideas for improving the accessibility or any other aspect.
         links:
           - title: Give feedback
-            url: /submit/
+            url: /feedback/#form-feedback
           - title: Explore DEIA
             url: /dei/
     diagram: AWOP.webp
@@ -425,5 +425,5 @@ spreads:
 
           [Sara Middleton on ORCID](https://orcid.org/0000-0001-5307-8029) (Utrecht University)
     action: Send feedback on the booklet
-    url: /submit/
+    url: /feedback/#form-feedback
 ---
