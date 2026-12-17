@@ -6,6 +6,21 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const current = () => book.querySelector(':target')?.closest('.spread') || spreads[0];
 let open = current();
 
+// Size changes include the consent banner closing and fonts loading.
+function markOverflow() {
+  const leaves = open.querySelector('.leaves');
+  open.classList.toggle('more-below', leaves.scrollHeight - leaves.scrollTop > leaves.clientHeight + 1);
+}
+const sizes = new ResizeObserver(markOverflow);
+function trackPage(leaves) {
+  sizes.disconnect();
+  sizes.observe(leaves);
+  for (const face of leaves.children) sizes.observe(face);
+  markOverflow();
+}
+trackPage(open.querySelector('.leaves'));
+book.addEventListener('scroll', markOverflow, { capture: true, passive: true });
+
 function turn(forward) {
   const link = current().querySelector(forward ? '.forward' : '.previous, .show-cover');
   if (link?.offsetWidth) link.click();
@@ -42,6 +57,7 @@ addEventListener('hashchange', () => {
   open = current();
   const leaves = open.querySelector('.leaves');
   leaves.scrollTop = 0;
+  trackPage(leaves);
   if (old === open || calm.matches || !book.animate || !CSS.supports('selector(:has(*))')) return;
   const forward = spreads.indexOf(open) > spreads.indexOf(old);
   if (single.matches) {
@@ -67,6 +83,7 @@ addEventListener('hashchange', () => {
     incoming.style.zIndex = '';
     old.classList.remove('turning');
     old.inert = false;
+    markOverflow();
     finishTurn = null;
   };
   into.onfinish = finishTurn;
