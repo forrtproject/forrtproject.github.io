@@ -39,7 +39,7 @@
         "Inclusivity",
         "Diversity",
         "Preregistration",
-        "Science Reform"
+        "Scientific Reform"
     ],
     "forrt_clusters_new": "Academic Structures and Institutions, Replication Crisis and Credibility Revolution",
     "forrt_sub_clusters": "History of the replication crisis & credibility revolution, Ongoing debates (e.g., incentives for and against open science practices), Inclusion",
@@ -47,5 +47,5 @@
     "in-clusters": false,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2026-11-09"
+    "lastmod": "2026-12-17"
 }

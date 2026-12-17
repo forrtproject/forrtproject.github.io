@@ -11,7 +11,7 @@
     "education_level": [
         "College / Upper Division (Undergraduates)"
     ],
-    "abstract": "",
+    "abstract": "This 23 May 2024 Science News Staff roundup covers mentoring rules, lung testing, and the release of AlphaFold 3 without code. In \"Replication tracker launched\", it describes how FORRT's Replication Database records outcomes and accepts replication reports to be reviewed by the team.",
     "language": [
         "English"
     ],
@@ -36,5 +36,5 @@
     "in-clusters": true,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2026-11-25"
+    "lastmod": "2026-12-17"
 }

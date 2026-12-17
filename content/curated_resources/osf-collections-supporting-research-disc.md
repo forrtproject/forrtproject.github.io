@@ -28,7 +28,6 @@
     "tags": [
         "Center for Open Science",
         "Open Science",
-        "Open Science Framework",
         "OSF",
         "OSF Collections",
         "Reproducability",
@@ -45,5 +44,5 @@
     "in-clusters": false,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2026-11-09"
+    "lastmod": "2026-12-17"
 }

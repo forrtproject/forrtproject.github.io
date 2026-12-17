@@ -35,7 +35,7 @@
         "Open Science",
         "Questionable Research Practices",
         "Replication Crisis",
-        "Science Reform"
+        "Scientific Reform"
     ],
     "forrt_clusters_new": "Replication Crisis and Credibility Revolution",
     "forrt_sub_clusters": "Questionable research practices & their prevalence, Ongoing debates (e.g., incentives for and against open science practices)",
@@ -43,5 +43,5 @@
     "in-clusters": true,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2025-02-06"
+    "lastmod": "2026-12-17"
 }

@@ -1,5 +1,6 @@
 ---
 title: Curated Resources
+summary: "All FORRT curated resources are in the resources directory."
 
 # View.
 #   1 = List
@@ -13,5 +14,3 @@ header:
   caption: ""
   image: ""
 ---
-
-We have an amazing team who curated many resources for the community.

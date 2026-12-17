@@ -36,7 +36,7 @@
         "GitLab",
         "Jupyter Notebooks",
         "Open Scholarship Tools and Technologies",
-        "Open Science Framework",
+        "OSF",
         "R",
         "Reproducibility",
         "ReproZip",
@@ -51,5 +51,5 @@
     "in-clusters": false,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2026-10-29"
+    "lastmod": "2026-12-17"
 }

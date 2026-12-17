@@ -32,7 +32,6 @@
         "Open Infrastructure",
         "Open Research",
         "Open Science",
-        "Open Science Framework",
         "Open Source",
         "OSF",
         "Osfr",
@@ -47,5 +46,5 @@
     "in-clusters": false,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2026-11-09"
+    "lastmod": "2026-12-17"
 }

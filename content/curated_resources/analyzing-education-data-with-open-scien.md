@@ -32,7 +32,6 @@
         "Education Research",
         "Open Data",
         "Open Science",
-        "Open Science Framework",
         "OSF",
         "Osfr",
         "R for Researchers",
@@ -45,5 +44,5 @@
     "in-clusters": false,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2020-01-01"
+    "lastmod": "2026-12-17"
 }
