@@ -56,8 +56,12 @@ addEventListener('hashchange', () => {
   const old = open;
   open = current();
   const leaves = open.querySelector('.leaves');
-  leaves.scrollTop = 0;
+  // Leave the browser's fragment scroll intact for the contents below
+  // the cover in the stacked layout, and for targets outside the reader.
+  const target = open.querySelector(':target');
+  if (target === leaves || !location.hash) leaves.scrollTop = 0;
   trackPage(leaves);
+  if (location.hash && !target) return;
   if (old === open || calm.matches || !book.animate || !CSS.supports('selector(:has(*))')) return;
   const forward = spreads.indexOf(open) > spreads.indexOf(old);
   if (single.matches) {
