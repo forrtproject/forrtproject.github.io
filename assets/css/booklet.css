@@ -20,7 +20,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .book-tools button{border:0;background:none;padding:0;justify-content:center;min-width:44px}
 .book-tools button[aria-pressed=true]{text-decoration:underline}
 .book-tools :is(a,button):is(:hover,:focus-visible),.entry:is(:hover,:focus-visible)>span:first-of-type,
-.projects :is(.book-links a,p a):is(:hover,:focus-visible),.book-figure:is(:hover,:focus-visible) span{text-decoration:underline var(--u-thick-hover);text-underline-offset:var(--u-offset)}
+.projects a:is(:hover,:focus-visible):not(.book-action) .book-label,.book-figure:is(:hover,:focus-visible) span{text-decoration:underline var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .book-tools :focus-visible,.book-nav :focus-visible{outline-color:white}
 .book-tools a span,.book-nav a span{font-size:22px;line-height:1}
 .book-nav{gap:12px;padding-top:8px}
@@ -83,9 +83,10 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .projects h3{font-size:32px;line-height:1.1;color:var(--tone,var(--navy));margin:0 0 16px;text-wrap:balance}
 .projects p{margin:0;line-height:1.45;text-wrap:pretty}
 .projects p+p{margin-top:14px}
+#citation-politics .projects p{text-wrap:balance}
 .book-links{display:flex;gap:0 22px;flex-wrap:wrap;margin:6px 0}
-.book-links a{color:var(--tone,var(--link));font-weight:600;font-size:17px;text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
-.projects .fas{margin-left:8px;font-size:15px}
+.book-links a{color:var(--tone,var(--link));font-weight:600;font-size:17px}
+.projects .fas{margin-left:6px;font-size:.8em}
 .projects>div+div{margin-top:16px}
 .leaves ul{list-style:disc;margin:0 0 16px;padding-left:1.2em;line-height:1.4}
 .leaves li+li{margin-top:8px}
@@ -104,8 +105,11 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 #credits .projects h3{font-size:25px;margin:0;color:var(--ink)}
 #credits .projects :is(h3,p){min-height:44px;align-content:center;margin-top:0}
 .book-action{align-self:flex-start;margin-top:10px;padding:10px 18px;border-radius:var(--r-small);background:var(--tone,var(--link));color:white;font-weight:600}
+/* A paragraph needs more separation than a row of padded links. */
+.projects>div:has(>p:last-child)+.book-action{margin-top:24px}
+#credits .book-action{margin-top:10px}
 .book-action:hover{color:white;background:var(--ink)}
-.projects p a{text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
+.projects a:not(.book-action) .book-label{text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
 
 @media(max-width:56.25em){
   .booklet{--width:min(540px,calc(100% - 36px));--bar:clamp(66px,10svh,84px);font-size:17px}

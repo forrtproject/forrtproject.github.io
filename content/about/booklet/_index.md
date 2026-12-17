@@ -218,8 +218,8 @@ spreads:
     diagram: wheel.webp
     page: /citation-politics
     alt: Practices for more equitable citation arranged around four stages of research, from planning to publication.
-    action: Use the Citational Justice Toolkit
-    url: /citation-politics/
+    action: Open the toolkit
+    url: /citation-politics/toolkit/
 
   - id: neurodiversity
     title: Team Neurodiversity

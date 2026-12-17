@@ -1,0 +1,9 @@
+{{- $host := strings.TrimPrefix "www." (urls.Parse .url).Host -}}
+{{- $away := and $host (ne $host site.Params.doors.host) -}}
+<a href="{{ .url }}"{{ with .class }} class="{{ . }}"{{ end }}{{ with .title }} title="{{ . }}"{{ end }}{{ if $away }} target="_blank" rel="noopener"{{ end }}>
+  <span class="book-label">{{ .label }}</span>
+  {{- if $away }}
+    <span class="fas fa-external-link-alt" aria-hidden="true"></span>
+    <span class="visually-hidden"> (another website)</span>
+  {{- end }}
+</a>
