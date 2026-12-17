@@ -15,7 +15,7 @@ const sizes = new ResizeObserver(markOverflow);
 function trackPage(leaves) {
   sizes.disconnect();
   sizes.observe(leaves);
-  for (const face of leaves.children) sizes.observe(face);
+  for (const face of leaves.querySelector('.sheets').children) sizes.observe(face);
   markOverflow();
 }
 trackPage(open.querySelector('.leaves'));
@@ -71,8 +71,8 @@ addEventListener('hashchange', () => {
   }
   old.inert = true;
   old.classList.add('turning');
-  const outgoing = old.querySelector('.leaves').children[forward ? 1 : 0];
-  const incoming = leaves.children[forward ? 0 : 1];
+  const outgoing = old.querySelector('.sheets').children[forward ? 1 : 0];
+  const incoming = leaves.querySelector('.sheets').children[forward ? 0 : 1];
   const edge = angle => ({
     transform: `perspective(9800px) rotateY(${angle}deg)`,
     filter: angle ? 'brightness(.84)' : 'brightness(1)',
