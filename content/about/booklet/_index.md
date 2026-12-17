@@ -20,7 +20,7 @@ spreads:
     contents: true
     lead: FORRT (Framework for Open and Reproducible Research Training) is an organization that advocates for research transparency, reproducibility, rigor, justice and ethics through pedagogical reform and meta-scientific research.
     left: |
-      Established in 2018 as a grassroots, volunteer-based organization, FORRT now includes researchers from diverse fields in Social, Behavioral, and Life Sciences and the Humanities, including Psychology, Ecology, Medicine, Epidemiology, Computer Science, Philosophy, History, and many other disciplines.
+      Established in 2018 as a grassroots, volunteer-based organization, FORRT now includes over 1,500 researchers from diverse fields in Social, Behavioral, and Life Sciences and the Humanities, including Psychology, Ecology, Medicine, Epidemiology, Computer Science, Philosophy, History, and many other disciplines.
     sections:
       - title: Our goals
         text: |
