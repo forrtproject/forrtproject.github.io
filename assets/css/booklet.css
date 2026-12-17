@@ -303,7 +303,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 
 /* Layer individual faces during a desktop turn, with the spine fixed. */
 .binding .spread.turning{display:block!important;position:absolute;inset:0;pointer-events:none}
-.turning .book-nav{display:none}
+.binding .spread.turning .book-nav{display:none}
 .turning .leaves{box-shadow:none}
 .opening.turning::before{display:none}
 .binding:has(.turning) .entry:has(img) .ordinal{visibility:hidden}
