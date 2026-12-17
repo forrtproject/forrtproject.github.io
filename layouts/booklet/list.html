@@ -9,8 +9,8 @@
   </nav>
   <h1 class="visually-hidden">{{ .Title }}</h1>
   <div class="binding">
-    <div class="spread" id="cover" tabindex="-1">
-      <div class="leaves">
+    <div class="spread opening">
+      <div class="leaves" id="cover" tabindex="-1">
         <div class="paper front">
           {{ with resources.Get "images/logo-row.webp" }}<img class="imprint" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="FORRT">{{ end }}
           <h2>{{ .Params.cover_title }}</h2>
@@ -44,8 +44,8 @@
     </div>
 
     {{ range $i, $spread := $spreads }}
-    <section class="spread{{ with .area }} paper-{{ . }}{{ end }}" id="{{ .id }}" tabindex="-1" aria-labelledby="{{ .id }}-title">
-      <div class="leaves">
+    <div class="spread{{ with .area }} paper-{{ . }}{{ end }}">
+      <section class="leaves" id="{{ .id }}" tabindex="-1" aria-labelledby="{{ .id }}-title">
         <div class="paper{{ if .left }} long-copy{{ end }}">
           {{ if .diagram }}
             {{ $source := $ }}
@@ -87,7 +87,7 @@
           {{ end }}
           {{ partial "booklet-link.html" (dict "url" .url "label" .action "class" "book-action") }}
         </div>
-      </div>
+      </section>
       <nav class="book-nav" aria-label="{{ .title }} navigation">
         <div class="back">
           {{ if $i }}{{ with index $spreads (sub $i 1) }}<a class="previous" href="#{{ .id }}"><span aria-hidden="true">←</span> Previous</a>{{ end }}
@@ -97,7 +97,7 @@
         <span class="position">{{ add $i 1 }} of {{ len $spreads }}</span>
         {{ with index $spreads (add $i 1) }}<a class="forward" href="#{{ .id }}">Next <span aria-hidden="true">→</span></a>{{ end }}
       </nav>
-    </section>
+    </div>
     {{ end }}
   </div>
 </div>

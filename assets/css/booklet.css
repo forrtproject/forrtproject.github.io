@@ -2,14 +2,15 @@
    cover. The usual footer, including cookie settings, follows the book. */
 .site-head,#just-os-widget{display:none}
 .booklet{
-  --navy:#19344c;--bar:clamp(66px,9svh,94px);
-  --height:calc(100svh - var(--consent) - 2 * var(--bar));
-  --width:min(1120px,calc(100% - 120px),max(920px,126svh));
+  --stack:0 2px #a1a9ac,0 4px #fcfbf5,0 5px #a1a9ac,0 8px #eee,0 18px 36px #0006;
+  --navy:#19344c;--bar:clamp(60px,calc(12svh - 27px),94px);
+  --height:max(144px,calc(100svh - var(--consent) - 2 * var(--bar)));
+  --width:min(1120px,calc(100% - 120px));
   position:relative;isolation:isolate;background:var(--navy);color:white;
   line-height:1.35;overflow-wrap:anywhere;min-height:100svh;
   --consent:0px;overflow-x:clip
 }
-body:has(.cc-window:not(.cc-invisible)) .booklet{--consent:var(--banner,0px);--bar:68px}
+body:has(.cc-window:not(.cc-invisible)) .booklet{--consent:var(--banner,0px);--bar:60px}
 body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .booklet::before,.paper::before{content:"";position:absolute;inset:0;background:var(--feathers) center/740px;opacity:.12;z-index:-1;pointer-events:none}
 .book-tools,.binding{width:var(--width);margin-inline:auto}
@@ -31,28 +32,37 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .book-nav .position{margin-left:auto;font-variant-numeric:tabular-nums}
 .book-nav :is(.show-index,.show-cover){display:none}
 @media(width>56.25em){
-  section .book-nav{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
+  .spread:not(.opening) .book-nav{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
   .book-nav .back{display:flex;gap:12px}
-  #about .book-nav a[href="#contents"]{display:none}
+  #about+.book-nav a[href="#contents"]{display:none}
 }
 
 /* Fragment links are the reader. Without :has(), show every spread in order. */
 .binding{position:relative}
-.spread,#contents{scroll-margin-top:var(--bar);outline:none}
+.leaves,#contents{scroll-margin-top:var(--bar);outline:none}
 /* A page turn focuses the spread. Mark the page edge until Tab reaches a control. */
 #contents{position:relative}
-.spread:focus-visible .paper::after,#contents:focus-visible::after{
+.leaves:focus-visible .paper::after,#contents:focus-visible::after{
   content:"";position:absolute;inset:12px 6px;pointer-events:none;
   border-inline-start:4px solid var(--tone,var(--navy))
 }
 @supports selector(:has(*)){
   @media screen{
-    .binding section:not(:target),.binding:has(section:target) #cover{display:none}
+    .binding .spread:not(.opening):not(:has(>section:target)),.binding:has(section:target) .opening{display:none}
   }
 }
-.leaves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:var(--height);border-radius:9px;
-  box-shadow:0 2px #a1a9ac,0 4px #fcfbf5,0 5px #a1a9ac,0 8px #eee,0 18px 36px #0006}
-.leaves>div,.book-index{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3.6svh,48px) 8%}
+/* The paper itself scrolls on smaller screens. The spine and controls
+   stay in place regardless of the length of the selected spread. */
+.leaves{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:var(--height);
+  border-radius:9px;box-shadow:var(--stack);
+  overflow:auto;scrollbar-width:thin;scroll-padding-block:16px
+}
+.leaves>div,.book-index{display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,calc(6svh - 22px),48px) 7%}
+.leaves .projects{justify-content:flex-start}
+.projects>div:first-child{margin-top:auto}
+.projects>div:last-of-type{padding-bottom:10px}
+.projects>div:last-of-type:has(>p:last-child,>ul:last-child){padding-bottom:28px}
 .leaves>:last-child{border-radius:0 9px 9px 0;background:white;color:var(--ink);box-shadow:inset 30px 0 32px -35px #13283b77}
 .paper-edu{--tone:var(--edu);--ground:var(--edu-bg)}
 .paper-res{--tone:var(--res);--ground:var(--res-bg)}
@@ -64,6 +74,14 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .paper p{margin:16px 0 0;font-size:21px;max-width:38ch;text-wrap:pretty}
 .paper .model{width:100%;height:clamp(210px,33svh,340px);object-fit:contain;margin-bottom:36px;filter:drop-shadow(0 10px 6px #262d3521)}
 
+/* Reserve space outside the page for the thumb tabs, even when the
+   index has to scroll at large text sizes. */
+@media screen and (width>56.25em){
+  .opening{position:relative}
+  .opening::before{content:"";position:absolute;inset:0 0 auto;height:var(--height);border-radius:9px;box-shadow:var(--stack);pointer-events:none}
+  #cover{margin-right:-48px;padding-right:48px;box-shadow:none}
+  .front h2{max-width:94%}
+}
 /* Frontispiece and index */
 .front{gap:clamp(16px,2.2svh,34px)}
 .front .imprint{width:38%}
@@ -79,7 +97,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .entry small{display:block;color:var(--ink);font:400 17px/1.35 var(--text);margin-top:4px}
 .entry img{width:13%;height:clamp(46px,6svh,58px);object-fit:contain}
 .ordinal{display:grid;place-items:center;margin-left:auto;font:600 18px var(--text);font-variant-numeric:tabular-nums}
-.entry:has(img) .ordinal{position:absolute;left:109.5%;min-width:44px;min-height:48px;color:white;background:var(--tone);border-radius:0 6px 6px 0;box-shadow:3px 4px 5px #0003}
+.entry:has(img) .ordinal{position:absolute;left:108.1%;min-width:44px;min-height:48px;color:white;background:var(--tone);border-radius:0 6px 6px 0;box-shadow:3px 4px 5px #0003}
 .projects h3{font-size:32px;line-height:1.1;color:var(--tone,var(--navy));margin:0 0 16px;text-wrap:balance}
 .projects p{margin:0;line-height:1.45;text-wrap:pretty}
 .projects p+p{margin-top:14px}
@@ -106,33 +124,100 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 #credits .projects{gap:10px}
 #credits .projects h3{font-size:25px;margin:0;color:var(--ink)}
 #credits .projects :is(h3,p){min-height:44px;align-content:center;margin-top:0}
-/* Hang the button padding in the page margin so its label lines up with the prose. */
+/* The main action has the same baseline across the desktop spreads. */
 .projects .book-action{
-  --pad:clamp(10px,4%,16px);
-  align-self:flex-start;margin-top:10px;margin-inline-start:calc(-1 * var(--pad));
-  max-width:calc(100% + 2 * var(--pad));padding:10px var(--pad);
+  align-self:center;margin-top:auto;text-align:center;justify-content:center;padding:10px clamp(10px,4%,16px);
   border-radius:var(--r-small);background:var(--tone,var(--link));color:white;font-weight:600;text-wrap:balance
 }
-/* A paragraph needs more separation than a row of padded links. */
-.projects>div:has(>p:last-child)+.book-action{margin-top:28px}
-#partners .book-action{align-self:center;margin:28px 0 0;text-align:center}
-#credits .book-action{margin-top:10px}
+#credits .projects>div:last-of-type{padding-bottom:10px}
 .projects .book-action:hover{color:white;background:var(--ink)}
 .projects a:not(.book-action) .book-label{text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
 
+/* Fit the type and illustrations to the book's available space, including
+   on first visits when the consent banner occupies part of the screen. */
+@supports selector(:has(*)){
+  @media screen and (width>56.25em){
+    .binding{container:reader / size;height:calc(var(--height) + var(--bar))}
+  }
+}
+@container reader (height<40.75rem) or (width<54rem){
+  .leaves{font-size:clamp(16px,min(1.82cqw,2.34cqh),18px)}
+  .leaves>div,.book-index{padding-inline:6%}
+  .projects p,.long-copy p{line-height:1.4}
+  #fair-care p{line-height:1.35}
+  .entry:has(img) .ordinal{left:106.8%}
+  .leaves h2{font-size:clamp(36px,min(4.5cqw,6.2cqh),48px)}
+  .long-copy h2{font-size:clamp(30px,5cqh,40px)}
+  .paper p{font-size:1.12em;margin-top:12px}
+  .long-copy p,.front p,.book-index p,.book-links a{font-size:1em}
+  .projects h3{font-size:1.7em;margin-bottom:12px}
+  .projects p+p,.projects>div+div{margin-top:10px}
+  .book-links{margin:2px 0;gap:0 16px}
+  .entry{font-size:21px;padding-block:4px}
+  .entry img{height:46px}
+  .entry small{font-size:16px}
+  .front h2{font-size:clamp(38px,6.6cqh,52px)}
+  .front p{margin-top:0}
+  .front .imprint{width:32%}
+  .scene{width:min(100%,48cqh)}
+  #partners ul{font-size:16px;line-height:1.32;margin-top:10px}
+  #partners li+li{margin-top:3px}
+  #credits .projects h3{min-height:32px}
+  #credits .projects>div+div{margin-top:6px}
+  #credits .projects{gap:4px}
+}
+@container reader (height<33rem) or (width<47rem){
+  .leaves{font-size:16px}
+  .leaves>div,.book-index{padding-block:16px}
+  #partners ul{margin-top:6px;line-height:1.3}
+  #partners li+li{margin-top:2px}
+  .book-figure img{height:28cqh}
+  #fair-care p{line-height:1.32}
+  #credits .projects{gap:0}
+  #credits .projects h3{min-height:28px}
+  .paper .model{height:30cqh;margin-bottom:20px}
+  .long-copy .model{height:16cqh;margin-bottom:10px}
+  .projects p+p,.projects>div+div{margin-top:8px}
+  .projects>div:last-of-type:has(>p:last-child){padding-bottom:18px}
+  .front{gap:12px}
+  .scene{width:min(100%,44cqh)}
+  .entry{padding-block:2px}
+  .entry img{height:42px}
+  .book-index p{margin-block:7px}
+  .entry small{margin-top:2px;line-height:1.2}
+  .ordinal{font-size:16px}
+  .entry:has(img) .ordinal{min-height:44px}
+}
+@container reader (height<29.5rem){
+  .book-index{padding-block:12px}
+  .book-index h2{font-size:32px}
+  .entry{min-height:44px;font-size:19px}
+  .entry small{font-size:15px}
+  .entry img{height:38px}
+}
 @media(max-width:56.25em){
-  .booklet{--width:min(540px,calc(100% - 36px));--bar:clamp(66px,10svh,84px);font-size:17px}
-  .book-tools,.book-nav{gap:6px;font-size:16px}
+  .booklet{--width:min(540px,calc(100% - 36px));--bar:clamp(76px,10svh,84px);font-size:17px}
+  .book-tools,.book-nav{gap:4px;font-size:16px}
+  body:has(.cc-window:not(.cc-invisible)) .booklet{--bar:76px}
   .book-tools button span{display:none}
   .book-tools a,.book-nav a{gap:4px}
-  .book-nav a{padding:6px 13px}
-  .book-nav{justify-content:space-between}
+  .book-nav a{padding:6px 11px}
+  .book-nav{justify-content:space-between;padding-top:4px}
+  /* Keep the controls level when the page counter appears. */
+  .opening .book-nav{padding-top:28px}
+  .spread:not(.opening) .book-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-content:center}
+  .book-nav .previous{justify-self:start}
+  .book-nav .forward{justify-self:end}
   .book-nav .back{display:contents}
   .book-nav .position,.book-nav .forward{margin-left:0}
-  .book-nav .position{order:-1;flex-basis:100%;text-align:center;font-size:15px}
-  .book-nav .show-index,#cover:has(#contents:target) .show-cover{display:inline-flex}
-  #cover:has(#contents:target) .show-index{display:none}
-  .leaves{display:block;min-height:0}
+  .book-nav .position{order:-1;grid-column:1/-1;text-align:center;font-size:15px;line-height:1.3333}
+  .book-nav .show-index,.opening:has(#contents:target) .show-cover{display:inline-flex}
+  .opening:has(#contents:target) .show-index{display:none}
+  .leaves{display:block;transform-origin:top}
+  section.leaves{background:white;display:flex;flex-direction:column}
+  section.leaves>div{flex:none}
+  section.leaves .projects{flex-grow:1}
+  .projects .book-action{max-width:calc(100% + 16px)}
   .leaves>div,.book-index{padding:24px}
   .leaves .paper{border-radius:9px 9px 0 0;box-shadow:none;display:grid;grid-template-columns:27% minmax(0,1fr);gap:16px;text-align:left}
   .paper .model{height:94px;margin:0}
@@ -146,12 +231,12 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   .leaves .projects{border-radius:0 0 9px 9px;box-shadow:inset 0 18px 18px -24px #262d3540}
   .projects h3{font-size:27px}
   #credits .projects h3{font-size:23px}
-  #cover .leaves>*{min-height:var(--height);border-radius:9px;box-shadow:inset 32px 0 24px -34px #14314f6b}
-  #cover .front{display:flex;gap:clamp(22px,4svh,38px);text-align:center;padding-inline:8%}
-  #cover .imprint{width:48%;max-width:175px}
-  #cover h2{font-size:clamp(36px,10.8vw,52px);hyphens:none}
-  #cover p{font-size:17px}
-  .book-index{padding-block:18px}
+  #cover>*{min-height:100%;border-radius:9px;box-shadow:inset 32px 0 24px -34px #14314f6b}
+  #cover .front{display:flex;gap:clamp(12px,calc(8svh - 34px),38px);text-align:center;padding-inline:8%}
+  #cover .imprint{width:min(48%,21svh,175px)}
+  #cover h2{font-size:clamp(30px,min(7svh,10.8vw),52px);hyphens:none}
+  #cover .scene{width:min(100%,40svh)}
+  .book-index{padding-block:14px}
   #cover .front p{font-size:16px}
   /* Let the PDF label wrap within its row. With a banner, size the cover to
      the space above it and keep the controls reachable even on short phones. */
@@ -159,43 +244,36 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   body:has(.cc-window:not(.cc-invisible)) #cover .front{padding-block:12px;gap:clamp(10px,.03 * var(--height),14px)}
   body:has(.cc-window:not(.cc-invisible)) #cover h2{font-size:clamp(28px,.08 * var(--height),min(10.8vw,52px))}
   body:has(.cc-window:not(.cc-invisible)) #cover .scene{width:min(100%,30svh,max(128px,.48 * var(--height)))}
-  body:has(.cc-window:not(.cc-invisible)) #cover .book-nav{
-    position:sticky;bottom:var(--consent);background:var(--navy);z-index:3;
-    margin-top:8px;padding-top:0;min-height:calc(var(--bar) - 8px)
-  }
+  .book-download{justify-self:center}
   #credits .projects p a{display:flex;width:fit-content}
   #credits .projects p{margin-bottom:6px}
-  .entry{font-size:20px;gap:10px;padding:4px 0}
+  .entry{flex:none;font-size:20px;gap:10px;padding:4px 0}
   .entry small{font-size:15px;line-height:1.2}
   .entry:has(img) .ordinal{position:static;min-width:30px;min-height:38px;border-radius:4px;box-shadow:none;font-size:16px}
   @supports selector(:has(*)){
     @media screen{
-      #cover:has(#contents:target) .front,#cover .book-index:not(:target){display:none}
+      .opening:has(#contents:target) .front,#cover .book-index:not(:target){display:none}
     }
   }
 }
 @media(max-width:23.125em){
-  .book-nav a{padding:6px 9px;font-size:15px}
+  .book-nav a{padding:6px 7px;font-size:15px}
   .book-tools{font-size:15px}
+  #cover .scene{width:min(100%,32svh)}
   .leaves>div,.book-index{padding:16px}
 }
 @media print{
   .booklet{background:none;--width:100%;--height:auto}
   .book-tools,.book-nav,.booklet::before{display:none}
   .spread{break-before:page}
-  .leaves{box-shadow:none}
+  .leaves{box-shadow:none;overflow:visible}
 }
 
 /* Layer individual faces during a desktop turn, with the spine fixed. */
 .binding .spread.turning{display:block!important;position:absolute;inset:0;pointer-events:none}
 .turning .book-nav{display:none}
-.turning .leaves{box-shadow:none;max-height:calc(100% - var(--bar));overflow:clip;overflow-clip-margin:46px}
-.turning .leaves>*{z-index:1;min-height:0}
+.turning .leaves{box-shadow:none}
+.opening.turning::before{display:none}
+.turning .leaves>*{z-index:1}
 .leaves>:first-child{transform-origin:right}
 .leaves>:last-child{transform-origin:left}
-@media(max-width:56.25em){
-  .leaves{transform-origin:top}
-  section .book-nav{position:sticky;bottom:var(--consent);background:var(--navy);z-index:3;padding:6px 0;gap:4px}
-  @media(max-height:32.5em){section .book-nav{position:static}}
-  .booklet section a,.book-index a{scroll-margin-bottom:100px}
-}

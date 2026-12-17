@@ -3,7 +3,7 @@ const book = document.querySelector('.booklet');
 const spreads = [...book.querySelectorAll('.spread')];
 const single = matchMedia('(max-width: 56.25em)');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const current = () => spreads.find(page => page.matches(':target')) || spreads[0];
+const current = () => book.querySelector(':target')?.closest('.spread') || spreads[0];
 let open = current();
 
 function turn(forward) {
@@ -40,9 +40,10 @@ addEventListener('hashchange', () => {
   finishTurn?.();
   const old = open;
   open = current();
+  const leaves = open.querySelector('.leaves');
+  leaves.scrollTop = 0;
   if (old === open || calm.matches || !book.animate || !CSS.supports('selector(:has(*))')) return;
   const forward = spreads.indexOf(open) > spreads.indexOf(old);
-  const leaves = open.querySelector('.leaves');
   if (single.matches) {
     leaves.animate([{ transform: 'perspective(1800px) rotateX(-22deg)' }, { transform: 'none' }],
       { duration: 320, easing: 'ease-out' });
