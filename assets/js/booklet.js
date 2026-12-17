@@ -48,10 +48,18 @@ book.addEventListener('touchend', event => {
   if (Math.abs(dx) > 64 && Math.abs(dx) > 2 * Math.abs(end.clientY - start.clientY)) turn(dx < 0);
 }, { passive: true });
 
-// For a turn, keep the outgoing spread behind the new one. The old recto
-// and new verso meet edge-on at the spine. Never clone links or IDs.
+// :target can paint the destination a frame before hashchange. On popstate,
+// wait for the browser to update :target, then start the turn before paint.
+// Whichever event gets there first handles this navigation exactly once.
+let lastHash = location.hash;
 let finishTurn;
-addEventListener('hashchange', () => {
+addEventListener('popstate', () => requestAnimationFrame(changePage));
+addEventListener('hashchange', changePage);
+
+function changePage() {
+  if (location.hash === lastHash) return;
+  const fromIndex = lastHash === '#contents';
+  lastHash = location.hash;
   finishTurn?.();
   const old = open;
   open = current();
@@ -62,36 +70,47 @@ addEventListener('hashchange', () => {
   if (target === leaves || !location.hash) leaves.scrollTop = 0;
   trackPage(leaves);
   if (location.hash && !target) return;
-  if (old === open || calm.matches || !book.animate || !CSS.supports('selector(:has(*))')) return;
+  if (!CSS.supports('selector(:has(*))')) return;
+  // WebKit can scroll the whole document when revisiting a scrolled sheet.
+  if (target && book.getBoundingClientRect().top < -1) book.scrollIntoView({ block: 'start' });
+  if (old === open || calm.matches || !book.animate) return;
   const forward = spreads.indexOf(open) > spreads.indexOf(old);
-  if (single.matches) {
-    leaves.animate([{ transform: 'perspective(1800px) rotateX(-22deg)' }, { transform: 'none' }],
-      { duration: 320, easing: 'ease-out' });
-    return;
-  }
   old.inert = true;
   old.classList.add('turning');
-  const outgoing = old.querySelector('.sheets').children[forward ? 1 : 0];
-  const incoming = leaves.querySelector('.sheets').children[forward ? 0 : 1];
+  if (fromIndex) old.classList.add('from-index');
+
+  // Keep the old sheet over the destination until it has turned away.
+  const previous = old.querySelector('.leaves');
   const edge = angle => ({
     transform: `perspective(9800px) rotateY(${angle}deg)`,
     filter: angle ? 'brightness(.84)' : 'brightness(1)',
   });
-  const out = outgoing.animate([edge(0), edge(forward ? -90 : 90)], { duration: 270, easing: 'ease-in', fill: 'forwards' });
-  const into = incoming.animate([edge(forward ? 90 : -90), edge(0)], { delay: 270, duration: 270, easing: 'ease-out', fill: 'backwards' });
-  incoming.style.zIndex = 2;
+  let out, into;
+  if (single.matches) {
+    const transformOrigin = forward ? 'left' : 'right';
+    out = previous.animate([0, forward ? -90 : 90].map(angle => ({ ...edge(angle), transformOrigin })),
+      { duration: 360, easing: 'ease-in-out', fill: 'forwards' });
+  } else {
+    // The two faces of the turning leaf meet edge-on at the spine.
+    const outgoing = previous.querySelector('.sheets').children[forward ? 1 : 0];
+    const incoming = leaves.querySelector('.sheets').children[forward ? 0 : 1];
+    out = outgoing.animate([edge(0), edge(forward ? -90 : 90)],
+      { duration: 270, easing: 'ease-in', fill: 'forwards' });
+    into = incoming.animate([forward ? 90 : -90, 0].map(angle => ({ ...edge(angle), zIndex: 2 })),
+      { delay: 270, duration: 270, easing: 'ease-out', fill: 'both' });
+  }
+  const last = into || out;
   finishTurn = () => {
-    into.onfinish = null;
+    last.onfinish = null;
     out.cancel();
-    into.cancel();
-    incoming.style.zIndex = '';
-    old.classList.remove('turning');
+    into?.cancel();
+    old.classList.remove('turning', 'from-index');
     old.inert = false;
     markOverflow();
     finishTurn = null;
   };
-  into.onfinish = finishTurn;
-});
+  last.onfinish = finishTurn;
+}
 
 const full = book.querySelector('.book-tools button');
 if (document.fullscreenEnabled) {

@@ -243,7 +243,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   .book-nav .position{order:-1;grid-column:1/-1;text-align:center;font-size:15px;line-height:1.3333}
   .book-nav .show-index,.opening:has(#contents:target) .show-cover{display:inline-flex}
   .opening:has(#contents:target) .show-index{display:none}
-  .leaves{transform-origin:top}
+  .spread.turning{z-index:3}
   .sheets{display:contents}
   section.leaves{background:white;display:flex;flex-direction:column}
   section .sheets>div{flex:none}
@@ -282,7 +282,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   .entry:has(img) .ordinal{position:static;min-width:30px;min-height:38px;border-radius:4px;box-shadow:none;font-size:16px}
   @supports selector(:has(*)){
     @media screen{
-      .opening:has(#contents:target) .front,#cover .book-index:not(:target){display:none}
+      .opening:is(:has(#contents:target),.from-index) .front,.opening:not(.from-index) #cover .book-index:not(:target){display:none}
     }
   }
 }
