@@ -52,13 +52,8 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   right:7px;top:calc(var(--height) - 19px);width:8px;height:8px;
   border:solid var(--tone,var(--navy));border-width:0 2px 2px 0;transform:rotate(45deg)
 }
+/* Fragment targets set the reading position. Show focus on the controls within them. */
 .leaves,#contents{scroll-margin-top:var(--bar);outline:none}
-/* A page turn focuses the spread. Mark the page edge until Tab reaches a control. */
-#contents{position:relative}
-.leaves:focus-visible .paper::after,#contents:focus-visible::after{
-  content:"";position:absolute;inset:12px 6px;pointer-events:none;
-  border-inline-start:4px solid var(--tone,var(--navy))
-}
 @supports selector(:has(*)){
   @media screen{
     .binding .spread:not(.opening):not(:has(>section:target)),.binding:has(section:target) .opening{display:none}
