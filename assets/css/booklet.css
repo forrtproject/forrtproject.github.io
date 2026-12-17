@@ -39,7 +39,12 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 /* Fragment links are the reader. Without :has(), show every spread in order. */
 .binding{position:relative}
 .spread,#contents{scroll-margin-top:var(--bar);outline:none}
-.spread:focus-visible h2,#contents:focus-visible h2{outline:3px solid var(--ink);outline-offset:4px}
+/* A page turn focuses the spread. Mark the page edge until Tab reaches a control. */
+#contents{position:relative}
+.spread:focus-visible .paper::after,#contents:focus-visible::after{
+  content:"";position:absolute;inset:12px 6px;pointer-events:none;
+  border-inline-start:4px solid var(--tone,var(--navy))
+}
 @supports selector(:has(*)){
   @media screen{
     .binding section:not(:target),.binding:has(section:target) #cover{display:none}
