@@ -67,7 +67,7 @@ classtitle = "text-center"
 </ul>
 
 <aside class="nx-note" aria-label="Note on linked resources">
-<p>Please note, the following materials are offered only as examples of freely accessible educational materials; they are suggestions rather than endorsements, and in many cases there is no affiliation or relationship with the creators. Inclusion here does not imply methodological endorsement, organizational affiliation, or vetting for pedagogical quality. Please evaluate the fit, accessibility, and licensing of each resource according to your needs.</p>
+<p>These are freely available examples, not endorsements or vetted recommendations. Check each resource’s fit, accessibility and licence.</p>
 </aside>
 
 <div class="nx-adopting-tips-layout">
@@ -101,7 +101,7 @@ A great first step is to reflect on your own current teaching and mentoring prac
 <summary>How to evaluate your practices</summary>
 <div class="nx-how-body">
 
-* FORRT has developed the [FORRT’s Clusters Page](https://docs.google.com/document/d/1_TRh7z3Bv_tdxGqjdWMm4kfQerTYvYw3e4wvQLNpTDQ/edit?tab=t.0#heading=h.9uywlkccaw1) that provides a framework that can be used to help educators make sense of the different key themes of open and reproducible science for independent evaluation of one’s own practices.
+* [FORRT’s clusters](/clusters/) set out the main themes of open and reproducible science, which you can use to review your own teaching.
 
 </div>
 </details>
@@ -216,8 +216,6 @@ Open educational resources allow community members to make contributions and con
 
 <h2 id="4-help-students-and-mentees-learn-more-about-open-science-practices"><span class="nx-tip-num">4</span><span>Help students and mentees learn more about open science practices</span></h2>
 
-Educators and mentors can actively support students in exploring open and reproducible science through curated resources, experiential learning, and community engagement. This means not only sharing accessible introductory materials, but also encouraging participation in clubs, workshops, or mentorship initiatives.
-
 <details class="nx-how">
 <summary>How to support student and mentee learning</summary>
 <div class="nx-how-body">
@@ -252,7 +250,7 @@ Educators and mentors can actively support students in exploring open and reprod
 
 <h2 id="5-create-opportunities-for-students-and-mentees-to-engage-in-open-science-research-projects"><span class="nx-tip-num">5</span><span>Create opportunities for students and mentees to engage in open science research projects</span></h2>
 
-Involving students in open science projects is an effective way to deepen their understanding of transparent and collaborative research practices. These experiences can also help them connect with like-minded researchers, gain mentorship, and build valuable skills—especially early in their academic journey.
+Projects let students practise open methods and meet other researchers.
 
 <details class="nx-how">
 <summary>How to involve students in open science projects</summary>
@@ -294,7 +292,7 @@ Involving students in open science projects is an effective way to deepen their 
 
 <h2 id="6-make-your-research-open"><span class="nx-tip-num">6</span><span>Make your research open</span></h2>
 
-Sharing your research openly helps others learn from your work. Educators can use open data and materials in their teaching—for example, in hands-on classroom activities like data analysis or mini-replication projects. This makes your work more impactful and supports student learning at both undergraduate and graduate levels.
+Sharing your research openly helps others learn from your work. Educators can use open data and materials in their teaching—for example, in hands-on classroom activities like data analysis or mini-replication projects.
 
 <details class="nx-how">
 <summary>How to share your research openly</summary>
@@ -334,8 +332,8 @@ Higher education is still a profoundly inequitable, non-inclusive, and non-diver
   * Explore [Fostering Inclusive Learning: A Guide for Faculty in Higher Education by Goldman & Eiduson](https://hsrc.himmelfarb.gwu.edu/educational_resources_teaching/2/) for practical, research-informed strategies on building inclusive syllabi, content, classroom climate, and assessments.
   * Ensure materials are open and accessible (e.g., transcripts, readable formats, multilingual resources, alt text, audio versions) helping remove barriers related to disability, language, and socio-economic status.
 * Use [FORRT’s Academic Wheel of Privilege](/awop/) as a class exercise to integrate DEI topics in the course curricula and make relevant connections to the structures of academia:
-  * Ask students to locate themselves on the Academic Wheel of Privilege by reflecting on where they fall across various identity dimensions. Discuss together how these intersecting aspects of their identity influence their academic experiences and may shape their future career trajectories. To deepen this reflection, assign students to write a positionality statement that thoughtfully explores how their identity, background, and experiences inform their perspective and place within the academic landscape. Example of a positionality statement: [https://osf.io/2rcuz_v1](https://osf.io/2rcuz_v1)
-  * Present scenarios in which two researchers from different backgrounds collaborate, and assign students to small groups to discuss how factors such as privilege and marginalization might influence recognition and credit. Encourage them to consider how systemic advantages can shape decisions around authorship order, funding opportunities, and collaborative dynamics. Follow with a plenary discussion to surface these insights and make visible the often-invisible ways privilege operates in academic settings.
+  * Ask students to locate themselves on the Academic Wheel of Privilege by reflecting on where they fall across various identity dimensions. Discuss together how these intersecting aspects of their identity influence their academic experiences and may shape their future career trajectories. To deepen this reflection, assign students to write a positionality statement on how their identity, background, and experiences inform their perspective and place within the academic landscape. Example of a positionality statement: [https://osf.io/2rcuz_v1](https://osf.io/2rcuz_v1)
+  * Present scenarios in which two researchers from different backgrounds collaborate, and assign students to small groups to discuss how factors such as privilege and marginalization might influence recognition and credit. Encourage them to consider how systemic advantages can shape decisions around authorship order, funding opportunities, and collaborative dynamics, then discuss as a class.
 * Diversify your syllabus.
   * Use one of [FORRT’s lesson plans](/neurodiversity-lessonbank/) that aim to promote Neurodiversity and Open Scholarship in Academia.
   * Use resources such as the [BIPOC-authored Psychology Papers spreadsheet](https://docs.google.com/spreadsheets/d/1i7Eacoyv9VVg2lBbCV-KJZg4nSGvR_VZFOysOyOGG8g/edit?fbclid=IwAR1zlaZHcY1HMYYnaa5M96aC577qDagmphf_R7EH2YXBl_P1ihJcPu9zUPM&gid=666010790#gid=666010790%20), intended for use by instructors of undergraduate/ graduate-level psychology courses to help diversify their syllabi, or [the Diversity Reading list](https://diversityreadinglist.org/about/) offering quality texts in philosophy by authors from underrepresented groups, or [FORRT’s annotated reading list](/curated_resources/point-of-view-an-annotated-introductory/) supporting readers in understanding some of the key ideas and topics within neurodiversity.
@@ -368,8 +366,8 @@ A great way to adopt the values of principled education is to advocate in your o
 * Within professional societies or unions:
   * Advocate for policies that support openness, transparency, and equality in research and education.
   * Encourage societies to offer workshops, resources, or statements supporting these values.
-* Track open science adoption: Monitoring how open science is implemented across journals reveals progress, gaps, and opportunities for change. It also provides concrete examples to inform discussions in advocacy, teaching, and policy. Use the following tools to track OS uptake and support data-informed advocacy:
-  * [OSF Registries](https://osf.io/registries) – Monitor how often studies are preregistered, and explore trends in research transparency across disciplines. To see how many registrations there are by subject you can use the [OSF registries website](https://osf.io/registries).
+* Track open science adoption with these tools:
+  * [OSF Registries](https://osf.io/registries) – Monitor how often studies are preregistered, and explore trends in research transparency across disciplines.
   * [Registered Reports Database](https://docs.google.com/spreadsheets/d/1D4_k-8C_UENTRtbPzXfhjEyu3BfLxdOsn9j-otrO870/edit?gid=0#gid=0) – Discover which journals accept Registered Reports, a publishing format that promotes methodological rigor by reviewing research plans before data collection.
   * [TOP Factor](https://topfactor.org/) – Compare journals based on their transparency and openness policies. This tool rates journals across 10 dimensions, including data sharing, preregistration, and replication.
   * [Peer Community In (PCI)](https://peercommunityin.org/) – Explore peer-reviewed preprint platforms across disciplines that support open, transparent, and community-driven scholarly communication.
@@ -393,10 +391,6 @@ A great way to adopt the values of principled education is to advocate in your o
 
 ## What do you think of these tips?
 
-Have you used any of these tips? What do you think worked well or what did you have to change? What demographic of students did you use this for (e.g. Bachelor, Masters, PhD)?
-
-We welcome contributions from educators, researchers, and practitioners who would like to help expand and enrich these resources. Have your say through the form.
-
 ### Share back
 
 You can also submit a short contribution to FORRT’s curated database or directly to this page. This may include:
@@ -405,7 +399,7 @@ You can also submit a short contribution to FORRT’s curated database or direct
 * an assignment
 * a case study
 
-Please submit them through our [resource submission form](https://docs.google.com/forms/d/e/1FAIpQLSfPceN5opEeauCBSvapoB-ADpH0IoT24XOLfQGaVEF0EJGFOA/viewform) (or explore all submission routes via [/submit](/submit/)). Please note that contributors can get credit. We are committed to transparent and meaningful attribution. Contributors are credited using our formal crediting mechanism (Tenzing / CRediT taxonomy). List yourself under Provider/Creators in the form so that you can be properly credited for your contribution. We value community knowledge and aim to recognise all contributions appropriately.
+Please submit them through our [resource submission form](https://docs.google.com/forms/d/e/1FAIpQLSfPceN5opEeauCBSvapoB-ADpH0IoT24XOLfQGaVEF0EJGFOA/viewform) (or see [all ways to submit](/submit/)). Contributors are credited using CRediT: list yourself under Provider/Creators in the form.
 
 </div>
 <div>

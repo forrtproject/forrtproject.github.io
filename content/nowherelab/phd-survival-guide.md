@@ -1,11 +1,10 @@
 ---
 title: Nowhere Lab PhD Survival Guide
+summary: "Advice from Nowhere Lab members for anyone considering or starting a PhD: what to expect, common myths, top tips and warning signs."
 date: 2026-04-28
 build:
   list: never
 ---
-
-The full guide is also available as a [PDF download](/files/NowhereLab_PhD_Survival_Guide.pdf).
 
 ## Introduction
 

@@ -1,5 +1,6 @@
 ---
 title: Accessibility
+summary: "How accessible forrt.org is, what we have checked, and how to report a problem."
 ---
 
 *Last updated: 11 November 2026*
