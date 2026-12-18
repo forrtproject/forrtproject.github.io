@@ -53,7 +53,7 @@ subtitle = ""
 
 <br>
 
-FORRT’s team [wrote a manuscript](https://osf.io/bnh7p) explaining why open and reproducible tenets should be incorporated in the teaching and mentoring of prototypical subject matters. Read our extended abstract below, or the full article, or find it on OSF by following this link: https://osf.io/bnh7p.
+FORRT’s [founding manuscript on OSF](https://osf.io/bnh7p) explains why open and reproducible science belongs in higher-education teaching and mentoring.
 
 <br>
 
@@ -103,7 +103,7 @@ https://tinyurl.com/FORRTworkingDOC
 
 #### Contributorship 
 
-In line with principles enshrined in FORRT, this manuscript is an open online contributorship project. The work of all contributors are valued and are formally recognized. With this, we hope to expand the scope and diversity of FORRT’s mission and its team.
+Anyone can contribute to the manuscript and will be credited.
 </ul>
 <br>
 

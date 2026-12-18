@@ -48,7 +48,7 @@ To get a handle on how my students are doing, and if there are issues in the lab
 
 <a class="btn btn-primary" href="https://docs.google.com/forms/d/1LZ7zEf-M5u79Uqih46rhKF9plmjlF7nNCO82Wmo25M8/copy" target="_blank" rel="noopener">Copy to your Google Drive</a>
 
-Your copy belongs to you and comes with instructions. It needs a Google account. The survey is the author’s work and not covered by this site’s licence.
+Your copy goes to your own Google Drive (Google account required) and includes instructions. The survey is Leslie Vosshall’s work and is not covered by this site’s licence.
 
 {{< expand "See all 55 questions" >}}
 1. What 3 words would you use to describe our lab culture?
@@ -117,4 +117,4 @@ Reading papers is important but not urgent, so gets delayed. Every 6 months I re
 Lastly, don't be afraid to try out new ways of mentoring, and toss things that don't work. I've tried a lot of things that just didn't work for my group, or didn't work for *this* group. I touch base frequently to see what works and doesn't, and student's like that I ask and it's adaptable.
 
 ----
-*Editor's note*: The present text is an adapted version of a widely shared [Twitter thread](https://twitter.com/FlyBehaviour/status/1435285335743864835) that resonated with so many of us. We thought it was of general interest and deserved to be memorialized, and hence we approached Amanda to adapt the thread to post it here.
+*Editor's note*: Adapted from a [Twitter thread](https://twitter.com/FlyBehaviour/status/1435285335743864835) by Amanda Moehring.
