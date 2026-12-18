@@ -1,20 +1,20 @@
 {{/* The band lower on the page: quotes that change one at a time, the statement, FORWARD and the
      figures. All the quotes sit in one grid cell, so the height is set by the longest and nothing
      moves when they change. Without JavaScript, or under reduced motion, the first stays.
-     quotes.js changes them, and they obey the same pause control as the castle.
+     quotes.js changes them, and their own button pauses them, apart from the castle.
      Context: content/home/5-about.md. */}}
 {{ $contributors := len (findRE `class="contributor-group"` (readFile "content/contributors/tenzing.md")) }}
 {{ $partners := len hugo.Data.partners }}
 <section class="wrap about" aria-labelledby="about-h">
   <div class="about-statement">
     <h2 id="about-h" class="visually-hidden">What FORRT stands for</h2>
-    <figure class="quotes" data-motion-host>
+    <figure class="quotes" data-motion-host="quotes">
       <div class="quote-stage" aria-live="off">
         {{ range $i, $quote := .Params.quotes }}
         <p class="quote{{ if eq $i 0 }} is-active{{ end }}">{{ $quote | safeHTML }}</p>
         {{ end }}
       </div>
-      <figcaption class="quotes-bar"><button class="motion-toggle" type="button" hidden>Pause animations</button></figcaption>
+      <figcaption class="quotes-bar"><button class="motion-toggle" type="button" data-what="quotes" hidden>Pause quotes</button></figcaption>
     </figure>
     <p>{{ .Params.statement }}</p>
     {{ with .Params.statement_link }}{{ $link := partial "link" . }}<a class="more" href="{{ $link.href }}">{{ $link.label }}</a>{{ end }}
