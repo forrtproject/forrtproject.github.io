@@ -26,8 +26,6 @@ code,pre,kbd,samp{font-style:normal}
   .click-to-load[style*="absolute"]:not([data-embed-src*="youtube"]) button{display:none}
   .click-to-load[style*="absolute"]:not([data-embed-src*="youtube"]) .click-to-load-link{padding:8px 18px;background:var(--link);border-radius:999px;color:#fff;font-weight:600;text-decoration:none}
 }
-/* The flipbook's page count, in its own toolbar. */
-label[for=df_book_page_number]{color:var(--ink)!important;opacity:1!important}
 /* Lesson activities sit in a fixed-ratio box meant for the frame. Until it loads, the panel sets its own height. */
 .click-to-load[style*="absolute"]{position:static!important;width:auto!important;height:auto!important}
 :has(>.click-to-load[style*="absolute"]){height:auto!important;padding:0!important;overflow:visible!important}
