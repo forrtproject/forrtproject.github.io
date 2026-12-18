@@ -6,6 +6,7 @@ import { copyWithFeedback } from './references.js';
 import './glossary.js';
 import { openMediaDialog } from './media-dialog.js';
 import { refit, unfit, watch as watchFit } from './summary-fit.js';
+import './survey.js';
 
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('nav.primary');
