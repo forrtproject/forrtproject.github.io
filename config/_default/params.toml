@@ -336,12 +336,12 @@ plugins_js  = []
 ## Doors redesign
 ############################
 [doors]
-  # FORRT's own host, without scheme. A link to any other host is marked as leaving the site (booklet_contents).
+  # FORRT's own host, without scheme. A link to any other host is marked as leaving the site.
   host = "forrt.org"
   # The 3D castle on the home page. Set to false to show only the still image.
   castle = true
   # Pages whose tables, maps, cards or lists need the full width: their paragraphs stay at reading width.
-  wide_pages = ["/about/get-involved", "/about/visitors", "/replication-hub/large-scale-replication-projects", "/citation-politics/toolkit", "/publications", "/about/partnerships", "/contributors", "/about/community", "/about/teams", "/cv", "/about/booklet", "/just-os-chatbot", "/community-map", "/lesson-plans", "/ai-metascience", "/syllabus", "/neurodiversity-lessonbank", "/nowherelab", "/summaries", "/awards", "/testimonials"]
+  wide_pages = ["/about/get-involved", "/about/visitors", "/replication-hub/large-scale-replication-projects", "/citation-politics/toolkit", "/publications", "/about/partnerships", "/contributors", "/about/community", "/about/teams", "/cv", "/just-os-chatbot", "/community-map", "/lesson-plans", "/ai-metascience", "/syllabus", "/neurodiversity-lessonbank", "/nowherelab", "/summaries", "/awards", "/testimonials"]
   # Direct actions under a tool page's title (layouts/partials/page_actions.html); the first is the main one.
   [[doors.page_actions]]
     path = "/awop"
