@@ -71,7 +71,79 @@ Manuscript | The preprint describing the AWoP | https://doi.org/10.31222/osf.io/
 OSF page | Supplementary files | https://osf.io/pfxqb/overview
 {{< /action_cards >}}
 
-### Supplemental materials
+## Video · Who goes first?
+
+Sara L. Middleton describes how her team used the wheel to decide authorship order and what they learnt about one another.
+
+{{< inline_video src="video/awop/authorship" title="Who goes first?" duration="1:21" >}}
+
+{{< spoiler text="Read the transcript and credits" >}}
+**0:00 · Sara L. Middleton**
+
+*Sara L. Middleton asks how to decide authorship order when contributions are hard to compare.*
+
+How do we organise the authorship order to make it sort of equitable?
+
+**0:06 · Sara L. Middleton**
+
+*The title appears beside the multicoloured wheel from FORRT’s web app. Each spoke represents one aspect of social position.*
+
+We co-created the Academic Wheel of Privilege.
+
+**0:09 · Sara L. Middleton**
+
+*The screen asks how privilege shapes authorship.*
+
+And I would summarise it as a holistic, equity-based authorship framework to examine social position in academia.
+
+**0:16 · Sara L. Middleton**
+
+*Two spokes are highlighted in the app. Funding ranges from little or none to an abundance. Caring duties range from a lot to none.*
+
+It’s intersectional in the sense that we look at many different types of sociocultural identities.
+
+**0:24 · Sara L. Middleton**
+
+*In this example, the team agreed to use the wheel. Early, mid and late career illustrate the three levels. The team gave each category equal weight and placed lower privilege scores earlier in the list.*
+
+So we decided that all the authors would be joint authors, and then we used this wheel of privilege to determine the author list. So we used a scoring system where there’s more privilege as you go towards the centre. So there’s three levels, and then we summed our scores, and we also weighted each of the identity categories equally. And then we used those scores to then decide on the authorship order.
+
+**0:49 · Sara L. Middleton**
+
+*The screen asks what the team learned about itself.*
+
+And that was a really interesting, deep reflexive exercise for us.
+
+**0:53 · Sara L. Middleton**
+
+*A co-author’s comment from the presentation reads “I didn’t appreciate how much childhood experiences shaped how I show up in academia.”*
+
+Thinking about your sort of social position and what that means within yourself and also with the team that you work with.
+
+**1:01 · Sara L. Middleton**
+
+*The cursor moves inwards on the career stage spoke in the FORRT app at forrt.org/awop_app/. Early, mid and late career light up in turn.*
+
+And then we’ve developed this Shiny app, which makes it easier than just sort of looking at the figure and deciding.
+
+**1:07 · Sara L. Middleton**
+
+*The syllabus on equity, justice and accessibility is supplementary file S9 at osf.io/pfxqb/.*
+
+And we also have some educational materials through a syllabus to extend this learning on these topics.
+
+**1:15 · Closing card**
+
+*The closing card credits Sara L. Middleton and the Center for Open Science and points to forrt.org/awop/.*
+
+**Credits**
+
+Adapted from [Sara L. Middleton’s presentation](https://www.youtube.com/watch?v=pJ2m4OZKLVY&t=1923s) in *Big-Team Science Applied to Open Educational Resources and Metascience*, Center for Open Science, 17 July 2023 (CC BY). The excerpts were shortened, reordered, annotated and captioned.
+
+The [FORRT app](/awop_app/) was recorded in December 2026. Its footage was cropped, retimed and annotated under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+{{< /spoiler >}}
+
+## Supplemental materials
 
 All five are in the [OSF project](https://osf.io/pfxqb/overview).
 

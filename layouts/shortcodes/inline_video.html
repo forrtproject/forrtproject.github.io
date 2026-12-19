@@ -1,0 +1,11 @@
+{{- $base := .Get "src" | relURL -}}
+<a class="video-poster" href="{{ $base }}.mp4" data-inline-video aria-label="Play {{ .Get "title" }} ({{ .Get "duration" }})">
+  <img src="{{ $base }}.webp" width="1280" height="720" alt="" loading="lazy">
+  <span class="video-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+</a>
+<template>
+  <video class="video-frame" controls playsinline preload="none" aria-label="{{ .Get "title" }}">
+    <track kind="captions" src="{{ $base }}.vtt" srclang="en" label="English">
+  </video>
+</template>
+<p class="video-note">{{ .Get "duration" }} · English captions</p>
