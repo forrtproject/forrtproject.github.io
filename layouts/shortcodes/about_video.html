@@ -1,17 +1,17 @@
 {{- /* Leave the original introduction available until the entire replacement is cleared and present. */ -}}
-{{- $base := "video/about/intro" -}}
+{{- $base := "video/about/intro" | relURL -}}
 {{- $transcript := resources.Get "video/about/transcript.md" -}}
 {{- if and $transcript (fileExists "static/video/about/intro.mp4") (fileExists "static/video/about/intro.webp") (fileExists "static/video/about/intro.vtt") -}}
-<a class="video-poster" href="{{ $base | relURL }}.mp4" data-inline-video aria-label="Play the introduction to FORRT (2:27)">
-  <img src="{{ $base | relURL }}.webp" width="1600" height="900" alt="">
+<a class="video-poster" href="{{ $base }}.mp4" data-inline-video aria-label="Play the introduction to FORRT (2:27)">
+  <img src="{{ $base }}.webp" width="1600" height="900" alt="">
   <span class="video-play" aria-hidden="true"><i class="fas fa-play"></i></span>
 </a>
 <template>
   <video class="video-frame" controls playsinline preload="none" aria-label="What is FORRT?">
-    <track kind="captions" src="{{ $base | relURL }}.vtt" srclang="en" label="English">
+    <track kind="captions" src="{{ $base }}.vtt" srclang="en" label="English">
   </video>
 </template>
-<p class="video-note">2:27 · English captions</p>
+<p class="video-note">2:27 · English captions<noscript> · <a href="{{ $base }}.vtt" download>Download WebVTT</a></noscript></p>
 <details class="spoiler">
   <summary>Read the transcript and credits</summary>
   <div class="spoiler-body">{{ $transcript.Content | markdownify }}</div>
