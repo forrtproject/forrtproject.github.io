@@ -37,8 +37,9 @@ jobs:
         id: changed_files
         if: github.event_name == 'pull_request'
         run: |
-          # Get list of changed files in the PR
-          CHANGED_FILES=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.sha }} | grep -E '\.(md|txt|html|yaml|yml|py|js|json|toml)$' || true)
+          # The PR's own changes: base...head, not the merge preview, which also
+          # carries main commits newer than base.sha (#1405)
+          CHANGED_FILES=$(git diff --name-only ${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }} | grep -E '\.(md|txt|html|yaml|yml|py|js|json|toml)$' || true)
           echo "files<<EOF" >> $GITHUB_OUTPUT
           echo "$CHANGED_FILES" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
