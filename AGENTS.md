@@ -10,15 +10,16 @@ Much of the site is generated from Google Sheets and Docs, and the generated fil
 
 ## Site conventions
 
-- Styles: edit `assets/scss/` (`main.scss`, `custom.scss`, `academic/*.scss`). The site compiles these, and they override the theme's same-named SCSS files.
-- Images are WebP. The PR image check flags PNG and JPG files and references.
+- Styles: edit `assets/css/`; `layouts/partials/assets.html` bundles them. No page loads the old theme's SCSS (`assets/scss/`).
+- Design principles for pages and components are in `DESIGN.md`; follow them when changing layouts or styles.
+- Images shown on pages are WebP. Share images are PNG or JPEG, because X and LinkedIn show no preview for WebP: the build converts a WebP share image, and the site's default one is a PNG. The PR image check flags other PNG and JPG files and references, outside generated files; exceptions go in `scripts/webp_conversion/image_ignore_list.txt`.
 - Staging: staging.forrt.org shows all open, conflict-free, non-draft PRs merged together. To stage a single PR, dispatch `staging-aggregate.yaml` with `single_pr`.
 
 ## Checks
 
-Run both against a build (`hugo -d <dir>`), as `deploy.yaml` does:
+Run both against a production build (`HUGO_ENV=production hugo --gc --minify --cleanDestinationDir -d <dir>`), as `deploy.yaml` does (minifying drops unneeded attribute quotes such as `class=crumbs`, so HTML checks must parse attributes or accept unquoted values):
 
-- `python3 scripts/check_seo_html.py <dir>`. Add a regression check here when you fix a template.
+- `python3 scripts/check_seo_html.py <dir>` (modules in `scripts/seo_checks/`). Reserve new checks for site-wide invariants or recurring silent failures (e.g., invisible metadata, accessibility, daily generated data); verify one-off copy, styling and layout fixes directly in the build instead.
 - `python3 scripts/check_sitemap_lastmod.py <dir>/sitemap.xml [--compare-source]` (needs full Git history).
 
-Unit tests: `python3 -m unittest discover -s scripts/tests`. `scripts/test_parse_disciplines_gdoc.py` sits outside that folder and no CI job runs it: `python3 -m unittest discover -s scripts -p 'test_parse_disciplines_gdoc.py'`.
+Unit tests: `python3 -m unittest discover -s scripts/tests` (`script-tests.yaml` runs it on every PR). Add unit tests only for non-trivial parsing, matching or deploy logic where silent regressions are costly, keeping cases brief.

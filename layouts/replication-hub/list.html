@@ -1,0 +1,61 @@
+{{- define "main" -}}
+{{/* The FLoRA and FReD database pages share the Replication Hub's Research-area layout. */}}
+{{/* Keep Hugo's /replication-hub/flora/page/1/ redirect stub matching the baseline section list. */}}
+{{ $_ := .Paginator }}
+{{ $body := replace (partial "content" .Content) "<p><strong>How to cite:</strong>" "<p id=\"how-to-cite\"><strong>How to cite:</strong>" | safeHTML }}
+{{ $glanceTitle := printf "%s at a glance" .Params.database_name }}
+<div class="wrap rh-subpage">
+  <header class="page-heading rh-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "" | relLangURL }}">Home</a> <span aria-hidden="true">/</span> <a href="{{ relref . "/replication-hub" }}">Replication Hub</a> <span aria-hidden="true">/</span> <span aria-current="page">{{ .Params.database_name }}</span></nav>
+    <div class="heading-grid">
+      <div>
+        <h1>{{ .Title }}</h1>
+        <p class="lede">{{ .Params.lede }}</p>
+        {{ partial "page_actions" . }}
+      </div>
+      {{ with resources.Get "images/area-research-bricks.webp" }}
+      {{ $w := .Resize "440x webp q80" }}
+      <figure class="heading-plate heading-plate-research" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></figure>
+      {{ end }}
+    </div>
+  </header>
+
+  <div class="rh-two-col">
+    <aside class="rh-panel" aria-label="{{ $glanceTitle }}">
+      <h2>{{ $glanceTitle }}</h2>
+      <dl class="rh-glance">
+        {{ range .Params.glance }}
+        <div>
+          <dt>{{ .term }}</dt>
+          <dd>{{ .detail }}</dd>
+        </div>
+        {{ end }}
+      </dl>
+
+      {{ with .Params.related }}
+      <h3>More in the Replication Hub</h3>
+      <ul class="rh-panel-links" role="list">
+        {{ range . }}
+        <li><a href="{{ relref $ .url }}">{{ .label }}</a></li>
+        {{ end }}
+      </ul>
+      {{ end }}
+
+      <p class="rh-panel-jumps">
+        {{ range .Params.jump_links }}
+        <a href="{{ .url }}">{{ .label }}</a>
+        {{ end }}
+      </p>
+      {{ if not .Lastmod.IsZero }}
+      <p class="rh-panel-meta">Updated {{ .Lastmod.Format "2 January 2006" }}</p>
+      {{ end }}
+    </aside>
+
+    <article class="reading rh-main">
+      <div class="article-style">
+        {{ $body }}
+      </div>
+    </article>
+  </div>
+</div>
+{{- end -}}

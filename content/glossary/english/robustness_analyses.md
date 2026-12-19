@@ -7,7 +7,6 @@
     "related_terms": [
         "Many Labs",
         "Multiverse analysis",
-        "Sensitivity analyses",
         "Specification Curve Analysis"
     ],
     "references": [
@@ -32,5 +31,5 @@
         "/glossary/english/robustness_analyses_",
         "/glossary/robustness_analyses_"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

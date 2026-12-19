@@ -6,8 +6,7 @@
     "definition": "Araştırmacıların beyin görüntüleme verilerini (örn. MRI, MEG, EEG, iEEG, ECoG, ASL ve PET verileri) serbestçe ve açık bir şekilde paylaşabilecekleri, inceleyebilecekleri, indirebilecekleri ve yeniden kullanabilecekleri ücretsiz bir platformdur.",
     "related_terms": [
         "BIDS data structure",
-        "Open data",
-        "OpenfMRI"
+        "Open Data"
     ],
     "references": [
         "Markiewicz, C. J., Gorgolewski, K. J., Feingold, F., Blair, R., Halchenko, Y. O., Miller, E., Hardcastle, N., Wexler, J., Esteban, O., Goncalves, M., Jwa, A., & Poldrack, R. (2021). The OpenNeuro resource for sharing of neuroscience data. <i>eLife</i>, <i>10</i>, e71774. https://doi.org/10.7554/eLife.71774",
@@ -31,5 +30,5 @@
     "translation_reviewed_by": [
         "Merve Öztürk"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

@@ -6,10 +6,9 @@
     "definition": "Computing a Z-score is a statistical approach mainly used to obtain the ‘Estimated Replication Rate’ (ERR) and ‘Expected Discovery Rate’ (EDR) for a set of reported studies. Calculating a *z*\\-curve for a set of statistically significant studies involves converting reported *p*\\-values to *z*\\-scores, fitting a finite mixture model to the distribution of *z*\\-scores, and estimating mean power based on the mixture model. The Z-curve analysis can be performed in R through a dedicated package \\- [doi.org/10.32614/CRAN.package.zcurve](https://doi.org/10.32614/CRAN.package.zcurve).",
     "related_terms": [
         "Altmetrics",
-        "File drawer ratio",
         "P-curve",
-        "P-hacking",
-        "Replication",
+        "p-hacking",
+        "Replicability",
         "Statistical power"
     ],
     "references": [
@@ -32,5 +31,5 @@
     "aliases": [
         "/glossary/z_curve"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

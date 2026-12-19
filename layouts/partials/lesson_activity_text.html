@@ -1,0 +1,15 @@
+{{- /* Renders text segments from data/lesson_activities.json, linking those with a URL.
+     Links to forrt.org stay internal (relative path, no target=_blank). */ -}}
+{{- range . -}}
+  {{- if .url -}}
+    {{- $u := urls.Parse .url -}}
+    {{- $internal := in (slice "forrt.org" "www.forrt.org") (lower $u.Host) -}}
+    {{- if $internal -}}
+      <a href="{{ $u.RequestURI | relURL }}{{ with $u.Fragment }}#{{ . }}{{ end }}">{{ .text }}</a>
+    {{- else -}}
+      <a href="{{ .url }}" target="_blank" rel="noopener">{{ .text }}</a>
+    {{- end -}}
+  {{- else -}}
+    {{- .text -}}
+  {{- end -}}
+{{- end -}}

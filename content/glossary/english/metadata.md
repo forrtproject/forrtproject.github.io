@@ -5,7 +5,6 @@
     "sort_key": "metadata",
     "definition": "Structured data that describes and synthesises other data. Metadata can help find, organize, and understand data. Examples of metadata include creator, title, contributors, keywords, tags, as well as any kind of information necessary to verify and understand the results and conclusions of a study such as codebook on data labels, descriptions, the sample and data collection process.",
     "related_terms": [
-        "Data",
         "Open Data"
     ],
     "references": [
@@ -28,5 +27,5 @@
     "aliases": [
         "/glossary/metadata"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

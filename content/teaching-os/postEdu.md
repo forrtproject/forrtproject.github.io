@@ -28,7 +28,7 @@ title = "POSTEdu: Promoting Open Science Teaching: A Positive, Inclusive and Par
 <!-- ![PostEdu Logo](PostEdu1.webp) -->
 
 <div style="display: flex; align-items: center;">
-  <img src="PostEdu1.webp" alt="PostEdu Logo" style="margin:auto; padding: auto;">
+  <img src="PostEdu1.webp" alt="PostEdu Logo" width="320" style="margin:auto; padding: auto;">
 </div>
 
 ### Summary
@@ -38,7 +38,7 @@ The next generation of researchers and consumers of science must be equipped wit
 
 ### Project Description: This project has 3 main phases.
 
-<h3 style="color:#38673F"> 🚨 <strong> Phase 1 (June - October 2024): Launch Events
+<h3 style="color:#38673F"> <strong> Phase 1 (June - October 2024): Launch Events
  </strong> </h3>
 
 We employ a participatory approach to identify the challenges and opportunities educators face when incorporating different aspects of Open Science into their teaching and mentoring. To this end, we held launch events to explain the project and to have interesting conversations with educators about what they envision for the three modules.
@@ -49,10 +49,10 @@ You can watch the recording of a part of one of the launch events, where the pro
 
 <br>
 
-<h3 style="color:#38673F"> 🚨 <strong> Phase 2 (October 2024 - April 2025): Module Development
+<h3 style="color:#38673F"> <strong> Phase 2 (October 2024 - April 2025): Module Development
  </strong> </h3>
 
-Using insights from the launch events and following FORRT’s comprehensive clusters (https://forrt.org/clusters/), we will develop content for a self-guided program targeting educators interested in incorporating Open Science into their teaching/mentoring. We will develop three modules, each including active reflections on incorporating the ethos of Open Science and utilising existing open educational resources within different disciplines.
+Using insights from the launch events and following FORRT’s comprehensive [clusters](/clusters/), we will develop content for a self-guided program targeting educators interested in incorporating Open Science into their teaching/mentoring. We will develop three modules, each including active reflections on incorporating the ethos of Open Science and utilising existing open educational resources within different disciplines.
 
 - **Module 1 - “A positive lens”** (Module coordinator: Dr. Thomas Rhys Evans) <br>
 The ethos of Open Science in a teaching context (importance of meta-science, transparency and reproducibility, proposed improved initiatives, and ethical consideration for improved practices). 
@@ -63,7 +63,7 @@ Students and participants as active members of knowledge production (student-led
 - **Module 3 - “An inclusive lens”** (Module coordinator: Dr. Helena Hartmann) <br>
 Teaching Open Science incorporating concepts of diversity, inclusion, accessibility, qualitative research, reflexivity and positionality, critical feminism and neurodiversity.
 
-<h3 style="color:#38673F"> 🚨 <strong> Phase 3 (April & May 2025): Dissemination
+<h3 style="color:#38673F"> <strong> Phase 3 (April & May 2025): Dissemination
  </strong> </h3>
 Disseminate the program, elicit user feedback and engage in sustainable revision. More details to be announced. 
 
@@ -74,4 +74,4 @@ Disseminate the program, elicit user feedback and engage in sustainable revision
 
 <strong>Development teams</strong>: Educators interested in actively helping to develop the modules of the self-guided course (~2-3 per module). Contributors will be included in the self-guided course in line with CRediT taxonomy. 
 
-The spots for these roles are limited and members will be selected by the core team. For more information, feel free to reach out to Team Curriculum (Leticia Micheli, Madeleine Pownall, Helena Hartmann, Thomas Rhys Evans, Karen Matvienko-Sikar & Flavio Azevedo).
+Recruitment for these roles has closed. For more information, feel free to reach out to Team Curriculum (Leticia Micheli, Madeleine Pownall, Helena Hartmann, Thomas Rhys Evans, Karen Matvienko-Sikar & Flavio Azevedo).

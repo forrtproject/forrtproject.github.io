@@ -8,10 +8,10 @@ title: "Dr Rachel Heyard"
 superuser: false
 
 # Role/position
-role: "Director (Meta-science & Research)"
+role: "Director (Metascience & Research)"
 
 # Team/Subsection (for steering committee subsection grouping)
-team: "Meta-science & Research"
+team: "Metascience & Research"
 
 # Organizations/Affiliations
 organizations: []

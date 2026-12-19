@@ -1,46 +1,112 @@
 {{- define "main" -}}
 
-{{ $css := resources.Get "css/404.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-
 <script>
 (function() {
+  // The empty string in production; a preview in a subfolder redirects within itself.
+  var base = '{{ strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path }}';
   var path = window.location.pathname;
+  if (base && path.indexOf(base + '/') === 0) path = path.slice(base.length);
 
   // Special case: /glossary/vbeta/term → try /glossary/english/term, fallback to /glossary/english/
   var vbetaMatch = path.match(/^\/glossary\/vbeta\/(.+)/);
   if (vbetaMatch) {
-    var termPath = '/glossary/english/' + vbetaMatch[1];
+    var termPath = base + '/glossary/english/' + vbetaMatch[1];
     fetch(termPath, { method: 'HEAD' }).then(function(res) {
-      window.location.replace(res.ok ? termPath : '/glossary/english/');
+      window.location.replace(res.ok ? termPath : base + '/glossary/english/');
     }).catch(function() {
-      window.location.replace('/glossary/english/');
+      window.location.replace(base + '/glossary/english/');
     });
     return;
   }
   // /glossary/vbeta with no term
   if (/^\/glossary\/vbeta\/?$/.test(path)) {
-    window.location.replace('/glossary/english/');
+    window.location.replace(base + '/glossary/english/');
     return;
   }
 
-  // Old taxonomy index URL (resource tag list root) → main clusters taxonomy page
-  if (/^\/forrt_clusters\/?$/i.test(path)) {
-    window.location.replace('/clusters/');
+  // Retired `FORRT_clusters` taxonomy: send paginated, differently cased, or unknown
+  // `/forrt_clusters/...` paths straight to the matching current cluster or `/clusters/`.
+  if (/^\/forrt_clusters(?:\/page\/\d+)?\/?$/i.test(path)) {
+    window.location.replace(base + '/clusters/');
+    return;
+  }
+  var oldClusterTargets = {
+    'reproducibility-and-replicability-knowledge': '/clusters/cluster-1/',
+    'conceptual-and-statistical-knowledge': '/clusters/cluster-2/',
+    'preregistration': '/clusters/cluster-4/',
+    'reproducible-analyses': '/clusters/cluster-5/',
+    'open-data-and-materials': '/clusters/cluster-6/',
+    'replication-research': '/clusters/cluster-8/',
+    'academic-life-and-culture': '/clusters/cluster-9/'
+  };
+  var oldClusterMatch = path.match(/^\/forrt_clusters\/([^/]+)(?:\/.*)?$/i);
+  if (oldClusterMatch) {
+    var oldSlug = oldClusterMatch[1].toLowerCase();
+    var target = Object.prototype.hasOwnProperty.call(oldClusterTargets, oldSlug)
+      ? oldClusterTargets[oldSlug]
+      : '/clusters/';
+    window.location.replace(base + target);
+    return;
+  }
+
+  // Former tag pages, which the tag browser reads by slug as well as by term.
+  var tagPage = path.match(/^\/tag\/(.+?)\/?$/);
+  if (tagPage) {
+    var term = tagPage[1];
+    try { term = decodeURIComponent(term); } catch (error) { /* a malformed address keeps its form */ }
+    window.location.replace(base + '/tags/?tag=' + encodeURIComponent(term));
+    return;
+  }
+  if (/^\/tag\/?$/.test(path)) {
+    window.location.replace(base + '/tags/');
     return;
   }
 
   var redirects = [
-    { pattern: /^\/curated_resources(\/|$)/, target: '/resources/' },
-    { pattern: /^\/glossary\/([^/]+)\/.+/, target: '/glossary/$1/' },
-    { pattern: /^\/author(\/|$)/, target: '/contributors/' },
-    { pattern: /^\/summaries(\/|$)/, target: '/' },
-    { pattern: /^\/reversals(\/|$)/, target: '/' },
-    { pattern: /^\/re-searchterms\/?$/, target: '/apps/re-searchterms.html' },
+    // Removed PDFs: each goes to the page that replaced it, and the three papers to their
+    // free versions (checked December 2026): two are open access at the publisher; the glossary paper
+    // is paywalled at Nature, so it goes to the accepted manuscript in Glasgow's repository.
+    // These come first so the broader /summaries/ rule below does not catch the syllabus.
+    { pattern: /^\/(summaries|clusters)\/FORRT_O(&|%26)R_101_Syllabus\.pdf$/i, target: base + '/syllabus/' },
+    { pattern: /^\/files\/FORRT_cv_v2\.pdf$/i, target: base + '/cv/' },
+    { pattern: /^\/files\/(FORRT_CoP|FORRT_Presentation_SPSP)\.pdf$/i, target: base + '/booklet/' },
+    { pattern: /^\/os-developing-world\/Open_Science_Developing_Countries\.pdf$/i, target: base + '/os-developing-world/' },
+    { pattern: /^\/publications\/Azevedo_et\.al\._FORRT_Pedagogical_Communities\.pdf$/i, target: 'https://doi.org/10.1186/s13104-022-05944-1' },
+    { pattern: /^\/publications\/Korbmacher-et-al-positive-structural-procedural-and-community-changes\.pdf$/i, target: 'https://doi.org/10.1038/s44271-023-00003-2' },
+    { pattern: /^\/publications\/Parsons_Azevedo_Elsherif_FORRT_Glossary_Community_Sourced_Glossary_Open_Scholarship_Terms\.pdf$/i, target: 'https://eprints.gla.ac.uk/266684/1/266684.pdf' },
+    { pattern: /^\/apps\/os_map\.html$/i, target: base + '/mapping-os/' },
+    { pattern: /^\/curated_resources\/.+/, target: base + '/resources/' },
+    { pattern: /^\/educators-corner\/page\/\d+\/?$/, target: base + '/educators-corner/' },
+    { pattern: /^\/glossary\/([^/]+)\/.+/, target: base + '/glossary/$1/' },
+    { pattern: /^\/author(\/|$)/, target: base + '/contributors/' },
+    { pattern: /^\/summaries(\/|$)/, target: base + '/' },
+    { pattern: /^\/reversals(\/|$)/, target: base + '/' },
+    // Teaching materials whose PDFs became pages (December 2026). The Word files stay. Names with spaces
+    // arrive percent-encoded, so ( |%20) matches either form.
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/implicit_bias_lesson_plan\.pdf$/i, target: base + '/neurodiversity-lessonbank/implicit_bias/#lesson-plan-part-1' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Implicit_Bias_part_2\.pdf$/i, target: base + '/neurodiversity-lessonbank/implicit_bias/#lesson-plan-part-2' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Implicit_bias\.pdf$/i, target: base + '/neurodiversity-lessonbank/implicit_bias/' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Diversity_as_a_corevalue_of_Open( |%20)Science\.pdf$/i, target: base + '/neurodiversity-lessonbank/community-psychology-diversity/#lesson-plan' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Diversity_and_Research\.pdf$/i, target: base + '/neurodiversity-lessonbank/diversity-and-research/#lesson-plan' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/generalizability\.pdf$/i, target: base + '/neurodiversity-lessonbank/generalizability/#lesson-plan' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/The_myth_of_the_normality_How_neurodiversity_dismantles_the_generalisability_crisis\.pdf$/i, target: base + '/neurodiversity-lessonbank/myth-of-normality/' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Neuro_para\.pdf$/i, target: base + '/neurodiversity-lessonbank/neurodiversity-culture-teaching/' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Avoiding_ableist( |%20)language_to_diversify_open_scholarship\.pdf$/i, target: base + '/neurodiversity-lessonbank/avoiding-ableist-language/' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/How_can_we_Open( |%20)Scholarship_to_address_the( |%20)structural_ableism_and_racism_in_our_society\.pdf$/i, target: base + '/neurodiversity-lessonbank/structural-ableism-racism/' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson_Plans\/Diversity_open( |%20)scholarship_with_a_neurodivergent_perspective\.pdf$/i, target: base + '/neurodiversity-lessonbank/neurodivergent-perspective/' },
+    { pattern: /^\/neurodiversity-lessonbank\/Lesson( |%20)plans\/How( |%20)can( |%20)we( |%20)Open( |%20)Scholarship( |%20)to( |%20)address( |%20)the( |%20)structural( |%20)ableism( |%20)and( |%20)racism( |%20)in( |%20)our( |%20)society\.docx$/i, target: base + '/neurodiversity-lessonbank/Lesson%20plans/How%20can%20we%20use%20Open%20Scholarship%20to%20address%20the%20structural%20ableism%20and%20racism%20in%20our%20society.docx' },
+    { pattern: /^\/lesson-plans\/LessonPlans1\.pdf$/i, target: base + '/lesson-plans/effect-sizes-confidence-intervals/' },
+    { pattern: /^\/lesson-plans\/LessonPlans2\.pdf$/i, target: base + '/lesson-plans/prediction-markets/' },
+    { pattern: /^\/lesson-plans\/LessonPlan_OpenResearchPhD\.pdf$/i, target: base + '/lesson-plans/open-research-phd/' },
+    { pattern: /^\/pedagogies\/001-julia-strand\/JS-interview\.pdf$/i, target: base + '/pedagogies/001-julia-strand/' },
+    { pattern: /^\/pedagogies\/002-gilad-feldman\/GF-interview\.pdf$/i, target: base + '/pedagogies/002-gilad-feldman/' },
+    { pattern: /^\/pedagogies\/003-crep\/CREP-interview\.pdf$/i, target: base + '/pedagogies/003-crep/' },
+    { pattern: /^\/files\/NowhereLab_PhD_Survival_Guide\.pdf$/i, target: base + '/nowherelab/phd-survival-guide/' },
     // /flora/ and /FLoRA/ are aliases; this catches other capitalisations.
-    { pattern: /^\/flora\/?$/i, target: '/replication-hub/flora/' },
+    { pattern: /^\/flora\/?$/i, target: base + '/replication-hub/flora/' },
 
-    // Repo rename redirects (kebab-case migration). Order: longer prefixes first.
+    // Repo rename redirects (kebab-case migration). These sites live at the domain root,
+    // so they take no base. Order: longer prefixes first.
     { pattern: /^\/FReD-apps(\/.*)?$/,                      target: '/fred-apps$1' },
     { pattern: /^\/FReD(\/.*)?$/,                           target: '/fred$1' },
     { pattern: /^\/flora_zotero(\/.*)?$/,                   target: '/flora-zotero$1' },
@@ -60,43 +126,102 @@
         // append the literal string "undefined" to the target.
         target = target.replace('$' + j, match[j] || '');
       }
-      window.location.replace(target);
+      var cut = target.indexOf('#');
+      window.location.replace(cut < 0
+        ? target + window.location.search + window.location.hash
+        : target.slice(0, cut) + window.location.search + target.slice(cut));
       return;
     }
   }
 })();
 </script>
 
-<div class="universal-wrapper pt-3">
-
-  <h1>Whoops! Page not found</h1>
-
-  {{/* Show search box if Academic's search engine is enabled. */}}
-  {{ if eq site.Params.search.engine 1 }}
-  <form class="d-flex align-items-center mb-3">
-    <input name="q" type="search" class="form-control" placeholder="{{ i18n "search_placeholder" }}" autocomplete="off">
-  </form>
-  {{ end }}
-
-  <div class="not-found-content">
-    <p>That page can't be found. <strong>Please help us improve!</strong> If you reached this page through a broken link, let us know at <a href="mailto:info@forrt.org">info@forrt.org</a> or contact Lukas Wallrich on the <a href="https://forrt.slack.com/" target="_blank" rel="noopener">FORRT Slack</a>.</p>
-
-    <div class="not-found-links">
-      <h3>Here are some useful links:</h3>
-      <ul>
-        <li><a href="{{ .Site.BaseURL }}about/us">About FORRT</a></li>
-        <li><a href="{{ .Site.BaseURL }}about/get-involved/">Get Involved</a></li>
-        <li><a href="{{ .Site.BaseURL }}resources/">Curated Resources</a></li>
-        <li><a href="{{ .Site.BaseURL }}glossary/">Glossary</a></li>
-        <li><a href="{{ .Site.BaseURL }}replication-hub/">Replication Hub</a></li>
-        <li><a href="{{ .Site.BaseURL }}lesson-plans/">Lesson Plans</a></li>
-        <li><a href="{{ .Site.BaseURL }}publications/">Publications</a></li>
-        <li><a href="{{ .Site.BaseURL }}clusters/"> FORRT's Clusters</a></li>
-      </ul>
+<div class="wrap nf-page">
+  <section class="nf-hero" aria-labelledby="nf-title">
+    <div class="nf-hero-head">
+      <h1 id="nf-title">Page not found</h1>
+      {{ with resources.Get "images/castle-still.webp" }}
+      {{ $w := .Resize "640x webp q82" }}
+      <figure class="nf-castle" aria-hidden="true">
+        <img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt="" fetchpriority="high">
+      </figure>
+      {{ end }}
+      <p class="nf-lede">That address does not match a page on forrt.org. It may have moved, or the link may have a typo.</p>
     </div>
+    <div class="nf-hero-actions">
+      <form class="nf-search" role="search" action="{{ "" | relLangURL }}" method="get">
+        <label for="nf-q">Search forrt.org</label>
+        <div class="nf-search-row">
+          <input id="nf-q" name="q" type="search" placeholder="Try a term, cluster, lesson plan or tool" autocomplete="off">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+      </form>
+      <p class="nf-home-row"><a class="btn" href="{{ "" | relLangURL }}">Back to the home page</a></p>
+    </div>
+  </section>
 
-    <p>Return <a href="{{ .Site.BaseURL }}">Home</a>.</p>
-  </div>
+  <section class="nf-doors" aria-labelledby="nf-doors-h">
+    <h2 id="nf-doors-h">Try one of FORRT's four areas</h2>
+    <ul class="nf-mobile-areas" role="list">
+      <li class="nf-area-edu"><a href="{{ "resources/" | relLangURL }}"><span>Education &amp; Pedagogy</span><span class="nf-arrow" aria-hidden="true">→</span></a></li>
+      <li class="nf-area-res"><a href="{{ "replication-hub/" | relLangURL }}"><span>Metascience &amp; Research</span><span class="nf-arrow" aria-hidden="true">→</span></a></li>
+      <li class="nf-area-jus"><a href="{{ "dei/" | relLangURL }}"><span>Social Justice &amp; DEIA</span><span class="nf-arrow" aria-hidden="true">→</span></a></li>
+      <li class="nf-area-com"><a href="{{ "about/us/" | relLangURL }}"><span>Community &amp; Sustainability</span><span class="nf-arrow" aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="nf-area-grid">
+      <div class="nf-area nf-area-edu">
+        {{ with resources.Get "images/area-education-bricks.webp" }}{{ $w := .Resize "180x webp q80" }}<span class="nf-area-plate" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></span>{{ end }}
+        <h3>Education &amp; Pedagogy</h3>
+        <ul role="list">
+          <li><a href="{{ "resources/" | relLangURL }}">Curated Resources</a></li>
+          <li><a href="{{ "glossary/english/" | relLangURL }}">Glossary</a></li>
+          <li><a href="{{ "lesson-plans/" | relLangURL }}">Lesson plans</a></li>
+          <li><a href="{{ "clusters/" | relLangURL }}">FORRT's 11 clusters</a></li>
+        </ul>
+      </div>
+      <div class="nf-area nf-area-res">
+        {{ with resources.Get "images/area-research-bricks.webp" }}{{ $w := .Resize "180x webp q80" }}<span class="nf-area-plate" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></span>{{ end }}
+        <h3>Metascience &amp; Research</h3>
+        <ul role="list">
+          <li><a href="{{ "replication-hub/" | relLangURL }}">Replication Hub</a></li>
+          <li><a href="{{ "reversals/" | relLangURL }}">Replications &amp; Reversals</a></li>
+          <li><a href="{{ "publications/" | relLangURL }}">Publications</a></li>
+          <li><a href="{{ "disciplines/" | relLangURL }}">Open research across disciplines</a></li>
+        </ul>
+      </div>
+      <div class="nf-area nf-area-jus">
+        {{ with resources.Get "images/area-justice-bricks.webp" }}{{ $w := .Resize "180x webp q80" }}<span class="nf-area-plate" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></span>{{ end }}
+        <h3>Social Justice &amp; DEIA</h3>
+        <ul role="list">
+          <li><a href="{{ "awop/" | relLangURL }}">Academic Wheel of Privilege</a></li>
+          <li><a href="{{ "citation-politics/" | relLangURL }}">Towards Citational Justice</a></li>
+          <li><a href="{{ "neurodiversity-lessonbank/" | relLangURL }}">Neurodiversity resources</a></li>
+        </ul>
+      </div>
+      <div class="nf-area nf-area-com">
+        {{ with resources.Get "images/area-community-bricks.webp" }}{{ $w := .Resize "180x webp q80" }}<span class="nf-area-plate" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></span>{{ end }}
+        <h3>Community &amp; Sustainability</h3>
+        <ul role="list">
+          <li><a href="{{ "about/us/" | relLangURL }}">About FORRT</a></li>
+          <li><a href="{{ "about/get-involved/" | relLangURL }}">Get involved</a></li>
+          <li><a href="{{ "about/teams/" | relLangURL }}">Teams</a></li>
+          <li><a href="{{ "contributors/" | relLangURL }}">Contributors</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
+  <p class="nf-report">Reached this page through a broken link? Tell us at <a href="mailto:info@forrt.org">info@forrt.org</a> or contact Lukas Wallrich on the <a href="https://forrt.slack.com/" target="_blank" rel="noopener">FORRT Slack</a>.</p>
 </div>
+<script>
+document.querySelector('.nf-search')?.addEventListener('submit', function (event) {
+  var nav = document.querySelector('.search-nav');
+  var q = event.target.elements.q.value.trim();
+  if (nav && nav.elements && nav.elements.q) {
+    event.preventDefault();
+    nav.elements.q.value = q;
+    nav.dispatchEvent(new Event('submit', { cancelable: true }));
+  }
+});
+</script>
 {{- end -}}

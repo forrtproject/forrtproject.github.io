@@ -7,7 +7,6 @@
     "related_terms": [
         "Many Labs",
         "Multiverse analysis",
-        "Sensitivity analyses",
         "Specification Curve Analysis"
     ],
     "references": [
@@ -36,5 +35,5 @@
     "aliases": [
         "/glossary/turkish/saglamlık_analizleri_"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

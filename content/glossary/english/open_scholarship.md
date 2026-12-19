@@ -7,8 +7,6 @@
     "related_terms": [
         "Bropenscience",
         "Decolonisation",
-        "Knowledge",
-        "Open Research",
         "Open Science"
     ],
     "references": [
@@ -27,8 +25,11 @@
         null
     ],
     "language": "english",
+    "also_known_as": [
+        "Open Research"
+    ],
     "aliases": [
         "/glossary/open_scholarship"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

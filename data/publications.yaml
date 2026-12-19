@@ -12,21 +12,21 @@
     doi: "https://doi.org/10.1016/j.socec.2025.102502"
     pdf: "https://doi.org/10.1016/j.socec.2025.102502"
   altmetric_doi: "10.1016/j.socec.2025.102502"
-  focus_area: "Meta-Research & Scientific Reform"
+  focus_area: "Metascience & Research"
 
 # 2
-- title: "Mapping Open Science Communities in Psychology: A Systematic Narrative Review"
+- title: "International Initiatives to Enhance Awareness and Uptake of Open Research in Psychology: A Systematic Mapping Review"
   type: "journal"
   year: "2025"
   status: "Published"
   journal_name: "Royal Society Open Science"
   authors: "Skubera, M., Korbmacher, M., Evans, T. R., Azevedo, F. & Pennington, C. R."
-  abstract: "We have written a manuscript, entitled *International Initiatives to Enhance Awareness and Uptake of Open Research in Psychology: A Systematic Mapping Review,* which outlines the global landscape of Open Science initiatives within psychology. This postprint provides a systematic review of *187 initiatives*, categorized into procedural, structural, and community-based changes."
+  abstract: "The review outlines the global landscape of Open Science initiatives within psychology. This postprint covers *187 initiatives*, categorized into procedural, structural, and community-based changes."
   citation: "Skubera, M., Korbmacher, M., Evans, T. R., Azevedo, F. & Pennington, C. R. (2025). <strong>International initiatives to enhance awareness and uptake of open research in psychology: a systematic mapping review.</strong> <em>R. Soc. Open Sci.</em>, 12, 241726. https://doi.org/10.1098/rsos.241726"
   links:
     doi: "https://doi.org/10.1098/rsos.241726"
   altmetric_doi: "10.1098/rsos.241726"
-  focus_area: "Community, Governance & Sustainability"
+  focus_area: "Community & Sustainability"
 
 # 3
 - title: "A Community Model for Rigorous and Inclusive Scholarship"
@@ -41,7 +41,7 @@
     doi: "https://doi.org/10.17879/replicationresearch-2025-9022"
     pdf: "./pdf/Inaugural_Editorial_of_Replication_Research_R2.pdf"
   altmetric_doi: "10.17879/replicationresearch-2025-9022"
-  focus_area: "Meta-Research & Scientific Reform"
+  focus_area: "Metascience & Research"
 
 # 4
 - title: "Bridging Neurodiversity and Open Scholarship: How Shared Values Can Guide Best Practices for Research Integrity, Social Justice, and Principled Education"
@@ -55,7 +55,7 @@
   links:
     doi: "https://doi.org/10.1111/josi.70035"
   altmetric_doi: "10.1111/josi.70035"
-  focus_area: "Equity, Diversity & Social Justice"
+  focus_area: "Social Justice & DEIA"
 
 # 5
 - title: "An annotated introductory reading list for neurodiversity"
@@ -70,7 +70,7 @@
     doi: "https://doi.org/10.7554/eLife.102467"
     postprint: "https://doi.org/10.7554/eLife.102467"
   altmetric_doi: "10.7554/eLife.102467"
-  focus_area: "Equity, Diversity & Social Justice"
+  focus_area: "Social Justice & DEIA"
 
 # 6
 - title: "The Replication Database: Documenting the Replicability of Psychological Science"
@@ -79,7 +79,7 @@
   status: "Published"
   journal_name: "Journal of Open Psychology Data"
   authors: "Röseler, L., Kaiser, L., Doetsch, C., Klett, N., Seida, C., Schütz, A., Aczel, B., Adelina, N., ... & Zhang, Y."
-  abstract: "We have written a manuscript about documenting and tracking replication efforts. In psychological science, replicability is critical for affirming the validity of scientific findings. Addressing this crucial gap, we present the Replication Database, a novel platform hosting >1,200 original findings paired with replication findings."
+  abstract: "In psychological science, replicability is critical for affirming the validity of scientific findings. To document and track replication efforts, we present the Replication Database, a novel platform hosting >1,200 original findings paired with replication findings."
   citation: "Röseler, L., Kaiser, L., Doetsch, C., Klett, N., Seida, C., Schütz, A., Aczel, B., Adelina, N., ... & Zhang, Y. (2024). <strong>The replication database: Documenting the replicability of psychological science.</strong> <em>Journal of Open Psychology Data</em>, 12(8), 1–23. https://doi.org/10.5334/jopd.101"
   links:
     doi: "https://doi.org/10.5334/jopd.101"
@@ -87,7 +87,7 @@
     project: "https://forrt.org/replication-hub/"
   altmetric_doi: "10.5334/jopd.101"
   altmetric_doi_2: "10.31222/osf.io/me2ub"
-  focus_area: "Meta-Research & Scientific Reform"
+  focus_area: "Metascience & Research"
 
 # 7
 - title: "Teaching open and reproducible scholarship: a critical review of the evidence base for current pedagogical methods and their outcomes"
@@ -106,20 +106,20 @@
   focus_area: "Education & Pedagogy"
 
 # 8
-- title: "Improvements since the Replication Crisis: The Structural, Procedural, and Community Changes"
+- title: "The Replication Crisis Has Led to Positive Structural, Procedural, and Community Changes"
   type: "journal"
   year: "2023"
   status: "Published"
   journal_name: "Communications Psychology"
   authors: "Korbmacher, M., Azevedo, F., Pennington, C. R., Hartmann, H., Pownall, M., Schmidt, K., Elsherif, M., Breznau, N., ... & Evans, T."
-  abstract: "We have written a manuscript entitled *The replication crisis has led to positive structural, procedural, and community changes*. This manuscript reviews how research structures, procedures and communities have changed in response to the replication crisis, showing that the replication 'crisis' has been a positive credibility revolution."
+  abstract: "This manuscript reviews how research structures, procedures and communities have changed in response to the replication crisis, showing that the replication 'crisis' has been a positive credibility revolution."
   citation: "Korbmacher, M., Azevedo, F., Pennington, C. R., Hartmann, H., Pownall, M., Schmidt, K., Elsherif, M., Breznau, N., ... & Evans, T. (2023). <strong>The replication crisis has led to positive structural, procedural, and community changes.</strong> <em>Communications Psychology</em>, 1, 3. https://doi.org/10.1038/s44271-023-00003-2"
   links:
     doi: "https://doi.org/10.1038/s44271-023-00003-2"
     postprint: "https://doi.org/10.31222/osf.io/r6cvx"
   altmetric_doi: "10.1038/s44271-023-00003-2"
   altmetric_doi_2: "10.31222/osf.io/r6cvx"
-  focus_area: "Meta-Research & Scientific Reform"
+  focus_area: "Metascience & Research"
 
 # 9
 - title: "Participatory Research Primer"
@@ -128,13 +128,13 @@
   status: "Published"
   journal_name: "The Cognitive Psychology Bulletin"
   authors: "Gourdon-Kanhukamwe, A., Kalandadze, T., Yeung, S. K., Azevedo, F., Iley, B., Phan, J. M., Ramji, A. V., Shaw, J. J., ... & Elsherif, M. M."
-  abstract: "We have written a manuscript entitled *Opening up understanding of neurodiversity: A call for applying participatory and open scholarship practices*. This manuscript gives a brief overview of what participatory research methods are and why they are important for promoting neurodiversity in academia."
+  abstract: "This manuscript gives a brief overview of what participatory research methods are and why they are important for promoting neurodiversity in academia."
   citation: "Gourdon-Kanhukamwe, A., Kalandadze, T., Yeung, S. K., Azevedo, F., Iley, B., Phan, J. M., Ramji, A. V., Shaw, J. J., ... & Elsherif, M. M. (2023). <strong>Opening up understanding of neurodiversity: A call for applying participatory and open scholarship practices.</strong> <em>The Cognitive Psychology Bulletin</em>, 8, 23-27. https://doi.org/10.53841/bpscog.2023.1.8.23"
   links:
     doi: "https://doi.org/10.53841/bpscog.2023.1.8.23"
     postprint: "https://osf.io/preprints/metaarxiv/jq23s/"
   altmetric_doi: "10.53841/bpscog.2023.1.8.23"
-  focus_area: "Equity, Diversity & Social Justice"
+  focus_area: "Social Justice & DEIA"
 
 # 10
 - title: "FORRT's Glossary"
@@ -156,12 +156,12 @@
 # 11
 - title: "The Role of Pedagogical Communities"
   type: "journal"
-  year: "2021"
+  year: "2022"
   status: "Published"
   journal_name: "BMC Research Notes"
   authors: "Azevedo, F., Liu, M., Pennington, C. R., Pownall, M., Evans, T. R., Parsons, S., Elsherif, M. M., Micheli, L., ... & FORRT"
-  abstract: "We have written a manuscript entitled *Towards a culture of open scholarship: The role of pedagogical communities* describing the need to integrate open scholarship principles into research training within higher education."
-  citation: "Azevedo, F., Liu, M., Pennington, C. R., Pownall, M., Evans, T. R., Parsons, S., Elsherif, M. M., Micheli, L., ... & FORRT (2021). <strong>Towards a culture of open scholarship: The role of pedagogical communities.</strong> <em>BMC Research Notes</em>, 15(1), 1-5. https://doi.org/10.1186/s13104-022-05944-1"
+  abstract: "This manuscript describes the need to integrate open scholarship principles into research training within higher education."
+  citation: "Azevedo, F., Liu, M., Pennington, C. R., Pownall, M., Evans, T. R., Parsons, S., Elsherif, M. M., Micheli, L., ... & FORRT (2022). <strong>Towards a culture of open scholarship: The role of pedagogical communities.</strong> <em>BMC Research Notes</em>, 15(1), 1-5. https://doi.org/10.1186/s13104-022-05944-1"
   links:
     doi: "https://doi.org/10.1186/s13104-022-05944-1"
   altmetric_doi: "10.1186/s13104-022-05944-1"
@@ -200,7 +200,7 @@
     doi: "https://doi.org/10.31222/osf.io/qjecy_v2"
     postprint: "https://osf.io/preprints/metaarxiv/qjecy_v2"
   altmetric_doi: "10.31222/osf.io/qjecy_v2"
-  focus_area: "Equity, Diversity & Social Justice"
+  focus_area: "Social Justice & DEIA"
 
 # 2
 - title: "Tracking and mainstreaming replications in the social, cognitive, and behavioral sciences"
@@ -214,7 +214,7 @@
   links:
     doi: "https://doi.org/10.31222/osf.io/ad2w6_v1"
   altmetric_doi: "10.31222/osf.io/ad2w6_v1"
-  focus_area: "Meta-Research & Scientific Reform"
+  focus_area: "Metascience & Research"
 
 # 3
 - title: "How to Develop and Use Open Educational Resources"
@@ -237,13 +237,13 @@
   status: "Preprint"
   journal_name: "MetaArxiv"
   authors: "Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-Hodge, M., Tyler, S. L., Kapp, S. K., ... & Dokovova, M."
-  abstract: "We have written a manuscript entitled *Bridging Neurodiversity and Open Scholarship: How Shared Values Can Guide Best Practices for Research Integrity, Social Justice, and Principled Education* explaining that Neurodiversity is fundamental to the understanding of human behaviour and cognition."
+  abstract: "Neurodiversity is fundamental to the understanding of human behaviour and cognition."
   citation: "Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-Hodge, M., Tyler, S. L., Kapp, S. K., ... & Dokovova, M. (2022). <strong>Bridging neurodiversity and open scholarship: How shared values can guide best practices for research integrity, social justice, and principled education.</strong> <em>MetaArXiv</em>. https://doi.org/10.31222/osf.io/k7a9p"
   links:
     doi: "https://doi.org/10.31222/osf.io/k7a9p"
     postprint: "https://doi.org/10.31222/osf.io/k7a9p"
   altmetric_doi: "10.31222/osf.io/k7a9p"
-  focus_area: "Equity, Diversity & Social Justice"
+  focus_area: "Social Justice & DEIA"
 
 # 5
 - title: "FORRT's Manifesto"
@@ -252,13 +252,13 @@
   status: "preprint"
   journal_name: "OSF Preprints"
   authors: "Azevedo, F., Parsons, S., Micheli, L., Strand, J. F., Rinke, E. M., Guay, S., Elsherif, M. M., Quinn, K. A., ... & FORRT"
-  abstract: "We have written a manuscript entitled *Introducing a Framework for Open and Reproducible Research Training (FORRT)* describing the importance of integrating open scholarship into higher education."
+  abstract: "This manuscript describes the importance of integrating open scholarship into higher education."
   citation: "Azevedo, F., Parsons, S., Micheli, L., Strand, J. F., Rinke, E. M., Guay, S., Elsherif, M. M., Quinn, K. A., ... & FORRT (2019). <strong>Introducing a framework for open and reproducible research training (FORRT).</strong> <em>OSF Preprints</em>. https://doi.org/10.31219/osf.io/bnh7p"
   links:
     doi: "https://doi.org/10.31219/osf.io/bnh7p"
     postprint: "https://osf.io/bnh7p"
   altmetric_doi: "10.31219/osf.io/bnh7p"
-  focus_area: "Community, Governance & Sustainability"
+  focus_area: "Community & Sustainability"
 
 # 6
 - title: "Making Open Science Multilingual: Lessons from the Turkish Adaptation of FORRT’s Open Science Glossary"
@@ -266,7 +266,7 @@
   year: "2026"
   status: "preprint"
   journal_name: "OSF Preprints"
-  authors: "Elif Bastan,Ege Emek,Merve Öztürk,Neslihan Özhan,Nihan Selin Soylu Konak,Flavio Azevedo"
+  authors: "Elif Bastan, Ege Emek, Merve Öztürk, Neslihan Özhan, Nihan Selin Soylu Konak, Flavio Azevedo"
   abstract: "In response to the replication crisis, a significant number of structural and procedural changes have been made in how scientific research is conducted. Of these changes, open science practices, in particular, have been seen as a panacea for improving transparency, reproducibility, and accessibility in research. However, engaging in such reforms is not equally possible for everyone in academia, partly due to dominant resources being available in the English language. This situation results in a linguistic power asymmetry that creates and perpetuates structural barriers for researchers, educators, and students working in non-English contexts, overall limiting their efforts to take part in global scientific discourse. Using the frameworks of open science, linguistics, and epistemic justice as an organizing point, this article reports and reflects on translating the Open Science Glossary of the Framework for Open and Reproducible Research Training (FORRT) into Turkish, conducted as part of a multilingual initiative. Our team of five researchers carried out a collaborative translation process and translated approximately 250 open science terms. Translation decisions, particularly for terms without established Turkish equivalents, were debated collectively, and final decisions were made by considering the principles of clarity, accuracy, accessibility, and adaptation. We argue that translating terminology is an act of epistemic inclusion that supports capacity building, teaching, and research reform, rather than simply being a technical necessity. By localising open science concepts in the Turkish language, our work contributes to more inclusive and globally representative open science efforts."
   citation: "Bastan, E., Emek, E., Öztürk, M., Özhan, N., Soylu Konak, N. S., & Azevedo, F. (2026). <strong>Making open science multilingual: Lessons from the Turkish adaptation of FORRT’s Open Science Glossary.</strong> <em>OSF Preprints</em>. https://doi.org/10.31234/osf.io/c4jqr_v1"
   links:
@@ -289,7 +289,7 @@
   citation: "Azevedo, F., Hartmann, H., Röseler, L., Wallrich, L. & Micheli, L. (2024). <strong>Unveiling the truth in science.</strong> <em>The Official PLOS Blog</em>. https://theplosblog.plos.org/2024/02/unveiling-the-truth-in-science-the-quest-for-reliable-knowledge/"
   links:
     url: "https://theplosblog.plos.org/2024/02/unveiling-the-truth-in-science-the-quest-for-reliable-knowledge/"
-  focus_area: "Meta-Research & Scientific Reform"
+  focus_area: "Metascience & Research"
 
 # 2
 - title: "Open Scholarship Pedagogical Communities"
@@ -298,7 +298,7 @@
   status: "Op-Ed"
   journal_name: "The Psychologist"
   authors: "Azevedo, F."
-  abstract: "For The Psychologist, on open scholarship pedagogical communities."
+  abstract: ""
   citation: "Azevedo, F. (2023). <strong>Open scholarship pedagogical communities.</strong> <em>The Psychologist</em>. https://www.bps.org.uk/psychologist/open-scholarship-pedagogical-communities"
   links:
     url: "https://www.bps.org.uk/psychologist/open-scholarship-pedagogical-communities"
@@ -311,11 +311,11 @@
   status: "Letter"
   journal_name: "UNESCO"
   authors: "FORRT"
-  abstract: "The Letter to UNESCO’s Principles of Open Science Monitoring."
+  abstract: ""
   citation: "FORRT (2023). <strong>Letter to UNESCO’s Principles of Open Science Monitoring.</strong> <em>UNESCO</em>."
   links:
     pdf: "Letter_to_UNESCO’s_Principles_of_Open_Science_Monitoring.pdf"
-  focus_area: "Community, Governance & Sustainability"
+  focus_area: "Community & Sustainability"
 
 # 4
 - title: "Navigating Academia as Neurodivergent Researchers"
@@ -324,11 +324,11 @@
   status: "Op-Ed"
   journal_name: "APS Observer"
   authors: "Azevedo, F., Middleton, S., Phan, J. M., Kapp, S., Gourdon-Kanhukamwe, A., Iley, B., Elsherif, M. & Shaw, J. J."
-  abstract: "For the Observer, of the Association for Psychological Science, on Navigating Academia as Neurodivergent Researchers."
+  abstract: ""
   citation: "Azevedo, F., Middleton, S., Phan, J. M., Kapp, S., Gourdon-Kanhukamwe, A., Iley, B., Elsherif, M. & Shaw, J. J. (2022). <strong>Navigating academia as neurodivergent researchers: Promoting neurodiversity within open scholarship.</strong> <em>APS Observer</em>. https://www.psychologicalscience.org/observer/gs-navigating-academia-as-neurodivergent-researchers"
   links:
     url: "https://www.psychologicalscience.org/observer/gs-navigating-academia-as-neurodivergent-researchers"
-  focus_area: "Equity, Diversity & Social Justice"
+  focus_area: "Social Justice & DEIA"
 
 # 5
 - title: "What is 'Open Science'? And why does it need a glossary?"
@@ -337,7 +337,7 @@
   status: "Op-Ed"
   journal_name: "In-Mind Magazine"
   authors: "Azevedo, F., Baum, M., Hartmann, H., Micheli, L., Spitzer, L. & Wingen, T."
-  abstract: "For In-Mind Magazine, on What is Open Science and Why Does It Need a Glossary."
+  abstract: ""
   citation: "Azevedo, F., Baum, M., Hartmann, H., Micheli, L., Spitzer, L. & Wingen, T. (2022). <strong>What is 'Open Science'? And why does it need a glossary?</strong> <em>In-Mind Magazine</em>. https://de.in-mind.org/blog/post/was-ist-offene-wissenschaft-und-warum-braucht-sie-ein-woerterbuch"
   links:
     url: "https://de.in-mind.org/blog/post/was-ist-offene-wissenschaft-und-warum-braucht-sie-ein-woerterbuch"
@@ -350,7 +350,7 @@
   status: "Op-Ed"
   journal_name: "Center for Open Science Blog"
   authors: "Azevedo, F."
-  abstract: "For the Center of Open Science Blog, on Integrating Open and Reproducible Science Principles into Higher Education."
+  abstract: ""
   citation: "Azevedo, F. (2022). <strong>Educating in the open scholarship era.</strong> <em>Center for Open Science (COS)</em>. https://www.cos.io/blog/educating-in-the-open-scholarship-eara"
   links:
     url: "https://www.cos.io/blog/educating-in-the-open-scholarship-eara"
@@ -370,7 +370,7 @@
   citation: "Azevedo, F., DeBruine, L. & Evans, T. R. (2023). <strong>Open scholarship in QAA briefing.</strong> <em>QAA/UKRN</em>."
   links:
     pdf: "2023_QAA _ FORRT_UKRN.pdf"
-  focus_area: "Community, Governance & Sustainability"
+  focus_area: "Community & Sustainability"
 
 # 2
 - title: "Building Community (UK Parliament)"
@@ -380,10 +380,10 @@
   journal_name: "UK Parliament Science & Technology"
   authors: "Azevedo, F., Liu, M., Pennington, C. R. & FORRT"
   abstract: "FORRT responded to the call from the UK House of Commons Science and Technology Committee for evidence on reproducibility and research integrity."
-  citation: "Azevedo, F., Liu, M., Pennington, C. R. & FORRT (2021). <strong>Towards a culture of open scholarship: The role of pedagogical communities.</strong> <em>UK Parliament Science & Technology Committee, Report No. RRE0080</em>. https://www.parliament.uk/documents/science-and-technology-committee/2021-22/21-22-0080/"
+  citation: "Azevedo, F., Liu, M., Pennington, C. R. & FORRT (2021). <strong>Towards a culture of open scholarship: The role of pedagogical communities.</strong> <em>UK Parliament Science & Technology Committee, Report No. RRE0080</em>. https://committees.parliament.uk/writtenevidence/39751/html/"
   links:
     pdf: "Azevedo_et.al._FORRT_Science_Technology_Committee_UK_Inquiry.pdf"
-  focus_area: "Community, Governance & Sustainability"
+  focus_area: "Community & Sustainability"
 
 # 3
 - title: "Briefing Note for Degree Accrediting Societies"
@@ -392,11 +392,11 @@
   status: "Policy Brief"
   journal_name: "UKRN / BPS"
   authors: "Parsons, S., Azevedo, F. & FORRT"
-  abstract: "We have written to UKRN (UK's Reproducibility Network) and the British Psychological Society (BPS) a short note on our organization and goals."
+  abstract: "A short note to UKRN and the BPS on FORRT's organisation and goals."
   citation: "Parsons, S., Azevedo, F. & FORRT (2020). <strong>Briefing note for degree accrediting societies.</strong> <em>Framework for Open and Reproducible Research Training.</em> https://forrt.org/"
   links:
     pdf: "Parsons_Azevedo_FORRT_UKRN_Briefing_note_for_degree_accrediting_societies.pdf"
-  focus_area: "Community, Governance & Sustainability"
+  focus_area: "Community & Sustainability"
 
 
 # --- Affiliated Projects ---
@@ -414,7 +414,7 @@
     doi: "https://doi.org/10.1098/rsos.242076"
     postprint: "https://doi.org/10.1098/rsos.242076"
   altmetric_doi: "10.1098/rsos.242076"
-  focus_area: "Meta-Research & Scientific Reform"
+  focus_area: "Metascience & Research"
 
 # 2
 - title: "The Potential of Preregistration in Psychology"
@@ -429,7 +429,7 @@
     doi: "https://doi.org/10.1037/met0000687"
     postprint: "https://doi.org/10.1037/met0000687"
   altmetric_doi: "10.1037/met0000687"
-  focus_area: "Meta-Research & Scientific Reform"
+  focus_area: "Metascience & Research"
 
 # 3
 - title: "Towards FAIRification of learning resources and catalogues—lessons learnt from research communities"

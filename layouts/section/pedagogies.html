@@ -1,97 +1,74 @@
 {{- define "main" -}}
+{{/* Pedagogies: FORRT's worked examples of principled teaching and mentoring. Leads immediately with the pedagogies
+     as Education-tinted cards (DESIGN.md §2, §4, §6), each showing its course preview, educator, summary and plain
+     links to its teaching materials. The background prose follows beside an invitation to contribute, so neither
+     pushes the pedagogies off the first screen nor leaves an empty column on desktop (§7). */}}
+{{/* Keep Hugo's /pedagogies/page/1/ redirect stub matching the baseline section list. */}}
+{{ $_ := .Paginator }}
+{{ $pages := .Data.Pages.ByDate.Reverse }}
+<div class="wrap news-page ec-page ped-page">
+  <header class="article-head ped-head">
+    {{ partial "crumbs" (dict "page" .) }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="standfirst">{{ . | markdownify | emojify }}</p>{{ end }}
+    {{ with resources.Get "images/area-education-bricks.webp" }}
+      {{ $w := .Resize "440x webp q80" }}
+      <figure class="topic-plate-head ped-plate" aria-hidden="true"><img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt=""></figure>
+    {{ end }}
+  </header>
 
-{{ partial "page_header_pedagogies.html" . }}
-
-<div class="universal-wrapper">
+  <ul class="ped-grid list-items" role="list">
+    {{ range $i, $p := $pages }}
+      {{ $link := $p.RelPermalink }}{{ $target := "" }}
+      {{ with $p.Params.external_link }}{{ $link = . }}{{ $target = ` target="_blank" rel="noopener"` }}{{ end }}
+      {{ $img := ($p.Resources.ByType "image").GetMatch "*featured*" }}
+      <li>
+        <article class="announcement-card ped-card">
+          {{ with $img }}
+            {{ partial "card_picture" (dict "img" . "large" false "lazy" (ge $i 4) "alt" $p.Params.image.alt_text "figures" true "whole" true) }}
+          {{ else }}
+            <div class="ac-thumb ac-panel ac-panel-edu ac-panel-door" aria-hidden="true"></div>
+          {{ end }}
+          <div class="ac-body">
+            <h2><a class="ac-link" href="{{ $link }}"{{ $target | safeHTMLAttr }}>{{ $p.Title }}</a></h2>
+            {{ with $p.Params.subtitle }}<p class="ped-subtitle">{{ . | markdownify | emojify }}</p>{{ end }}
+            <p class="ec-meta">{{ with $p.Params.authors }}<span class="ec-authors">{{ partial "author_links" . }}</span>{{ end }}{{ if $p.Params.date }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "January 2006" }}</time>{{ end }}</p>
+            <p class="ped-summary">{{ if $p.Params.summary }}{{ $p.Params.summary | plainify | emojify }}{{ else if $p.Params.abstract }}{{ $p.Params.abstract | plainify | emojify }}{{ else }}{{ $p.Summary | plainify | emojify }}{{ end }}</p>
+            {{ with $p.Params.links }}
+              <div class="ped-materials">
+                <span class="ped-materials-label">Materials:</span>
+                <ul class="ped-links" role="list">
+                  {{ range . }}
+                    {{ $href := .url | htmlUnescape }}
+                    {{ if not (or (hasPrefix $href "http://") (hasPrefix $href "https://") (hasPrefix $href "/")) }}
+                      {{ $href = printf "%s%s" $p.RelPermalink $href }}
+                    {{ end }}
+                    {{ $away := or (hasPrefix $href "http://") (hasPrefix $href "https://") }}
+                    <li><a href="{{ $href }}"{{ if $away }} target="_blank" rel="noopener"{{ end }}>{{ .name | strings.TrimSpace }}{{ if $away }} <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span>{{ end }}</a></li>
+                  {{ end }}
+                </ul>
+              </div>
+            {{ end }}
+          </div>
+        </article>
+      </li>
+    {{ end }}
+  </ul>
 
   {{ with .Content }}
-  <div class="article-style">{{ . }}</div>
-  {{ end }}
-
-  {{ $paginator := .Paginate .Data.Pages }}
-  {{ range $paginator.Pages }}
-
-  {{ $item := . }}
-
-
-{{/* Dynamic view adjusts to content type. */}}
-{{ $show_buttons := false }}
-{{ if eq $item.Type "talk" }}
-  {{ $show_buttons = true }}
-{{ else if eq $item.Type "publication" }}
-  {{ $show_buttons = true }}
-{{ else if eq $item.Type "pedagogies" }}
-  {{ $show_buttons = true }}
-{{ end }}
-
-{{/* Get summary. */}}
-{{ $summary := "" }}
-{{ if $item.Params.summary }}
-  {{ $summary = $item.Params.summary | markdownify | emojify }}
-{{ else if .Params.abstract }}
-  {{ $summary = .Params.abstract | markdownify | emojify }}
-{{ else if $item.Truncated }}
-  {{ $summary = $item.Summary }}
-{{ else }}
-  {{ $summary = $item.Content }}
-{{ end }}
-<div class="row">
-
-  <div class="col-md-8 mx-auto pb-2">
-    
-    <div class="card-simple">
-    
-      {{ if eq $item.Type "talk" }}
-    <div class="article-metadata">
-      {{ if $item.Params.authors }}
-      <div>
-        {{ partial "page_metadata_authors" $item }}
+  <section class="ped-about" aria-labelledby="ped-about-h">
+    <div class="ped-about-prose">
+      <h2 id="ped-about-h">About FORRT Pedagogies</h2>
+      <div class="article-style">{{ partial "content" . }}</div>
     </div>
-    {{ end }}
-    <span>
-      {{ partial "functions/get_event_dates" $item }}
-    </span>
-    {{ with $item.Params.location }}
-    <span class="middot-divider"></span>
-    <span>{{ . }}</span>
-    {{ end }}
-  </div>
-  {{ else }}
-  {{ partial "page_metadata" (dict "page" $item "is_list" 1) }}
-    {{ end }}
-
-    {{ $resource := ($item.Resources.ByType "image").GetMatch "*featured*" }}
-  {{ $anchor := $item.Params.image.focal_point | default "Smart" }}
-  {{ with $resource }}
-  {{ $image := .Fill (printf "918x517 q90 %s" $anchor) }}
-  <a href="{{ $item.RelPermalink }}">
-      <img src="{{ $image.RelPermalink }}" class="article-banner" alt="{{ with or $item.Params.image.alt_text $item.Params.image.alttext }}{{ . }}{{ else }}Featured image for {{ $item.Title }}{{ end }}">
-    </a>
-  {{end}}
-  
-  <h3 class="article-title mb-1 mt-3">
-    <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
-  </h3>
-  
-  {{ with $summary }}
-  <div class="article-style">
-    <p>{{.}}</p>
-  </div>
-  {{ end }}
-  
-  {{ if $show_buttons }}
-  <div class="btn-links">
-    {{ partial "page_links" (dict "page" $item "is_list" 1) }}
-  </div>
+    <aside class="ped-contribute" aria-label="Share your pedagogy">
+      <div class="ec-write-card">
+        <h3>Share a pedagogy</h3>
+        <p>Teach a course or module grounded in open and reproducible research? Help other educators adapt your approach.</p>
+        <a class="ec-write-link" href="{{ relref $ "/submit" }}">Submit your pedagogy</a>
+      </div>
+    </aside>
+  </section>
   {{ end }}
 </div>
-  
-</div>
-</div>
-{{ end }}
-
-{{ partial "pagination" . }}
-
-</div>
-
 {{- end -}}

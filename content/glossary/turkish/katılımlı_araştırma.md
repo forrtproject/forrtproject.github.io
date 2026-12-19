@@ -5,11 +5,8 @@
     "sort_key": "katizlizmliz arasztizrma [participatory research]",
     "definition": "Katılımlı araştırma, araştırmacılar ve topluluklar arasında ortak hedeflere ulaşmak amacıyla, ilgili topluluklardan kişilerin görüşlerinin tüm araştırma sürecine dahil edilmesini ifade eder. Bu yaklaşım, ‘yeni bilginin sistematik ortak üretimi’ yoluyla, araştırmacı ile araştırılanlar arasındaki güç dengesizliğini azaltmayı hedefleyen iş birlikçi bir duruş benimser (Andersson, 2018).",
     "related_terms": [
-        "Collaborative research",
         "Inclusion",
-        "Neurodiversity",
-        "Patient and Public Involvement (PPI)",
-        "Transformative paradigm"
+        "Patient and Public Involvement (PPI)"
     ],
     "references": [
         "Andersson, N. (2018). Participatory research—a modernizing science for primary health care. <i>Journal of General and Family Medicine</i>, <i>19</i>(5), 154–159. https://doi.org/10.1002/jgf2.187",
@@ -39,5 +36,5 @@
     "translation_reviewed_by": [
         "Nihan Selin Soylu-Konak"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

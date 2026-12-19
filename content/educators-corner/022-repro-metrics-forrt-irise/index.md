@@ -2,7 +2,7 @@
 # Documentation: https://sourcethemes.com/academic/docs/managing-content/
 
 title: "Quantifying reproducibility: Lessons from an iRISE-FORRT collaborative project"
-subtitle: "The iRISE (improving Reproducibility In SciencE) consortium conducted a scoping review to identify reproducibility metrics. FORRT joined the effort. This piece summarises the lessons learned from this collaborative project."
+subtitle: "Lessons from a scoping review of reproducibility metrics"
 summary: "The iRISE (improving Reproducibility In SciencE) consortium conducted a scoping review to identify reproducibility metrics. FORRT joined the effort. This piece summarises the lessons learned from this collaborative project."
 authors: ['Rachel Heyard']
 tags: []
@@ -16,7 +16,7 @@ draft: false
 # To use, add an image named `featured.webp/png` to your page's folder.
 # Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: "Logo of the improving Reproducibility In SciencE consortium"
+  alt_text: "Logo of the improving Reproducibility In SciencE consortium"
   focal_point: "Center"
   preview_only: false
 
@@ -48,7 +48,7 @@ To explore the question of **how reproducibility is and should be measured**, iR
 
 Following a preregistered protocol [3], the team identified **49 large-scale replication projects** and **97 methodological papers**. A total of **50 reproducibility metrics** were extracted from the included records. These ranged from statistical formulas and models (74%) to graphical representations (6%), algorithms (6%), frameworks (6%), and studies and questionnaires (8%). All metrics are summarised in Table 4 of our paper. An extended and interactive version of the table was also integrated in a small static website (<http://rachelhey.github.io/reproducibility_metrics/>) which allows for easy searches and filtering of the table.
 
-[![Screenshot of the Table in the interactive app](reprometrics_app.png)](http://rachelhey.github.io/reproducibility_metrics/)
+[![Screenshot of the Table in the interactive app](reprometrics_app.webp)](http://rachelhey.github.io/reproducibility_metrics/)
 
 ### What we learned
 

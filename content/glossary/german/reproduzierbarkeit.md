@@ -7,7 +7,7 @@
     "related_terms": [
         "Computational reproducibility",
         "Replicability",
-        "repeatability"
+        "Repeatability"
     ],
     "references": [
         "Barba, L. A. (2018). Terminologies for reproducible research. <i>arXiv Preprint arXiv:1802.03311</i>.",
@@ -39,5 +39,5 @@
         "Helena Hartmann",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

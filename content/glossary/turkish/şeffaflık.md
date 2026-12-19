@@ -5,11 +5,9 @@
     "sort_key": "szeffaflizk [transparency]",
     "definition": "Kişinin eylemlerinin dış değerlendirmeye açık ve erişilebilir olması durumudur. Şeffaflık, araştırmacıların araştırma süreci boyunca aldıkları kuramsal, yöntemsel ve analitik kararlar konusunda dürüst olmalarını ifade eder. Şeffaflık, ‘bilimsellikle ilgili şeffaflık’ ve ‘toplumsallıkla ilgili şeffaflık’ şeklinde anlamlı bir şekilde ayrıştırılabilir. İlki, Açık Bilim söylemlerinin erken dönemlerinde odak noktası olmuştur; ikincisi ise bilimsel bilgilerin karar mekanizmaları ve toplum için anlamlı olacak biçimlerde sunulması açısından gereklidir (Elliott ve Resnik, 2019).",
     "related_terms": [
-        "Credibility of scientific claims",
-        "Open science",
+        "Open Science",
         "Preregistration",
-        "Reproducibility",
-        "Trustworthiness"
+        "Reproducibility"
     ],
     "references": [
         "Elliott, K. C., & Resnik, D. B. (2019). Making open science work for science and society. <i>Environmental Health Perspectives</i>, <i>127</i>(7). https://doi.org/10.1289/EHP4808",
@@ -35,5 +33,5 @@
     "translation_reviewed_by": [
         "Neslihan Özhan"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

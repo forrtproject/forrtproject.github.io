@@ -5,10 +5,7 @@
     "sort_key": "akademik etki [academic impact]",
     "definition": "Bir araştırma çıktısının (örneğin, yayımlanmış bir makale), disiplinler arasında ve disiplin içinde, bilimsel teori, yöntem ve uygulamanın anlaşılmasını değiştirme ve geliştirme konusundaki katkısıdır. Etki, ayrıca bir çıktı veya araştırma programının akademi dışındaki toplumsal ve ekonomik etki gibi değişimi ne ölçüde etkilediğini de ifade edebilir.(krş. Economic and Social Research Council, n.d.).",
     "related_terms": [
-        "Beneficiaries",
-        "DORA",
-        "Reach",
-        "REF"
+        "DORA"
     ],
     "references": [
         "Economic and Social Research Council. (n.d.). <i>Defining impact</i>. UK Research and Innovation. https://www.ukri.org/councils/esrc/impact-toolkit-for-economic-and-social-sciences/defining-impact/"
@@ -33,5 +30,5 @@
     "translation_reviewed_by": [
         "Elif Baştan"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

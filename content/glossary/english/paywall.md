@@ -6,7 +6,7 @@
     "definition": "A technological barrier that permits access to information only to individuals who have paid \\- either personally, or via an organisation \\- a designated fee or subscription.",
     "related_terms": [
         "Accessibility",
-        "Open Access"
+        "Open access"
     ],
     "references": [
         "Day, S., Rennie, S., Luo, D., & Tucker, J. D. (2020). Open to the public: Paywalls and the public rationale for open access medical research publishing. <i>Research Involvement and Engagement</i>, <i>6</i>(1), 8. https://doi.org/10.1186/s40900-020-0182-y",
@@ -28,5 +28,5 @@
     "aliases": [
         "/glossary/paywall"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

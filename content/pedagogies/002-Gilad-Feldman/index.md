@@ -3,7 +3,7 @@
 
 title: "Developing principled pedagogies - An Open Science journey"
 subtitle: "Insights from incorporating Open Science into teaching and mentoring."
-summary: "Gilad Feldman shares his outstanding *know-how* on how to integrate open scholarship in higher education."
+summary: "Gilad Feldman on building open science into his teaching and student replications."
 authors: ['Gilad Feldman']
 tags: []
 categories: []
@@ -35,8 +35,6 @@ links:
   url: https://mgto.org/core-team
 - name: Video Interview
   url: https://youtu.be/kDEGwrz4V-E
-- name: Interview (pdf)
-  url: GF-interview.pdf
 url_code: ""
 url_pdf: ""
 url_slides: ""
@@ -45,16 +43,14 @@ url_video: ""
 
 <br>
 
-FORRT’s Pedagogies are back with no less than Gilad Feldman. Over the past years, Gilad has completely remodelled his research and teaching to incorporate several aspects of Open Science in a way that is certainly exemplary to many of us. In this FORRT’s Pedagogies, Gilad shares his materials and his insights about his own journey in Open Science. We hope that this can inspire and help many scholars wishing to incorporate more Open Science into their teaching and research. 
+Gilad Feldman has rebuilt his research and teaching around open science. Here he shares his materials and what he learnt.
 
 
 <br>
 
-Gilad Feldman is Assistant Professor at the Department of Psychology at the University of Hong Kong (HKU). His research focuses on judgement and decision making and he strongly supports the Open Science movement at all levels - from his teaching philosophy, to the development of open teaching materials and resources, and the involvement of students in Open Science training and practice. One of Gilad’s most known projects is the student-led pre-registered replications and extensions, [which you can find here](https://mgto.org/core-team/). But be sure to check all his other amazing meta science resources such as his course syllabi and the “Check me, Replicate me” initiative (all links can be found below). 
+Gilad Feldman is Assistant Professor at the Department of Psychology at the University of Hong Kong (HKU). His research focuses on judgement and decision making and he strongly supports the Open Science movement at all levels - from his teaching philosophy, to the development of open teaching materials and resources, and the involvement of students in Open Science training and practice. One of Gilad’s most known projects is the student-led pre-registered replications and extensions, [which you can find here](https://mgto.org/core-team/).
 
-FORRT’s Team Pedagogies took the opportunity to ask Gilad some questions on his journey through and with Open Science (shoutout to the FORRT and academic Twitter community for sending so many great questions). You can watch or listen to the interview in the video or read a summary of his main points below! We hope you enjoy and learn as much as we did! 
-
-***Check out the full interview here***
+FORRT’s Team Pedagogies took the opportunity to ask Gilad some questions on his journey through and with Open Science (shoutout to the FORRT and academic Twitter community for sending so many great questions). You can watch or listen to the interview in the video or read a summary of his main points below.
 
 {{< youtube kDEGwrz4V-E >}}
 
@@ -62,7 +58,7 @@ FORRT’s Team Pedagogies took the opportunity to ask Gilad some questions on hi
 
 1. **You have an incredible amount of Open Science resources ranging from courses and replications to incentives to other researchers to replicate or find mistakes in your own work. How did you embark on this Open Science journey?**
 
-***Gilad***: In 2015, [the big Science paper](https://www.science.org/doi/full/10.1126/science.aac4716) came out, showing replication rates that in my opinion were alarming. I didn’t understand how bad things really were until this paper came out. I remember being a postdoc and thinking that something big was happening and that I couldn’t in good faith continue with the research I was doing without figuring this out. I then started to think about my principles and decided on my main goals: my research has to be trustworthy, reproducible, replicable. Over time, I also started thinking about equity and inclusion issues. I set my own principles, such as to share materials, data and code. Back in 2016, this was scary stuff! I started to supervise students according to Open Science principles, and the CORE team (Collaborative Open-science and meta REsearch) developed from this. ![Slide, Team Open-Science Principles: collaboration and community, registered reports, simplicity, effect-size focus, power, replications and preprints, in service of trustworthiness, reproducibility, replicability and inclusion](FigQ1.webp)
+***Gilad***: In 2015, [the big Science paper](https://doi.org/10.1126/science.aac4716) came out, showing replication rates that in my opinion were alarming. I didn’t understand how bad things really were until this paper came out. I remember being a postdoc and thinking that something big was happening and that I couldn’t in good faith continue with the research I was doing without figuring this out. I then started to think about my principles and decided on my main goals: my research has to be trustworthy, reproducible, replicable. Over time, I also started thinking about equity and inclusion issues. I set my own principles, such as to share materials, data and code. Back in 2016, this was scary stuff! I started to supervise students according to Open Science principles, and the CORE team (Collaborative Open-science and meta REsearch) developed from this. ![Slide, Team Open-Science Principles: collaboration and community, registered reports, simplicity, effect-size focus, power, replications and preprints, in service of trustworthiness, reproducibility, replicability and inclusion](FigQ1.webp)
  
 <br>
 
@@ -159,14 +155,15 @@ In my PhD, I just remember a lot of interactions between students and professors
 * A list of [collaborative and open resources:](https://mgto.org/resources/) guides and tutorials, examples of students’ work, templates, open projects for early-career researchers 
 * Resources about [Open Science and the Science Reform](https://mgto.org/open-science/)
 * [Collaborative Open-science and meta REsearch:](https://mgto.org/core-team) information on the project, mass replications and extensions, the team and how to get involved 
-* [The .pdf version of this page, with Gilad's answers to the community's question](GF-interview.pdf)
 
 <br>
 
 ***Suggested Citation***
 ________
 
+{{< citation-card >}}
 Feldman, G. (2022). Developing principled pedagogies - An Open Science journey: Insights from incorporating open science into teaching and mentoring. *FORRT Pedagogies*. https://doi.org/10.17605/OSF.IO/QNCBF
+{{< /citation-card >}}
 
 <br>
 

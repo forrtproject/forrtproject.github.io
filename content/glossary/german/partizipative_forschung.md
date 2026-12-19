@@ -5,11 +5,8 @@
     "sort_key": "partizipative forschung [participatory research]",
     "definition": "Partizipative Forschung bedeutet, die Ansichten von Menschen aus relevanten Gemeinschaften in den gesamten Forschungsprozess einzubeziehen, um gemeinsame Ziele zwischen Forscher:innen und diesen Gemeinschaften zu erreichen. Dieser Ansatz nimmt eine kollaborative Haltung ein, die darauf abzielt, das Machtungleichgewicht zwischen dem Forschenden und den Erforschten durch eine systematische Miterschaffung von neuem Wissen zu verringern (“systematic cocreation of new knowledge”, Andersson, 2018).",
     "related_terms": [
-        "Collaborative research",
         "Inclusion",
-        "Neurodiversity",
-        "Patient and Public Involvement (PPI)",
-        "Transformative paradigm"
+        "Patient and Public Involvement (PPI)"
     ],
     "references": [
         "Andersson, N. (2018). Participatory research—a modernizing science for primary health care. <i>Journal of General and Family Medicine</i>, <i>19</i>(5), 154–159. https://doi.org/10.1002/jgf2.187",
@@ -40,5 +37,5 @@
         "Susanne Vogel",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

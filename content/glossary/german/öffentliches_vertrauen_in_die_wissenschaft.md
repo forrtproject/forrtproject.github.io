@@ -4,10 +4,7 @@
     "title": "öffentliches Vertrauen in die Wissenschaft [Public Trust in Science]",
     "sort_key": "öffentliches vertrauen in die wissenschaft [public trust in science]",
     "definition": "Vertrauen in das Wissen, die Leitlinien und Empfehlungen, die von Wissenschaftler:innen zum Nutzen der Zivilgesellschaft erarbeitet oder bereitgestellt wurden (Hendriks et al., 2016). Dies kann sich auch auf das Vertrauen in wissenschaftlich fundierte Empfehlungen zur öffentlichen Gesundheit (z. B. universelle Gesundheitsversorgung, Stammzellenforschung, Bundesmittel für die reproduktiven Rechte von Frauen, Präventivmaßnahmen für ansteckende Krankheiten und Impfungen), zum Klimawandel, zur Wirtschaftspolitik (z. B. Sozial-/Transferleistungen, Bekämpfung von Ungleichheit und Armut) und deren Überschneidungen beziehen. Das Vertrauen der Öffentlichkeit in die Wissenschaft wird nachweislich durch eine Vielzahl von Faktoren beeinflusst, wie Alter (Anderson et al., 2012), Geschlecht (Crettaz von Roten, 2004), Ablehnung wissenschaftlicher Normen (Lewandowsky & Oberauer, 2021), politische Ideologie (Azevedo & Jost, 2021; Brewer & Ley, 2013; Leiserowitz et al, 2010), Rechtsautoritarismus und soziale Dominanz (Kerr & Wilson, 2021), Bildung (Bak, 2001; Hayes & Tariq, 2000), Einkommen (Anderson et al., 2012), wissenschaftliche Kenntnisse (Evans & Durant, 1995; Nisbet et al., 2002), Nutzung sozialer Medien (Huber et al., 2019\\) und Religiosität (Azevedo, 2021; Brewer & Ley, 2013; Liu & Priest, 2009).",
-    "related_terms": [
-        "Credibility of scientific claims",
-        "Epistemic Trust"
-    ],
+    "related_terms": [],
     "references": [
         "Anderson, M. S., Ronning, E. A., Devries, R., & Martinson, B. C. (2010). Extending the Mertonian norms: Scientists’ subscription to norms of research. <i>Journal of Higher Education</i>, <i>81</i>(3), 366–393. https://doi.org/10.1353/jhe.0.0095",
         "Azevedo, F. (2021). <i>Ideology May Help Explain Anti-Scientific Attitudes | Psychology Today</i>. https://www.psychologytoday.com/us/blog/social-justice-pacifists/202107/ideology-may-help-explain-anti-scientific-attitudes",
@@ -47,5 +44,5 @@
         "Susanne Vogel",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

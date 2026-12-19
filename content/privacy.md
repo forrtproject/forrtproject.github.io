@@ -1,10 +1,11 @@
 ---
 title: Privacy policy
+summary: "What personal data forrt.org collects, why, and what rights you have."
 date: 2026-11-03
-lastmod: 2026-12-03
+lastmod: 2026-12-19
 ---
 
-*Last updated: 3 December 2026*
+*Last updated: 19 December 2026*
 
 This policy explains what happens to personal data when you use forrt.org, why, and what rights you have.
 
@@ -19,7 +20,7 @@ We have not appointed a data protection officer.
 ## Summary
 
 - Google Analytics runs only if you allow it.
-- Videos, forms, calendars and teaching activities load only if you click to load them.
+- Videos, calendars and teaching activities load only if you click to load them. Our forms are part of our pages or open on Google’s site, and those on our pages send your answers to Google only when you press Submit.
 - The newsletter form contacts EmailOctopus and Google reCAPTCHA only when you press **Subscribe**.
 - The JUST-OS chatbot sends what you type to a service at the University of Groningen, and only once you send a message.
 - Our host receives your IP address and other technical data each time you open a page, and so do the services listed below on the few pages that use them.
@@ -32,14 +33,12 @@ We have not appointed a data protection officer.
 
 | Service | Based in | What it delivers | Where used |
 |---|---|---|---|
-| Esri (ArcGIS Online) | USA | Map tiles | Community map |
 | Altmetric (Digital Science) | UK, with a US affiliate | Attention badges | Publications page |
-| Datawrapper | Germany | Charts | NOWHERE Lab page |
 | Posit Connect and shinyapps.io (Posit), Heroku (Salesforce) | USA | Interactive tools that run on those platforms | The pages for those tools |
 
 The legal basis is our legitimate interest in showing this content (Art. 6(1)(f) GDPR). You can object at any time; see [your rights](#your-rights). We serve fonts, scripts, stylesheets and icons from forrt.org.
 
-Esri, Posit, Salesforce (including Heroku) and Altmetric's US affiliate each state that they are certified under the EU-US Data Privacy Framework. The European Commission has found that the UK provides adequate protection.
+Posit, Salesforce (including Heroku) and Altmetric's US affiliate each state that they are certified under the EU-US Data Privacy Framework. The European Commission has found that the UK provides adequate protection.
 
 ## Cookies
 
@@ -66,12 +65,12 @@ If you decline or do not choose, Google Analytics does not load.
 
 ## Embedded content {#embedded-content}
 
-Other services, some of them in the USA, host our videos, forms, calendars and some teaching activities. Each one shows a placeholder until you select **Load**, or a thumbnail until you press play. Your click is your consent for that item on that page view (Art. 6(1)(a) GDPR). Once it loads, the provider receives your IP address and browser data, may set cookies, and handles the data under its own privacy policy.
+Other services, some of them in the USA, host our videos, calendars and some teaching activities. Each one shows a placeholder until you select **Load**, or a thumbnail until you press play. Your click is your consent for that item on that page view (Art. 6(1)(a) GDPR). Once it loads, the provider receives your IP address and browser data, may set cookies, and handles the data under its own privacy policy.
 
 | Provider | Content |
 |---|---|
-| Google (YouTube, Forms, Calendar, Sheets), [privacy policy](https://policies.google.com/privacy) | Videos, forms, calendars, spreadsheets |
-| LearningApps, Padlet, Rebus Press, NeuroQueer, GitHub Pages | Teaching activities and pages in the neurodiversity lesson bank |
+| Google (YouTube, Calendar), [privacy policy](https://policies.google.com/privacy) | Videos, calendars |
+| LearningApps, Padlet, Rebus Press, NeuroQueer | Teaching activities and pages in the neurodiversity lesson bank |
 
 Videos use the `youtube-nocookie.com` player.
 
@@ -79,13 +78,13 @@ Videos use the `youtube-nocookie.com` player.
 
 <span id="newsletter"></span>**Newsletter.** The sign-up form is part of our pages and loads nothing from other services until you press **Subscribe**. Pressing it loads Google reCAPTCHA, which checks for spam: Google receives your IP address and browser data, may set cookies, and handles this data under its [privacy policy](https://policies.google.com/privacy). Your email address then goes to EmailOctopus (Three Hearts Digital Ltd, 86-90 Paul Street, London EC2A 4NE, UK), which stores it as our processor, under the data processing schedule in its terms, and we use it to send the newsletter. Its [sub-processors are listed here](https://emailoctopus.com/legal/subprocessors). The legal basis is your consent (Art. 6(1)(a) GDPR). You can unsubscribe through the link in every email, and we then remove you from the list. The European Commission has found that the UK provides adequate protection.
 
-**Forms and feedback.** Our Google Forms and the feedback forms on glossary and other pages store what you enter, and any email address you choose to give, in Google Sheets. We hold this in our forrtproject@gmail.com account, and use it to act on your message or application. We keep it for as long as we need it for that purpose, and then delete it. The legal basis is our legitimate interest in improving our resources and running our programmes (Art. 6(1)(f) GDPR), or your consent where a form asks for it. Google stores this data and may process it in the USA, as described under Analytics.
+<span id="forms"></span>**Forms and feedback.** Forms that are part of our pages load nothing from Google until you press **Submit**. Pressing it sends your answers to Google, which also receives your IP address and browser data. Our Google Forms and the feedback forms on glossary and other pages store what you enter, and any email address you choose to give, in Google Sheets. We hold this in our forrtproject@gmail.com account, and use it to act on your message or application. We keep it for as long as we need it for that purpose, and then delete it. The legal basis is our legitimate interest in improving our resources and running our programmes (Art. 6(1)(f) GDPR), or your consent where a form asks for it. Google stores this data and may process it in the USA, as described under Analytics.
 
-**JUST-OS chatbot.** The chatbot contacts no server until you send a message. Each message then goes, with a random ID for the chat and for that message, to our chat service at `bot.just-os.org`. This service runs at the University of Groningen in the Netherlands, writes its answers with a language model hosted there, and receives your IP address and standard request data. We use your messages to answer you, which is our legitimate interest in helping people find open science resources (Art. 6(1)(f) GDPR). Please do not include personal details in your messages.
+**JUST-OS chatbot.** The chatbot contacts no other service until you send a message. Each message then goes, with a random ID for the chat and for that message, to our chat service at `bot.just-os.org`. This service runs at the University of Groningen in the Netherlands, writes its answers with a language model hosted there, and receives your IP address and standard request data. We use your messages to answer you, which is our legitimate interest in helping people find open science resources (Art. 6(1)(f) GDPR). Please do not include personal details in your messages.
 
 Your browser keeps your conversations in its local storage so that you can return to them. They stay on your device, and you can delete each one from the chat's **History** list.
 
-If you rate an answer, your question, the answer, your rating and any comment are stored in a Google Sheet. We also record, without your question or the answer, whether you copied an answer, sent another question within 30 seconds or left within 10 seconds. We use this to improve the chatbot, which is our legitimate interest (Art. 6(1)(f) GDPR). Google stores this data and may process it in the USA, as described under Analytics.
+If you rate an answer, your question, the answer, your rating and any comment are stored in a Google Sheet. We also record in that sheet, with the random message ID but without your question or the answer, whether you copied text from an answer, sent another question within 30 seconds or left within 10 seconds. We use this to improve the chatbot, which is our legitimate interest (Art. 6(1)(f) GDPR). Google receives your IP address and standard request data for these requests, and stores this data and may process it in the USA, as described under Analytics.
 
 **Email.** If you email us, we use your message and address to reply (Art. 6(1)(f) GDPR). Google Mail hosts our email. We keep messages for as long as we need them to deal with your request.
 

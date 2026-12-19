@@ -1,0 +1,7 @@
+{{- /* The site's superuser author profile: dict with `name` and `username`, both empty if none is set. The same on
+     every page, so site_head.html calls it through partialCached rather than scanning site.Pages per page. */ -}}
+{{- $out := dict "name" "" "username" "" -}}
+{{- range first 1 (where (where site.Pages "Section" "authors") "Params.superuser" true) -}}
+  {{- $out = dict "name" .Title "username" (path.Base (path.Split .Path).Dir) -}}
+{{- end -}}
+{{- return $out -}}

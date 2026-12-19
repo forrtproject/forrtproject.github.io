@@ -8,10 +8,10 @@ title: "Berit T. Barthelmes, M.Sc."
 superuser: false
 
 # Role/position
-role: "Project Manager (Meta-science & Research)"
+role: "Project Manager (Metascience & Research)"
 
 # Team/Subsection (for steering committee subsection grouping)
-team: "Meta-science & Research"
+team: "Metascience & Research"
 
 # Organizations/Affiliations
 organizations: []

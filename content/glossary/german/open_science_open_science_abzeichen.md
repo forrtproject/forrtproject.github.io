@@ -5,10 +5,8 @@
     "sort_key": "open science open science abzeichen [badges (open science)]",
     "definition": "Anzeichen (badges) sind Symbole, die Herausgeber:innen veröffentlichten Manuskripten hinzufügen, um Open-Science-Praktiken anzuerkennen und die als Anreiz für Forschende dienen, Daten und Materialien zu teilen oder ihre Studien zu präregistrieren. Als deutlich sichtbare Abzeichen sollen sie den Lesenden signalisieren, dass der Inhalt die Open Science-Anforderungen (in der Regel von dieser Zeitschrift) erfüllt, die für die Verleihung des Abzeichens erforderlich sind. Für unterschiedliche Open Science-Praktiken können verschiedene Abzeichen vergeben werden, z. B. für die Bereitstellung und Zugänglichkeit von Forschungsmaterialien und \\-ergebnissen an einem permanenten Ort (\"Open Material Badge\" und \"Open Data Badge\") oder für die Präregistrierung von Studien (\"Preregistration Badge\").",
     "related_terms": [
-        "Incentives",
-        "Open Data badge",
-        "Preregistration",
-        "Triple badge"
+        "Incentive structure",
+        "Preregistration"
     ],
     "references": [
         "Hardwicke, T. E., Bohn, M., MacDonald, K., Hembacher, E., Nuijten, M. B., Peloquin, B. N., deMayo, B. E., Long, B., Yoon, E. J., & Frank, M. C. (2020). Analytic reproducibility in articles receiving open data badges at the journal Psychological Science: an observational study. <i>Royal Society Open Science</i>, <i>8</i>(1), 201494. https://doi.org/10.1098/rsos.201494",
@@ -38,5 +36,5 @@
         "Helena Hartmann",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

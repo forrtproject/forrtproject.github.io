@@ -7,8 +7,6 @@
     "related_terms": [
         "Bropenscience",
         "Decolonisation",
-        "Knowledge",
-        "Open Research",
         "Open Science"
     ],
     "references": [
@@ -34,5 +32,5 @@
         "Susanne Vogel",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

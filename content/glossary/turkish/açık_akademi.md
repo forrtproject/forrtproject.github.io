@@ -7,8 +7,6 @@
     "related_terms": [
         "Bropenscience",
         "Decolonisation",
-        "Knowledge",
-        "Open Research",
         "Open Science"
     ],
     "references": [
@@ -33,5 +31,5 @@
     "translation_reviewed_by": [
         "Nihan Selin Soylu-Konak"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

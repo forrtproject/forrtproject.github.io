@@ -5,10 +5,8 @@
     "sort_key": "badges (open science)",
     "definition": "Badges are symbols that editorial teams add to published manuscripts to acknowledge open science practices and act as incentives for researchers to share data, materials, or to embed study preregistration. As clearly-visible symbols, they are intended to signal to the reader that content has met the standard of open research required to receive the badge (typically from that journal). Different badges may be assigned for different practices, such as research having been made available and accessible in a persistent location (“open material badge” and “open data badge”), or study preregistration (“preregistration badge”).",
     "related_terms": [
-        "Incentives",
-        "Open Data badge",
-        "Preregistration",
-        "Triple badge"
+        "Incentive structure",
+        "Preregistration"
     ],
     "references": [
         "Hardwicke, T. E., Bohn, M., MacDonald, K., Hembacher, E., Nuijten, M. B., Peloquin, B. N., deMayo, B. E., Long, B., Yoon, E. J., & Frank, M. C. (2020). Analytic reproducibility in articles receiving open data badges at the journal Psychological Science: an observational study. <i>Royal Society Open Science</i>, <i>8</i>(1), 201494. https://doi.org/10.1098/rsos.201494",
@@ -31,10 +29,13 @@
         null
     ],
     "language": "english",
+    "also_known_as": [
+        "Open Science badges"
+    ],
     "aliases": [
         "/glossary/badges_open_science",
         "/glossary/english/badges_open_science_",
         "/glossary/badges_open_science_"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

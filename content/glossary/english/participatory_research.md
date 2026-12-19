@@ -5,11 +5,8 @@
     "sort_key": "participatory research",
     "definition": "Participatory research refers to incorporating the views of people from relevant communities in the entire research process to achieve shared goals between researchers and the communities. This approach takes a collaborative stance that seeks to reduce the power imbalance between the researcher and those researched through a “systematic cocreation of new knowledge” (Andersson, 2018).",
     "related_terms": [
-        "Collaborative research",
         "Inclusion",
-        "Neurodiversity",
-        "Patient and Public Involvement (PPI)",
-        "Transformative paradigm"
+        "Patient and Public Involvement (PPI)"
     ],
     "references": [
         "Andersson, N. (2018). Participatory research—a modernizing science for primary health care. <i>Journal of General and Family Medicine</i>, <i>19</i>(5), 154–159. https://doi.org/10.1002/jgf2.187",
@@ -36,5 +33,5 @@
     "aliases": [
         "/glossary/participatory_research"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

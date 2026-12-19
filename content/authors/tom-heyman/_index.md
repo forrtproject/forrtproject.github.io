@@ -8,10 +8,10 @@ title: "Tom Heyman"
 superuser: false
 
 # Role/position
-role: "Deputy-Director (Meta-science & Research)"
+role: "Deputy-Director (Metascience & Research)"
 
 # Team/Subsection (for steering committee subsection grouping)
-team: "Meta-science & Research"
+team: "Metascience & Research"
 
 # Organizations/Affiliations
 organizations: []

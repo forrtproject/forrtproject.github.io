@@ -1,5 +1,6 @@
 ---
 title: "FORRT Contributor Analyses"
+summary: "Who contributes to FORRT, in which roles, and how shared projects connect them."
 always_allow_html: true
 output:
   md_document:

@@ -1,7 +1,7 @@
 ---
 # Documentation: https://sourcethemes.com/academic/docs/managing-content/
 
-title: "Research and data lessons from a non-academic job:"
+title: "Research and data lessons from a non-academic job"
 subtitle: "One year on."
 summary: "This piece summarises research and data lessons I learnt one year into my first non-academic job. After seven years in academia, I felt that my development had stalled, I was no longer feeling excited about continuing my career in academia, and I was keen to explore new pathways. One year on, I have so many reflections I want to share. Spoiler alert: My inner nerd is very happy."
 authors: ['Karolina Urbanska', 'FORRT']
@@ -57,4 +57,4 @@ I originally went into academia because I loved this process of learning and dev
 
 ***
 
-*Editor's note: The present text is an adapted and expanded version of the widely shared [Twitter thread](https://twitter.com/karo_urb/status/1529784303885885441) by Karolina which resonated with so many of us. We invited the author if she would be willing to adapt & expand her thread to an Open Scholarship audience.* 
+*Editor's note: Adapted and expanded from a [Twitter thread](https://twitter.com/karo_urb/status/1529784303885885441) by Karolina Urbanska.* 

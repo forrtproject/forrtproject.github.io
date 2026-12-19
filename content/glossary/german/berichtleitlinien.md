@@ -5,10 +5,8 @@
     "sort_key": "berichtleitlinien [reporting guideline]",
     "definition": "Ein Leitfaden für die Berichterstattung ist eine “checklist, flow diagram, or structured text to guide authors in reporting a specific type of research, developed using explicit methodology.” (dt. Checkliste, ein Flussdiagramm oder ein strukturierter Text, der die Autor:innen bei der Verschriftlichung einer bestimmten Art von Forschung anleitet und unter Verwendung einer expliziten Methodik entwickelt wurde, EQUATOR-Netzwerk, n.d.). Reporting Guidelines bieten ein Mindestmaß an Anleitung, um sicherzustellen, dass Forschungsergebnisse angemessen interpretiert, bewertet, zusammengefasst und reproduziert werden können. Ihre Anwendung ist oft in verschiedenen Journals oder Verlagen unterschiedlich..",
     "related_terms": [
-        "CONSORT",
         "Non-Intervention, Reproducible, and Open Systematic Reviews (NIRO-SR)",
-        "PRISMA",
-        "STROBE"
+        "PRISMA"
     ],
     "references": [
         "Moher, D., Liberati, A., Tetzlaff, J., & Altman, D. (2009). Preferred Reporting Items for Systematic Reviews and Meta-Analyses: The PRISMA Statement. <i>PLoS Medicine</i>, <i>6</i>(7), e1000097. https://doi.org/10.1371/journal.pmed.1000097",
@@ -36,5 +34,5 @@
         "Helena Hartmann",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

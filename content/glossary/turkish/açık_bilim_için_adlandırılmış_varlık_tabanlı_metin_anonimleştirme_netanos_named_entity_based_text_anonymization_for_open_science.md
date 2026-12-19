@@ -6,7 +6,6 @@
     "definition": "Adlandırılmış varlıkları (örn. kişiler, konumlar, saatler, tarihler) tanımlayan ve değiştiren ücretsiz, açık kaynaklı bir anonimleştirme yazılımıdır. Temel özelliği, ikincil analizler için gereken kritik bağlamı korumasıdır. Amaç, araştırmacıların araştırma etiğine uyarak ham metin verilerini paylaşmalarına yardımcı olmaktır.",
     "related_terms": [
         "Anonymity",
-        "Confidentiality",
         "Data sharing",
         "Research ethics"
     ],
@@ -35,5 +34,5 @@
     "aliases": [
         "/glossary/turkish/acık_bilim_icin_adlandırılmıs_varlık_tabanlı_metin_anonimlestirme_netanos_named_entity_based_text_anonymization_for_open_science_"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }
