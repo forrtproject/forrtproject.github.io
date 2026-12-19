@@ -5368,6 +5368,16 @@
       "lat": 37.38283,
       "lon": -5.97317,
       "checked": "2026-12-16"
+    },
+    "0009-0008-1927-3400": {
+      "status": "city",
+      "source": "orcid_current_employment",
+      "city": "Granada",
+      "country": "Spain",
+      "country_code": "ES",
+      "lat": 37.18817,
+      "lon": -3.60667,
+      "checked": "2026-12-19"
     }
   },
   "geo": {
@@ -9075,7 +9085,8 @@
         "country_code": "AU",
         "lat": -37.814,
         "lon": 144.96332
-      }
+      },
+      "Cross-Linguistic Acquisition of Passive Semantics (CLAPS)|ES": null
     },
     "city": {
       "Ciudad Autónoma de Buenos Aires||AR": {
