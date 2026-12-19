@@ -9,6 +9,7 @@
 .hub-watch:is(:hover,:focus-visible) strong{text-decoration:underline}
 .hub-watch:is(:hover,:focus-visible)::before{background:var(--link)}
 .hub-transcript{display:inline-flex;align-items:center;min-height:44px;margin-left:134px;color:var(--link);text-decoration:underline;text-underline-offset:var(--u-offset)}
+.hub-film noscript a{display:flex;align-items:center;min-height:44px;margin-top:4px;color:var(--link);text-decoration:underline;text-underline-offset:var(--u-offset)}
 .video-dialog .hub-transcript{margin:0;font-size:16px}
 .video-dialog video{border:1px solid var(--line);background:var(--ink)}
 .video-dialog:has(.film-captioned){width:min(960px,calc(100% - 32px),calc((100dvh - 130px)*1.18 + 32px))}
