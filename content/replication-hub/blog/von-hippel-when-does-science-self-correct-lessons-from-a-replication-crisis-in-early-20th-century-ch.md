@@ -33,7 +33,7 @@ I recently came across a similar episode from more than 100 years ago. The chara
 I’ll draw some lessons after I tell the story, which relies heavily on several books and articles, especially Dan Charles’ 2005 book *Master Mind* and Thomas Hager’s 2008 book *The Alchemy of Air*.
 
 The Alchemy of Air
-==================
+------------------
 
 In an 1898 [***presidential address***](https://www.jstor.org/stable/1627238) to the British Association for the Advancement of Science, the physicist William Crookes announced that humanity was approaching the brink of starvation. By 1930, he estimated, the world’s population would exceed the food supply that could be extracted from all the world’s arable land. Famine would inevitably follow. This being turn-of-the-century England, Crookes also suggested that famine would threaten the dominance of “the great Caucasian race,” since for some reason he believed that the supply of wheat on which “civilized mankind” depended would be more impacted that the supply of rice, corn, or millet that were more important to “other races, vastly superior to us in numbers, but differing widely in material and intellectual progress.”
 
@@ -66,7 +66,7 @@ But in 1914 Germany entered World War One, Britain blockaded German ports, and a
 Nevertheless, after the War, the spread of the Haber-Bosch process and related development led to massive increases in food production, which in the developing world are called the “Green Revolution.” It has been estimated that more than half the people now on earth simply would not be here if it weren’t for synthetic nitrogen fertilizers. Many of us owe our lives to them.
 
 Why Did Chemistry Correct Chemists’ Errors?
-===========================================
+-------------------------------------------
 
 The story so far is very much to the credit of turn-of-the-century chemistry. A senior chemist overreached and made a mistake, as everyone eventually does, but a junior chemist corrected him, and the path was cleared for one of chemistry’s greatest contributions to human thriving (and human misery).
 
@@ -85,7 +85,7 @@ My friends in the natural sciences tell me that their fields do have some non-re
 Usually. But not always.
 
 Fritz Haber’s Quest for Fool’s Gold
-===================================
+-----------------------------------
 
 Two years after World War One, Haber and Bosch won the Nobel Prize and the Entente powers decided not to try Haber as a war criminal for his work on poison gas.
 
@@ -102,7 +102,7 @@ Second, no scientist is so eminent that he cannot make mistakes. Ostwald was the
 Not only does eminence not guarantee accuracy, it can actually breed the hubris that leads to error. There are many examples of scientists who once did amazing work becoming sloppy, jumping to conclusions, or having so many people work for them that they can’t keep track of what’s going on in their own labs.
 
 What Will It Take for the Social Sciences to Self-Correct?
-==========================================================
+----------------------------------------------------------
 
 What would it take for fields like economics and social psychology to self-correct as chemistry and physics (sometimes) do?
 
