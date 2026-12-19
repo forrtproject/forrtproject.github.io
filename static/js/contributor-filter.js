@@ -69,7 +69,11 @@
     // Parse URL parameters and ORCID hash fragments (supports ?role=a, ?role=a,b, ?role=a&role=b, ?name=, ?author=, ?orcid=, and #<orcid>).
     function getURLParams(fallbackHash) {
         const params = new URLSearchParams(window.location.search);
-        const project = normalize(params.get('project'));
+        let project = normalize(params.get('project'));
+        // Older snapshots still list the co-leads under the original project.
+        if (PROJECT_ALIASES.has(project) && !window.filterData?.projects?.some(item => item?.value === project)) {
+            project = PROJECT_ALIASES.get(project);
+        }
         const roleValues = [];
         params.getAll('role').forEach(entry => {
             entry.split(',').forEach(part => {
@@ -90,7 +94,7 @@
         const hashOrcid = normalizeOrcid(rawHash);
         const orcid = queryOrcid || hashOrcid;
         return {
-            project: PROJECT_ALIASES.get(project) || project,
+            project,
             roles: roleValues,
             name: rawName ? rawName.trim() : '',
             exactName,
