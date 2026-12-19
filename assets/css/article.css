@@ -307,6 +307,11 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
   .article-layout .article-style,.article-layout .article-style :is(p,li){font-size:12pt}
   a{color:#000}
 }
+/* Leave room under the picture for native cues, including when controls are visible. */
+.film-cc{min-width:44px;min-height:44px;border:1px solid var(--link);border-radius:var(--r-small);background:var(--page);color:var(--link);font:700 16px var(--text)}
+.film-cc[aria-pressed=true]{background:var(--link);color:white}
+video.video-frame.film-captioned{aspect-ratio:16/13.5;object-fit:contain;object-position:center top;background:var(--ink)}
+@media(max-width:760px){video.video-frame.film-captioned{aspect-ratio:16/15}}
 /* A video before it plays, the player after, and a section of a long summaries page. */
 .video-poster{position:relative;display:block;margin:0 0 18px;aspect-ratio:16/9;overflow:hidden;background:var(--surface);border-radius:var(--r-small)}
 .article-layout .article-style .video-poster img{display:block;width:100%;height:100%;object-fit:cover}
