@@ -1,10 +1,13 @@
+{{- /* The booklet at /booklet/ (content/about/booklet/_index.md, type: booklet). Its code lives in booklet folders:
+       layouts/booklet/ (this page and its Markdown link hook), layouts/partials/booklet/ (links and stylesheet),
+       assets/css/booklet/ and assets/js/booklet/. assets.html loads the stylesheet through one line. */ -}}
 {{ define "main" }}
 {{ $spreads := .Params.spreads }}
 {{ $feathers := .Resources.GetMatch "feathers.webp" }}
 <div class="booklet" style="--feathers:url('{{ $feathers.RelPermalink }}')">
   <nav class="book-tools" aria-label="Booklet tools">
-    {{ partial "booklet-link.html" (dict "url" ("" | relLangURL) "label" "forrt.org") }}
-    {{ partial "booklet-link.html" (dict "url" .Params.pdf "class" "book-pdf" "label" "2025 print version (PDF)") }}
+    {{ partial "booklet/link.html" (dict "url" ("" | relLangURL) "label" "forrt.org") }}
+    {{ partial "booklet/link.html" (dict "url" .Params.pdf "class" "book-pdf" "label" "2025 print version (PDF)") }}
     <button type="button" hidden aria-label="Full screen" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg><span>Full screen</span></button>
   </nav>
   <h1 class="visually-hidden">{{ .Title }}</h1>
@@ -55,7 +58,7 @@
               {{ with .page }}{{ $source = site.GetPage . }}{{ end }}
               {{ $figure := $source.Resources.GetMatch .diagram }}
               {{ $thumb := $figure.Fit "820x640 webp" }}
-              {{ partial "booklet-link.html" (dict "url" $figure.RelPermalink "class" "book-figure"
+              {{ partial "booklet/link.html" (dict "url" $figure.RelPermalink "class" "book-figure"
                   "image" $thumb "alt" .alt "label" "View full-size diagram") }}
             {{ else if ne .art "none" }}
               {{ $art := .art | default "castle-still" }}
@@ -82,13 +85,13 @@
                 {{ with .links }}
                   <div class="book-links">
                     {{ range . }}
-                      {{ partial "booklet-link.html" (dict "url" .url "label" .title) }}
+                      {{ partial "booklet/link.html" (dict "url" .url "label" .title) }}
                     {{ end }}
                   </div>
                 {{ end }}
               </div>
             {{ end }}
-            {{ partial "booklet-link.html" (dict "url" .url "label" .action "class" "book-action") }}
+            {{ partial "booklet/link.html" (dict "url" .url "label" .action "class" "book-action") }}
           </div>
         </div>
       </section>
@@ -105,6 +108,6 @@
     {{ end }}
   </div>
 </div>
-{{ $js := resources.Get "js/booklet.js" | js.Build (dict "minify" true "target" "es2019") | fingerprint "md5" }}
+{{ $js := resources.Get "js/booklet/booklet.js" | js.Build (dict "targetPath" "js/booklet.js" "minify" true "target" "es2019") | fingerprint "md5" }}
 <script src="{{ $js.RelPermalink }}" defer></script>
 {{ end }}
