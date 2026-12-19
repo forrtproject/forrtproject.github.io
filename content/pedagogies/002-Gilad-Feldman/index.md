@@ -3,7 +3,7 @@
 
 title: "Developing principled pedagogies - An Open Science journey"
 subtitle: "Insights from incorporating Open Science into teaching and mentoring."
-summary: "Gilad Feldman shares his outstanding *know-how* on how to integrate open scholarship in higher education."
+summary: "Gilad Feldman on building open science into his teaching and student replications."
 authors: ['Gilad Feldman']
 tags: []
 categories: []
@@ -35,8 +35,6 @@ links:
   url: https://mgto.org/core-team
 - name: Video Interview
   url: https://youtu.be/kDEGwrz4V-E
-- name: Interview (pdf)
-  url: GF-interview.pdf
 url_code: ""
 url_pdf: ""
 url_slides: ""
@@ -45,16 +43,14 @@ url_video: ""
 
 <br>
 
-FORRT’s Pedagogies are back with no less than Gilad Feldman. Over the past years, Gilad has completely remodelled his research and teaching to incorporate several aspects of Open Science in a way that is certainly exemplary to many of us. In this FORRT’s Pedagogies, Gilad shares his materials and his insights about his own journey in Open Science. We hope that this can inspire and help many scholars wishing to incorporate more Open Science into their teaching and research. 
+Gilad Feldman has rebuilt his research and teaching around open science. Here he shares his materials and what he learnt.
 
 
 <br>
 
-Gilad Feldman is Assistant Professor at the Department of Psychology at the University of Hong Kong (HKU). His research focuses on judgement and decision making and he strongly supports the Open Science movement at all levels - from his teaching philosophy, to the development of open teaching materials and resources, and the involvement of students in Open Science training and practice. One of Gilad’s most known projects is the student-led pre-registered replications and extensions, [which you can find here](https://mgto.org/core-team/). But be sure to check all his other amazing meta science resources such as his course syllabi and the “Check me, Replicate me” initiative (all links can be found below). 
+Gilad Feldman is Assistant Professor at the Department of Psychology at the University of Hong Kong (HKU). His research focuses on judgement and decision making and he strongly supports the Open Science movement at all levels - from his teaching philosophy, to the development of open teaching materials and resources, and the involvement of students in Open Science training and practice. One of Gilad’s most known projects is the student-led pre-registered replications and extensions, [which you can find here](https://mgto.org/core-team/).
 
-FORRT’s Team Pedagogies took the opportunity to ask Gilad some questions on his journey through and with Open Science (shoutout to the FORRT and academic Twitter community for sending so many great questions). You can watch or listen to the interview in the video or read a summary of his main points below! We hope you enjoy and learn as much as we did! 
-
-***Check out the full interview here***
+FORRT’s Team Pedagogies took the opportunity to ask Gilad some questions on his journey through and with Open Science (shoutout to the FORRT and academic Twitter community for sending so many great questions). You can watch or listen to the interview in the video or read a summary of his main points below.
 
 {{< youtube kDEGwrz4V-E >}}
 
@@ -62,13 +58,13 @@ FORRT’s Team Pedagogies took the opportunity to ask Gilad some questions on hi
 
 1. **You have an incredible amount of Open Science resources ranging from courses and replications to incentives to other researchers to replicate or find mistakes in your own work. How did you embark on this Open Science journey?**
 
-***Gilad***: In 2015, [the big Science paper](https://www.science.org/doi/full/10.1126/science.aac4716) came out, showing replication rates that in my opinion were alarming. I didn’t understand how bad things really were until this paper came out. I remember being a postdoc and thinking that something big was happening and that I couldn’t in good faith continue with the research I was doing without figuring this out. I then started to think about my principles and decided on my main goals: my research has to be trustworthy, reproducible, replicable. Over time, I also started thinking about equity and inclusion issues. I set my own principles, such as to share materials, data and code. Back in 2016, this was scary stuff! I started to supervise students according to Open Science principles, and the CORE team (Collaborative Open-science and meta REsearch) developed from this. ![](FigQ1.webp)
+***Gilad***: In 2015, [the big Science paper](https://doi.org/10.1126/science.aac4716) came out, showing replication rates that in my opinion were alarming. I didn’t understand how bad things really were until this paper came out. I remember being a postdoc and thinking that something big was happening and that I couldn’t in good faith continue with the research I was doing without figuring this out. I then started to think about my principles and decided on my main goals: my research has to be trustworthy, reproducible, replicable. Over time, I also started thinking about equity and inclusion issues. I set my own principles, such as to share materials, data and code. Back in 2016, this was scary stuff! I started to supervise students according to Open Science principles, and the CORE team (Collaborative Open-science and meta REsearch) developed from this. ![Slide, Team Open-Science Principles: collaboration and community, registered reports, simplicity, effect-size focus, power, replications and preprints, in service of trustworthiness, reproducibility, replicability and inclusion](FigQ1.webp)
  
 <br>
 
 2. **You have managed to put Open Science at the core of your teaching and research. Can you briefly mention the materials and activities you have developed in your own work to accelerate Open Science?**
 
-***Gilad***: First of all, I have not developed this on my own. I’ve decided that every time I’m going to make a guide or a template, I’m going to make it collaborative. Everyone who contributes to the document puts their name down and if we submit to a journal, they’re co-authors - from students to professors! We have created a bunch of resources, such as research assessments, community resources (e.g., guides on how to do replications and extensions, how to calculate effect sizes, etc.) and collaborative open resources for statistical analysis, such as the [Jamovi guide](https://mgto.org/jamovijaspguide). Every time I see a need, I open a collaborative guide and share it with others (teaching assistants, students, external reviewers, the CORE team) and advertise it on Twitter. Guides have grown exponentially thanks to the community and now anybody can implement them. ![](FigQ2.webp)
+***Gilad***: First of all, I have not developed this on my own. I’ve decided that every time I’m going to make a guide or a template, I’m going to make it collaborative. Everyone who contributes to the document puts their name down and if we submit to a journal, they’re co-authors - from students to professors! We have created a bunch of resources, such as research assessments, community resources (e.g., guides on how to do replications and extensions, how to calculate effect sizes, etc.) and collaborative open resources for statistical analysis, such as the [Jamovi guide](https://mgto.org/jamovijaspguide). Every time I see a need, I open a collaborative guide and share it with others (teaching assistants, students, external reviewers, the CORE team) and advertise it on Twitter. Guides have grown exponentially thanks to the community and now anybody can implement them. ![Slide, Approach and directions: overlapping circles for open science, collaborative science and meta-science, feeding replications and extensions, community resources, and science assessments](FigQ2.webp)
 
 <br>
 
@@ -76,7 +72,7 @@ FORRT’s Team Pedagogies took the opportunity to ask Gilad some questions on hi
 
 ***Gilad***: Being completely open can be intimidating, and it takes some time to convince students that this model works. At the beginning the major issue was the lack of ready-made resources, but I feel that many of the initial challenges have been overcome. 
 
-Psychologists study people, but we rarely point the research that we do to ourselves. I study judgment and decision-making and cognitive biases, and it is amazing how many of these biases we experience ourselves in the academic community and throughout the scientific process. There are lots of biases on how Open Science folks versus more status-quo researchers look at each other. I try to shield my team and students as much as possible from negative comments, but also want them to get a realistic view of the academic world, where there are lots of problems with ego, interests, cognitive biases and heuristics. I try to tell my students that in the end we all want the same thing: the science world is all of us working together. There are lots of challenges, we are humans, but we are learning as a community how to discuss these issues in the open. **Humility is key.** Taking a step back and listening can help overcome these biases and help us learn from each other. ![](FigQ3.webp)
+Psychologists study people, but we rarely point the research that we do to ourselves. I study judgment and decision-making and cognitive biases, and it is amazing how many of these biases we experience ourselves in the academic community and throughout the scientific process. There are lots of biases on how Open Science folks versus more status-quo researchers look at each other. I try to shield my team and students as much as possible from negative comments, but also want them to get a realistic view of the academic world, where there are lots of problems with ego, interests, cognitive biases and heuristics. I try to tell my students that in the end we all want the same thing: the science world is all of us working together. There are lots of challenges, we are humans, but we are learning as a community how to discuss these issues in the open. **Humility is key.** Taking a step back and listening can help overcome these biases and help us learn from each other. ![Slide: two silhouettes pointing at each other, listing the suspicions replicators and original authors hold about one another, from "me over science" to hostility](FigQ3.webp)
 
 <br> 
 
@@ -89,7 +85,7 @@ Psychologists study people, but we rarely point the research that we do to ourse
 
 ***Gilad***: We really need to reorient what we do in education. I got a lot of inspiration from various projects, such as [CREP](https://osf.io/wfc6u/) and the [Psychology Science Accelerator](https://psysciacc.org/). I believe that students and early-career researchers are  key actors to address the replication crisis in science. We need to move away from the model of the professor standing in front of students with their powerpoint slides. I believe in alternative approaches such as **flipping the classroom**. I’m also a fan of **problem-based learning**: you give problems to students and they work together to figure it out. This works brilliantly in the undergraduate courses that I’m teaching in Hong-Kong. We need to teach students how to learn. We need to understand that science is messy.  These are the principles I set (see image below):
 
-![](FigQ4.webp)
+![Slide, Principles I set out for courses: student-led work, hands-on and potentially publishable projects with real impact, participation in peer review and pre-registration, and discussion rather than instructor "truth"](FigQ4.webp)
 
 I decided to share everything I create: slides, lectures, videos... complete transparency! Everything students do is shared on [OSF](https://osf.io/cyvtb/), which may be scary initially, but increases the sense of accountability. And students understand the importance of doing this: even if there’s the possibility of error, you want to be transparent about the process, **so other people can help you do better** or find your mistake. In fact, there are lots of reasons why I started with replications and extensions: they are more practical, measurable, systematic, valuable for students in their learning journeys and overall more instructive. I believe that this helps students develop their **scientific thinking**, whatever career path they decide to take. 
 
@@ -115,7 +111,7 @@ I decided to share everything I create: slides, lectures, videos... complete tra
 
 7. **You have conducted several replications within your courses. Could you walk us through how it works from beginning to end? For example could you share the administrative/organisational side of it? How many students are involved in each course/replication and how do you motivate students to participate in replications?**
 
-***Gilad***: This is complex - I usually give 3 hour workshops on replications! In terms of numbers, some of the courses I teach are large, with 70 students per class. Recently, in the more advanced courses I got about 20 students. **We do two types of projects.** At the beginning, we completed **pre-registered replications and extensions.** Within one semester, students went from basic statistics skills to a completed manuscript that was ready to be submitted - with everything written up, from preregistration to data analysis and so on. In 2020, we moved to a model of Registered Reports Stage 1. We got a lot of rejection letters from journals telling us about all the issues in our replications, based on outcome bias and hindsight bias. This is something that **Registered Reports** tackle very well: I got students to write a Stage 1 Report with a simulated dataset (Qualtrics helps with this) and detailed methodology and analysis sections. The workflow is shown in the image below: ![](FigQ7.webp)
+***Gilad***: This is complex - I usually give 3 hour workshops on replications! In terms of numbers, some of the courses I teach are large, with 70 students per class. Recently, in the more advanced courses I got about 20 students. **We do two types of projects.** At the beginning, we completed **pre-registered replications and extensions.** Within one semester, students went from basic statistics skills to a completed manuscript that was ready to be submitted - with everything written up, from preregistration to data analysis and so on. In 2020, we moved to a model of Registered Reports Stage 1. We got a lot of rejection letters from journals telling us about all the issues in our replications, based on outcome bias and hindsight bias. This is something that **Registered Reports** tackle very well: I got students to write a Stage 1 Report with a simulated dataset (Qualtrics helps with this) and detailed methodology and analysis sections. The workflow is shown in the image below: ![Slide comparing completed pre-registered replications, where the data are already collected, with Stage 1 Registered Reports, where only simulated data exist and reviewers can still change the design](FigQ7.webp)
 
 For pre-registered replications, the schedule is very tight, and everything is done within a month and a half. Then, I usually don’t sleep for two or three weeks and give two or three teams the same dataset, so that they can peer review one another. Finally, they produce a final report and an early-career researcher takes the lead as first author. Everybody takes credit and everything is written down. We still have about 25 unfinished projects - so if anybody in the FORRT community is interested, they can come and work with us! 
 
@@ -146,7 +142,7 @@ In my PhD, I just remember a lot of interactions between students and professors
 
 11.  **Do you have any general advice for new(ish) researchers wanting to be more open and transparent about their research and to educators wanting to implement Open Science in their teaching and mentoring?**
 
-***Gilad***: The best way is to just get started. I was able to put my research aside for a year. If you can’t, try to incorporate some Open Science principles in your work. If you can’t free yourself, start doing this with a masters student, as part of a collaboration. Join a team that does this kind of stuff. **I suggest starting very, very simple, and building up.** We started with a very simple replication, a very simple main effect. It doesn’t have to be complicated, just be as transparent as possible. If you’re too scared, invite me, and I’ll show you how to do it. But in general, start small, or join a big team and see what you can learn. ![](FigQ11.webp)
+***Gilad***: The best way is to just get started. I was able to put my research aside for a year. If you can’t, try to incorporate some Open Science principles in your work. If you can’t free yourself, start doing this with a masters student, as part of a collaboration. Join a team that does this kind of stuff. **I suggest starting very, very simple, and building up.** We started with a very simple replication, a very simple main effect. It doesn’t have to be complicated, just be as transparent as possible. If you’re too scared, invite me, and I’ll show you how to do it. But in general, start small, or join a big team and see what you can learn. ![Slide, How to get started with open science: pick a simple effect, write a pre-registration and simulate data, run the collection on online labour markets, then write up the manuscript](FigQ11.webp)
 
 <br>
 <br>
@@ -159,14 +155,15 @@ In my PhD, I just remember a lot of interactions between students and professors
 * A list of [collaborative and open resources:](https://mgto.org/resources/) guides and tutorials, examples of students’ work, templates, open projects for early-career researchers 
 * Resources about [Open Science and the Science Reform](https://mgto.org/open-science/)
 * [Collaborative Open-science and meta REsearch:](https://mgto.org/core-team) information on the project, mass replications and extensions, the team and how to get involved 
-* [The .pdf version of this page, with Gilad's answers to the community's question](GF-interview.pdf)
 
 <br>
 
 ***Suggested Citation***
 ________
 
+{{< citation-card >}}
 Feldman, G. (2022). Developing principled pedagogies - An Open Science journey: Insights from incorporating open science into teaching and mentoring. *FORRT Pedagogies*. https://doi.org/10.17605/OSF.IO/QNCBF
+{{< /citation-card >}}
 
 <br>
 

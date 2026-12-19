@@ -1,0 +1,229 @@
+# How to Edit the Disciplines Page
+
+The disciplines page (`/disciplines/`) shows curated open-research resources
+across fields and disciplines. All content comes from a **Google Sheet**,
+not from this folder.
+
+- **Public page:** https://forrt.org/disciplines/
+- **Source spreadsheet:** [OSxDisciplines source][sheet]
+  (`1mSlduu86_nE1sY1gXobw3Pp1vI73B_0iHBsJqjtsJU4`)
+- **Tenzing contributors sheet:** [OSxDisciplines | Tenzing][tenzing]
+  (`1mPT7cGZIvNjOzY6Q6YPLf2CzTL9PG3I5f8oP3mhNfo0`)
+- **Canonical G-Doc (per-edition):** the latest hackathon document
+  ("Open Research: Examples of good practice, and resources across disciplines"),
+  shared via FORRT Drive.
+
+[sheet]: https://docs.google.com/spreadsheets/d/1mSlduu86_nE1sY1gXobw3Pp1vI73B_0iHBsJqjtsJU4
+[tenzing]: https://docs.google.com/spreadsheets/d/1mPT7cGZIvNjOzY6Q6YPLf2CzTL9PG3I5f8oP3mhNfo0
+
+## Where each thing lives
+
+| What | Location |
+| --- | --- |
+| Page content (fields, disciplines, examples, resources) | Google Sheet |
+| Page layout (Hugo template) | `layouts/disciplines/single.html` + `layouts/partials/disciplines/*.html` |
+| Frontmatter (page title, SEO copy) | `content/disciplines/_index.md` |
+| Cached page data committed to the repo | `data/disciplines.json` |
+| Scripts | `scripts/parse_disciplines_to_json.py`, `scripts/parse_disciplines_gdoc.py`, `scripts/export_disciplines_to_md.py` |
+
+## Source spreadsheet structure
+
+Three tabs, all with header rows:
+
+**Fields** — top-level groupings, in display order
+
+| Name | Summary | Show | Leads |
+| --- | --- | --- | --- |
+| Natural Sciences | _(optional one-paragraph intro)_ | TRUE | `[Jane Doe](https://orcid.org/0000-0002-1825-0097) (University X)` |
+| … | | | |
+
+- `Show` controls visibility on the page. `TRUE` / `YES` / `1` (or empty) shows the field;
+  `FALSE` hides it. Hidden fields stay in the sheet for future use.
+- `Leads` is optional free text, markdown allowed. It renders under the field
+  summary as "Field lead(s):". Separate several people with commas — the label
+  is pluralised when the cell contains a comma.
+
+**Disciplines** — disciplines within each field
+
+| Field | Discipline | Examples | Leads |
+| --- | --- | --- | --- |
+| Natural Sciences | Chemistry | _short prose with case-study examples_ | `[Jane Doe](https://orcid.org/0000-0002-1825-0097) (University X)` |
+
+- The `Field` column must match a `Name` in the Fields tab exactly.
+- `Examples` is plain prose shown under the discipline heading.
+- `Leads` is optional free text, markdown allowed. It renders at the top of the
+  opened discipline as "Discipline lead(s):", with the same comma rule as above.
+
+`Show` and `Leads` are found by header name, so they can sit in any column.
+
+**Resources** — one row per resource link
+
+| Discipline | Title | Link | Category |
+| --- | --- | --- | --- |
+| Chemistry | Why chemistry research should be open access | https://… | General |
+
+- `Discipline` must match a `Discipline` in the Disciplines tab exactly.
+- `Category` should be one of: `General`, `Open Data`, `Open Methods`,
+  `Open Outputs`, `Open Education`. Other values render as a grey badge.
+- Column E, `Category (pre-cleanup backup)`, holds each row's category
+  value from before the 2026-07 cleanup pass (issue #771) that fixed
+  empty/non-standard categories. Safe to delete once that pass is
+  confirmed correct; not read by any script.
+
+## Common workflows
+
+### Small edits (typo, new resource, condense Examples text)
+
+1. Edit the [Google Sheet][sheet] directly.
+2. Refresh the cached data:
+   ```bash
+   python3 scripts/parse_disciplines_to_json.py
+   ```
+3. Preview locally and commit `data/disciplines.json`:
+   ```bash
+   ~/go/bin/hugo server -D --port 1313
+   git add data/disciplines.json && git commit -m "Update disciplines data" && git push
+   ```
+
+### Hide or reveal a whole field
+
+Set `Show` to `FALSE` / `TRUE` on the Fields tab, then re-run the parser and commit.
+
+### Producing an editable markdown copy (for review or sharing)
+
+```bash
+python3 scripts/export_disciplines_to_md.py
+# writes scripts/output/disciplines.md (gitignored)
+```
+
+The markdown groups resources by category under each discipline. Useful for
+editorial review without opening the spreadsheet, or for sharing a snapshot
+that mirrors the old Google Doc layout.
+
+### Major rewrite from a new G-Doc edition
+
+After a hackathon refresh, the team produces a new master Google Doc.
+`scripts/parse_disciplines_gdoc.py` rewrites the three sheet tabs from
+that document — destructive, so back up first if you want a copy. It clears
+every tab before writing, so the `Leads` columns are lost: copy them out
+beforehand and paste them back after the push.
+
+```bash
+# 1) Get the file id of the G-Doc from Google Drive (URL ends with /d/<ID>/edit)
+# 2) Dry run — parse only, write a JSON preview:
+python3 scripts/parse_disciplines_gdoc.py --drive-id <FILE_ID> --json /tmp/parsed.json
+
+# 3) When happy, push to the spreadsheet:
+python3 scripts/parse_disciplines_gdoc.py --drive-id <FILE_ID> --push
+
+# 4) Refresh cached data and commit:
+python3 scripts/parse_disciplines_to_json.py
+git add data/disciplines.json && git commit -m "Refresh disciplines from <edition>" && git push
+```
+
+Or run it on a local `.docx` file:
+
+```bash
+python3 scripts/parse_disciplines_gdoc.py path/to/source.docx --json /tmp/parsed.json
+python3 scripts/parse_disciplines_gdoc.py path/to/source.docx --push
+```
+
+What the script does:
+
+- Reads Heading 1 / Heading 2 paragraphs as Fields / Disciplines.
+- Captures paragraphs under "Examples of open research practices" as the
+  discipline's Examples text.
+- Reads each "Table of resources" — 1- or 2-column — as resources. Cells
+  with multiple URLs are split into one resource per URL.
+- Sets `Show = TRUE` for Natural Sciences → Methodologies and `FALSE` for
+  the remaining cross-cutting fields. Edit `SHOW_FIELDS` in the script to
+  change which fields are public.
+- Skips `Introduction` and `Contents` Heading 1 sections.
+
+The script depends on `python-docx` and the `gws` CLI (only needed for
+`--drive-id` and `--push`).
+
+### Contributors (Tenzing)
+
+The Tenzing sheet (`1mPT7cGZIvNjOzY6Q6YPLf2CzTL9PG3I5f8oP3mhNfo0`) feeds
+the FORRT contributors page and any future formal authorship list.
+It is populated manually from the G-Doc title page; everyone listed
+gets `Data curation = TRUE` and `Writing - review & editing = TRUE` by
+default, and named Authors typically also tick Conceptualization,
+Methodology, etc.
+
+There is no script that maintains this sheet — it is edited by hand.
+
+## Citation
+
+The page carries two citations under "How to cite":
+
+- **The preprint** — hard-coded in `layouts/partials/disciplines/intro.html`.
+- **This web resource** — read from `data/disciplines_citation.json`
+  (`web` is the plain-text form used by the copy button, `web_html` the same
+  string with the URL as a link).
+
+Regenerate the web citation from the [Tenzing sheet][tenzing]:
+
+```bash
+python3 scripts/build_disciplines_citation.py
+```
+
+Author order: contributors with a number in the "Order in publication" column
+come first, ascending; everyone else follows, alphabetically by surname.
+
+If `data/disciplines_citation.json` is absent, the page shows the preprint
+citation only.
+
+## Analytics
+
+Every discipline heading has a shareable link and a copy button next to it.
+The links have the form `https://forrt.org/disciplines/#<slug>`, where `<slug>`
+is the discipline name in lowercase with non-alphanumeric characters replaced
+by hyphens, e.g. `#chemistry`. Links in the earlier `#f<N>-<slug>` form still
+resolve.
+
+Opening a discipline sends a GA4 event `discipline_view` with these parameters:
+
+| Parameter | Value |
+| --- | --- |
+| `discipline` | Discipline name |
+| `field` | Field name |
+| `anchor` | Anchor id, e.g. `chemistry` |
+| `source` | `click` (heading clicked), `sidebar` (sidebar link), or `hash` (page opened on a discipline link) |
+
+Each discipline fires at most once per page load. "Expand all" does not fire
+the event. Copying a discipline link sends `discipline_link_copied` with the
+`anchor` parameter.
+
+To break these down in GA4 reports, register `discipline` (and, if wanted,
+`field`) as event-scoped custom dimensions under Admin → Custom definitions.
+Without that registration the events are counted but the parameter values are
+not reportable.
+
+## Page mechanics (quick reference)
+
+- The Hugo build reads `data/disciplines.json`. That file is generated by
+  `scripts/parse_disciplines_to_json.py` from the spreadsheet — do not edit
+  by hand.
+- The intro paragraph, badges legend, and feedback link are in
+  `layouts/partials/disciplines/intro.html`.
+- Page title / SEO copy / sharing metadata are in `_index.md` here.
+  If the field or discipline counts change substantially, update the
+  numbers in `summary`.
+
+## When something goes wrong
+
+- **A field or discipline doesn't appear on the page.** Check `Show` on
+  the Fields tab, and confirm the `Field` value on the Disciplines tab
+  exactly matches a Field `Name`.
+- **Resources show under the wrong discipline.** The `Discipline` column
+  on the Resources tab must match a `Discipline` value exactly — a
+  trailing space or a renamed discipline breaks the link.
+- **Categories render as a grey "General" badge.** The value in the
+  `Category` column isn't one of the five recognised categories. Either
+  fix the value or accept the grey rendering for now.
+- **`scripts/parse_disciplines_to_json.py` fails.** It depends on `gws`
+  being authenticated for the FORRT Google account. Run
+  `gws sheets spreadsheets values get --params '{"spreadsheetId":"1mSlduu86_nE1sY1gXobw3Pp1vI73B_0iHBsJqjtsJU4","range":"Fields"}'`
+  to test access.

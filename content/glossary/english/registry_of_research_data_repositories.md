@@ -1,19 +1,18 @@
 {
     "type": "glossary",
+    "en_title": "Registry of Research Data Repositories",
     "title": "Registry of Research Data Repositories",
+    "sort_key": "registry of research data repositories",
     "definition": "A global registry of research data repositories from different academic disciplines. It includes repositories that enable permanent storage of, description via metadata and access to, data sets by researchers, funding bodies, publishers, and scholarly institutions.",
     "related_terms": [
         "Metadata",
-        "Open Access",
+        "Open access",
         "Open Data",
         "Open Material",
         "Repository"
     ],
     "references": [
-        "[https://www.re3data.org/](https://www.re3data.org/) \\- Registry of Research Data Repositories."
-    ],
-    "alt_related_terms": [
-        null
+        "Anon. (n.d.). <i>Home | re3data.org</i>. Retrieved from https://www.re3data.org/"
     ],
     "drafted_by": [
         "Aleksandra Lazić"
@@ -24,8 +23,12 @@
         "Charlotte R. Pennington",
         "Helena Hartmann"
     ],
+    "alt_related_terms": [
+        null
+    ],
     "language": "english",
     "aliases": [
         "/glossary/registry_of_research_data_repositories"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

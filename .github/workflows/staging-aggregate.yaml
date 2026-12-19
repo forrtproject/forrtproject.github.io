@@ -3,14 +3,23 @@ name: Staging Aggregate Deployment
 # =======================
 # Staging Deployment Workflow
 # =======================
-# Purpose: Aggregates and deploys staging changes to production
-# Triggers: PRs to master, monthly schedule, or manual dispatch
+# Purpose: Aggregates open PRs and deploys the combined site to staging
+# Triggers: PRs to main, monthly schedule, or manual dispatch
 # Features: Multi-PR aggregation, staging deployment, and force deploy option
+#
+# Fork PRs: GitHub does not pass repository secrets to runs triggered from a
+#   fork, so a fork PR cannot auto-deploy to staging (its run fails fast with a
+#   note instead of a cryptic token error). To preview a fork PR on staging, a
+#   maintainer runs this workflow manually (Actions -> Run workflow) from `main`
+#   and sets `single_pr` to the PR number. The run resolves the fork from the PR
+#   number and fetches its pull-request ref, so there is no need to pick the
+#   fork branch in the dropdown.
 
 on:
   pull_request:
     branches:
-      - master
+      - main
+    types: [opened, synchronize, reopened, ready_for_review]
   schedule:
     - cron: '0 1 1 * *'  # 1 AM UTC on the 1st of each month
   workflow_dispatch:
@@ -20,31 +29,102 @@ on:
         required: false
         type: boolean
         default: false
+      single_pr:
+        description: 'Deploy a single PR only (enter PR number, e.g. 123)'
+        required: false
+        type: string
+        default: ''
+      create_summary:
+        description: 'Create deployment summary (and monthly report if 1st of month)'
+        required: false
+        type: boolean
+        default: false
+      data_branch:
+        description: 'Use the data artifact from this branch instead of main (to stage a data-processing change; run data-processing.yml on that branch first)'
+        required: false
+        type: string
+        default: ''
+
+# Workflow-level concurrency to queue staging builds (wait instead of cancel)
+concurrency:
+  group: staging-aggregate
+  cancel-in-progress: false
 
 jobs:
-  aggregate-prs:
-    name: Aggregate PRs for Staging
+  build:
+    name: Aggregate PRs and Build Staging
     runs-on: ubuntu-22.04
+    timeout-minutes: 30  # Includes aggregation and the optional data-processing fallback
+    # Skip draft PRs entirely - they should not trigger staging builds
+    if: github.event.pull_request.draft != true
     permissions:
-      contents: write
-      pull-requests: read
+      contents: read
+      actions: read  # Needed for data artifact access
+    env:
+      HUGO_VERSION: "0.158.0"
+      HUGO_EXTENDED: true
+      # The inputs context is empty outside workflow_dispatch, so the event has to
+      # be checked first for this to be a reliable 'true'/'false'.
+      FORCE_BUILD: ${{ github.event_name == 'workflow_dispatch' && inputs.force_deploy }}
     outputs:
+      site-built: ${{ steps.upload-site.outcome == 'success' }}
       aggregated-branch: ${{ steps.aggregate.outputs.branch }}
       included-prs: ${{ steps.aggregate.outputs.included_prs }}
       attempted-prs: ${{ steps.aggregate.outputs.attempted_prs }}
+      conflicted-prs: ${{ steps.aggregate.outputs.conflicted_prs }}
       total-prs: ${{ steps.aggregate.outputs.total_prs }}
-      has-prs: ${{ steps.aggregate.outputs.has_prs }}
     steps:
+      # Fork PRs cannot receive the staging token needed to push the aggregate
+      # branch and deploy. Point maintainers at the manual single_pr dispatch.
+      - name: Fork PR — staging not auto-deployed
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          PR_NUM="${{ github.event.pull_request.number }}"
+          {
+            echo "## ⏭️ Fork PR — staging not auto-deployed"
+            echo ""
+            echo "GitHub does not pass repository secrets to runs triggered from a fork,"
+            echo "so this workflow cannot auto-deploy a fork PR to staging."
+            echo ""
+            echo "**To preview this PR on staging**, a maintainer runs the *Staging Aggregate"
+            echo "Deployment* workflow manually (Actions → Run workflow) from \`main\` and sets:"
+            echo ""
+            echo "    single_pr = ${PR_NUM}"
+            echo ""
+            echo "The run fetches this fork through its PR ref — no need to"
+            echo "select the fork branch in the dropdown."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::Fork PR #${PR_NUM} not auto-deployed. Maintainer: run this workflow manually with single_pr=${PR_NUM} to preview it on staging."
+          exit 1
+
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
-          fetch-depth: 0
-          token: ${{ secrets.STAGING_GITHUB_TOKEN }}
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+
+      # fetch-depth: 0 in actions/checkout fetches every branch and tag, including
+      # deployment history. Keep all main commits for merging and Hugo page dates,
+      # but fetch historical file contents only when Git needs them.
+      - name: Fetch main history
+        run: |
+          FETCH_ARGS=(--no-tags --filter=blob:none)
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            FETCH_ARGS+=(--unshallow)
+          fi
+          git fetch "${FETCH_ARGS[@]}" origin \
+            '+refs/heads/main:refs/remotes/origin/main'
+          git checkout -B main refs/remotes/origin/main
 
       - name: Configure Git
         run: |
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git config --global user.name "github-actions[bot]"
+          # See deploy.yaml: Git quotes non-ASCII paths unless this is off, and
+          # Hugo then finds no date for them.
+          git config core.quotepath false
 
       - name: Aggregate PRs
         id: aggregate
@@ -55,85 +135,115 @@ jobs:
             echo "🔍 Triggering PR: #${{ github.event.pull_request.number }}"
           fi
           
-          # Get all open, non-draft PRs targeting master (regardless of CI status)
-          PRS=$(gh pr list --base master --state open --json number,title,headRefName,isDraft --jq '.[] | select(.isDraft == false) | .number')
-          
-          if [ -z "$PRS" ]; then
-            echo "No open non-draft PRs found"
-            echo "branch=master" >> $GITHUB_OUTPUT
-            echo "included_prs=" >> $GITHUB_OUTPUT
-            echo "attempted_prs=" >> $GITHUB_OUTPUT
-            echo "total_prs=0" >> $GITHUB_OUTPUT
-            echo "has_prs=false" >> $GITHUB_OUTPUT
-            exit 0
+          # Check if single PR mode is enabled
+          if [ -n "$SINGLE_PR" ] && [ "$SINGLE_PR" != "" ]; then
+            echo "🎯 Single PR mode: deploying only PR #$SINGLE_PR"
+            
+            # Validate PR exists and is open
+            if ! PR_DATA=$(gh pr view "$SINGLE_PR" --json number,title,state) || \
+               [ "$(printf '%s' "$PR_DATA" | jq -r '.state')" != "OPEN" ]; then
+              echo "❌ PR #$SINGLE_PR is not open or doesn't exist"
+              echo "branch=main" >> "$GITHUB_OUTPUT"
+              echo "included_prs=" >> "$GITHUB_OUTPUT"
+              echo "attempted_prs=$SINGLE_PR" >> "$GITHUB_OUTPUT"
+              echo "total_prs=0" >> "$GITHUB_OUTPUT"
+              echo "has_prs=false" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+            
+            PR_DATA=$(printf '%s' "$PR_DATA" | jq '[.]')
+            PRS=$(printf '%s' "$PR_DATA" | jq -r '.[].number')
+            echo "has_prs=true" >> "$GITHUB_OUTPUT"
+            echo "total_prs=1" >> "$GITHUB_OUTPUT"
+          else
+            # Get all open, non-draft PRs targeting main (regardless of CI status)
+            # Paginate rather than relying on gh pr list's default 30-PR limit.
+            # Keep titles in this snapshot instead of requesting each PR again.
+            PR_DATA=$(gh api "repos/${{ github.repository }}/pulls?state=open&base=main&per_page=100" \
+              --paginate | jq -s 'add | map(select(.draft == false))')
+            PRS=$(printf '%s' "$PR_DATA" | jq -r '.[].number')
+            
+            if [ -z "$PRS" ]; then
+              echo "No open non-draft PRs found"
+              echo "branch=main" >> "$GITHUB_OUTPUT"
+              echo "included_prs=" >> "$GITHUB_OUTPUT"
+              echo "attempted_prs=" >> "$GITHUB_OUTPUT"
+              echo "total_prs=0" >> "$GITHUB_OUTPUT"
+              echo "has_prs=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            
+            echo "Found PRs: $PRS"
+            echo "total_prs=$(echo "$PRS" | wc -l)" >> "$GITHUB_OUTPUT"
+            echo "has_prs=true" >> "$GITHUB_OUTPUT"
           fi
           
-          echo "Found PRs: $PRS"
-          echo "total_prs=$(echo "$PRS" | wc -l)" >> $GITHUB_OUTPUT
-          echo "has_prs=true" >> $GITHUB_OUTPUT
-          
-          # Create a new branch for aggregation starting from master
+          # Create a new branch for aggregation starting from main
           AGGREGATE_BRANCH="staging-aggregate-$(date +%Y%m%d-%H%M%S)"
-          git checkout master
           git checkout -b "$AGGREGATE_BRANCH"
           
           INCLUDED_PRS=""
           ATTEMPTED_PRS=""
+          CONFLICTED_PRS=""
           
-          # Try to merge each PR in order
           for pr in $PRS; do
             echo "Attempting to merge PR #$pr"
-            
-            # Track all attempted PRs (including current PR)
-            if [ -z "$ATTEMPTED_PRS" ]; then
-              ATTEMPTED_PRS="$pr"
-            else
-              ATTEMPTED_PRS="$ATTEMPTED_PRS,$pr"
-            fi
-            
-            # Note: We no longer skip the triggering PR - all PRs should be included
-            # The "self-reference" issue was preventing the latest PR from being included
-            
-            # Get PR details
-            PR_DATA=$(gh pr view $pr --json headRefName,headRepositoryOwner,title)
-            HEAD_REF=$(echo "$PR_DATA" | jq -r '.headRefName')
-            HEAD_OWNER=$(echo "$PR_DATA" | jq -r '.headRepositoryOwner.login')
-            TITLE=$(echo "$PR_DATA" | jq -r '.title')
-            
+
+            # These three lists become job outputs; the deploy job splits them on
+            # the comma to decide what to report against each PR.
+            ATTEMPTED_PRS="${ATTEMPTED_PRS:+$ATTEMPTED_PRS,}$pr"
+
+            TITLE=$(printf '%s' "$PR_DATA" | jq -r --argjson number "$pr" '.[] | select(.number == $number) | .title')
             echo "Processing PR #$pr: $TITLE"
-            
-            # Add remote if it's a fork
-            if [ "$HEAD_OWNER" != "forrtproject" ]; then
-              git remote add "pr-$pr" "https://github.com/$HEAD_OWNER/forrtproject.github.io.git"
-              git fetch "pr-$pr" "$HEAD_REF"
-              MERGE_REF="pr-$pr/$HEAD_REF"
-            else
-              git fetch origin "$HEAD_REF"
-              MERGE_REF="origin/$HEAD_REF"
+
+            # GitHub exposes this ref for both same-repository and fork PRs.
+            # Fetch only this PR, retaining its full ancestry for merge bases.
+            MERGE_REF="refs/remotes/pull/$pr/head"
+            if ! git fetch --no-tags --filter=blob:none origin \
+              "+refs/pull/$pr/head:$MERGE_REF"; then
+              echo "::warning::Fetching PR #$pr failed - skipping and continuing with the next PR"
+              # Attempted PRs absent from both included and conflicted lists are
+              # reported as failed by the deployment job.
+              continue
             fi
-            
+
+            # Check the PR out first, so that all its files are here before the merge. If some
+            # are missing, git can ask the server for files the merge itself has just written,
+            # and fail ("upload-pack: not our ref").
+            git checkout -q --detach "$MERGE_REF" || echo "::warning::Loading the files of PR #$pr failed"
+            git checkout -q -f "$AGGREGATE_BRANCH"
+
             # Try to merge into our aggregate branch
             if git merge "$MERGE_REF" --no-edit; then
               echo "✅ Successfully merged PR #$pr"
-              if [ -z "$INCLUDED_PRS" ]; then
-                INCLUDED_PRS="$pr"
-              else
-                INCLUDED_PRS="$INCLUDED_PRS,$pr"
-              fi
+              INCLUDED_PRS="${INCLUDED_PRS:+$INCLUDED_PRS,}$pr"
             else
-              echo "⚠️ Merge conflict with PR #$pr - skipping and continuing with next PR"
-              # Only abort if there's an active merge
+              # Git writes MERGE_HEAD only once it starts resolving trees, so its
+              # absence means a failure short of that - in a blobless clone usually
+              # an on-demand blob fetch. Do not bill that to the contributor.
               if [ -f .git/MERGE_HEAD ]; then
+                echo "⚠️ Merge conflict with PR #$pr - skipping and continuing with next PR"
+                CONFLICTED_PRS="${CONFLICTED_PRS:+$CONFLICTED_PRS,}$pr"
                 git merge --abort
+              else
+                echo "::warning::Merging PR #$pr failed before conflict resolution (not a content conflict) - skipping"
+                # Such a merge can leave half-changed files behind, which the build would pick up.
+                git reset -q --hard
+                git clean -fdq
               fi
-              # Continue with next PR instead of stopping
             fi
           done
           
-          # Push the aggregate branch
-          git push origin "$AGGREGATE_BRANCH"
+          # The checkout persists no credentials, so the pushes authenticate from
+          # GH_TOKEN per command rather than writing the token to .git/config.
+          push_to_origin() {
+            git -c credential.helper= \
+                -c 'credential.helper=!gh auth git-credential' push origin "$@"
+          }
+
+          push_to_origin "$AGGREGATE_BRANCH"
           
-          # Clean up old staging branches, keeping only the 5 most recent
+          # Clean up old staging branches, keeping only the 2 most recent
           echo "🧹 Cleaning up old staging branches..."
           # Get all staging-aggregate branches sorted by name (which includes timestamp YYYYMMDD-HHMMSS)
           # Lexicographic sorting works correctly because the timestamp format naturally sorts chronologically
@@ -141,71 +251,175 @@ jobs:
             awk '{print $2}' | \
             sed 's|refs/heads/||' | \
             sort -r | \
-            tail -n +6)
+            tail -n +3)
           
           if [ -n "$OLD_BRANCHES" ]; then
             echo "Found $(echo "$OLD_BRANCHES" | wc -l) old staging branches to delete"
             for branch in $OLD_BRANCHES; do
               echo "  Deleting: $branch"
-              git push origin --delete "$branch" || echo "  ⚠️ Failed to delete $branch (may already be deleted)"
+              push_to_origin --delete "$branch" || echo "  ⚠️ Failed to delete $branch (may already be deleted)"
             done
             echo "✅ Cleanup completed"
           else
-            echo "No old staging branches to delete (keeping 5 most recent)"
+            echo "No old staging branches to delete (keeping 2 most recent)"
           fi
           
-          echo "branch=$AGGREGATE_BRANCH" >> $GITHUB_OUTPUT
-          echo "included_prs=$INCLUDED_PRS" >> $GITHUB_OUTPUT
-          echo "attempted_prs=$ATTEMPTED_PRS" >> $GITHUB_OUTPUT
+          echo "branch=$AGGREGATE_BRANCH" >> "$GITHUB_OUTPUT"
+          echo "included_prs=$INCLUDED_PRS" >> "$GITHUB_OUTPUT"
+          echo "attempted_prs=$ATTEMPTED_PRS" >> "$GITHUB_OUTPUT"
+          echo "conflicted_prs=$CONFLICTED_PRS" >> "$GITHUB_OUTPUT"
           
           echo "✅ Aggregation completed"
           echo "📊 Summary:"
+          echo "   - Mode: $( [ -n "$SINGLE_PR" ] && echo 'Single PR' || echo 'Aggregate' )"
           echo "   - Total PRs found: $(echo "$PRS" | wc -l)"
           echo "   - PRs attempted: $ATTEMPTED_PRS"
           echo "   - PRs successfully merged: $INCLUDED_PRS"
+          echo "   - PRs skipped over conflicts: $CONFLICTED_PRS"
           echo "   - Workflow trigger: ${{ github.event_name }}"
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             echo "   - Triggering PR: #${{ github.event.pull_request.number }}"
           fi
         env:
           GH_TOKEN: ${{ secrets.STAGING_GITHUB_TOKEN }}
+          SINGLE_PR: ${{ inputs.single_pr }}
 
-  build:
-    name: Build
-    runs-on: ubuntu-22.04
-    needs: [aggregate-prs]
-    if: always() && (needs.aggregate-prs.outputs.has-prs == 'true' || github.event.inputs.force_deploy == 'true')
-    permissions:
-      contents: read
-      actions: read  # Needed for artifact access
-    env:
-      HUGO_VERSION: "0.123.3"
-      HUGO_EXTENDED: true
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.aggregate-prs.outputs.aggregated-branch || 'master' }}
-
-      - name: Configure Git
-        run: |
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git config --global user.name "github-actions[bot]"
-
+      # =======================
+      # Data Artifact Retrieval
+      # =======================
       - name: Try to download data artifact
+        if: steps.aggregate.outputs.has_prs == 'true' || env.FORCE_BUILD == 'true'
         id: download-artifact
-        uses: dawidd6/action-download-artifact@07ab29fd4a977ae4d2b275087cf67563dfdf0295
+        uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
         continue-on-error: true
         with:
           workflow: data-processing.yml
-          name: data-artifact
-          path: .
+          # Branch runs of data-processing.yml upload data-artifact-preview (#1030)
+          name: ${{ (github.event.inputs.data_branch != '' && github.event.inputs.data_branch != 'main') && 'data-artifact-preview' || 'data-artifact' }}
+          path: .staging-data-artifact
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          search_artifacts: true
+          # main's runs only, unless a manual run names a branch to stage its data (#960)
+          branch: ${{ github.event.inputs.data_branch || 'main' }}
+          if_no_artifact_found: fail  # continue-on-error is set; failure triggers the fallback below
+
+      - name: Select newer committed or artifact data
+        if: steps.download-artifact.outcome == 'success'
+        run: |
+          python3 scripts/data_artifact.py overlay .staging-data-artifact
+          rm -rf .staging-data-artifact
+
+      # =======================
+      # Data Processing (Fallback)
+      # =======================
+      - name: Stop if the requested branch's data artifact is missing
+        if: steps.download-artifact.outcome == 'failure' && github.event.inputs.data_branch != '' && github.event.inputs.data_branch != 'main'
+        env:
+          DATA_BRANCH: ${{ github.event.inputs.data_branch }}  # via env, never interpolated into the script
+        run: |
+          echo "::error::No data artifact from branch \"$DATA_BRANCH\". Run data-processing.yml on that branch first; staging won't substitute main's data."
+          exit 1
+
+      - name: Run data processing if artifact missing
+        id: data-processing
+        if: steps.download-artifact.outcome == 'failure' && (github.event.inputs.data_branch == '' || github.event.inputs.data_branch == 'main')
+        env:
+          GITHUB_TOKEN: ${{ secrets.FORRT_PAT }}
+        run: |
+          set -e
+
+          # PR runs use the local fallback when no data artifact is available.
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "::warning::Data artifact missing in PR. Skipping trigger."
+            echo "data_processing_triggered=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Always regenerate from main: deploys use main's data only (#960)
+          REF="main"
+
+          # The run this job dispatches is the first one newer than any that exists now
+          RUNS_URL="https://api.github.com/repos/${{ github.repository }}/actions/workflows/data-processing.yml/runs?event=workflow_dispatch&branch=$REF&per_page=100"
+          BEFORE=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" "$RUNS_URL" | jq '[.workflow_runs[].id] | max // 0')
+          echo "🚀 Dispatching data-processing workflow for ref: $REF because artifact was missing"
+          curl -sSf -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/data-processing.yml/dispatches" \
+            -d "{\"ref\":\"$REF\", \"inputs\": {\"skip_deploy\": \"true\"}}" \
+            || { echo "::error::Failed to dispatch data-processing workflow"; exit 1; }
+            
+          echo "data_processing_triggered=true" >> "$GITHUB_OUTPUT"
+
+          echo "⏳ Waiting for data-processing workflow run to start and complete..."
+
+          attempts=0
+          max_attempts=90
+          interval=10
+          
+          # Wait a bit for the run to be created
+          sleep 10
+
+          while [ $attempts -lt $max_attempts ]; do
+            # The first run created after the dispatch is ours
+            runs_json=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
+              "$RUNS_URL" | jq --argjson before "$BEFORE" '{workflow_runs: [.workflow_runs[] | select(.id > $before)] | sort_by(.id)}')
+            
+            run_id=$(echo "$runs_json" | jq -r '.workflow_runs[0].id')
+            status=$(echo "$runs_json" | jq -r '.workflow_runs[0].status')
+            conclusion=$(echo "$runs_json" | jq -r '.workflow_runs[0].conclusion')
+            
+            if [ -n "$run_id" ] && [ "$run_id" != "null" ]; then
+              echo "Tracking data-processing run: $run_id (Status: $status)"
+              
+              if [ "$status" = "completed" ]; then
+                if [ "$conclusion" = "success" ]; then
+                  echo "✅ data-processing workflow completed successfully"
+                  echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+                  exit 0
+                else
+                  echo "::error::data-processing workflow completed with conclusion: $conclusion"
+                  exit 1
+                fi
+              fi
+            fi
+
+            attempts=$((attempts + 1))
+            sleep $interval
+          done
+
+          echo "::error::Timed out waiting for data-processing workflow"
+          exit 1
+        
+      # =======================
+      # Data Artifact Retrieval (Retry)
+      # =======================
+      - name: Download data artifact (Retry)
+        id: download-artifact-retry
+        if: steps.download-artifact.outcome == 'failure' && steps.data-processing.outputs.data_processing_triggered == 'true'
+        uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
+        with:
+          workflow: data-processing.yml
+          name: data-artifact
+          path: .staging-data-artifact
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          run_id: ${{ steps.data-processing.outputs.run_id }}
+
+      - name: Select newer data after artifact retry
+        if: steps.download-artifact-retry.outcome == 'success'
+        run: |
+          python3 scripts/data_artifact.py overlay .staging-data-artifact
+          rm -rf .staging-data-artifact
+
+      - name: Setup Python for data processing
+        if: steps.download-artifact.outcome == 'failure' && steps.data-processing.outputs.data_processing_triggered != 'true'
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
 
       - name: Run data processing if needed
-        if: steps.download-artifact.outcome == 'failure'
+        if: steps.download-artifact.outcome == 'failure' && steps.data-processing.outputs.data_processing_triggered != 'true'
         env:
-          PYTHON_VERSION: "3.11"
           GA_API_CREDENTIALS: ${{ secrets.GA_API_CREDENTIALS }}
           GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
         run: |
@@ -227,98 +441,177 @@ jobs:
 
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@75d2e84710de30f6ff7268e08f310b60ef14033f
+        if: steps.aggregate.outputs.has_prs == 'true' || env.FORCE_BUILD == 'true'
+        uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3.2.1
         with:
           hugo-version: ${{ env.HUGO_VERSION }}
           extended: ${{ env.HUGO_EXTENDED }}
 
       - name: Build site
+        if: steps.aggregate.outputs.has_prs == 'true' || env.FORCE_BUILD == 'true'
         run: |
           hugo --gc --minify --cleanDestinationDir --destination public --baseURL https://staging.forrt.org
+          # A folder here would replace the separately deployed translation preview.
+          if [ -e public/chromium-extension ]; then
+            echo "::error::The staging build must leave /chromium-extension/ to the extension site."
+            exit 1
+          fi
         env:
           HUGO_ENV: staging
 
       - name: Upload site artifact
-        uses: actions/upload-artifact@v4
+        id: upload-site
+        if: steps.aggregate.outputs.has_prs == 'true' || env.FORCE_BUILD == 'true'
+        uses: actions/upload-artifact@v7
         with:
           name: forrt-website-aggregate-${{ github.run_number }}
           path: public/
           retention-days: 1
+          # The site-built output gates deployment on this step's outcome, so an
+          # empty public/ has to fail here rather than warn.
+          if-no-files-found: error
 
   deploy-staging:
     name: Deploy - Staging
     runs-on: ubuntu-22.04
+    timeout-minutes: 10  # Prevent blocking the queue
     concurrency:
       group: staging
     permissions:
       contents: write
       pull-requests: write
       issues: write
-    needs: [build, aggregate-prs]
-    if: always() && needs.build.result == 'success'
+    needs: [build]
+    # Publish only an uploaded site; scheduled runs can still report with no PRs.
+    if: always() && ((needs.build.result == 'success' && needs.build.outputs.site-built == 'true') || github.event_name == 'schedule')
     steps:
+      # On a pull_request event this tree is the PR's merge ref. Nothing here
+      # executes it, but the staging PAT stays out of its .git/config regardless;
+      # the steps that need it take it from GH_TOKEN.
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
-          token: ${{ secrets.STAGING_GITHUB_TOKEN }}
+          persist-credentials: false
 
       - name: Download Artifact - Website
-        uses: actions/download-artifact@v4
+        if: needs.build.result == 'success' && needs.build.outputs.site-built == 'true'
+        uses: actions/download-artifact@v7
         with:
           name: forrt-website-aggregate-${{ github.run_number }}
           path: ${{ github.repository }}/forrt-website
 
       - name: Create deployment summary
+        if: github.event_name != 'workflow_dispatch' || inputs.create_summary
+        env:
+          AGGREGATED_BRANCH: ${{ needs.build.outputs.aggregated-branch }}
+          TOTAL_PRS: ${{ needs.build.outputs.total-prs }}
+          ATTEMPTED_PRS: ${{ needs.build.outputs.attempted-prs }}
+          INCLUDED_PRS: ${{ needs.build.outputs.included-prs }}
+          CONFLICTED_PRS: ${{ needs.build.outputs.conflicted-prs }}
         run: |
-          echo "## 🚀 Staging Deployment Summary" > deployment-summary.md
-          echo "" >> deployment-summary.md
-          echo "**Deployment Time:** $(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> deployment-summary.md
-          echo "" >> deployment-summary.md
-          echo "**Aggregated Branch:** ${{ needs.aggregate-prs.outputs.aggregated-branch }}" >> deployment-summary.md
-          echo "" >> deployment-summary.md
-          echo "**Total PRs Found:** ${{ needs.aggregate-prs.outputs.total-prs }}" >> deployment-summary.md
-          echo "**PRs Attempted:** ${{ needs.aggregate-prs.outputs.attempted-prs }}" >> deployment-summary.md
-          echo "" >> deployment-summary.md
-          
-          if [ "${{ needs.aggregate-prs.outputs.included-prs }}" != "" ]; then
-            echo "### ✅ PRs Successfully Merged:" >> deployment-summary.md
-            IFS=',' read -ra PR_ARRAY <<< "${{ needs.aggregate-prs.outputs.included-prs }}"
-            for pr in "${PR_ARRAY[@]}"; do
-              echo "- PR #$pr" >> deployment-summary.md
-            done
-            echo "" >> deployment-summary.md
-          fi
-          
-          # Show PRs that were attempted but not successfully merged
-          if [ "${{ needs.aggregate-prs.outputs.attempted-prs }}" != "" ] && [ "${{ needs.aggregate-prs.outputs.included-prs }}" != "" ]; then
-            echo "### ⚠️ PRs Attempted but Skipped (Conflicts):" >> deployment-summary.md
-            IFS=',' read -ra ATTEMPTED_ARRAY <<< "${{ needs.aggregate-prs.outputs.attempted-prs }}"
-            IFS=',' read -ra SUCCESSFUL_ARRAY <<< "${{ needs.aggregate-prs.outputs.included-prs }}"
-            
-            for attempted_pr in "${ATTEMPTED_ARRAY[@]}"; do
-              SKIPPED=true
-              for successful_pr in "${SUCCESSFUL_ARRAY[@]}"; do
-                if [ "$attempted_pr" = "$successful_pr" ]; then
-                  SKIPPED=false
-                  break
-                fi
+          {
+            echo "## 🚀 Staging Deployment Summary"
+            echo ""
+            echo "**Deployment Time:** $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+            echo ""
+            echo "**Aggregated Branch:** $AGGREGATED_BRANCH"
+            echo ""
+            echo "**Total PRs Found:** $TOTAL_PRS"
+            echo "**PRs Attempted:** $ATTEMPTED_PRS"
+            echo ""
+          } > deployment-summary.md
+
+          if [ -n "$INCLUDED_PRS" ]; then
+            {
+              echo "### ✅ PRs Successfully Merged:"
+              IFS=',' read -ra INCLUDED_ARRAY <<< "$INCLUDED_PRS"
+              for pr in "${INCLUDED_ARRAY[@]}"; do
+                echo "- PR #$pr"
               done
-              if [ "$SKIPPED" = true ]; then
-                echo "- PR #$attempted_pr (merge conflicts)" >> deployment-summary.md
-              fi
-            done
-            echo "" >> deployment-summary.md
+              echo ""
+            } >> deployment-summary.md
           fi
-          
-          echo "**Staging URL:** https://staging.forrt.org" >> deployment-summary.md
-          echo "" >> deployment-summary.md
-          echo "### Aggregation Strategy:" >> deployment-summary.md
-          echo "- ✅ All open PRs attempted" >> deployment-summary.md
-          echo "- ✅ Conflicting PRs skipped" >> deployment-summary.md
-          echo "- ✅ Shows combined state of all compatible PRs" >> deployment-summary.md
+
+          if [ -n "$CONFLICTED_PRS" ]; then
+            {
+              echo "### ⚠️ PRs Attempted but Skipped (Conflicts):"
+              IFS=',' read -ra CONFLICTED_ARRAY <<< "$CONFLICTED_PRS"
+              for pr in "${CONFLICTED_ARRAY[@]}"; do
+                echo "- PR #$pr (merge conflicts)"
+              done
+              echo ""
+            } >> deployment-summary.md
+          fi
+
+          # Attempted, neither merged nor conflicted: fetching or merging failed
+          # before conflict resolution. Report these separately from conflicts.
+          UNRESOLVED=()
+          IFS=',' read -ra ATTEMPTED_ARRAY <<< "$ATTEMPTED_PRS"
+          for pr in "${ATTEMPTED_ARRAY[@]}"; do
+            [ -n "$pr" ] || continue
+            case ",$INCLUDED_PRS,$CONFLICTED_PRS," in
+              *",$pr,"*) ;;
+              *) UNRESOLVED+=("$pr") ;;
+            esac
+          done
+          if [ ${#UNRESOLVED[@]} -gt 0 ]; then
+            {
+              echo "### ❗ PRs That Could Not Be Merged:"
+              for pr in "${UNRESOLVED[@]}"; do
+                echo "- PR #$pr (fetch or merge failed before conflict resolution — not a content conflict)"
+              done
+              echo ""
+            } >> deployment-summary.md
+          fi
+
+          {
+            echo "**Staging URL:** https://staging.forrt.org"
+            echo ""
+            echo "### Aggregation Strategy:"
+            echo "- ✅ All open PRs attempted"
+            echo "- ✅ Conflicting PRs skipped"
+            echo "- ✅ Shows combined state of all compatible PRs"
+          } >> deployment-summary.md
+
+      # Other FORRT repositories deploy their own sites into sub-folders of the
+      # staging branch (e.g. /flora-explorer/), each marked with a `.staging-subsite`
+      # file. The deploy below replaces the whole branch, so copy every marked
+      # folder into the new build first. Only marked folders are kept: pages from
+      # closed website PRs still disappear. A website path always wins over a
+      # sub-site with the same name.
+      - name: Preserve sub-sites deployed by other repositories
+        if: needs.build.result == 'success' && needs.build.outputs.site-built == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.STAGING_GITHUB_TOKEN }}
+          DEST: ${{ github.repository }}/forrt-website
+        run: |
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          CURRENT="$RUNNER_TEMP/staging-current"
+          # Blobless, no checkout: only the marked folders are downloaded.
+          git -c http.extraHeader="$AUTH" clone --quiet --depth 1 --filter=blob:none \
+            --no-checkout --branch staging \
+            https://github.com/forrtproject/webpage-staging.git "$CURRENT"
+          mapfile -t SLUGS < <(git -C "$CURRENT" ls-tree --name-only -r HEAD \
+            | sed -n 's#^\([^/]*\)/\.staging-subsite$#\1#p')
+          if [ ${#SLUGS[@]} -eq 0 ]; then
+            echo "No sub-sites to preserve."
+            exit 0
+          fi
+          # Anchored, so same-named folders nested elsewhere are not downloaded.
+          printf '/%s/\n' "${SLUGS[@]}" | git -C "$CURRENT" sparse-checkout set --no-cone --stdin
+          git -C "$CURRENT" -c http.extraHeader="$AUTH" checkout --quiet
+          for slug in "${SLUGS[@]}"; do
+            if [ -e "$DEST/$slug" ]; then
+              echo "::warning::Not preserving sub-site '$slug': the website build already has /$slug/."
+              continue
+            fi
+            cp -r "$CURRENT/$slug" "$DEST/$slug"
+            echo "Preserved sub-site /$slug/"
+          done
 
       - name: Deploy - GitHub Pages
-        uses: peaceiris/actions-gh-pages@4f9cc6602d3f66b9c108549d475ec49e8ef4d45e
+        if: needs.build.result == 'success' && needs.build.outputs.site-built == 'true'
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           personal_token: ${{ secrets.STAGING_GITHUB_TOKEN }}
           publish_dir: ${{ github.repository }}/forrt-website
@@ -327,49 +620,99 @@ jobs:
           cname: staging.forrt.org
 
       - name: Comment on PRs
-        if: needs.aggregate-prs.outputs.attempted-prs != ''
-        run: |
-          IFS=',' read -ra PR_ARRAY <<< "${{ needs.aggregate-prs.outputs.attempted-prs }}"
-          for pr in "${PR_ARRAY[@]}"; do
-            # Check if this PR was successfully merged
-            SUCCESSFUL_MERGE=false
-            if [ "${{ needs.aggregate-prs.outputs.included-prs }}" != "" ]; then
-              IFS=',' read -ra SUCCESSFUL_ARRAY <<< "${{ needs.aggregate-prs.outputs.included-prs }}"
-              for successful_pr in "${SUCCESSFUL_ARRAY[@]}"; do
-                if [ "$successful_pr" = "$pr" ]; then
-                  SUCCESSFUL_MERGE=true
-                  break
-                fi
-              done
-            fi
-            
-            # Check if we already commented on this PR with our specific message
-            EXISTING_COMMENT=$(gh pr view $pr --json comments --jq '(.comments[] | select(.author.login == "github-actions[bot]" and (.body | contains("deployed to staging as part of an aggregated deployment")))) | .id' 2>/dev/null || echo "")
-            
-            if [ -z "$EXISTING_COMMENT" ]; then
-              if [ "$SUCCESSFUL_MERGE" = true ]; then
-                echo "💬 Commenting on PR #$pr (successfully merged)"
-                gh pr comment $pr --body "✅ This PR has been deployed to staging as part of an aggregated deployment. View at: https://staging.forrt.org"
-              else
-                echo "💬 Commenting on PR #$pr (attempted but had conflicts)"
-                gh pr comment $pr --body "⚠️ This PR was attempted to be deployed to staging as part of an aggregated deployment, but had merge conflicts and was skipped. Please resolve conflicts and try again. View staging at: https://staging.forrt.org"
-              fi
-            else
-              echo "ℹ️ Skipping comment on PR #$pr (already has staging comment)"
-            fi
-          done
+        if: needs.build.outputs.attempted-prs != ''
         env:
           GH_TOKEN: ${{ secrets.STAGING_GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ATTEMPTED_PRS: ${{ needs.build.outputs.attempted-prs }}
+          INCLUDED_PRS: ${{ needs.build.outputs.included-prs }}
+          CONFLICTED_PRS: ${{ needs.build.outputs.conflicted-prs }}
+        run: |
+          DEPLOYMENT_TIME=$(date -u '+%Y-%m-%d %H:%M:%S UTC')
+          COMMENT_IDENTIFIER="<!-- staging-deployment-comment -->"
+
+          IFS=',' read -ra PR_ARRAY <<< "$ATTEMPTED_PRS"
+          for pr in "${PR_ARRAY[@]}"; do
+            [ -n "$pr" ] || continue
+
+            case ",$INCLUDED_PRS," in
+              *",$pr,"*) OUTCOME=merged ;;
+              *)
+                case ",$CONFLICTED_PRS," in
+                  *",$pr,"*) OUTCOME=conflict ;;
+                  *) OUTCOME=failed ;;
+                esac
+                ;;
+            esac
+
+            case "$OUTCOME" in
+              merged)
+                COMMENT_BODY="${COMMENT_IDENTIFIER}
+          ✅ **Staging Deployment Status**
+
+          This PR has been successfully deployed to staging as part of an aggregated deployment.
+
+          **Deployed at:** ${DEPLOYMENT_TIME}
+          **Staging URL:** https://staging.forrt.org
+
+          The staging site shows the combined state of all compatible open PRs."
+                ;;
+              conflict)
+                COMMENT_BODY="${COMMENT_IDENTIFIER}
+          ⚠️ **Staging Deployment Status**
+
+          This PR was attempted for staging deployment but had merge conflicts and was skipped.
+
+          **Attempted at:** ${DEPLOYMENT_TIME}
+          **Staging URL:** https://staging.forrt.org
+
+          Please resolve conflicts with the base branch and the deployment will be retried automatically."
+                ;;
+              *)
+                COMMENT_BODY="${COMMENT_IDENTIFIER}
+          ❗ **Staging Deployment Status**
+
+          This PR could not be merged into the staging aggregate. Fetching or merging failed
+          before conflict resolution, so this is a problem with the staging build
+          rather than a conflict in this PR — no action is needed from you.
+
+          **Attempted at:** ${DEPLOYMENT_TIME}
+          **Staging URL:** https://staging.forrt.org
+
+          The deployment will be retried automatically on the next staging run."
+                ;;
+            esac
+
+            # Not filtered by author: STAGING_GITHUB_TOKEN is a PAT, so earlier
+            # comments are attributed to the user behind it rather than to a bot.
+            EXISTING_COMMENT_ID=$(gh api "repos/${REPO}/issues/${pr}/comments" \
+              --paginate \
+              --jq '.[] | select(.body | contains("<!-- staging-deployment-comment -->")) | .id' 2>/dev/null | head -1)
+
+            if [ -n "$EXISTING_COMMENT_ID" ]; then
+              echo "💬 Updating existing comment on PR #$pr (comment ID: $EXISTING_COMMENT_ID)"
+              if ! UPDATE_OUTPUT=$(gh api "repos/${REPO}/issues/comments/${EXISTING_COMMENT_ID}" \
+                -X PATCH \
+                -f body="$COMMENT_BODY" 2>&1); then
+                echo "⚠️ Failed to update comment: $UPDATE_OUTPUT"
+                echo "⚠️ Creating a new comment instead"
+                gh pr comment "$pr" --body "$COMMENT_BODY"
+              fi
+            else
+              echo "💬 Creating new comment on PR #$pr"
+              gh pr comment "$pr" --body "$COMMENT_BODY"
+            fi
+          done
 
       - name: Create monthly deployment report
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.create_summary)
         run: |
           # Only create monthly report on scheduled runs (1st of month)
           CURRENT_DAY=$(date +%d)
           echo "🔍 Current day: $CURRENT_DAY, Event: ${{ github.event_name }}"
           
           if [ "$CURRENT_DAY" = "01" ]; then
-            MONTH=$(date +%B %Y)
+            MONTH=$(date +"%B %Y")
             echo "📊 Creating monthly deployment report for $MONTH"
             
             # Check if deployment summary file exists

@@ -1,0 +1,4 @@
+{{- /* The <li> items of the glossary side card, with no term marked current: the same for every page of a folder,
+     so glossary_terms.html caches it per folder and marks the current term itself. Input: dict with `pages`,
+     `dir` and `variant`, the glossary_order cache keys. */ -}}
+{{ range partialCached "glossary_order" .pages .dir .variant }}{{ $title := .Title }}<li{{ with .Params.also_known_as }} data-term="{{ delimit (slice $title | append .) " · " | plainify | replaceRE `[*\\]` "" | lower }}"{{ end }}>{{ partial "glossary_term_link_open" . }}{{ partial "term_title" (.Params.display_title | default .Title) }}</a></li>{{ end }}

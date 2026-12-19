@@ -1,6 +1,8 @@
 {
     "type": "glossary",
+    "en_title": "Manel",
     "title": "Manel",
+    "sort_key": "manel",
     "definition": "Portmanteau for ‘male panel’, usually to refer to speaker panels at conferences entirely composed of (usually caucasian) males. Typically discussed in the context of gender disparities in academia (e.g., women being less likely to be recognised as experts by their peers and, subsequently, having fewer opportunities for career development).",
     "related_terms": [
         "Bropenscience",
@@ -11,10 +13,10 @@
         "Under-representation"
     ],
     "references": [
-        "Bouvy and Mujoomdar (2019); Goodman and Pepinsky (2019); Nittrouer et al. (2018); Rodriguez and Günther (2020)"
-    ],
-    "alt_related_terms": [
-        null
+        "Bouvy, J. C., & Mujoomdar, M. (2019). All-Male Panels and Gender Diversity of Issue Panels and Plenary Sessions at ISPOR Europe. <i>PharmacoEconomics-Open</i>, <i>3</i>(3), 419–422. https://doi.org/10.1007/s41669-019-0153-0",
+        "Goodman, S. W., & Pepinsky, T. B. (2019). Gender Representation and Strategies for Panel Diversity: Lessons from the APSA Annual Meeting. <i>PS: Political Science & Politics</i>, <i>52</i>(4), 669–676. https://doi.org/10.1017/S1049096519000908",
+        "Nittrouer, C., Hebl, M., Ashburn-Nardo, L., Trump-Steele, R., Lane, D., & Valian, V. (2018). Gender disparities in colloquium speakers. <i>Proceedings of the National Academy of Sciences</i>, <i>115</i>(1), 104–108. https://doi.org/10.1073/pnas.1708414115",
+        "Rodriguez, J. K., & Günther, E. A. (2020). What’s wrong with manels and what can we do about it. <i>The Conversation</i>. https://theconversation.com/whats-wrong-with-manels-and-what-can-we-do-about-them-148068"
     ],
     "drafted_by": [
         "Sam Parsons"
@@ -26,8 +28,12 @@
         "Christopher Graham",
         "Flávio Azevedo"
     ],
+    "alt_related_terms": [
+        null
+    ],
     "language": "english",
     "aliases": [
         "/glossary/manel"
-    ]
+    ],
+    "lastmod": "2026-08-05"
 }

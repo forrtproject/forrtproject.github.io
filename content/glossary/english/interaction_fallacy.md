@@ -1,19 +1,19 @@
 {
     "type": "glossary",
+    "en_title": "Interaction Fallacy",
     "title": "Interaction Fallacy",
+    "sort_key": "interaction fallacy",
     "definition": "A statistical error in which a formal test is not conducted to assess the difference between a significant and non-significant correlation (or other measures, such as Odds Ratio). This fallacy occurs when a significant and non-significant correlation coefficient are assumed to represent a statistically significant difference but the comparison itself is not explicitly tested.",
     "related_terms": [
-        "Comparison of Correlations",
         "Null Hypothesis Significance Testing (NHST)",
-        "Statistical Validity",
+        "Statistical validity",
         "Type I error",
         "Type II error"
     ],
     "references": [
-        "Gelman and Stern (2006); Morabia et al. (1997); Nieuwenhuis et al. (2011)"
-    ],
-    "alt_related_terms": [
-        null
+        "Gelman, A., & Stern, H. (2006). The difference between “significant” and “not significant” is not itself statistically significant. <i>The American Statistician</i>, <i>60</i>(4), 328–331. https://doi.org/10.1198/000313006X152649",
+        "Morabia, A., Have, T. T., & Landis, J. R. (1997). Interaction Fallacy. <i>Journal of Clinical Epidemiology</i>, <i>50</i>(7), 809–812. https://doi.org/10.1016/S0895-4356(97)00053-X",
+        "Nieuwenhuis, S., Forstmann, B. U., & Wagenmakers, E. J. (2011). Erroneous analyses of interactions in neuroscience: a problem of significance. <i>Nature Neuroscience</i>, <i>14</i>(9), 1105–1107. https://doi.org/10.1038/nn.2886"
     ],
     "drafted_by": [
         "Graham Reid"
@@ -24,8 +24,12 @@
         "Kai Krautter",
         "Sam Parsons"
     ],
+    "alt_related_terms": [
+        null
+    ],
     "language": "english",
     "aliases": [
         "/glossary/interaction_fallacy"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

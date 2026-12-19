@@ -1,19 +1,19 @@
 {
     "type": "glossary",
+    "en_title": "Theory building",
     "title": "Theory building",
+    "sort_key": "theory building",
     "definition": "The process of creating and developing a statement of concepts and their interrelationships to show how and/or why a phenomenon occurs. Theory building leads to theory testing.",
     "related_terms": [
         "Hypothesis",
         "Model (philosophy)",
-        "Theory",
-        "Theoretical contribution",
-        "Theoretical model"
+        "Theory"
     ],
     "references": [
-        "Borsboom et al. (2020); Corley and Gioia (2011); Gioia and Pitrie (1990); Wacker (1998)"
-    ],
-    "alt_related_terms": [
-        null
+        "Borsboom, D., van der Maas, H., Dalege, J., Kievit, R., & Haig, B. (2020). <i>Theory Construction Methodology: A practical framework for theory formation in psychology</i>. https://doi.org/10.31234/osf.io/w5tp8",
+        "Corley, K. G., & Gioia, D. A. (2011). Building theory about theory building: what constitutes a theoretical contribution? <i>Academy of Management Review</i>, <i>36</i>(1), 12–32. https://doi.org/10.5465/amr.2009.0486",
+        "Gioia, D. A., & Pitre, E. (1990). Multiparadigm perspectives on theory building. <i>Academy of Management Review</i>, <i>15</i>(4), 584–602. https://doi.org/10.5465/amr.1990.4310758",
+        "Wacker, J. (1998). A definition of theory: research guidelines for different theory-building research methods in operations management. <i>Journal of Operations Management</i>, <i>16</i>(4), 361–385. https://doi.org/10.1016/s0272-6963(98)00019-9"
     ],
     "drafted_by": [
         "Filip Dechterenko"
@@ -23,8 +23,12 @@
         "Helena Hartmann",
         "Charlotte R. Pennington"
     ],
+    "alt_related_terms": [
+        null
+    ],
     "language": "english",
     "aliases": [
         "/glossary/theory_building"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

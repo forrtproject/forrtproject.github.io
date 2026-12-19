@@ -1,20 +1,19 @@
 {
     "type": "glossary",
+    "en_title": "Reverse p-hacking",
     "title": "Reverse p-hacking",
+    "sort_key": "reverse p-hacking",
     "definition": "Exploiting researcher degrees of freedom during statistical analysis in order to increase the likelihood of accepting the null hypothesis (for instance, *p* \\> .05).",
     "related_terms": [
-        "Analytic flexibility",
+        "Analytic Flexibility",
         "HARKing",
-        "P-hacking",
+        "p-hacking",
         "Questionable Research Practices or Questionable Reporting Practices (QRPs)",
         "Researcher degrees of freedom",
         "Selective reporting"
     ],
     "references": [
-        "Chuard et al. (2019)"
-    ],
-    "alt_related_terms": [
-        null
+        "Chuard, P. J. C., Vrtilek, M., Head, M. L., & Jennions, M. D. (2019). Evidence that non-significant results are sometimes preferred: Reverse P-hacking or selective reporting? <i>PLoS Biol</i>, <i>17</i>(1), e3000127. https://doi.org/10.1371/journal.pbio.3000127"
     ],
     "drafted_by": [
         "Robert M. Ross"
@@ -25,8 +24,12 @@
         "Sam Parsons",
         "Timo Roettger"
     ],
+    "alt_related_terms": [
+        null
+    ],
     "language": "english",
     "aliases": [
         "/glossary/reverse_p_hacking"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

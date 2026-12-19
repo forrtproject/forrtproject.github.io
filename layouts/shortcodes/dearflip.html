@@ -1,0 +1,292 @@
+<!-- DearFlip Flipbook using dearflip-js-flipbook library -->
+<style>
+/* DearFlip icon overrides: map ti-* classes to DearFlip glyphs */
+
+/* Use DearFlip font for both ti-* and df-icon-* pseudo elements */
+.df-ui-btn[class^="ti-"]:before,
+.df-ui-btn[class*=" ti-"]:before,
+[class^="df-icon-"]:before,
+[class*=" df-icon-"]:before {
+  font-family: dearflip !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  display: inline-block !important;
+}
+
+/* Force ti-* icons to use Themify font (content comes from themify-icons.css) */
+._df_book .df-ui-btn[class^="ti-"]::before,
+._df_book .df-ui-btn[class*=" ti-"]::before,
+._df_book .df-share-button[class^="ti-"]::before,
+._df_book .df-share-button[class*=" ti-"]::before {
+  font-family: 'themify' !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  line-height: 1 !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  display: inline-block !important;
+}
+
+/* Minimal icon color states after remap */
+
+._df_book .df-ui-btn:before {
+  color: #555 !important;
+  transition: color .2s ease;
+}
+
+._df_book .df-ui-btn:hover:not(.disabled):before,
+._df_book .df-ui-btn.df-active:before {
+  color: #0072B2 !important; /* accessible blue */
+}
+
+._df_book .df-ui-btn.disabled:before {
+  color: #bbb !important;
+}
+
+/* Side navigation (overlay) keep white */
+._df_book .df-ui-nav .df-ui-btn:before {
+  color: #fff !important;
+  filter: drop-shadow(0 0 3px rgba(0,0,0,.8));
+}
+
+/* Subtle hover background */
+._df_book .df-ui-btn:hover:not(.disabled) { background: #f0f0f0 !important; }
+._df_book .df-ui-btn.df-active { background: #e7e7e7 !important; }
+
+/* Fallback icons using Unicode (works even if webfonts fail) */
+._df_book .df-ui-btn::before {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+}
+
+/* Prev/Next */
+._df_book .df-ui-btn.ti-angle-left::before,
+._df_book .df-ui-btn.df-icon-arrow-left::before { content: "‹" !important; }
+._df_book .df-ui-btn.ti-angle-right::before,
+._df_book .df-ui-btn.df-icon-arrow-right::before { content: "›" !important; }
+
+/* First/Last page */
+._df_book .df-ui-btn.ti-angle-double-left::before,
+._df_book .df-ui-btn.df-icon-first-page::before { content: "≪" !important; }
+._df_book .df-ui-btn.ti-angle-double-right::before,
+._df_book .df-ui-btn.df-icon-last-page::before { content: "≫" !important; }
+
+/* Menu, Thumbnails (grid), More */
+._df_book .df-ui-btn.ti-menu-alt::before,
+._df_book .df-ui-btn.ti-menu::before,
+._df_book .df-ui-btn.df-icon-menu::before { content: "≡" !important; }
+._df_book .df-ui-btn.ti-layout-grid2::before,
+._df_book .df-ui-btn.df-icon-grid-view::before { content: "▦" !important; }
+._df_book .df-ui-btn.ti-more-alt::before,
+._df_book .df-ui-btn.df-icon-more::before { content: "⋯" !important; }
+
+/* Zoom */
+._df_book .df-ui-btn.ti-zoom-in::before,
+._df_book .df-ui-btn.df-icon-zoom-in::before { content: "+" !important; }
+._df_book .df-ui-btn.ti-zoom-out::before,
+._df_book .df-ui-btn.df-icon-zoom-out::before { content: "−" !important; }
+
+/* Fullscreen */
+._df_book .df-ui-btn.ti-fullscreen::before,
+._df_book .df-ui-btn.df-icon-fullscreen::before { content: "⤢" !important; }
+
+/* Share / Download / File / Print / Mail / Search / Volume */
+._df_book .df-ui-btn.ti-sharethis::before,
+._df_book .df-ui-btn.ti-share::before,
+._df_book .df-ui-btn.df-icon-share::before { content: "⇪" !important; }
+._df_book .df-ui-btn.ti-download::before,
+._df_book .df-ui-btn.df-icon-download::before { content: "⤓" !important; }
+._df_book .df-ui-btn.ti-file::before,
+._df_book .df-ui-btn.df-icon-file::before { content: "📄" !important; }
+._df_book .df-ui-btn.ti-printer::before,
+._df_book .df-ui-btn.df-icon-print::before { content: "🖨" !important; }
+._df_book .df-ui-btn.ti-email::before,
+._df_book .df-ui-btn.df-icon-mail::before { content: "✉" !important; }
+._df_book .df-ui-btn.ti-search::before,
+._df_book .df-ui-btn.df-icon-search::before { content: "🔍" !important; }
+._df_book .df-ui-btn.ti-volume::before,
+._df_book .df-ui-btn.ti-sound::before,
+._df_book .df-ui-btn.df-icon-volume::before { content: "🔊" !important; }
+
+/* Close */
+._df_book .df-ui-btn.ti-close::before,
+._df_book .df-ui-btn.df-icon-close::before { content: "×" !important; }
+
+/* Colors: default / hover-active / disabled */
+._df_book .df-ui-btn::before { color: #555 !important; }
+._df_book .df-ui-btn:hover:not(.disabled)::before,
+._df_book .df-ui-btn.df-active::before { color: #0072B2 !important; }
+._df_book .df-ui-btn.disabled::before { color: #bbb !important; }
+/* A disabled Previous or Next keeps a readable label (4.5:1 on white); the pale arrow shows it is off. */
+._df_book .df-ui-btn.disabled { opacity: 1 !important; }
+._df_book .df-ui-btn.disabled > span { color: #6b6b6b !important; }
+
+/* Side overlay nav arrows stay white for contrast */
+._df_book .df-ui-nav .df-ui-btn::before {
+  color: #fff !important;
+  filter: drop-shadow(0 0 3px rgba(0,0,0,.8));
+}
+
+/* Subtle hover/active backgrounds */
+._df_book .df-ui-btn:hover:not(.disabled) { background: #f0f0f0 !important; }
+._df_book .df-ui-btn.df-active { background: #e7e7e7 !important; }
+
+</style>
+<!-- Required CSS -->
+<link href="/lib/dflip/css/dflip.min.css" rel="stylesheet" type="text/css">
+<!-- themify-icons -->
+<link href="/vendor/assets/themify-icons/themify-icons.css" rel="stylesheet" type="text/css">
+
+{{ $pdf := .Get "pdf" | default "/files/FORRT_Booklet(A5).pdf" }}
+{{ $id := printf "flipbook-%s" (.Get "id" | default "default") }}
+{{/* "Read full screen" opens the flipbook full screen, through the toolbar's own button, once the flipbook has
+     loaded (until then, and without JavaScript, it stays hidden); "Download the PDF" saves it. On a phone or a narrow
+     screen, a jump past the flipbook to the contents that follow it (`contents`, an anchor). */}}
+<div class="booklet-open">
+  <button type="button" class="btn btn-primary booklet-full" data-book="{{ $id }}" hidden>Read full screen</button>
+  <a class="btn btn-outline-primary" href="{{ $pdf }}" download>Download the PDF</a>
+  {{ with .Get "contents" }}<a class="booklet-jump d-wide-none" href="{{ . }}">{{ $.Get "contents_label" | default "Contents" }}</a>{{ end }}
+</div>
+<div class="_df_book booklet-frame" id="{{ $id }}" source="{{ $pdf }}" style="height:{{ .Get "height" | default "80vh" }};margin:20px 0;min-height:500px;max-height:1200px;"></div>
+
+<script>
+  if (typeof window !== 'undefined' && !window.pdfjsWorkerSrc) {
+    window.pdfjsWorkerSrc = '/lib/dflip/js/libs/pdf.worker.min.js';
+  }
+  (function() {
+    var book = document.getElementById('{{ $id }}');
+    // DearFlip shows one page at a time only when the user agent names a phone, so a narrow
+    // window that does not (a desktop browser, an iPad, a headless browser) turned to a spread
+    // too small to read. Its options take a page mode: 1 is one page, 2 turns it like a booklet.
+    var narrow = book.clientWidth < 700;
+    // On a wide screen the book may open at a spread (`open`, a page number), so it fills its frame; a phone
+    // starts at the cover. The frame's own colour shows around the pages (the panel in sections.css).
+    // Half a second a turn, so paging through the booklet does not drag.
+    window['option_' + book.id] = narrow ? { pageMode: 1, singlePageMode: 2, backgroundColor: 'transparent', duration: 500 } : { openPage: {{ .Get "open" | default 1 }}, backgroundColor: 'transparent', duration: 500 };
+    // The page turns without its animation, and silently, for anyone who asks for reduced motion (DESIGN.md §11).
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window['option_' + book.id].duration = 0;
+      window['option_' + book.id].soundEnable = false;
+    }
+
+    function size() {
+      var height;
+      if (narrow) {
+        // One A5 page across the frame (210 by 148 mm), with room for the toolbar below it.
+        // In a column beside the contents on a wide screen, the page also fits the window's height.
+        height = Math.round(book.clientWidth * 210 / 148) + 70;
+        if (window.innerWidth > 1000) height = Math.min(height, Math.max(500, window.innerHeight - 80));
+        book.style.minHeight = '0';
+      } else {
+        height = Math.max(500, Math.min(1200, Math.floor((window.innerHeight || document.documentElement.clientHeight) * 0.8)));
+      }
+      book.style.setProperty('height', height + 'px', 'important');
+    }
+    // Sized before the library measures the frame on creation.
+    size();
+
+    // The library swaps in its own toolbar after it has read the PDF; give it the site's glyphs.
+    function remapWhenReady(tries) {
+      if (book.querySelector('.df-ui-btn')) { remapFlipbookIcons(); showFullScreen(); return; }
+      if (tries > 0) setTimeout(function() { remapWhenReady(tries - 1); }, 200);
+    }
+    // "Read full screen" presses the toolbar's own full-screen button.
+    function showFullScreen() {
+      var full = book.querySelector('.df-ui-fullscreen');
+      var button = document.querySelector('.booklet-full[data-book="{{ $id }}"]');
+      if (!full || !button) return;
+      button.hidden = false;
+      button.addEventListener('click', function() { full.click(); });
+    }
+    function loadDFlip() {
+      var s = document.createElement('script');
+      s.src = '/lib/dflip/js/dflip.min.js';
+      // dflip.min.js builds every ._df_book itself on document ready, from the options above.
+      s.onload = function() { remapWhenReady(150); };
+      document.head.appendChild(s);
+    }
+    if (typeof jQuery === 'undefined') {
+      var jq = document.createElement('script');
+      jq.src = '/lib/dflip/js/libs/jquery.min.js';
+      jq.onload = loadDFlip;
+      document.head.appendChild(jq);
+    } else {
+      loadDFlip();
+    }
+
+    var resizeTimer;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(size, 250);
+    });
+  })();
+
+  /* Remap ti-* classes to df-icon-* so glyphs display */
+  function remapFlipbookIcons() {
+    var map = {
+      'ti-angle-left':'df-icon-arrow-left',
+      'ti-angle-right':'df-icon-arrow-right',
+      'ti-angle-double-left':'df-icon-first-page',
+      'ti-angle-double-right':'df-icon-last-page',
+      'ti-menu-alt':'df-icon-menu',
+      'ti-menu':'df-icon-menu',
+      'ti-layout-grid2':'df-icon-grid-view',
+      'ti-zoom-in':'df-icon-zoom-in',
+      'ti-zoom-out':'df-icon-zoom-out',
+      'ti-fullscreen':'df-icon-fullscreen',
+      'ti-sharethis':'df-icon-share',
+      'ti-share':'df-icon-share',
+      'ti-more-alt':'df-icon-more',
+      'ti-file':'df-icon-file',
+      'ti-download':'df-icon-download',
+      'ti-volume':'df-icon-volume',
+      'ti-sound':'df-icon-volume',
+      'ti-search':'df-icon-search',
+      'ti-printer':'df-icon-print',
+      'ti-email':'df-icon-mail',
+      'ti-facebook':'df-icon-facebook',
+      'ti-twitter-alt':'df-icon-twitter',
+      'ti-twitter':'df-icon-twitter',
+      'ti-close':'df-icon-close'
+    };
+    // The toolbar's own previous and next buttons say so in words, beside their arrows.
+    document.querySelectorAll('._df_book .df-ui-controls .df-ui-prev > span').forEach(function(el){ el.textContent = 'Previous'; });
+    document.querySelectorAll('._df_book .df-ui-controls .df-ui-next > span').forEach(function(el){ el.textContent = 'Next'; });
+    // The library marks an unavailable button only with a class; say so to assistive technology too.
+    document.querySelectorAll('._df_book .df-ui-controls .df-ui-prev, ._df_book .df-ui-controls .df-ui-next').forEach(function(btn){
+      if (btn.dataset.ariaSynced) return;
+      btn.dataset.ariaSynced = '1';
+      var sync = function(){ if (btn.classList.contains('disabled')) btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled'); };
+      sync();
+      new MutationObserver(sync).observe(btn, { attributes: true, attributeFilter: ['class'] });
+    });
+    var scope = document.querySelectorAll('._df_book .df-ui-btn, ._df_book .df-share-button');
+    scope.forEach(function(el){
+      Object.keys(map).forEach(function(ti){
+        if (el.classList.contains(ti)) {
+          el.classList.add(map[ti]);
+          el.classList.remove(ti); // remove ti-* to avoid empty pseudo elements
+        }
+      });
+    });
+  }
+
+  /* Observe future additions (e.g. full-screen mode) */
+  var books = document.querySelectorAll('._df_book');
+  books.forEach(function(book){
+    new MutationObserver(function(muts){
+      var need=false;
+      muts.forEach(function(m){
+        m.addedNodes && m.addedNodes.forEach(function(n){
+          if (n.nodeType===1 && n.className && /ti-/.test(n.className)) need=true;
+        });
+      });
+      if (need) remapFlipbookIcons();
+    }).observe(book,{childList:true,subtree:true});
+  });
+
+</script>

@@ -1,0 +1,24 @@
+{{- define "main" -}}
+{{/* A taxonomy term: a news category (/category/<term>/, the news list's cards, category_term.html),
+     or a simple paginated list for any other taxonomy. */}}
+{{ $kind := lower .Type }}
+{{ if eq $kind "categories" }}
+  {{ partial "category_term.html" . }}
+{{ else }}
+<div class="wrap">
+  <div class="article-layout article-layout-wide">
+    <article class="reading">
+      <header class="article-head taxonomy-head">
+        {{ partial "crumbs" (dict "page" .) }}
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.subtitle }}<p class="standfirst">{{ . | markdownify | emojify }}</p>{{ end }}
+      </header>
+      {{ with .Content }}<div class="article-style">{{ partial "content" . }}</div>{{ end }}
+      {{ $pager := .Paginate .Data.Pages }}
+      <div class="list-items">{{ range $pager.Pages }}{{ partial "list_item" . }}{{ end }}</div>
+      {{ partial "pager" $pager }}
+    </article>
+  </div>
+</div>
+{{ end }}
+{{- end -}}

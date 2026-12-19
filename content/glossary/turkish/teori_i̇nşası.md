@@ -1,0 +1,37 @@
+{
+    "type": "glossary",
+    "en_title": "Theory building",
+    "title": "Teori İnşası [Theory building]",
+    "sort_key": "teori i̇nszasiz [theory building]",
+    "definition": "Bir olgunun nasıl ve/veya neden var olduğunu göstermek amacıyla kavramlar ve bu kavramlar arasındaki ilişkiler üzerine açıklamalar oluşturma ve geliştirme sürecidir. Teori inşası, teori testine zemin hazırlar.",
+    "related_terms": [
+        "Hypothesis",
+        "Model (philosophy)",
+        "Theory"
+    ],
+    "references": [
+        "Borsboom, D., van der Maas, H., Dalege, J., Kievit, R., & Haig, B. (2020). <i>Theory Construction Methodology: A practical framework for theory formation in psychology</i>. https://doi.org/10.31234/osf.io/w5tp8",
+        "Corley, K. G., & Gioia, D. A. (2011). Building theory about theory building: what constitutes a theoretical contribution? <i>Academy of Management Review</i>, <i>36</i>(1), 12–32. https://doi.org/10.5465/amr.2009.0486",
+        "Gioia, D. A., & Pitre, E. (1990). Multiparadigm perspectives on theory building. <i>Academy of Management Review</i>, <i>15</i>(4), 584–602. https://doi.org/10.5465/amr.1990.4310758",
+        "Wacker, J. (1998). A definition of theory: research guidelines for different theory-building research methods in operations management. <i>Journal of Operations Management</i>, <i>16</i>(4), 361–385. https://doi.org/10.1016/s0272-6963(98)00019-9"
+    ],
+    "drafted_by": [
+        "Filip Dechterenko"
+    ],
+    "reviewed_by": [
+        "Mahmoud Elsherif",
+        "Helena Hartmann",
+        "Charlotte R. Pennington"
+    ],
+    "alt_related_terms": [
+        null
+    ],
+    "language": "turkish",
+    "translated_by": [
+        "Elif Baştan"
+    ],
+    "translation_reviewed_by": [
+        "Neslihan Özhan"
+    ],
+    "lastmod": "2026-12-08"
+}

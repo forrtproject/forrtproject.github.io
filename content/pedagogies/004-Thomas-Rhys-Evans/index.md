@@ -3,9 +3,9 @@
 
 title: "From mental-health breakfast interventions to evidence-based practice"
 subtitle: "Teaching students how to critically engage with science."
-summary: "In this Pedagogies, Dr. Thomas Rhys Evan discusses how he developed and taught a 12-week module about evidence-based practice, focusing on incorporating Open Science principles with an eye on critical thinking skills and professional experience."
+summary: "Dr. Thomas Rhys Evans discusses how he developed and taught a 12-week module about evidence-based practice, focusing on incorporating Open Science principles with an eye on critical thinking skills and professional experience."
 authors: ['Dr. Thomas Rhys Evans']
-tags: ['Dr. Thomas Rhys Evans','FORRT Pedagogies','Evidence-based practice ',' Teaching Open Science' ]
+tags: []
 categories: []
 date: 2024-09-03T15:30:59-04:00
 lastmod: 2024-09-03T15:14:10-04:00
@@ -32,7 +32,7 @@ links:
 url_video: ""
 ---
 
-We are thrilled to present our new Pedagogies, which features Dr. Thomas Rhys Evans. Thomas is Associate Professor of Occupational Psychology (from September 2024 he’ll be Professor in Organizational Psychology and Open Scholarship) at the University of Greenwich and a very active member of FORRT! His research focuses, among other things, on using meta-psychology and Open Science practices to understand the quality of evidence in Psychology. In this FORRT’s Pedagogies, Thomas shares insights on the 12-week module on evidence-based practice he developed and taught for the first time in 2023. We discussed the philosophy behind the course, how it relates to Open Science, his students’ reactions, and so much more.  You can watch the interview in [the video](https://www.youtube.com/playlist?list=PLGy3sNZ2XOSCADrBzG93-1pV1-1L1Pp5C) or read a summary of their main points below.  Make sure to also check the 12-week module, which is fully available (including teaching materials, students’ reports etc) on the Open Science Framework (link below).  
+We are thrilled to present our new Pedagogies, which features Dr. Thomas Rhys Evans. Thomas is Associate Professor of Occupational Psychology (from September 2024 he’ll be Professor in Organizational Psychology and Open Scholarship) at the University of Greenwich and a very active member of FORRT! His research focuses, among other things, on using meta-psychology and Open Science practices to understand the quality of evidence in Psychology. In this FORRT’s Pedagogies, Thomas shares insights on the 12-week module on evidence-based practice he developed and taught for the first time in 2023. We discussed the philosophy behind the course, how it relates to Open Science, his students’ reactions, and so much more.  You can watch the interview in [the video](https://www.youtube.com/playlist?list=PLGy3sNZ2XOSCADrBzG93-1pV1-1L1Pp5C) or read a summary of his main points below.  Make sure to also check the 12-week module, which is fully available (including teaching materials, students’ reports etc) on the Open Science Framework (link below).  
 
 [![FORRT Team Pedagogy](featured.webp)](https://www.youtube.com/playlist?list=PLGy3sNZ2XOSCADrBzG93-1pV1-1L1Pp5C) 
 
@@ -108,13 +108,15 @@ If you’re starting a course from scratch, or even picking up a pre-existing mo
 
 - Check Thomas’ 12-week module class: https://osf.io/typ4z/ 
 - Evans, T. R. (2022). The evidence behind HR: An open evaluation of contemporary HR practices. Routledge.
-- [Data enhancement and analysis of the REF 2021 Impact Case Studies (jisc.ac.uk)](https://repository.jisc.ac.uk/9321/1/data-enhancement-and-analysis-of-the-ref-2021-impact-case-studies.pdf)
-- YouTube video about evidence-based practice: [Evidence Based Practice: A Toasty Introduction - YouTube](https://www.youtube.com/watch?v=P9W77YVPGus&list=PLUYzqsKLrqYCsQJZQmwZeAEQgFd3rj4zk&index=3)
-- OSF link to “The ongoing and upcoming challenges for the role of news in science communication”: [PsyArXiv Preprints | The Ongoing and Upcoming Challenges for the Role of News in Science Communication (osf.io)](https://osf.io/preprints/psyarxiv/w296f)
+- [Data enhancement and analysis of the REF 2021 Impact Case Studies](https://repository.jisc.ac.uk/9321/1/data-enhancement-and-analysis-of-the-ref-2021-impact-case-studies.pdf)
+- YouTube video about evidence-based practice: [Evidence Based Practice: A Toasty Introduction](https://www.youtube.com/watch?v=P9W77YVPGus&list=PLUYzqsKLrqYCsQJZQmwZeAEQgFd3rj4zk&index=3)
+- OSF link to “The ongoing and upcoming challenges for the role of news in science communication”: [The Ongoing and Upcoming Challenges for the Role of News in Science Communication](https://osf.io/preprints/psyarxiv/w296f)
 
 ### Suggested citation: 
 
-- Evans, T.R., Wolska, J., Andreolli, G., Woodward, A.M., Merighi, A., & Micheli, L. (2024). FORRT Pedagogies. From mental-health breakfast interventions to evidence-based practice: Teaching students how to critically engage with science. (https://doi.org/10.17605/OSF.IO/SB5VE)
+{{< citation-card >}}
+Evans, T.R., Wolska, J., Andreolli, G., Woodward, A.M., Merighi, A., & Micheli, L. (2024). FORRT Pedagogies. From mental-health breakfast interventions to evidence-based practice: Teaching students how to critically engage with science. (https://doi.org/10.17605/OSF.IO/SB5VE)
+{{< /citation-card >}}
 
 ### Team Pedagogies Contributors:
 

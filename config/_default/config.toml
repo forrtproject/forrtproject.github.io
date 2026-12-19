@@ -14,7 +14,7 @@ baseurl = "https://forrt.org/"
 
 # Enter a copyright notice to display in the site footer.
 # To display a copyright symbol, type `&copy;`. For current year, type `{year}`.
-copyright = "&copy; {year} - FORRT > Framework for Open and Reproducible Research Training"
+copyright = "&copy; {year} FORRT – Framework for Open and Reproducible Research Training"
 
 ############################
 ## Advanced options below ##
@@ -26,6 +26,9 @@ theme = "academic"
 # Get last modified date for content from Git?
 enableGitInfo = true
 
+# Enable generation of robots.txt file
+enableRobotsTXT = true
+
 # Default language to use (if you setup multilingual support)
 defaultContentLanguage = "en"
 hasCJKLanguage = false  # Set `true` for Chinese/Japanese/Korean languages.
@@ -36,14 +39,18 @@ summaryLength = 50  # Listing summary length in words. Also, see `abstract_lengt
 paginate = 10  # Number of items per page in paginated lists.
 enableEmoji = true
 footnotereturnlinkcontents = "<sup>^</sup>"
-ignoreFiles = ["\\.ipynb$", ".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "_files$", "_cache$"]
+ignoreFiles = [
+  "\\.ipynb$", ".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "_files$", "_cache$",
+  "\\.py$", "\\.mdOUT$", "\\.pyc$", '(^|[/\\])__pycache__([/\\]|$)',
+]
 
 # Workaround Hugo publishing taxonomy URLs as plurals - consistently use singular across Academic.
 [permalinks]
-  authors = "/author/:slug/"
-  tags = "/tag/:slug/"
+  # `authors` taxonomy permalink removed: author profiles are now plain section
+  # pages under /authors/<slug>/ (see layouts/authors/list.html). The taxonomy
+  # was disabled because it collided with the content/authors/ section, which
+  # suppressed every profile whose term slug matched its folder name.
   categories = "/category/:slug/"
-  publication_types = "/publication-type/:slug/"
 
 [outputs]
   home = [ "HTML", "RSS", "JSON", "WebAppManifest" ]
@@ -75,11 +82,20 @@ ignoreFiles = ["\\.ipynb$", ".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "
 
 # Taxonomies.
 [taxonomies]
-  tag = "tags"
+  # `tags` is deliberately not a taxonomy: it is free text (~1,700 terms, three
+  # quarters used once), and per-term archives would be thin pages. Search, the
+  # resource card filter, `[related]` and the /tags/ browser read it as plain
+  # front matter.
   category = "categories"
-  publication_type = "publication_types"
-  author = "authors"
-  cluster = "FORRT_clusters"
+  # `publication_type = "publication_types"` disabled: no page used it, so it built an
+  # empty /publication_types/ page. That address now redirects to /publications/
+  # (an alias in content/publications/index.md).
+  # `author = "authors"` taxonomy disabled: it collided with the content/authors/
+  # section. Author profiles render as section pages at /authors/<slug>/ instead.
+  # `cluster = "FORRT_clusters"` taxonomy disabled: those 7 earlier clusters were
+  # superseded by the 11 current clusters (/clusters/, `forrt_clusters_new`).
+  # Legacy `/forrt_clusters/` URLs redirect to `/clusters/` and the closest
+  # `/clusters/cluster-N/` pages via publish_legacy_cluster_redirects.html.
 
 # Related content.
 [related]
@@ -103,10 +119,22 @@ ignoreFiles = ["\\.ipynb$", ".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "
     name = "categories"
     weight = 70.0
 
-  [[related.indices]]
-    name = "authors"
-    weight = 20.0
-
 [build]
   no404check = true
   timeout = 60
+
+# Date resolution order for front matter.
+#
+# NOTE: keep this table at the end of the file. A TOML table header captures
+# every bare key that follows it, so placing this higher up would silently
+# demote the top-level settings below it (enableRobotsTXT, removePathAccents,
+# summaryLength, ...) into `frontmatter.*`, where Hugo ignores them.
+#
+# An explicit `lastmod` in front matter wins over the Git commit date (Hugo's
+# default puts `:git` first). Generated collections (glossary, curated
+# resources) carry their own `lastmod`, set by their generators only when an
+# entry's content changes; hand-maintained pages without one fall back to Git.
+# Requires `core.quotepath=false` in the build checkout so Git reports
+# non-ASCII filenames unquoted (see deploy.yaml).
+[frontmatter]
+  lastmod = ["lastmod", ":git", "date", "publishDate"]

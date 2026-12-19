@@ -1,0 +1,16 @@
+{{/* Custom JavaScript for FORRT site */}}
+
+{{/* Clusters page: load after DOM; defer runs before DOMContentLoaded so onReady still fires */}}
+{{ $isClustersPage := and .File (strings.HasPrefix .File.Path "clusters/") }}
+{{ $isDisciplinesPage := and .File (strings.HasPrefix .File.Path "disciplines/") }}
+{{ if or $isClustersPage $isDisciplinesPage }}
+<script src="{{ "js/clusters-page.js" | relURL }}" defer></script>
+{{ end }}
+{{ if $isClustersPage }}
+<script src="{{ "js/featured-resources.js" | relURL }}" defer></script>
+{{ end }}
+
+{{/* Tag browser: /tags/ filters a site-wide list of tagged pages (issue #307). */}}
+{{ if and .File (strings.HasPrefix .File.Path "tags/") }}
+<script src="{{ "js/tag-browser.js" | relURL }}" defer></script>
+{{ end }}

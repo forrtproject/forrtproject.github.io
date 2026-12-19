@@ -1,5 +1,7 @@
 ---
 title: Glossary
+# Meta description: the opening of the introduction below.
+description: "من أجل تقليل هذه العوائق وتعزيز الفهم، نقدّم قاموساً شاملاً للمصطلحات المتعلقة بالمعرفة المفتوحة. هدفنا من هذا القاموس توضيح المصطلحات، بما في ذلك الحالات التي تُستخدم فيها بشكل مختلف أو متبادل، أو التي تكون أقلّ شيوعاً في بعض المجالات أو بين الطلاب."
 toc: true
 # View.
 #   1 = List
@@ -13,14 +15,15 @@ header:
   caption: ""
   image: ""
 type: "glossary"
+# Declares the language this glossary is written in. Read by
+# `partials/functions/page_language.html` for `lang`/`dir`/hreflang;
+# `en_title` groups the five indexes into one hreflang cluster.
+language: arabic
+en_title: "Glossary"
 ---
 
 <div dir="rtl" style="text-align: right;">
 
-
-<div class="btn-group flex-wrap text-center"><a href="/glossary/english" class="btn btn-primary py-2 m-1 btn-lg active" style="line-height:1;border-radius:6px">English</a>
-<a href="/glossary/german" class="btn btn-primary py-2 m-1 btn-lg" style="line-height:1;border-radius:6px">Deutsch (German)</a>
-<a href="/glossary/arabic" class="btn btn-primary py-2 m-1 btn-lg" style="line-height:1;border-radius:6px"> عربي (Arabic)</a></div>
 
 ### لمحة عامّة
  
@@ -42,10 +45,44 @@ type: "glossary"
 
 لقد وصلنا بنجاح إلى نهاية *المرحلة الأولى* 🎉. وهذا يعني أننا تمكنّا من تحويل فكرة طموحة إلى مشروع جماعي شامل بمشاركة أكثر من *110 متعاونين*، حيث تمّ الاتفاق على تعريف أكثر من *250 مصطلحاً متعلقاً بالمعرفة المفتوحة* بعد نقاشات مطوّلة، كما قمنا بمراجعة هذه المصطلحات بدقّة. ولقد نشرنا دراستنا في مجلة  [*Nature Human Behavior*](https://doi.org/10.1038/s41562-021-01269-4)، حيث تمّ إدراج جميع المساهمين كمؤلفين مشاركين. 🥳
 
+### **شكر وتقدير للمترجمين**
+
+نود أن نعرب عن خالص شكرنا وتقديرنا للمترجمين والمراجعين الذين ساهموا في إنجاز هذا العمل:
+
+**Arabic Glossary Translation Team**
+
+|  |  |
+|---|---|
+| Ali H. Al-Hoorie | علي حسين الحوري |
+| Amani A. Aloufi | أماني عبدالرحمن العوفي |
+| Asma A. Alzahrani | أسماء علي الزهراني |
+| Hala M. Alghamdi | هلا الغامدي |
+| Ahlam Ahmed Almehmadi | أحلام أحمد المحمادي |
+| Hiba A. Alomary | هبة علي العُمري |
+| Alaa M. Saleh | آلاء مأمون صالح |
+| Zainab Abdullah Alsuhaibani | زينب عبدالله السحيباني |
+| Abdulsamad Yahya Humaidan | عبد الصمد يحيى حميدان |
+| Naif Ali Masrahi | نايف علي مسرحي |
+| Awatif K. Alruwaili | عواطف كاتب الرويلي |
+| Mahdi R. Aben Ahmed | مهدي رضاء أبن أحمد |
+| Ruwayshid N. Alruwaili | رويشد نافع الرويلي |
+| Hussain Mohammed Alzubaidi | حسين محمد الزبيدي |
+| Nazik Noaman A. Alnour | نازك نعمان أحمد النور |
+| Moustafa Mohammed Shalaby | مصطفي محمد شلبي |
+| Nabil Ali Sayed | نبيل علي سعيد |
+| Mai Salah El din Helmy | مي صلاح الدين حلمي |
+| Ahmed Hadi Hakami | أحمد هادي حكمي |
+| Sarah S. Almutairi | ساره المطيري |
+| Mohammed Ali Mohsen | محمد محسن |
+
 ### **المرحلة الثانية**
 
 🚨 [المرحلة الثانية من مشروع قاموس FORRT مفتوحة الآن](https://docs.google.com/document/d/1BKzztg7srUeC_2Yn0b7cMbxp_vYMDlOnEYpxg_S2hWs/edit?tab=t.0#heading=h.2l8ssl89e1ey) 🚨\!
 
 بعد النّجاح الذي حقّقته المرحلة الأولى، ندعوكم للمساهمة في تحسين هذا المرجع. نحن نسعى للحصول على مساهمات متنوّعة تشمل تحسين التّعريفات الحاليّة، وتوسيع نطاق المصطلحات، بالإضافة إلى ترجمة المصطلحات لتعزيز سهولة الوصول.
+
+---
+
+يمكن الاطلاع على قائمة المراجع الكاملة للقاموس [هنا](/glossary/references).
 
 </div>

@@ -1,16 +1,17 @@
 {
     "type": "glossary",
+    "en_title": "Communality",
     "title": "Communality",
+    "sort_key": "communality",
     "definition": "The common ownership of scientific results and methods and the consequent imperative to share both freely. Communality is based on the fact that every scientific finding is seen as a product of the effort of a number of agents. This norm is followed when scientists openly share their new findings with colleagues.",
     "related_terms": [
-        "Mertonian norms",
-        "Objectivity Alternative definition: Communism (in Merton, 1942\\) Related terms to alternative definition (if applicable)"
+        "Objectivity"
     ],
     "references": [
-        "Anderson et al. (2010); Hardwicke (2014); Merton (1938, 1942\\)"
-    ],
-    "alt_related_terms": [
-        null
+        "Anderson, M. S., Ronning, E. A., Devries, R., & Martinson, B. C. (2010). Extending the Mertonian norms: Scientists’ subscription to norms of research. <i>Journal of Higher Education</i>, <i>81</i>(3), 366–393. https://doi.org/10.1353/jhe.0.0095",
+        "Hardwicke, T. E., Jameel, L., Jones, M., Walczak, E. J., & Weinberg, L. M. (2014). Only human: Scientists, systems, and suspect statistics. <i>Opticon1826</i>, <i>16</i>, 25. https://doi.org/10.5334/OPT.CH",
+        "Merton, R. K. (1938). Science and the social order. <i>Philosophy of Science</i>, <i>5</i>(3), 321–337. https://doi.org/10.1086/286513",
+        "Merton, R. K. (1942). A note on science and democracy. <i>Journal of Legal and Political Sociology</i>, <i>1</i>, 115–126."
     ],
     "drafted_by": [
         "David Moreau"
@@ -21,8 +22,12 @@
         "Charlotte R. Pennington",
         "Beatrice Valentini"
     ],
+    "alt_related_terms": [
+        null
+    ],
     "language": "english",
     "aliases": [
         "/glossary/communality"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

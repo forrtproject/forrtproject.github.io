@@ -18,7 +18,7 @@ draft: false
 image:
   #caption: "Photo by Andrea Piacquadio from [Pexels](https://www.pexels.com/photo/happy-ethnic-woman-sitting-at-table-with-laptop-3769021/)"
   focal_point: "Center"
-  preview_only: false
+  preview_only: true
 
 # Projects (optional).
 #   Associate this post with one or more of your projects.
@@ -52,17 +52,17 @@ My students need more from me than validity and reliability and transparency and
 
 So, this semester I introduced a single class session focused on the importance of representation in science. I borrowed ideas from Jessica Remedios ([see her terrific Twitter thread, which ends with her slides](https://twitter.com/jdremedios/status/1303700486277812226?s=20)).  
 
-I had them read this work about [the diversity-innovation paradox by Hofstra and colleagues](https://www.pnas.org/content/117/17/9284).
+I had them read this work about [the diversity-innovation paradox by Hofstra and colleagues](https://doi.org/10.1073/pnas.1915378117).
 
-I also invited them to watch the [Picture a Scientist film](https://www.pictureascientist.com/) and/or listen to the Everything Hertz podcast ([@hertzpodcast](https://twitter.com/hertzpodcast)) about Diversity in science [with Jess Wade](https://everythinghertz.com/114). 
+I also invited them to watch the [Picture a Scientist film](https://web.archive.org/web/20210529203210/https://www.pictureascientist.com/) and/or listen to the Everything Hertz podcast ([@hertzpodcast](https://twitter.com/hertzpodcast)) about Diversity in science [with Jess Wade](https://web.archive.org/web/20210116220326/https://everythinghertz.com/114). 
 
 I talked about psychology’s positivist tradition of believing there’s some sort of objective reality that we can discover if we cleave to principles like empiricism, transparency, & falsifiability and how that position is marred by biases (e.g., confirmation bias, availability).
 
 It’s also marred by the fact that scientists are humans with standpoints that affect the questions they ask. And that power structures dominated by men and white people guide what we think is “normal” science. Such ideas aren’t commonly discussed in quantitative research circles.
 
-I showed them clips from [Picture a Scientist](https://www.pictureascientist.com/) so they could appreciate what it’s like to be a woman in science, and the progress that’s been made to remediate gender bias (e.g., [the MIT report from 1999](http://web.mit.edu/fnl/women/women.html)).
+I showed them clips from [Picture a Scientist](https://web.archive.org/web/20210529203210/https://www.pictureascientist.com/) so they could appreciate what it’s like to be a woman in science, and the progress that’s been made to remediate gender bias (e.g., [the MIT report from 1999](http://web.mit.edu/fnl/women/women.html)).
  
-![](iceberg.webp) 
+![Iceberg diagram: unwanted sexual attention, coercion and assault sit above the waterline, while subtle exclusions, being left off an email, name-calling, hostility and being passed over for promotion sit below it](iceberg.webp) 
 
 We also talked about the idea that some seem to have been left out, women of color, in particular, but also disabled, LGBTQ, first generation, indigenous people, and all their intersections. 
 
@@ -70,7 +70,7 @@ We talked about the loss to science, especially when innovative ideas put forwar
 
 I showed them powerful clips of one woman of color’s experience as a scientist, professor of chemistry, Raychelle Burks ([@DrRubidium](https://twitter.com/DrRubidium)). Dr. Burks captured so perfectly the importance of representation.
 
-![](her1.webp) ![](her2.webp) 
+![Still from Picture a Scientist: chemistry professor Raychelle Burks speaking to camera](her1.webp) ![Still from Picture a Scientist: Raychelle Burks laughing in her laboratory, wearing safety glasses](her2.webp) 
 
 I talked about how these problems are not limited to male-dominated sciences but that these issues pervade psychological science too. 
 
@@ -93,5 +93,5 @@ Meanwhile, [here are some of my slides minus film clips and the email](https://o
 ---
 <br>
 
-*Editor's note: The present text is an adapted version of widely shared [Twitter thread](https://twitter.com/HeatherUrry/status/1312104732308115457?s=20) which resonated with so many of us. We thought it is of general interest and deserved to be immortalized, and hence we approached Heather to adapt the thread to post it here. Importantly, in addition to writing extremely current and relevant threads, Heather has also inspired the creation of FORRT. Indeed, FORRT was initiated at the 2018 meeting of the [Society for the Improvement of Psychological Science (SIPS)](https://improvingpsych.org/) in Heather's [“Teaching replicable and reproducible science”](https://osf.io/x7d45/) hackathon with Kristen Lane.*  
+*Editor's note: Adapted from a [Twitter thread](https://twitter.com/HeatherUrry/status/1312104732308115457?s=20) by Heather Urry. Heather also inspired the creation of FORRT. Indeed, FORRT was initiated at the 2018 meeting of the [Society for the Improvement of Psychological Science (SIPS)](https://improvingpsych.org/) in Heather's [“Teaching replicable and reproducible science”](https://osf.io/x7d45/) hackathon with Kristin Lane.*  
 

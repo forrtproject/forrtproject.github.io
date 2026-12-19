@@ -1,18 +1,18 @@
 {
     "type": "glossary",
+    "en_title": "Auxiliary Hypothesis",
     "title": "Auxiliary Hypothesis",
+    "sort_key": "auxiliary hypothesis",
     "definition": "All theories contain assumptions about the nature of constructs and how they can be measured. However, not all predictions are derived from theories and assumptions can sometimes be drawn from other premises. Additional assumptions that are made to deduce a prediction and tested by making links to observable data. These auxiliary hypotheses are sometimes invoked to explain why a replication attempt has failed.",
     "related_terms": [
         "Epistemic uncertainty",
         "Hypothesis",
-        "Statistical assumptions",
-        "Hidden moderators"
+        "Statistical Assumptions",
+        "Hidden Moderators"
     ],
     "references": [
-        "Dienes (2008); Lakatos (1978)"
-    ],
-    "alt_related_terms": [
-        null
+        "Dienes, Z. (2008). <i>Understanding psychology as a science: An introduction to scientific and statistical inference</i>. Macmillan International Higher Education.",
+        "Lakatos, I. (1978). <i>The Methodology of Scientific Research Programs: Vol. I</i>. Cambridge University Press."
     ],
     "drafted_by": [
         "Alaa Aldoh"
@@ -23,10 +23,14 @@
         "Mahmoud Elsherif",
         "Bethan Iley",
         "Sam Parsons",
-        "Flávio Azevedo  ### B {#b}"
+        "Flávio Azevedo"
+    ],
+    "alt_related_terms": [
+        null
     ],
     "language": "english",
     "aliases": [
         "/glossary/auxiliary_hypothesis"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

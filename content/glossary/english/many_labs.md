@@ -1,20 +1,21 @@
 {
     "type": "glossary",
+    "en_title": "Many Labs",
     "title": "Many Labs",
-    "definition": "A crowdsourcing initiative led by the Open Science Collaboration (2015) whereby several hundred separate research groups from various universities run replication studies of published effects. This initiative is also known as “Many Labs I” and was subsequently followed by a “Many Labs II” project that assessed variation in replication results across samples and settings. Similar projects include ManyBabies, EEGManyLabs, and the Psychological Science Accelerator.",
+    "sort_key": "many labs",
+    "definition": "A series of crowdsourced replication projects in which independent research teams use shared study protocols to examine the replicability of published psychological effects and variation in results across samples and settings. The first project, Many Labs 1 (Klein et al., 2014), tested 13 effects across 36 independent samples involving 6,344 participants. It was followed by Many Labs 2 (Klein et al., 2018) and further projects investigating different facets of replicability. Similar collaborative initiatives include ManyBabies, EEGManyLabs, and the Psychological Science Accelerator.",
     "related_terms": [
-        "Collaboration",
-        "Many analysts",
-        "Many Labs I",
-        "Many Labs II",
-        "Open Science Collaboration",
-        "Replication"
+        "Multi-Analyst Studies",
+        "Replicability"
     ],
     "references": [
-        "Ebersole et al. (2016); Frank et al. (2017); Klein et al. (2014); Klein et al. (2018); Moshontz et al. (2018); Open Science Collaboration (2015); Pavlov et al. (2020)"
-    ],
-    "alt_related_terms": [
-        null
+        "Ebersole, C. R., Atherton, O. E., Belanger, A. L., Skulborstad, H. M., Allen, J. M., Banks, J. B., & Nosek, B. A. (2016). Many Labs 3: Evaluating participant pool quality across the academic semester via replication. <i>Journal of Experimental Social Psychology</i>, <i>67</i>, 68–82. https://doi.org/10.1016/j.jesp.2015.10.012",
+        "Frank, M. C., Bergelson, E., Bergmann, C., Cristia, A., Floccia, C., Gervain, J., Hamlin, J. K., Hannon, E. E., Kline, M., Levelt, C., Lew-Williams, C., Nazzi, T., Panneton, R., Rabagliati, H., Soderstrom, M., Sullivan, J., Waxman, S., & Yurovsky, D. (2017). A Collaborative Approach to Infant Research: Promoting Reproducibility, Best Practices, and Theory-Building. <i>Infancy</i>, <i>22</i>, 421–435. https://doi.org/10.1111/infa.12182",
+        "Klein, R. A., Ratliff, K. A., Vianello, M., Adams, R. B., Jr., Bahník, Š., Bernstein, M. J., Bocian, K., Brandt, M. J., Brooks, B., Brumbaugh, C. C., Cemalcilar, Z., Chandler, J., Cheong, W., Davis, W. E., Devos, T., Eisner, M., Frankowska, N., Furrow, D., Galliani, E. M., … Nosek, B. A. (2014). Investigating variation in replicability: A “many labs” replication project. <i>Social Psychology</i>, <i>45</i>(3), 142–152. https://doi.org/10.1027/1864-9335/a000178",
+        "Klein, R. A., Vianello, M., Hasselman, F., Adams, B. G., Adams, R. B., Jr., Alper, S., Aveyard, M., Axt, J. R., Babalola, M. T., Bahník, Š., Batra, R., Berkics, M., Bernstein, M. J., Berry, D. R., Bialobrzeska, O., Binan, E. D., Bocian, K., Brandt, M. J., Busching, R., … Nosek, B. A. (2018). Many Labs 2: Investigating Variation in Replicability Across Samples and Settings. <i>Advances in Methods and Practices in Psychological Science</i>, <i>1</i>(4), 443–490. https://doi.org/10.1177/2515245918810225",
+        "Moshontz, H., Campbell, L., Ebersole, C. R., IJzerman, H., Urry, H. L., Forscher, P. S., & Chartier, C. R. (2018). The Psychological Science Accelerator: Advancing psychology through a distributed collaborative network. <i>Advances in Methods and Practices in Psychological Science</i>, <i>1</i>(4), 501–515. https://doi.org/10.1177/2515245918797607",
+        "Open Science Collaboration. (2015). Estimating the reproducibility of psychological science. <i>Science</i>, <i>349</i>(6251), aac4716. https://doi.org/10.1126/science.aac4716",
+        "Pavlov, Y. G., Adamian, N., Appelhoff, S., Arvaneh, M., Benwell, C., Beste, C., & Mushtaq, F. (2020). #EEGManyLabs: Investigating the Replicability of Influential EEG Experiments. <i>PsyArXiv Preprint</i>. https://doi.org/10.31234/osf.io/528nr"
     ],
     "drafted_by": [
         "Sam Parsons"
@@ -24,8 +25,12 @@
         "Charlotte R. Pennington",
         "Mirela Zaneva"
     ],
+    "alt_related_terms": [
+        null
+    ],
     "language": "english",
     "aliases": [
         "/glossary/many_labs"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

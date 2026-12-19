@@ -1,0 +1,7 @@
+# Image files and references that stay PNG or JPEG, one per line, as check_content_rules.py reports them.
+# Share images: X and LinkedIn show no preview for WebP.
+static/img/forrt-share-logo.png
+static/img/forrt-share.png
+img/forrt-share-logo.png
+# Plots the data-processing workflow generates.
+content/contributor-analysis/*.png

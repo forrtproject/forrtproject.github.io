@@ -1,0 +1,100 @@
+{{/* Hidden until the script below runs: without it the buttons would do nothing. */}}
+<div class="filter-container partner-filters" hidden>
+
+    {{/* Cluster Filter */}}
+    <label class="filter-section-title" for="partner-select">Filter by partner category</label>
+    {{/* On a phone the categories are a drop-down; on wider screens, buttons. */}}
+    {{/* One list of categories (value, label) for both the drop-down and the buttons. */}}
+    {{ $cats := slice
+      (slice "all" "All partners")
+      (slice "Global Intergovernmental Organizations" "Global intergovernmental organizations")
+      (slice "Open Science Infrastructure" "Open science infrastructure")
+      (slice "Reproducibility Networks" "Reproducibility networks")
+      (slice "Open Research Communities" "Open research communities")
+      (slice "Education & Training" "Education and training")
+      (slice "Open Research & Equity" "Open research and equity")
+      (slice "Higher Education Partners" "Higher education partners")
+    }}
+    <select id="partner-select" class="partner-select">
+      {{ range $cats }}<option value="{{ index . 0 }}">{{ index . 1 }}</option>
+      {{ end }}
+    </select>
+    <div id="pill-bar-cluster" class="pill-bar" role="group" aria-label="Partner category">
+      {{ range $i, $c := $cats }}<button type="button" class="filter-pill{{ if eq $i 0 }} active{{ end }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-group="cluster" data-value="{{ index $c 0 }}">{{ index $c 1 }}</button>
+      {{ end }}
+    </div>
+
+    {{/* Empty State Warning */}}
+    <div id="no-partners-warning" style="display: none; text-align: center; margin-top: 2rem; color: #666;">
+        <h4><i class="fas fa-search"></i> No partners found</h4>
+        <p>There are no partners matching the selected category.</p>
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelector('.partner-filters').hidden = false;
+        const clusterPills = document.querySelectorAll('#pill-bar-cluster .filter-pill');
+        const partnerCards = document.querySelectorAll('.partner-card');
+        const sections = document.querySelectorAll('.partner-section-group');
+        const warningDiv = document.getElementById('no-partners-warning');
+
+        let currentCluster = 'all';
+
+        function filterPartners() {
+            let visibleCount = 0;
+
+            partnerCards.forEach(card => {
+                const cardCluster = card.getAttribute('data-cluster');
+
+                let shouldShow = false;
+
+                if (currentCluster === 'all') {
+                    shouldShow = true;
+                } else {
+                    shouldShow = (cardCluster === currentCluster);
+                }
+
+                if (shouldShow) {
+                    card.style.display = "";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            // Hide empty sections
+            sections.forEach(section => {
+                const visibleCards = section.querySelectorAll('.partner-card:not([style*="display: none"])');
+                if (visibleCards.length === 0) {
+                    section.style.display = "none";
+                } else {
+                    section.style.display = "";
+                }
+            });
+
+            // Show warning if no partners found
+            if (visibleCount === 0) {
+                warningDiv.style.display = "block";
+            } else {
+                warningDiv.style.display = "none";
+            }
+        }
+
+        // Buttons and drop-down choose the same category and stay in step.
+        const select = document.getElementById('partner-select');
+        function choose(value) {
+            clusterPills.forEach(p => {
+                const on = p.getAttribute('data-value') === value;
+                p.classList.toggle('active', on);
+                p.setAttribute('aria-pressed', String(on));
+            });
+            select.value = value;
+            currentCluster = value;
+            filterPartners();
+        }
+        clusterPills.forEach(pill => pill.addEventListener('click', () => choose(pill.getAttribute('data-value'))));
+        select.addEventListener('change', () => choose(select.value));
+    });
+</script>

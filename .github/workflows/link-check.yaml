@@ -3,31 +3,598 @@ name: Link Checker
 # =======================
 # Website Link Validation
 # =======================
-# Purpose: Checks for broken links across the FORRT website
+# Purpose: Downloads the latest built site and checks all links (internal + external), and
+#          compares the site's copies of Google Forms (assets/gforms/) with the live forms
 # Triggers: Weekly on Mondays at 01:30 UTC or manual dispatch
-# Validates: Internal and external links, reports issues
+# Reports: Updates the existing open "link-check"-labeled issue (or creates one if none exists).
+#          A changed Google Form gets its own issue, which closes once the copies match again
+# Config: See .lychee.toml for exclusion patterns and request settings
 
 on:
-  workflow_dispatch:
   schedule:
     # Runs at 01:30 UTC every Monday
     - cron: '30 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: link-check-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  link_check:
-    name: check
+  link-check:
+    name: Check Links
     runs-on: ubuntu-latest
     steps:
-      - name: Check links
-        id: linkcheck
-        uses: filiph/linkcheck@3.0.0
-        with:
-          arguments: https://www.forrt.org
+      - name: Checkout repository
+        uses: actions/checkout@v6
 
-      - name: Notify failed check
-        if: failure()
-        uses: jayqi/failed-build-issue-action@v1.2
+      - name: Download latest build artifact
+        uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
         with:
-          github-token: ${{ secrets.GH_TOKEN }}
-          label-name: "link-check"
+          workflow: deploy.yaml
+          name: forrt-website-.*
+          name_is_regexp: true
+          path: /tmp/site
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          search_artifacts: true
+          if_no_artifact_found: fail
 
+      - name: Run lychee link checker
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: "--config .lychee.toml --base-url https://forrt.org /tmp/site"
+          output: /tmp/lychee/out.md
+          fail: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Process lychee output
+        if: steps.lychee.outputs.exit_code != 0
+        run: |
+          python3 << 'PYEOF'
+          import json, re, sys, time, urllib.error, urllib.parse, urllib.request
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          from datetime import datetime, timezone
+
+          sys.path.insert(0, "scripts")
+          from link_check_helpers import verify_zenodo_urls
+
+          with open("/tmp/lychee/out.md") as f:
+              content = f.read()
+
+          lines = content.split("\n")
+
+          # Keep the summary table (everything before "## Errors per input")
+          summary_lines = []
+          error_lines = []
+          in_errors = False
+          for line in lines:
+              if line.startswith("## Errors per input"):
+                  in_errors = True
+                  continue
+              if in_errors:
+                  error_lines.append(line)
+              else:
+                  summary_lines.append(line)
+
+          # Parse errors, tracking which pages each URL appears on
+          # url -> {"status": str, "pages": [str]}
+          # Statuses commonly returned by WAFs or HEAD-rejecting servers get a
+          # second-pass browser GET + Wayback check rather than being reported
+          # straight away as broken links. 401/404/5xx/ERROR/TIMEOUT stay in
+          # main_errors so broken auth-gated forms (e.g. restricted Google Forms)
+          # are never silently marked recovered.
+          BOT_BLOCK_STATUSES = {"403", "405", "409", "412"}
+          url_info = {}
+          main_errors = {}    # genuine errors / timeouts / auth failures
+          forbidden_errors = {}  # bot-blocked / method-restricted
+          current_page = ""
+          in_actionable_section = True
+
+          for line in error_lines:
+              # Only collect bullets from Errors / Timeouts sections so future
+              # lychee sections such as "## Ignored per input" are not parsed
+              # as broken links.
+              if line.startswith("## "):
+                  current_page = ""
+                  in_actionable_section = line.startswith(("## Errors", "## Timeouts"))
+                  continue
+              if not in_actionable_section:
+                  continue
+
+              # Track section headers (### Errors in /tmp/site/... or ### Timeouts in /tmp/site/...)
+              page_match = re.match(r"^### (?:Errors|Timeouts) in /tmp/site/[^/]+/(.+)", line)
+              if page_match:
+                  # Convert file path to URL path
+                  path = page_match.group(1)
+                  path = re.sub(r"/index\.html$", "/", path)
+                  current_page = f"/{path}"
+                  continue
+
+              m = re.match(r"^\* \[(\w+)\] <([^>]+)>", line)
+              if not m:
+                  continue
+              status, url = m.group(1), m.group(2)
+
+              target = forbidden_errors if status in BOT_BLOCK_STATUSES else main_errors
+              if url not in target:
+                  target[url] = {"status": status, "pages": []}
+              if current_page and current_page not in target[url]["pages"]:
+                  target[url]["pages"].append(current_page)
+
+          # ------------------------------------------------------------------
+          # Second-pass verification of bot-blocked / method-restricted URLs
+          # (403, 405, 409, 412).
+          #
+          # lychee already sends a browser User-Agent (see .lychee.toml), but some
+          # WAFs additionally gate on Accept/Accept-Language or on the HEAD method.
+          # Rather than excluding these domains outright — which silently drops a
+          # large share of the site's outbound links from any checking at all — we
+          # re-request each candidate with full browser headers and a GET.
+          #
+          # Whatever still refuses is genuinely unverifiable over HTTP, so we ask the
+          # Wayback availability API whether a snapshot exists. "Blocked, and never
+          # archived" is the state actually worth a maintainer's attention: nothing,
+          # anywhere, can confirm that link still resolves.
+          # ------------------------------------------------------------------
+          BROWSER_HEADERS = {
+              "User-Agent": (
+                  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+              ),
+              "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+              "Accept-Language": "en-US,en;q=0.9",
+          }
+
+          def recheck(url):
+              """Does this URL respond to a full browser request? -> (url, recovered)."""
+              req = urllib.request.Request(url, headers=BROWSER_HEADERS)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return url, r.status < 400
+              except urllib.error.HTTPError as e:
+                  # 429 means "slow down", not "gone". Keep 401 unverified so
+                  # auth-gated failures are never silently reported as recovered.
+                  return url, e.code < 400 or e.code == 429
+              except Exception:
+                  return url, False
+
+          # Hard ceiling on the archive pass. A single CDX query can take a minute on
+          # deep-crawled hosts, and the blocked set can run to a couple of hundred URLs;
+          # without a deadline this step would dominate the weekly job. Anything not
+          # reached in time is reported as "unknown", never as "not archived".
+          WAYBACK_DEADLINE = time.monotonic() + 8 * 60
+
+          # A link that was archived once in 2013 tells you nothing about whether it
+          # still resolves — the failure mode being hunted is rot, not non-existence.
+          # So the question asked of the archive is "when was this last successfully
+          # captured?", and anything not captured within this window is treated as
+          # possibly stale even though something was archived at some point.
+          STALE_AFTER_DAYS = 365
+
+          def wayback(url, retries=4):
+              """When was this URL last archived with a 200? -> (state, 'YYYY-MM'|None).
+
+              state is one of: fresh / stale / never / unknown.
+
+              Uses the CDX search API rather than archive.org/wayback/available, which
+              returns 429 for essentially every request. Two CDX details matter:
+              results are chronological, so `limit=1` yields the *oldest* capture —
+              exactly the wrong end — hence `limit=-1` for the newest; and the
+              statuscode filter is essential, because a host that started serving 404s
+              or a parking page keeps accumulating captures of that dead page.
+              """
+              if time.monotonic() > WAYBACK_DEADLINE:
+                  return "unknown", None
+              api = ("http://web.archive.org/cdx/search/cdx?url="
+                     + urllib.parse.quote(url, safe="")
+                     + "&limit=-1&filter=statuscode:200&fl=timestamp&output=json")
+              delay = 2.0
+              for attempt in range(retries):
+                  try:
+                      req = urllib.request.Request(api, headers={"User-Agent": BROWSER_HEADERS["User-Agent"]})
+                      # CDX can take well over 30s on deep-crawled hosts (jstor, jisc).
+                      with urllib.request.urlopen(req, timeout=60) as r:
+                          raw = r.read()
+                      rows = json.loads(raw) if raw.strip() else []
+                      if len(rows) < 2:
+                          return "never", None
+                      ts = rows[-1][0]
+                      last = datetime.strptime(ts[:8], "%Y%m%d").replace(tzinfo=timezone.utc)
+                      age = (datetime.now(timezone.utc) - last).days
+                      return ("fresh" if age <= STALE_AFTER_DAYS else "stale"), last.strftime("%Y-%m")
+                  except urllib.error.HTTPError as e:
+                      if e.code in (429, 503) and attempt < retries - 1:
+                          time.sleep(delay)
+                          delay *= 2
+                          continue
+                      return "unknown", None
+                  except Exception:
+                      if attempt < retries - 1:
+                          time.sleep(delay)
+                          delay *= 2
+                          continue
+                      return "unknown", None
+              return "unknown", None
+
+          zenodo_recovered, recovered, blocked_fresh, blocked_stale, blocked_never, blocked_untested = [], [], [], [], [], []
+          if forbidden_errors:
+              zenodo_recovered, zenodo_broken, remaining_forbidden = verify_zenodo_urls(list(forbidden_errors))
+              for zurl, zstatus in zenodo_broken.items():
+                  info = forbidden_errors.pop(zurl)
+                  main_errors[zurl] = {"status": zstatus, "pages": info["pages"]}
+              if zenodo_recovered or zenodo_broken:
+                  print(
+                      f"Zenodo API verification: {len(zenodo_recovered)} live, "
+                      f"{len(zenodo_broken)} broken (promoted to Broken links)"
+                  )
+
+              still_blocked = []
+              if remaining_forbidden:
+                  print(f"Re-checking {len(remaining_forbidden)} bot-blocked/method-restricted URLs with full browser headers...")
+                  with ThreadPoolExecutor(max_workers=8) as pool:
+                      for fut in as_completed([pool.submit(recheck, u) for u in remaining_forbidden]):
+                          url, ok = fut.result()
+                          (recovered if ok else still_blocked).append(url)
+                  print(f"  {len(recovered)} recovered, {len(still_blocked)} still blocked")
+
+              # Wayback lookups run at low concurrency: CDX tolerates a few parallel
+              # requests but individual queries can take a minute on deep-crawled
+              # hosts, so a fully serial pass would dominate the job's runtime.
+              if still_blocked:
+                  print(f"Checking Wayback (CDX) for {len(still_blocked)} blocked URLs...")
+                  buckets = {"fresh": blocked_fresh, "stale": blocked_stale,
+                             "never": blocked_never, "unknown": blocked_untested}
+                  with ThreadPoolExecutor(max_workers=5) as pool:
+                      jobs = {pool.submit(wayback, u): u for u in still_blocked}
+                      for fut in as_completed(jobs):
+                          url = jobs[fut]
+                          state, when = fut.result()
+                          buckets[state].append((url, when))
+              print(f"  {len(blocked_fresh)} archived recently, {len(blocked_stale)} last archived "
+                    f"long ago, {len(blocked_never)} never archived, "
+                    f"{len(blocked_untested)} archive check unavailable")
+
+          # Build output
+          output = "\n".join(summary_lines).rstrip()
+          output += (
+              f"\n\n> **Actionable total: {len(main_errors)} broken links.** "
+              f"The `Errors` figure above is lychee's raw per-occurrence count and is "
+              f"dominated by bot-blocking responses; see the bot-blocked section for "
+              f"how those were resolved.\n"
+          )
+          output += "\n## Broken links\n\n"
+
+          if main_errors:
+              for url, info in main_errors.items():
+                  pages = info["pages"]
+                  page_str = f" (in {pages[0]})" if len(pages) == 1 else f" (in {len(pages)} pages)"
+                  output += f"* [{info['status']}] <{url}>{page_str}\n"
+          else:
+              output += "No broken links found (excluding bot-blocked/method-restricted URLs).\n"
+
+          if forbidden_errors:
+              def with_pages(url):
+                  pages = forbidden_errors[url]["pages"]
+                  return f" (in {pages[0]})" if len(pages) == 1 else f" (in {len(pages)} pages)"
+
+              output += (
+                  f"\n## Bot-blocked / method-restricted (403/405/409/412) — {len(forbidden_errors)} URLs, re-verified\n\n"
+                  f"These refused lychee. Zenodo records/files/communities were verified via Zenodo's "
+                  f"public REST API (missing records or files are promoted to **Broken links** above); "
+                  f"remaining URLs were re-requested with full browser headers, and whatever still "
+                  f"refused was dated against its most recent successful Wayback capture — the question "
+                  f"being *when was this last known to work*, not whether it ever existed.\n\n"
+              )
+              if zenodo_recovered:
+                  output += (
+                      f"* ✅ **{len(zenodo_recovered)}** verified via the Zenodo REST API — not broken.\n"
+                  )
+              output += (
+                  f"* ✅ **{len(recovered)}** responded normally to a browser request — not broken.\n"
+                  f"* 🗄️ **{len(blocked_fresh)}** blocked, but archived within the last "
+                  f"{STALE_AFTER_DAYS} days — alive recently.\n"
+                  f"* ⚠️ **{len(blocked_stale)}** blocked, and not successfully archived for over "
+                  f"{STALE_AFTER_DAYS} days — **most likely to have rotted**.\n"
+                  f"* ⚠️ **{len(blocked_never)}** blocked and never archived — unverifiable.\n"
+              )
+              if blocked_untested:
+                  output += (
+                      f"* ❔ **{len(blocked_untested)}** blocked, and the archive lookup did not "
+                      f"return in time — status unknown this run.\n"
+                  )
+
+              if blocked_stale:
+                  output += (
+                      f"\n### ⚠️ Blocked, and stale in the archive\n\n"
+                      f"Last successful capture shown. The older that date, the more likely the "
+                      f"link is dead rather than merely defended.\n\n"
+                  )
+                  for url, when in sorted(blocked_stale, key=lambda x: (x[1] or "", x[0])):
+                      output += f"* `{when}` <{url}>{with_pages(url)}\n"
+
+              if blocked_never:
+                  output += "\n### ⚠️ Blocked, and never archived\n\n"
+                  for url, _ in sorted(blocked_never):
+                      output += f"* <{url}>{with_pages(url)}\n"
+
+              for label, bucket in (
+                  (f"🗄️ Blocked but archived recently ({len(blocked_fresh)} URLs — no action needed)",
+                   blocked_fresh),
+                  (f"❔ Blocked, archive check unavailable ({len(blocked_untested)} URLs)",
+                   blocked_untested),
+              ):
+                  if not bucket:
+                      continue
+                  output += f"\n<details>\n<summary>{label}</summary>\n\n"
+                  for url, when in sorted(bucket):
+                      output += f"* <{url}>" + (f" — last archived `{when}`\n" if when else "\n")
+                  output += "\n</details>\n"
+
+              if zenodo_recovered:
+                  output += (
+                      f"\n<details>\n<summary>✅ Verified via Zenodo REST API "
+                      f"({len(zenodo_recovered)} URLs — not broken)</summary>\n\n"
+                  )
+                  for url in sorted(zenodo_recovered):
+                      output += f"* <{url}>\n"
+                  output += "\n</details>\n"
+
+              if recovered:
+                  output += (
+                      f"\n<details>\n<summary>✅ Recovered on re-check "
+                      f"({len(recovered)} URLs — false positives)</summary>\n\n"
+                  )
+                  for url in sorted(recovered):
+                      output += f"* <{url}>\n"
+                  output += "\n</details>\n"
+
+          with open("/tmp/lychee/out.md", "w") as f:
+              f.write(output)
+          PYEOF
+
+      - name: Validate DOI links via the DOI Handle API
+        id: doi-validate
+        run: |
+          mkdir -p /tmp/lychee
+          python3 << 'PYEOF'
+          import html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+          from collections import defaultdict
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          from pathlib import Path
+
+          SITE_ROOT = Path("/tmp/site")
+          # DOI body: any non-whitespace char except quotes, angle brackets, backslash
+          # and backtick.
+          # Parens are allowed because SICI-style DOIs (e.g. 10.1016/0277-9536(95)00127-S)
+          # legitimately contain balanced parens — we strip unbalanced trailing ones below.
+          # The backtick exclusion matters because DOIs are frequently embedded in JS
+          # template literals in generated pages (`https://doi.org/10.x/y`,authors: ...).
+          # Without it the match swallows the closing backtick plus the next field name
+          # and reports a perfectly good DOI as unregistered.
+          DOI_RE = re.compile(r'https?://(?:dx\.)?doi\.org/(10\.[^\s"\'<>\\`]+)', re.I)
+          TRAIL = '.,;:]}>"\'`'
+          # bioRxiv/medRxiv preprint URLs carry a version suffix that addresses the *page*
+          # and is not part of the registered DOI: .../2020.08.13.249847v2 -> ...249847
+          PREPRINT_VER_RE = re.compile(r'^(10\.1101/.+?)v\d+$', re.I)
+
+          def balance(s):
+              """Strip trailing ')' / ']' if they are unbalanced (i.e. enclosing punctuation)."""
+              while s and s[-1] in ')]':
+                  opener = '(' if s[-1] == ')' else '['
+                  if s.count(opener) < s.count(s[-1]):
+                      s = s[:-1]
+                  else:
+                      break
+              return s
+
+          # doi -> set of source pages
+          doi_pages = defaultdict(set)
+          for page_file in SITE_ROOT.rglob("*.html"):
+              try:
+                  text = page_file.read_text(errors="ignore")
+              except Exception:
+                  continue
+              # Strip the artifact-name dir (/tmp/site/<artifact>/<path>) -> /<path>
+              rel_parts = page_file.relative_to(SITE_ROOT).parts[1:]
+              page = "/" + "/".join(rel_parts)
+              page = re.sub(r"/index\.html$", "/", page)
+              # Match .lychee.toml's exclude_path: archived newsletter issues are
+              # historical copies of sent emails and are not maintained.
+              if re.match(r"^/newsletters/\d{4}-\d{2}/", page):
+                  continue
+              for m in DOI_RE.finditer(text):
+                  # Entities survive into the captured group (SICI DOIs are written
+                  # &lt;...&gt; in HTML); decode them so the DOI matches what was minted.
+                  doi = html.unescape(m.group(1))
+                  # A URL fragment (#p-5, #sec-2) addresses part of the page, not the DOI.
+                  doi = doi.split('#', 1)[0]
+                  doi = doi.rstrip(TRAIL)
+                  doi = balance(doi)
+                  doi = doi.rstrip(TRAIL)
+                  doi = PREPRINT_VER_RE.sub(r'\1', doi)
+                  if doi:
+                      doi_pages[doi.lower()].add(page)
+
+          if not doi_pages:
+              print("No DOIs found in site")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as gh:
+                  gh.write("found=false\n")
+              sys.exit(0)
+
+          print(f"Validating {len(doi_pages)} unique DOIs via the DOI Handle API...")
+
+          # The Handle API is registry-agnostic — works for Crossref, DataCite,
+          # mEDRA, JaLC, etc. responseCode 1 = handle found, 100 = not registered.
+          # https://www.doi.org/factsheets/DOIProxy.html
+          headers = {
+              "User-Agent": "forrt-link-checker/1.0 (+https://forrt.org; mailto:info@forrt.org)",
+          }
+
+          def check(doi, retries=3):
+              # DOIs in HTML are sometimes URL-encoded (e.g. %2F for /, %28 for ().
+              # Decode first to avoid double-encoding when we hand it to the API.
+              clean = urllib.parse.unquote(doi)
+              url = "https://doi.org/api/handles/" + urllib.parse.quote(clean, safe="/")
+              delay = 1.0
+              for attempt in range(retries):
+                  req = urllib.request.Request(url, headers=headers)
+                  try:
+                      with urllib.request.urlopen(req, timeout=20) as r:
+                          data = json.load(r)
+                          return doi, data.get("responseCode"), None
+                  except urllib.error.HTTPError as e:
+                      if e.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
+                          time.sleep(delay)
+                          delay *= 2
+                          continue
+                      # 404 from the proxy means the DOI is not registered.
+                      if e.code == 404:
+                          return doi, 100, None
+                      return doi, None, f"HTTP {e.code}"
+                  except Exception as e:
+                      if attempt < retries - 1:
+                          time.sleep(delay)
+                          delay *= 2
+                          continue
+                      return doi, None, str(e)
+              return doi, None, "exhausted retries"
+
+          broken = {}
+          transient = []
+          with ThreadPoolExecutor(max_workers=6) as pool:
+              futures = {pool.submit(check, d): d for d in sorted(doi_pages)}
+              for fut in as_completed(futures):
+                  doi, code, err = fut.result()
+                  if code == 1:
+                      pass
+                  elif code == 100:
+                      broken[doi] = sorted(doi_pages[doi])
+                  else:
+                      transient.append((doi, err or code))
+
+          if transient:
+              print(f"  ({len(transient)} DOIs returned transient errors - treating as valid)")
+
+          if broken:
+              with open("/tmp/lychee/out.md", "a") as f:
+                  f.write(f"\n## Broken DOIs ({len(broken)} not registered)\n\n")
+                  f.write("These DOIs are not registered with any DOI agency (Crossref, DataCite, etc.) per the DOI Handle System — they likely contain a typo, were withdrawn, or were never minted.\n\n")
+                  for doi in sorted(broken):
+                      pages = broken[doi]
+                      page_str = f" (in {pages[0]})" if len(pages) == 1 else f" (in {len(pages)} pages)"
+                      f.write(f"* <https://doi.org/{doi}>{page_str}\n")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as gh:
+                  gh.write("found=true\n")
+              print(f"Found {len(broken)} broken DOIs")
+          else:
+              with open(os.environ["GITHUB_OUTPUT"], "a") as gh:
+                  gh.write("found=false\n")
+              print(f"All {len(doi_pages)} DOIs valid")
+          PYEOF
+
+      - name: Find publisher URLs that should use doi.org
+        id: doi-check
+        run: |
+          # Search source markdown files (excluding glossary, which is auto-generated)
+          # for direct publisher URLs that should use https://doi.org/ instead.
+          PUBLISHERS='(journals\.sagepub|tandfonline|psycnet\.apa|onlinelibrary\.wiley|link\.springer|academic\.oup|sciencedirect|jstor\.org|journals\.lww|royalsocietypublishing)\.(com|org)'
+          # Extract just file:line and the URL itself (not full line content)
+          MATCHES=$(grep -rno --include='*.md' -E \
+            "https?://[^ )\"']*(${PUBLISHERS})/[^ )\"']*(doi/|article|fulltext)[^ )\"']*" \
+            content/ --exclude-dir=content/glossary | sort -u || true)
+          if [ -n "$MATCHES" ]; then
+            COUNT=$(echo "$MATCHES" | wc -l)
+            {
+              echo ""
+              echo "## Publisher URLs that should use doi.org ($COUNT found)"
+              echo ""
+              echo "The following links point directly to publisher websites instead of using"
+              echo "\`https://doi.org/{DOI}\` format. Publishers often block automated requests,"
+              echo "making these URLs uncheckable. Please replace them with doi.org links."
+              echo "If the DOI is not visible in the URL, look it up on https://search.crossref.org"
+              echo ""
+              echo '```'
+              echo "$MATCHES"
+              echo '```'
+            } >> /tmp/lychee/out.md
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or update Link Checker Report issue
+        if: steps.lychee.outputs.exit_code != 0 || steps.doi-check.outputs.found == 'true' || steps.doi-validate.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          TITLE="Link Checker Report"
+          BODY_FILE=/tmp/lychee/out.md
+          python3 -c 'import sys; sys.path.insert(0, "scripts"); from link_check_helpers import format_limitations_section; open("/tmp/lychee/out.md", "a", encoding="utf-8").write(format_limitations_section(".lychee.toml"))'
+          EXISTING=$(gh issue list --label link-check --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            echo "Updating existing issue #$EXISTING"
+            gh issue edit "$EXISTING" --body-file "$BODY_FILE"
+            gh issue comment "$EXISTING" --body "Report refreshed by [workflow run]($RUN_URL)."
+          else
+            echo "No open link-check issue found; creating a new one"
+            gh issue create --title "$TITLE" --body-file "$BODY_FILE" --label link-check
+          fi
+
+  google-forms:
+    name: Check Google Forms
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE_TITLE: A Google Form on forrt.org has changed
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Compare the site's forms with the live Google Forms
+        id: compare
+        run: |
+          set +e
+          python3 scripts/build_google_forms.py --check 2>&1 | tee /tmp/google-forms.txt
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update the issue
+        if: steps.compare.outputs.code == '1'
+        run: |
+          {
+            echo "A Google Form shown on forrt.org no longer matches the copy the site uses. Until this is fixed, Google may discard responses sent from the site, and visitors are not told."
+            echo
+            echo '```'
+            cat /tmp/google-forms.txt
+            echo '```'
+            echo
+            echo "**To fix:** run \`python3 scripts/build_google_forms.py\` and commit the result. If it stops with an error, the site cannot reproduce the change: undo it in Google or update \`layouts/partials/google_form.html\`."
+          } > /tmp/google-forms-issue.md
+          EXISTING=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --body-file /tmp/google-forms-issue.md
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file /tmp/google-forms-issue.md --assignee LukasWallrich
+          fi
+
+      - name: Close the issue once the forms match
+        if: steps.compare.outputs.code == '0'
+        run: |
+          EXISTING=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "The site's copy matches the live forms again."
+          fi
+
+      - name: Fail the run if the comparison could not finish
+        if: steps.compare.outputs.code != '0' && steps.compare.outputs.code != '1'
+        run: exit 1

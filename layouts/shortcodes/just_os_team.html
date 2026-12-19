@@ -1,0 +1,25 @@
+{{ $imageBase := "/img/team/just_os_chatbot_team" }}
+
+<h2>The Team</h2>
+
+<ul class="jos-team">
+  {{ $members := slice
+    (dict "name" "Rink Hoekstra" "image" "rink-hoekstra.webp" "alt" "Rink Hoekstra" "description" "Associate Professor at Pedagogical and Educational Science department, University of Groningen; board member Open Science Community Groningen; co-project manager.")
+    (dict "name" "Nina Schwarzbach" "image" "nina-schwarzbach.webp" "alt" "Nina Schwarzbach" "description" "PhD candidate in psychotherapy and research methodology at University of Groningen; co-project manager.")
+    (dict "name" "Flavio Azevedo" "image" "flavio-azevedo.webp" "alt" "Flavio Azevedo" "description" "Assistant Professor of Interdisciplinary Social Science at Utrecht University (formerly Groningen); FORRT liaison.")
+    (dict "name" "Michiel van der Ree" "image" "michiel-van-der-ree.webp" "alt" "Michiel van der Ree" "description" "Consultant applied AI at Center for Information Technology, University of Groningen; programming lead.")
+    (dict "name" "Vera Heininga" "image" "vera-heininga.webp" "alt" "Vera Heininga" "description" "Assistant Professor studying psychology, psychiatry, sociology, and pedagogy; Open Science researcher.")
+    (dict "name" "Madelief van der Velden" "image" "madelief-van-der-velden.webp" "alt" "Madelief van der Velden" "description" "Research Master student with Pedagogy and Education background; student assistant.")
+    (dict "name" "Robin Hoekstra" "image" "robin-hoekstra.webp" "alt" "Robin Hoekstra" "description" "Bachelor student with Psychology and Law background; student assistant.")
+    (dict "name" "Lukas Wallrich" "image" "lukas-wallrich.webp" "alt" "Lukas Wallrich" "description" "Lecturer in Organisational Psychology at Birkbeck, University of London; FORRT Co-Director.")
+    (dict "name" "JUST-OS" "image" "just-os-mascot.webp" "alt" "JUST-OS Mascot" "description" "Jellyfish and chatbot for Open Science.")
+  }}
+
+  {{ range $members }}
+  <li>
+    <img src="{{ printf "%s/%s" $imageBase .image | relURL }}" alt="{{ .alt }}" width="96" height="96" loading="lazy">
+    <h3>{{ .name }}</h3>
+    <p>{{ .description }}</p>
+  </li>
+  {{ end }}
+</ul>

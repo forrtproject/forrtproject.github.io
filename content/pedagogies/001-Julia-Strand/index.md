@@ -3,7 +3,7 @@
 
 title: "Open and Reproducible Science walks into a classroom"
 subtitle: "Insights from teaching a course on Psychology’s Credibility Revolution"
-summary: "Julia Strand shares her *know-how*, didactics, and teaching materials for her course on Psychology’s Credibility Revolution."
+summary: "Julia Strand shares her know-how, didactics, and teaching materials for her course on Psychology’s Credibility Revolution."
 authors: ['Julia Strand']
 tags: []
 categories: []
@@ -35,8 +35,6 @@ links:
   url: https://www.youtube.com/watch?v=k4MJkLR-rvw
 - name: Course technicals
   url: https://youtu.be/vi1BxZ1MIaE
-- name: Interview (pdf)
-  url: JS-interview.pdf
 url_code: ""
 url_pdf: ""
 url_slides: ""
@@ -45,21 +43,17 @@ url_video: ""
 
 <br>
 
-Welcome to FORRT's first Pedagogy. And what better way to kickstart this initiative than hosting a researcher and educator who has been widely recognized by her peers for her outstanding course and materials on theory of Open and Reproducible Science called *Psychology’s Credibility Revolution*? 
-
-FORRT is delighted to partner up with [*Julia Strand*](https://apps.carleton.edu/curricular/psyc/jstrand/) for its first Pedagogy! 
-
 ***Check out her course announcement (and teaser!)***
 
 {{< youtube k4MJkLR-rvw >}}
 
 <br>
 
-Julia Strand is Associate Professor of Psychology at Carleton College and she teaches courses such as Introduction to Psychology, The Psychology of Spoken Words and Sensation and Perception. Julia has also recently prepared and taught a course on Psychology’s Credibility Revolution  ([link](https://docs.google.com/presentation/d/e/2PACX-1vREwmeADm5WZCBfjAKyAkzYC_cQb7xtYv6C7e_wBJx0BUhJ3lFY0WABpIb0XotJake0Xrh-CC6g1Vwy/pub?start=false&amp;loop=false&amp;delayms=99999999&slide=id.g93d3e0908d_0_316)) which excels in all aspects (e.g., content, creativity, visuals, & functionality). 
+[Julia Strand](https://apps.carleton.edu/curricular/psyc/jstrand/) is Associate Professor of Psychology at Carleton College and she teaches courses such as Introduction to Psychology, The Psychology of Spoken Words and Sensation and Perception. Julia has also recently prepared and taught a course on Psychology’s Credibility Revolution  ([link](https://docs.google.com/presentation/d/e/2PACX-1vREwmeADm5WZCBfjAKyAkzYC_cQb7xtYv6C7e_wBJx0BUhJ3lFY0WABpIb0XotJake0Xrh-CC6g1Vwy/pub?start=false&amp;loop=false&amp;delayms=99999999&slide=id.g93d3e0908d_0_316)). 
 
 FORRT has reached out to the academic community on social media to ask which questions other scholars would like Julia to answer about her teaching materials on the Psychology’s Credibility Revolution course (on both technical and non-technical spheres). Below you can find Julia’s answers to these questions. And you can also find [in this OSF repository](https://osf.io/zpb8a/) Julia’s complete teaching materials, from which everyone can learn, adapt, or repurpose.
 
-Kudos to Julia for preparing such an amazing course and many thanks to her for being so open to partner up with FORRT to share her pedagogies with the wider community. We hope this can serve as an inspiration and help scholars, instructors and educational institutions interested in integrating open and reproducible scholarship tenets in their teaching and mentoring. ![](interview.webp) 
+![Illustration of a hand holding out a microphone for an interview](interview.webp) 
 
 <br>
 
@@ -72,7 +66,7 @@ I want students to come away from this course with an appreciation for how resea
 
 2. **Could you share your thoughts on how well the students grappled with the material and assignment in this course? Do you have an impression of whether this course influenced your students’ approaches to their own research projects?**
 
-***Julia***: Students can really get into this content! I’ve found that talking about open science has a relatively low barrier to entry, even for undergrads. Although it may take time to build up enough subject area expertise to evaluate psychological theories or models, students can readily understand why misplaced incentives will affect behavior, why questionable research practices lead to findings that can’t replicate, and so on. For example, I’ll describe two studies that are intended to test the same question (i.e., studies on age-related priming conducted by [John Bargh](https://psych.unl.edu/mdodd/Psy498/BarghPrime.pdf) vs [Stéphane Doyen](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0029081)) but differ in methodology. Students then brainstorm all the reasons why the two studies may have reached different conclusions. They are incredibly thoughtful and thorough in identifying all the ways the choices that researchers make can influence the outcome of the study.
+***Julia***: Students can really get into this content! I’ve found that talking about open science has a relatively low barrier to entry, even for undergrads. Although it may take time to build up enough subject area expertise to evaluate psychological theories or models, students can readily understand why misplaced incentives will affect behavior, why questionable research practices lead to findings that can’t replicate, and so on. For example, I’ll describe two studies that are intended to test the same question (i.e., studies on age-related priming conducted by [John Bargh](https://doi.org/10.1037/0022-3514.71.2.230) vs [Stéphane Doyen](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0029081)) but differ in methodology. Students then brainstorm all the reasons why the two studies may have reached different conclusions. They are incredibly thoughtful and thorough in identifying all the ways the choices that researchers make can influence the outcome of the study.
 
 I ask my students for their impressions of how the course has changed how they engage with the literature, and they almost uniformly say they read more critically. They also regularly say (to my great delight!) that they pay much more attention to the methods sections.
 
@@ -133,13 +127,14 @@ See Julia’s response to all these technical questions in this great video she 
 * [OSF Component in Pedagogies with all Julia's course materials and assignments](https://osf.io/zpb8a/)
 * [YouTube video on technical details of her course](https://youtu.be/vi1BxZ1MIaE)
 * [Teaser for Julia’s Psychology course on “Psychology's credibility revolution](https://www.youtube.com/watch?v=k4MJkLR-rvw)
-* [The .pdf version of this page, with Julia's answers from the community's question](JS-interview.pdf)
 
 <br>
 
 ***Suggested Citation***
 
+{{< citation-card >}}
 Strand, J. (2020) Open and Reproducible Science walks into a classroom: Insights from teaching a course on Psychology’s Credibility Revolution. *FORRT Pedagogies*. https://doi.org/10.17605/OSF.IO/ZPB8A
+{{< /citation-card >}}
 
 **Team-Pedagogy Contributors**:
 ________

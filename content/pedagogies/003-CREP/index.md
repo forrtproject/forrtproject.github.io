@@ -33,8 +33,6 @@ links:
   url: https://www.youtube.com/playlist?list=PLECcejm-vUj-kOyCGXxN2TeAFTRFj1HU1 
 - name: Video Interview
   url: https://youtu.be/OLI_2UAapSc
-- name: Interview (pdf)
-  url: CREP-interview.pdf
 url_code: ""
 url_pdf: ""
 url_slides: ""
@@ -43,17 +41,15 @@ url_video: ""
 
 <br>
 
-We are back with a very special Pedagogies, this time including also the perspectives of students on learning about Open Science (OS)! We have three amazing guests: Prof. Dr. Jordan Wagge and her two outstanding undergraduate students, Jasmine Beltran and Amy Hernandez. Over the past years, Jordan has led the way in developing CREP so that it can i) accomplish much needed replications, and ii) provide tools/structure for instructors who desire to train their students in OS. In this FORRT’s Pedagogies, Jordan and her students share their experiences with CREP and their thoughts about the trials and tribulations of involving students in the process of OS. We hope that this can inspire and help many scholars wishing to incorporate more OS into their teaching, mentoring and research. 
+Jordan Wagge and two of her students, Jasmine Beltran and Amy Hernandez, talk about doing replications with CREP.
 
 <br>
 
-Jordan Wagge is a Professor of Psychology and Cognitive Science at the University of Avila (UA) and the Executive Director of CREP. Her research focuses on three areas including replication work, pedagogy, and critical work studies. She has a strong record supporting the OS movement at all levels - from her teaching philosophy, to the development of open teaching materials and resources, and the involvement of students in OS training and practice. But be sure to [learn more about Jordan from her website](https://jordanwagge.com/) (all links posted below). We are also joined by Jasmine Beltran and Amy Hernandez, Jordan’s students, who have experienced the implementation of CREP in their classrooms first hand. They discuss their perspective as a student, their challenges, and the benefits they gained through this process.
+[Jordan Wagge](https://jordanwagge.com/) is a Professor of Psychology and Cognitive Science at the University of Avila (UA) and the Executive Director of CREP. Her research focuses on three areas including replication work, pedagogy, and critical work studies. We are also joined by Jasmine Beltran and Amy Hernandez, Jordan’s students, who have experienced the implementation of CREP in their classrooms first hand. They discuss their perspective as a student, their challenges, and the benefits they gained through this process.
 
 ![A Zoom screenshot of Jasmine Beltran, Jordan Wagge and Amy Hernandez.](image1.webp)
 
 FORRT’s Team Pedagogies took the opportunity to ask Jordan, Jasmine, and Amy some questions on their journey with CREP (shoutout to the FORRT and academic Twitter community for sending so many great questions). You can watch or listen to the interview in the video or read a summary of their main points below! 
-
-***Check out the full interview here***
 
 {{< youtube OLI_2UAapSc >}}
 
@@ -62,7 +58,7 @@ FORRT’s Team Pedagogies took the opportunity to ask Jordan, Jasmine, and Amy s
 
 1. **Could you tell us a little bit about yourself and how you got involved with Open Science and, more specifically, with CREP?**
 
-**_Jordan_**: I got involved with OS pretty naturally. In graduate school, I taught Statistics and Research Methods. When I taught, I would highlight best practices and how science works. There were all these topics that I felt hypocritical teaching because I would also say “Psychologists don’t do this in practice”. It led me to ask, **why don’t we do these things in practice?** I naturally fit into the OS and transparency movement because it made sense. I got involved with CREP after it was founded. At a conference, I was seeking co-presenters on how to teach undergraduate students research methods most effectively. I wanted to know how others maximized the limited amount of time given all the learning outcomes associated with a methods course. [John Grahe](https://www.plu.edu/psychology/staff/jon-e-grahe/) responded. The angle he took is to make the course time to capitalize on a meaningful contribution to the field especially if students are already investing so much energy. At the same time, [Mark Brandt](https://www.socialsciencespace.com/author/markbrandt/) and [Hans Ijzerman](https://nias.knaw.nl/fellow/ijzerman-hans/) from Tilburg University were interested in replication efforts and began CREP. I reached out and joined from there.
+**_Jordan_**: I got involved with OS pretty naturally. In graduate school, I taught Statistics and Research Methods. When I taught, I would highlight best practices and how science works. There were all these topics that I felt hypocritical teaching because I would also say “Psychologists don’t do this in practice”. It led me to ask, **why don’t we do these things in practice?** I naturally fit into the OS and transparency movement because it made sense. I got involved with CREP after it was founded. At a conference, I was seeking co-presenters on how to teach undergraduate students research methods most effectively. I wanted to know how others maximized the limited amount of time given all the learning outcomes associated with a methods course. [John Grahe](https://orcid.org/0000-0001-6970-0863) responded. The angle he took is to make the course time to capitalize on a meaningful contribution to the field especially if students are already investing so much energy. At the same time, [Mark Brandt](https://www.socialsciencespace.com/author/markbrandt/) and [Hans Ijzerman](https://nias.knaw.nl/fellow/ijzerman-hans/) from Tilburg University were interested in replication efforts and began CREP. I reached out and joined from there.
 
 **_Jasmine_**: We’ve had Dr. Wagge as an instructor for a year now. Our Statistics course is a 2-semester course. During the first semester, we focused on doing a literature review and collecting material. This semester we are currently collecting data. We were required to engage with CREP but it’s been a fun, educational experience.
 
@@ -109,7 +105,7 @@ FORRT’s Team Pedagogies took the opportunity to ask Jordan, Jasmine, and Amy s
 
 **_Jasmine_**: I agree with the point about APA style as well as improving my ability to read scientific papers and their different sections. All students are contributing to every section of the research process, including the literature review. I believe the constant exposure to papers makes me feel **more confident in understanding scientific papers**, knowing I can write similarly... I think students need to build that confidence because nobody wants to sound stupid. By practicing in class, reading gets easier. Nobody is perfect at it, but practice helps get us there.
 
-**_Jordan_**: I originally chose one study to replicate, but now I choose a pool of studies I am willing to lead and have students vote on which one they would like to do. All students in my class write their own papers and get exposure to all parts of the process. I see CREP **as a model to implement your own learning outcomes**, those of your department, and [APA’s listed 2.0 outcomes](https://www.apa.org/ed/precollege/about/undergraduate-major). We are currently **working on a resource putting together writing assignments that would align with different learning outcomes**. Instructors can then pick and choose assignments that suit the learning outcomes of their courses or departments.
+**_Jordan_**: I originally chose one study to replicate, but now I choose a pool of studies I am willing to lead and have students vote on which one they would like to do. All students in my class write their own papers and get exposure to all parts of the process. I see CREP **as a model to implement your own learning outcomes**, those of your department, and [APA’s listed 2.0 outcomes](https://web.archive.org/web/20220120205834/https://www.apa.org/ed/precollege/about/undergraduate-major). We are currently **working on a resource putting together writing assignments that would align with different learning outcomes**. Instructors can then pick and choose assignments that suit the learning outcomes of their courses or departments.
 
 <br>
 
@@ -127,7 +123,7 @@ FORRT’s Team Pedagogies took the opportunity to ask Jordan, Jasmine, and Amy s
 
 <br>
 
-8. **What are the different ways in which instructors can incorporate the work with CREP into their teaching/mentoring (e.g., lab course, seminar, other)? Which types of incorporation work best in your opinion? Which challenges do instructors usually experience?** <br > 8a. **For you students, how was the collaboration with CREP set up? What was your role in the replication and what did you like the most? Do all students have the exact same roles, or do some students have unique roles?**
+8. **What are the different ways in which instructors can incorporate the work with CREP into their teaching/mentoring (e.g., lab course, seminar, other)? Which types of incorporation work best in your opinion? Which challenges do instructors usually experience?** **For you students, how was the collaboration with CREP set up? What was your role in the replication and what did you like the most? Do all students have the exact same roles, or do some students have unique roles?**
 
 **_Jordan_**: An instructor could implement replications with CREP in an Introductory to Psychology course up to a graduate level course. If the class is for earlier undergraduates, I recommend the instructor handling some of the ‘behind-the-scenes’ paperwork to make the process easier instead of having students be in charge of everything. Instructors could allow students to do their Master thesis on CREP replications; however, I personally ask my students to have extension hypotheses. I agree with work done by Daniel Quintana that student theses _should_ be replications ([Quintana, 2021](https://doi.org/10.1038/s41562-021-01192-8)). Instructors can do replications with CREP on a variety of topics and disciplines, although some fields like biopsychology, developmental, or certain populations (e.g., children) might be more challenging. Instructors often face timeline issues from their institution such as slow IRBs. I would recommend getting IRB approval before the semester starts. It is also important to get familiar with the projects before proposing them to students. For example, knowing which type of resources and materials the replications require and whether you, as the instructor, would have access to those in your institution. I also think it can be easier for first time instructors to implement CREP either in smaller classes or for 1-1 mentoring.
 
@@ -163,7 +159,7 @@ Regarding tips, **I don’t believe I have to be the ‘perfect’ teacher**. I 
 
 ## CREP’s resources
 
-* [CREP’s OSF page](https://osf.io/wfc6u/): The landing page for instructors who would like to start their journey with CREP. It includes CREP’s[ step-by-step directions](https://docs.google.com/document/d/1Wtv514fz-_xDgH7UdOQcxUWvB8RtdKU1SCm2G04YMEs/edit#heading=h.jyyw1x9ofb9x) and [example syllabi](https://osf.io/ey4h6/) that incorporate CREP
+* [CREP’s OSF page](https://osf.io/wfc6u/): The landing page for instructors who would like to start their journey with CREP. It includes CREP’s step-by-step directions and [example syllabi](https://osf.io/ey4h6/) that incorporate CREP
 * [CREP’s Twitter page ](https://twitter.com/CREP_psych)
 * [Jordan Wagge’s Website](https://jordanwagge.com/): more information about Jordan and her Replication & Open Science Lab (ROSE)
 * Read more about Jordan’s thoughts on CREP from her interview given to Avila University: [Helping students become better scientists through authentic research](https://www.avila.edu/2022/05/18/helping-students-become-better-scientists-through-authentic-research/)
@@ -175,7 +171,9 @@ Regarding tips, **I don’t believe I have to be the ‘perfect’ teacher**. I 
 
 ## Suggested citation
 
-Wagge, J., Beltran, J., & Hernandez, A. (2023). *Open Science education through student participation: Integrating replication training into the classroom.* FORRT Pedagogies. [https://doi.org/10.17605/OSF.IO/4JRFA](https://doi.org/10.17605/OSF.IO/4JRFA) 
+{{< citation-card >}}
+Wagge, J., Beltran, J., & Hernandez, A. (2023). *Open Science education through student participation: Integrating replication training into the classroom.* FORRT Pedagogies. [https://doi.org/10.17605/OSF.IO/4JRFA](https://doi.org/10.17605/OSF.IO/4JRFA)
+{{< /citation-card >}}
 
 <br>
 

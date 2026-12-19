@@ -1,0 +1,237 @@
+{{/* One cluster block (used on /clusters/ and /clusters/cluster-N/). Expects dict: cluster, ci, colors, marks;
+     link true (on /clusters/) makes the heading a link to the cluster's own page; own true (on the cluster's own
+     page, whose head, clusters/hero.html, already shows the name, description and counts) heads the block
+     "Sub-clusters" and leaves those out. */}}
+{{ $cluster := .cluster }}
+{{ $ci := .ci }}
+{{ $colors := .colors }}
+{{ $cid := printf "cluster-%d" (int $cluster.number) }}
+{{ $color := index $colors (mod $ci (len $colors)) }}
+{{ $totalPubs := 0 }}{{ range $cluster.sub_clusters }}{{ $totalPubs = add $totalPubs (len .publications) }}{{ end }}
+
+{{/* Featured resources: check if this cluster has any */}}
+{{ $featuredEnabled := site.Params.enable_featured_resources }}
+{{ $featuredData := false }}
+{{ if $featuredEnabled }}
+  {{ with hugo.Data.featured_resources }}
+    {{ $key := printf "%d" (int $cluster.number) }}
+    {{ with index .clusters $key }}
+      {{ $featuredData = . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $hasFeatured := and $featuredEnabled $featuredData }}
+
+{{/* Teaching-material sets for this cluster, keyed by sub-cluster slug (keys validated in lesson_plans.html) */}}
+{{ $lpSets := index (partialCached "clusters/lesson_plans.html" "lesson-plans") (printf "%d" (int $cluster.number)) | default dict }}
+{{ $lpLabel := "Has teaching materials" }}
+{{ $mark := "var(--soft)" }}{{ with .marks }}{{ $mark = index . (mod $ci (len .)) }}{{ end }}
+<section id="{{ $cid }}" class="cluster-section cluster-section--cluster{{ if .own }} cluster-section--own{{ end }}" style="background-color: {{ $color | safeCSS }}; --c: {{ $mark | safeCSS }};"{{ if $lpSets }} data-lp{{ end }}>
+  <div class="cluster-header">
+    {{ if .own }}
+    <h2 class="cluster-title">Sub-clusters</h2>
+    {{ else }}
+    <h2 class="cluster-title">
+      <span class="cluster-number">{{ (int $cluster.number) }}</span>
+      {{ if .link }}<a href="{{ printf "/clusters/cluster-%d/" (int $cluster.number) | relURL }}">{{ $cluster.name }}</a>{{ else }}{{ $cluster.name }}{{ end }}
+    </h2>
+    <span class="cluster-stats">{{ len $cluster.sub_clusters }} sub-clusters &middot; {{ $totalPubs }} references{{ with len $lpSets }} &middot; <span class="lp-dot" aria-hidden="true"></span> {{ . }} with teaching materials{{ end }}</span>
+    {{ end }}
+    <button class="acc-toggle-all" data-cluster="{{ $cid }}">Expand all</button>
+  </div>
+
+  {{ if and $cluster.description (not .own) }}
+  <p class="cluster-description">{{ $cluster.description }}</p>
+  {{ end }}
+
+  {{ if gt (len $cluster.sub_clusters) 0 }}
+  <div class="acc-list" id="content-{{ $cid }}">
+
+    {{/* Featured / Recommended accordion section */}}
+    {{ if $hasFeatured }}
+    {{ $fid := printf "c%d-featured" (int $cluster.number) }}
+    <div class="acc-section" id="{{ $fid }}">
+      <div class="acc-header acc-header--rec">
+        <span class="acc-chevron acc-open" aria-hidden="true">&#9656;</span>
+        <span class="acc-label"><button type="button" class="acc-trigger" aria-expanded="true">Recommended</button></span>
+        <span class="acc-count" data-total="{{ len $featuredData }}">{{ len $featuredData }} {{ cond (eq (len $featuredData) 1) "reference" "references" }}</span>
+      </div>
+      <div class="acc-body">
+        {{ partial "clusters/featured_cards.html" (dict "resources" $featuredData "cluster_number" (int $cluster.number)) }}
+      </div>
+    </div>
+    {{ end }}
+
+    {{ range $si, $sc := $cluster.sub_clusters }}
+    {{/* Stable, human-readable anchor slug derived from the name (not the array index), so shared links survive reordering. */}}
+    {{ $slug := partial "clusters/sc_slug.html" $sc.name }}
+    {{ $scid := printf "c%d-%s" (int $cluster.number) $slug }}
+    {{ $lp := index $lpSets $slug }}
+    <div class="acc-section" id="{{ $scid }}"{{ if $lp }} data-lp{{ end }}>
+      <div class="acc-header">
+        <span class="acc-chevron" aria-hidden="true">&#9656;</span>
+        <h3 class="acc-label"><button type="button" class="acc-trigger" aria-expanded="false">{{ $sc.name }}</button>{{ if $lp }}<span class="lp-dot" role="img" title="{{ $lpLabel }}" aria-label="{{ $lpLabel }}"></span>{{ end }}</h3>
+        <span class="acc-count" data-total="{{ len $sc.publications }}">{{ len $sc.publications }} {{ cond (eq (len $sc.publications) 1) "reference" "references" }}</span>
+        <button type="button" class="acc-copy-link" data-anchor="{{ $scid }}" aria-label="Copy link to this sub-cluster" title="Copy link to this sub-cluster">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1-1a3 3 0 014.25 4.25l-1 1M9 11.5l-1 1a3 3 0 01-4.25-4.25l1-1"/></svg>
+        </button>
+      </div>
+      <div class="acc-body acc-collapsed">
+
+        {{ if $sc.description }}
+        <p class="sc-description">{{ $sc.description }}</p>
+        {{ end }}
+
+        {{ range $lp }}
+        {{/* Teaching materials, one strip per set: one chip per file label, one link per format */}}
+        {{ $files := .files }}
+        <aside class="lp-strip" aria-label="Teaching materials: {{ .title }}">
+          <span class="lp-strip__label">Teaching materials{{ with .heading }}: <span class="lp-strip__heading">{{ . }}</span>{{ end }}</span>
+          <div class="lp-strip__chips">
+            {{ $labels := slice }}
+            {{ range $files }}{{ if not (in $labels .label) }}{{ $labels = $labels | append .label }}{{ end }}{{ end }}
+            {{ range $label := $labels }}
+            <span class="lp-chip">{{ $label }} <span class="lp-chip__formats">(
+              {{- range $fi, $f := where $files "label" $label -}}
+              {{- if $fi }} &middot; {{ end -}}
+              <a href="{{ $f.url }}" aria-label="{{ $label }} ({{ $f.format }})">{{ $f.format }}</a>
+              {{- end -}}
+            )</span></span>
+            {{ end }}
+          </div>
+          <p class="lp-strip__meta">
+            {{ with .creators }}By {{ delimit . ", " " and " }} &middot; {{ end }}
+            {{- with .reviewers }}reviewed by {{ delimit . ", " " and " }} &middot; {{ end }}
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener license">CC BY-NC-SA 4.0</a> &middot;
+            <a href="{{ .record }}" target="_blank" rel="noopener">Zenodo record</a>{{ with .doi }} (<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">doi:{{ . }}</a>){{ end }}
+          </p>
+        </aside>
+        {{ end }}
+
+        {{ if $sc.publications }}
+        {{ $pubCards := hugo.Data.pub_cards }}
+        <div class="fr-cards-list">
+          {{ range $pi, $pub := $sc.publications }}
+          {{ $card := false }}
+          {{ if and .doi $pubCards }}{{ $card = index $pubCards .doi }}{{ end }}
+          {{ if $card }}
+          {{ $recs := $card.recommendations }}
+          {{ $hasRecs := and $featuredEnabled $recs (gt (len $recs) 0) }}
+
+          {{ if $hasRecs }}
+          {{/* Recommended: side-by-side card with testimonial */}}
+          <div class="fr-card"
+               data-doi="{{ .doi }}"
+               data-focus="{{ $card.focus }}" data-type="{{ $card.resource_type }}"
+               data-specificity="{{ cond (eq $card.specificity "Narrow") "narrow" "broad" }}">
+            <div class="fr-resource">
+              {{ partial "clusters/card_head.html" (dict "focus" $card.focus "type" $card.resource_type "title" $card.title "doi" .doi "cls" "fr") }}
+              {{ with $card.summary }}<div class="fr-summary">{{ . }}</div>{{ end }}
+              <div class="fr-actions">
+                <button type="button" class="fr-ref-trigger" data-doi="{{ .doi }}" aria-haspopup="dialog" aria-label="Reference for {{ $card.short_ref }}">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 5h6M5 8h6M5 11h3"/></svg>
+                  {{ $card.short_ref }}
+                </button>
+                <button class="fr-bookmark-btn" data-doi="{{ .doi }}">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h10v13l-5-3.5L3 15V2z"/></svg>
+                  <span>Save</span>
+                </button>
+              </div>
+            </div>
+            <div class="fr-testimonial">
+              <div class="fr-rec-label">Recommended by</div>
+              {{ $carouselId := printf "%s-p%d" $scid $pi }}
+              <div class="fr-carousel" data-carousel="{{ $carouselId }}">
+                <div class="fr-carousel-track">
+                  {{ range $recs }}
+                  <div class="fr-carousel-slide">
+                    <div class="fr-rec-header">
+                      {{ if .photo }}
+                      <img class="avatar-photo" src="{{ .photo }}" alt="{{ .name }}">
+                      {{ else }}
+                      <span class="avatar avatar-sm avatar-1">{{ substr .name 0 1 }}</span>
+                      {{ end }}
+                      <div>
+                        <div class="fr-rec-name">{{ .name }}</div>
+                        {{ with .title }}<div class="fr-rec-bio">{{ . }}</div>{{ end }}
+                      </div>
+                    </div>
+                    {{ with .text }}<div class="fr-rec-text">"{{ . }}"</div>{{ end }}
+                  </div>
+                  {{ end }}
+                </div>
+              </div>
+              <div class="fr-carousel-nav{{ if eq (len $recs) 1 }} single{{ end }}" data-nav="{{ $carouselId }}">
+                {{ range $di, $_ := $recs }}
+                <button class="fr-carousel-dot{{ if eq $di 0 }} active{{ end }}" data-idx="{{ $di }}"></button>
+                {{ end }}
+                {{ if gt (len $recs) 1 }}
+                <div class="fr-carousel-arrows">
+                  <button class="fr-carousel-arrow" data-dir="-1">&larr;</button>
+                  <button class="fr-carousel-arrow" data-dir="1">&rarr;</button>
+                </div>
+                {{ end }}
+              </div>
+            </div>
+          </div>
+
+          {{ else }}
+          {{/* Regular compact card */}}
+          <div class="fc-card" data-doi="{{ .doi }}"
+               data-focus="{{ $card.focus }}" data-type="{{ $card.resource_type }}"
+               data-specificity="{{ cond (eq $card.specificity "Narrow") "narrow" "broad" }}">
+            <div class="fc-body">
+              {{ partial "clusters/card_head.html" (dict "focus" $card.focus "type" $card.resource_type "title" $card.title "doi" .doi "cls" "fc") }}
+              {{ with $card.summary }}
+              <div class="fc-summary">{{ . }}</div>
+              {{ end }}
+              <div class="fc-actions">
+                <button type="button" class="fr-ref-trigger" data-doi="{{ .doi }}" aria-haspopup="dialog" aria-label="Reference for {{ $card.short_ref }}">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 5h6M5 8h6M5 11h3"/></svg>
+                  {{ $card.short_ref }}
+                </button>
+                <button class="fr-bookmark-btn" data-doi="{{ .doi }}">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h10v13l-5-3.5L3 15V2z"/></svg>
+                  <span>Save</span>
+                </button>
+                <button class="fc-vote-btn" data-doi="{{ .doi }}">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 14H3a1 1 0 01-1-1V8a1 1 0 011-1h2m0 7V7m0 7h6.28a2 2 0 001.94-1.52l1.07-4.28A1 1 0 0014.32 7H10.5l.64-3.18a1.26 1.26 0 00-1.22-1.52h-.17a1 1 0 00-.85.47L5 7"/></svg>
+                  <span class="fc-vote-count">{{ with $card.vote_base }}{{ . }}{{ else }}0{{ end }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          {{ end }}
+
+          {{ else }}
+          {{/* Fallback: plain reference for publications without enriched data */}}
+          <div class="fc-card publication-item" {{ if .doi }}data-doi="{{ .doi }}"{{ end }}>
+            <div class="fc-body">
+              <div class="fc-summary" style="-webkit-line-clamp:unset;">
+                {{ $ref := .apa }}
+                {{ $ref = replaceRE `\s*https?://(?:dx\.)?doi\.org/\S+` "" $ref }}
+                {{ $ref = replaceRE `\s+$` "" $ref }}
+                {{ $ref = replaceRE `<script[^>]*>.*?</script>` "" $ref }}
+                {{ $ref = replaceRE `<iframe[^>]*>.*?</iframe>` "" $ref }}
+                {{ $ref = replaceRE `(https?://(?:[^\s<()\[\]]|\([^\s<()]*\)|\[[^\s<\[\]]*\])*(?:\([^\s<()]*\)|\[[^\s<\[\]]*\]|[^\s<()\[\].,;:!?]))` `<a href="$1" target="_blank" rel="noopener">$1</a>` $ref }}
+                {{ $ref | safeHTML }}
+                {{ if .doi }}
+                  {{ $doiURL := printf "https://doi.org/%s" .doi }}
+                  <a href="{{ $doiURL }}" target="_blank" rel="noopener">{{ $doiURL }}</a>
+                {{ end }}
+              </div>
+            </div>
+          </div>
+          {{ end }}
+          {{ end }}
+        </div>
+        {{ else }}
+        <p class="text-muted"><em>No publications listed for this sub-cluster yet.</em></p>
+        {{ end }}
+
+      </div>
+    </div>
+    {{ end }}
+  </div>
+  {{ end }}
+</section>

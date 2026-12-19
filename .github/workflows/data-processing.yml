@@ -5,28 +5,48 @@ name: Data Processing
 # Purpose: Automated data fetching and processing for FORRT website content
 # 
 # Triggers:
-# - Weekly on Sundays at midnight UTC (scheduled)
-# - Manual trigger via GitHub Actions UI (workflow_dispatch)
-# 
-# Data Sources Processed:
-# 1. Curated Resources (Python script)
-# 3. Google Analytics data (Python script)
-# 4. Contributor analysis (R script) - Monthly only
-# 
+# - Scheduled: daily at midnight UTC. On scheduled runs some steps run less often:
+#   contributor analysis and the GA data PR on the 1st of the month.
+# - Manual (workflow_dispatch): skips the 1st-of-month guards, so those steps run too.
+#   GA data is downloaded only if `regenerate_ga` is set; glossary terms are regenerated
+#   (and a PR opened) only if `regenerate_glossary` is set.
+#
+# Data sources processed:
+# 1. Curated resources, featured resources and Get Involved data (Python)
+# 2. Glossary references and APA lookup (Node.js, Python); glossary terms on request
+# 3. Tenzing contributor data (Python)
+# 4. Google Analytics data (Python)
+# 5. FReD citation (Python)
+# 6. Google Scholar citations (Python)
+# 7. Contributor analysis (R) - monthly
+# 8. Newsletter archive from EmailOctopus (Python)
+# 9. Community map locations from ORCID & OpenAlex (Python)
+#
 # Outputs:
-# - Updated JSON data files in data/ directory
-# - Static copies in static/data/ for client-side access
-# - Automated PRs for contributor analysis (monthly)
-# 
+# - On main, `data-artifact`, which deploy.yaml unpacks before Hugo builds
+# - On other refs, `data-artifact-preview`, for testing without production publishing
+# - On main, a commit of the generated files to the build-resources branch
+# - PRs for GA data (monthly) and glossary regeneration (on request)
+#
 # The processed data is used throughout the Hugo website for dynamic content.
 
 on:
   schedule:
-    - cron: '0 0 * * 0'  # Weekly on Sundays at Midnight UTC
+    - cron: '0 0 * * *'  # Daily at Midnight UTC
   workflow_dispatch:
     inputs:
+      skip_deploy:
+        description: 'Skip triggering deploy after processing'
+        required: false
+        type: boolean
+        default: false
       regenerate_glossary:
         description: 'Regenerate glossary files (only use when glossary sources are stable)'
+        required: false
+        type: boolean
+        default: false
+      regenerate_ga:
+        description: 'Regenerate Google Analytics data'
         required: false
         type: boolean
         default: false
@@ -34,10 +54,11 @@ on:
 jobs:
   process-data:
     name: Process Data
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
+      issues: write
     env:
       PYTHON_VERSION: "3.11"
     steps:
@@ -46,8 +67,12 @@ jobs:
       # Repository Setup
       #================
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         # Checkout the repository code to the runner environment
+        with:
+          # Full history: the generators read per-file commit dates to bootstrap
+          # `lastmod` and artifact freshness; shallow clones report HEAD for every file.
+          fetch-depth: 0
 
       #======================
       # Workflow Configuration
@@ -82,60 +107,10 @@ jobs:
       # Install Python 3.11 for running scripts
       #========================================
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: 'pip'
-
-      #========================================
-      # Setup r2u for fast R package installation
-      #========================================
-      - name: Setup r2u
-        uses: eddelbuettel/github-actions/r2u-setup@master
-
-      #========================================
-      # Install Pandoc for rendering R Markdown documents
-      #========================================
-      - uses: r-lib/actions/setup-pandoc@v2
-
-      #========================================
-      # Install R packages for contributor analysis and visualization
-      #========================================
-      - name: Install tenzing R dependencies
-        run: Rscript -e 'install.packages(c("rmarkdown","ggplot2", "readxl", "dplyr", "googlesheets4", "stringr", "gridExtra", "glue", "tidygraph", "ggraph", "igraph", "visNetwork"))'
-
-      #==============================
-      # Contributor Analysis (Monthly)
-      #==============================
-      #========================================
-      # Generate contributor analysis reports and network visualizations
-      #========================================
-      - name: Run Contributor Analysis
-        if: steps.monthly-run.outputs.is_monthly == 'true'
-        continue-on-error: true  # Continue even if this step fails
-        run: |
-          echo "🚀 Running Contributor Analysis..."
-          
-          # Clean old files from content/contributor-analysis and partials
-          rm -rf content/contributor-analysis/*.png content/contributor-analysis/*.html content/contributor-analysis/htmlwidgets_libs
-          rm -f layouts/partials/network-graph.html
-          
-          # Run index.Rmd to generate contributor analysis content and plots
-          echo "📊 Rendering contributor analysis..."
-          Rscript -e "rmarkdown::render('content/contributor-analysis/index.Rmd')"
-          
-          # Run network-graph.Rmd to generate interactive network visualization
-          echo "🕸️ Rendering network visualization..."
-          Rscript -e "rmarkdown::render('content/contributor-analysis/network-graph.Rmd')"
-          
-          # Move generated HTML file to layouts/partials
-          echo "📁 Moving network graph to partials..."
-          mv content/contributor-analysis/network-graph.html layouts/partials/
-          
-          # Clean up HTML artifacts from index.md if any
-          sed -i.bak -e '/^```{=html}$/d' -e '/^```$/d' content/contributor-analysis/index.md && rm content/contributor-analysis/index.md.bak
-          
-          echo "✅ Contributor analysis complete"
 
       #=======================
       # Tenzing Data Processing
@@ -146,19 +121,257 @@ jobs:
       - name: Install Python dependencies
         run: python3 -m pip install -r ./requirements.txt
 
-        
+
+      #========================================
+      # Process contributor data using Tenzing script
+      # Must run before Contributor Analysis, which reads contributors_cache.csv
+      #========================================
+      - name: Run Tenzing script
+        id: tenzing-script
+        continue-on-error: true  # Continue even if this step fails
+        run: python3 scripts/forrt_contribs/tenzing.py
+        env:
+          GSHEET_CREDENTIALS: ${{ secrets.GSHEET_CREDENTIALS }}
+
+      #========================================
+      # Check for Tenzing failures and create issue if needed
+      #========================================
+      - name: Check Tenzing failures and create issue
+        if: always()  # Run even if previous step failed
+        continue-on-error: true  # Don't fail the workflow if issue creation fails
+        run: python3 scripts/forrt_contribs/create_failure_issue.py
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      #==============================
+      # Contributor Analysis (Monthly)
+      #==============================
+      #========================================
+      # Setup r2u for fast R package installation
+      #========================================
+      - name: Setup r2u
+        if: steps.monthly-run.outputs.is_monthly == 'true'
+        uses: eddelbuettel/github-actions/r-ci@master
+
+      #========================================
+      # Install Pandoc for rendering R Markdown documents
+      #========================================
+      - name: Setup Pandoc
+        if: steps.monthly-run.outputs.is_monthly == 'true'
+        uses: r-lib/actions/setup-pandoc@v2
+
+      #========================================
+      # Install R packages for contributor analysis and visualization
+      #========================================
+      - name: Install R dependencies
+        if: steps.monthly-run.outputs.is_monthly == 'true'
+        run: Rscript -e 'install.packages(c("rmarkdown", "ggplot2", "dplyr", "tidyr", "readr", "googlesheets4", "stringr", "here", "sysfonts", "showtext", "treemapify", "igraph", "visNetwork"))'
+
+      #========================================
+      # Generate contributor analysis reports and network visualizations
+      # Reads from contributors_cache.csv generated by Tenzing script above
+      #========================================
+      - name: Run Contributor Analysis
+        id: contributor-analysis
+        if: steps.monthly-run.outputs.is_monthly == 'true'
+        continue-on-error: true  # Continue even if this step fails
+        run: |
+          echo "🚀 Running Contributor Analysis..."
+
+          # Clean old files from content/contributor-analysis and partials
+          rm -rf content/contributor-analysis/*.png content/contributor-analysis/*.html content/contributor-analysis/htmlwidgets_libs
+          rm -f static/partials/network-graph.html
+
+          # Run index.Rmd to generate contributor analysis content and plots
+          echo "📊 Rendering contributor analysis..."
+          Rscript -e "rmarkdown::render('content/contributor-analysis/index.Rmd')"
+
+          # Run network-graph.Rmd to generate interactive network visualization
+          echo "🕸️ Rendering network visualization..."
+          Rscript -e "rmarkdown::render('content/contributor-analysis/network-graph.Rmd')"
+
+          # Move generated HTML file to static/partials (served via iframe)
+          echo "📁 Moving network graph to static/partials..."
+          mv content/contributor-analysis/network-graph.html static/partials/
+
+      #========================================
+      # Keep the latest analysis when it was not regenerated (or regeneration failed).
+      # The checkout's committed copy is older and would otherwise replace it in the
+      # artifact and on build-resources.
+      #========================================
+      - name: Restore latest contributor analysis
+        if: steps.contributor-analysis.outcome != 'success'
+        continue-on-error: true
+        run: |
+          git fetch origin +refs/heads/build-resources:refs/remotes/origin/build-resources
+          git restore --source=origin/build-resources --worktree -- \
+            content/contributor-analysis/index.md \
+            'content/contributor-analysis/*.png' \
+            static/partials/network-graph.html
+
+      #========================================
+      # Setup Node.js for bibliography processing
+      #========================================
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: bibtex_to_apa/package-lock.json
+      #========================================
+      # Install Node.js dependencies for bibliography processing
+      #========================================
+      - name: Install Node.js dependencies
+        run: |
+          cd bibtex_to_apa
+          npm install
+
       #========================================
       # Process contributor data using Tenzing script
       #========================================
       - name: Run Tenzing script
         continue-on-error: true  # Continue even if this step fails
         run: python3 scripts/forrt_contribs/tenzing.py
+        env:
+          GSHEET_CREDENTIALS: ${{ secrets.GSHEET_CREDENTIALS }}
+
+      #========================================
+      # Build Community Map data from contributor ORCIDs (ORCID Public API, OpenAlex, ROR)
+      # Restores the previous 90-day lookup cache from build-resources so daily runs only query
+      # new or stale ORCIDs and keep previous data if external APIs are temporarily unavailable.
+      #========================================
+      - name: Restore previous community map cache
+        continue-on-error: true
+        run: |
+          git fetch origin +refs/heads/build-resources:refs/remotes/origin/build-resources || true
+          git archive origin/build-resources scripts/forrt_contribs/community_map_cache.json | tar -x || true
+          git archive origin/build-resources data/community_map.json | tar -x || true
+
+      - name: Build Community Map data
+        id: community-map
+        run: python3 scripts/build_community_map.py
+
+      #========================================
+      # Build featured resources data from recommendations + publications
+      #========================================
+      - name: Build Featured Resources data
+        id: featured-resources
+        continue-on-error: true  # Continue even if this step fails
+        run: python3 scripts/build_featured_data.py
+
+      #========================================
+      # Build Get Involved projects list from the published Google Sheet
+      # Falls back to scripts/get_involved/projects.csv if the sheet is unreachable
+      #========================================
+      - name: Build Get Involved data
+        id: get-involved
+        continue-on-error: true
+        run: python3 scripts/build_get_involved.py
+
+      #========================================
+      # Build the Open Research Games Portal list from the published games sheet
+      # Leaves the committed data/open_research_games.json as it is if the sheet is unreadable
+      #========================================
+      - name: Build Open Research Games Portal data
+        id: games-portal
+        continue-on-error: true
+        run: python3 scripts/build_games_portal.py
+
+      #========================================
+      # Build the Nowhere Lab member map data from its Google Sheet
+      # Restores the previous static/data/nowherelab_members.json from build-resources first
+      # so a sheet outage keeps the last published counts instead of rolling back to the seed.
+      #========================================
+      - name: Restore previous Nowhere Lab map data
+        continue-on-error: true
+        run: |
+          git fetch origin +refs/heads/build-resources:refs/remotes/origin/build-resources || true
+          git archive origin/build-resources static/data/nowherelab_members.json | tar -x || true
+
+      - name: Build Nowhere Lab map data
+        id: nowherelab-map
+        continue-on-error: true
+        run: python3 scripts/build_nowherelab_map.py
+
+      #========================================
+      # Build the Lesson Plans activity cards from the protected reviewed tab
+      # Restores the previous build-resources copy first so sheet outages do not
+      # fall back to an older committed copy.
+      #========================================
+      - name: Restore previous lesson activities data
+        continue-on-error: true
+        run: |
+          git fetch origin +refs/heads/build-resources:refs/remotes/origin/build-resources || true
+          git archive origin/build-resources data/lesson_activities.json | tar -x || true
+
+      - name: Build Lesson Activities data
+        id: lesson-activities
+        continue-on-error: true
+        run: python3 scripts/build_lesson_activities.py
+
+      #========================================
+      # Archive newsletter issues sent through EmailOctopus
+      # Restores the earlier archive from build-resources first, so issues and
+      # images already copied survive API outages; the script only adds new
+      # issues and leaves the archive as it is when the API is unavailable.
+      #========================================
+      - name: Restore previous newsletter archive
+        continue-on-error: true
+        run: |
+          git fetch origin +refs/heads/build-resources:refs/remotes/origin/build-resources || true
+          git archive origin/build-resources data/newsletters.json | tar -x || true
+          git archive origin/build-resources static/newsletters | tar -x || true
+          if [ -f data/newsletters.json ]; then
+            echo "✅ Previous newsletter archive: $(grep -c '"id"' data/newsletters.json) issues"
+          else
+            echo "⚠️ No previous newsletter archive on build-resources; the script starts afresh"
+          fi
+
+      - name: Sync newsletter archive
+        id: newsletters
+        continue-on-error: true
+        env:
+          EMAILOCTOPUS_API_KEY: ${{ secrets.EMAILOCTOPUS_API_KEY }}
+        run: python3 scripts/sync_newsletters.py
+
+      #========================================
+      # Fetch the previous generated curated resources from the build-resources
+      # branch, so unchanged entries keep their lastmod date.
+      # If the branch or the extraction is unavailable, the directory stays
+      # absent and resource.py falls back to the seed copy in the checkout --
+      # which silently re-dates every drifted resource on every run, so the
+      # step logs the file count to make that fallback visible in the log.
+      #========================================
+      - name: Fetch previous curated resources state
+        id: previous-curated-resources
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/previous-generated
+          # Explicit refspec: actions/checkout may configure a narrow
+          # remote.origin.fetch, in which case a bare `git fetch origin
+          # build-resources` updates FETCH_HEAD without creating the
+          # origin/build-resources tracking ref that git archive needs.
+          git fetch origin +refs/heads/build-resources:refs/remotes/origin/build-resources || true
+          git archive origin/build-resources content/curated_resources \
+            | tar -x -C /tmp/previous-generated || true
+
+          PREV_DIR=/tmp/previous-generated/content/curated_resources
+          if [ -d "$PREV_DIR" ]; then
+            echo "✅ Previous curated resources: $(find "$PREV_DIR" -name '*.md' | wc -l) files"
+          else
+            echo "⚠️ build-resources state unavailable - falling back to the"
+            echo "   seed copy in this checkout. Resources that have drifted"
+            echo "   from the seed will be stamped with today's date."
+          fi
 
       #========================================
       # Process and organize curated resources data
       #========================================
       - name: Run Curated Resources script
+        id: curated-resources
         continue-on-error: true  # Continue even if this step fails
+        env:
+          CURATED_PREVIOUS_DIR: /tmp/previous-generated/content/curated_resources
         run: python3 content/resources/resource.py
         # Execute the curated resources script that processes and organizes resource data
 
@@ -166,6 +379,7 @@ jobs:
       # Move Tenzing output to content directory and validate
       #========================================
       - name: Move and validate Tenzing output
+        id: tenzing-output
         continue-on-error: true  # Continue even if this step fails
         run: |
           mv scripts/forrt_contribs/tenzing.md content/contributors/tenzing.md
@@ -178,6 +392,7 @@ jobs:
       # Validate that curated resources files available under content/curated_resources
       #========================================
       - name: Validate curated resources
+        id: validate-resources
         continue-on-error: true  # Continue even if this step fails
         run: |
           for file in content/curated_resources/*; do
@@ -188,19 +403,98 @@ jobs:
           done
 
       #========================================
+      # Generate APA lookup from bibliography
+      #========================================
+      - name: Generate APA lookup
+        continue-on-error: true  # Continue even if this step fails
+        run: |
+          cd bibtex_to_apa
+          node bibtex_to_apa.js -o '../content/glossary/apa_lookup.json'
+
+      #========================================
+      # Enrich cited DOIs with Open Access status and repository links (OpenAlex / Unpaywall)
+      # Restores the previous cache from build-resources so the 90-day cache persists across runs.
+      #========================================
+      - name: Restore previous citation OA cache
+        continue-on-error: true
+        run: |
+          git fetch origin +refs/heads/build-resources:refs/remotes/origin/build-resources || true
+          git archive origin/build-resources data/citation_oa.json | tar -x || true
+
+      - name: Enrich citation open-access metadata
+        continue-on-error: true  # Continue even if external OA APIs are unavailable
+        run: python3 scripts/enrich_citation_oa.py
+
+      #========================================
       # Process and generate glossary files
       #========================================
       - name: Run Glossary Generation script
+        id: glossary-generation
         if: github.event.inputs.regenerate_glossary == 'true'
         continue-on-error: true  # Continue even if this step fails
         run: python3 content/glossary/_create_glossaries.py
         # Execute the glossary script that generates glossary markdown files
 
       #========================================
+      # Regenerate the glossary reference list page from the term files, so it
+      # lists the references the terms cite and links back to those terms.
+      #========================================
+      - name: Build glossary reference list
+        continue-on-error: true  # Continue even if this step fails
+        run: python3 content/glossary/_build_references.py
+
+      - name: Check for missing references
+        if: always()
+        run: |
+          if [ -f "content/glossary/missing_references.txt" ]; then
+            echo "Missing references found:"
+            cat content/glossary/missing_references.txt
+            # Optionally fail the workflow or create an issue
+          else
+            echo "All references resolved successfully"
+          fi
+
+      #=======================================================
+      # Create a pull request for glossary updates when regenerated
+      #=======================================================
+      - name: Create PR for glossary updates
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.regenerate_glossary == 'true'
+        continue-on-error: true  # Continue even if this step fails
+        run: |
+          echo "=== Creating PR for glossary updates ==="
+
+          if [ -z "$(git status --porcelain -- content/glossary)" ]; then
+            echo "ℹ️ No glossary changes detected"
+            exit 0
+          fi
+
+          BRANCH_NAME="glossary-update-$(date +%Y%m%d-%H%M%S)"
+          git checkout -b "$BRANCH_NAME"
+
+          git add content/glossary/
+          git commit -m "Update glossary entries - $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+
+          git push -u origin "$BRANCH_NAME"
+
+          gh pr create \
+            --title "📘 Glossary update - $(date '+%Y-%m-%d')" \
+            --body "Automated glossary update generated on $(date -u +'%Y-%m-%d %H:%M:%S UTC'). Files changed: content/glossary/" \
+            --base main \
+            --head "$BRANCH_NAME"
+          echo "✅ PR created for glossary updates"
+        env:
+          GITHUB_TOKEN: ${{ secrets.FORRT_PAT }}
+          GH_TOKEN: ${{ secrets.FORRT_PAT }}
+
+      #========================================
       # Download Google Analytics data and validate
       #========================================
       - name: Download GA Data
+        id: ga-data
         continue-on-error: true  # Continue even if this step fails
+        if: |
+          github.event_name == 'schedule' || 
+          github.event.inputs.regenerate_ga == 'true'
         env:
           GA_API_CREDENTIALS: ${{ secrets.GA_API_CREDENTIALS }}
           GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
@@ -226,6 +520,26 @@ jobs:
             exit 1
           fi
 
+      #========================================
+      # Update FReD citation on every run: the artifact's static/data/ replaces
+      # the deployed copy, so a skipped fetch would ship main's older committed
+      # file. The cite_us and FLoRA pages render it at build time.
+      #========================================
+      - name: Update FReD Citation
+        id: fred-citation
+        continue-on-error: true  # Continue even if this step fails
+        run: |
+          echo "=== Updating FReD citation ==="
+          python3 scripts/update_fred_citation.py
+          
+          if [ -f "static/data/fred_citation.txt" ]; then
+            echo "✅ FReD citation updated successfully"
+            echo "Citation length: $(wc -c < static/data/fred_citation.txt) bytes"
+          else
+            echo "❌ FReD citation file was not created"
+            exit 1
+          fi
+
       #=======================================================
       # Create a pull request for GA data updates on monthly runs
       #=======================================================
@@ -243,8 +557,8 @@ jobs:
           fi
           
           BRANCH_NAME="ga-data-update-$(date +%Y%m%d-%H%M%S)"
-          git fetch origin master
-          git checkout master
+          git fetch origin main
+          git checkout main
           # Delete local branch if it exists
           git branch -D "$BRANCH_NAME" 2>/dev/null || true
           git checkout -b "$BRANCH_NAME"
@@ -269,7 +583,7 @@ jobs:
           gh pr create \
             --title "📊 Monthly GA Data Update - $(date '+%B %Y')" \
             --body "Automated monthly Google Analytics data update. Generated on $(date -u +'%Y-%m-%d %H:%M:%S UTC'). Files changed: data/ga_data.json" \
-            --base master \
+            --base main \
             --head "$BRANCH_NAME" \
             --label "ga-data,monthly-update"
           echo "✅ PR created for GA data update"
@@ -282,8 +596,19 @@ jobs:
       # Google Scholar Citations
       #========================================
       # Execute Google Scholar citation tracking script
+      # Restores the previous citation data from build-resources first, so a SerpAPI
+      # error (an empty quota, a bad key) keeps the last numbers instead of rolling
+      # back to the older committed copy. The script then writes nothing and fails.
       #========================================
+      - name: Restore previous Google Scholar data
+        continue-on-error: true
+        run: |
+          git fetch origin +refs/heads/build-resources:refs/remotes/origin/build-resources || true
+          git archive origin/build-resources data/scholar_citations.json | tar -x || true
+          git archive origin/build-resources content/publications/citation_chart.webp | tar -x || true
+
       - name: Run Google Scholar script
+        id: google-scholar
         continue-on-error: true
         run: python3 scripts/gs-cite/google_scholar.py
         env:
@@ -295,93 +620,240 @@ jobs:
       #========================================
       # Upload all processed data files as artifact
       #========================================
+      - name: Record per-file data freshness
+        run: python3 scripts/data_artifact.py manifest
+
       - name: Upload data artifact
         id: upload-artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: data-artifact
+          # Production downloads by name, so branch test runs need a separate name.
+          name: ${{ github.ref == 'refs/heads/main' && 'data-artifact' || 'data-artifact-preview' }}
           path: |
+            data-artifact-manifest.json
             content/contributors/tenzing.md
+            scripts/forrt_contribs/contributors_cache.csv
             content/curated_resources/
             content/glossary/
             data/
+            !data/lesson_plans.json
+            !data/partners.json
+            !data/publications.yaml
+            static/data/
+            !static/data/open_research_games.json
+            static/partials/
+            static/newsletters/
             content/contributor-analysis/
             content/publications/citation_chart.webp
-          retention-days: 1
+          retention-days: 7
 
       #========================================
-      # Commit generated files to build-resources branch
+      # Commit generated files to build-resources branch (via worktree)
       #========================================
       - name: Commit to build-resources branch
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         continue-on-error: true
         run: |
-          echo "📝 Committing generated files to build-resources branch..."
-          
-          # Store current branch name
-          ORIGINAL_BRANCH=$(git branch --show-current)
-          echo "Original branch: $ORIGINAL_BRANCH"
-          
+          echo "📝 Committing generated files to build-resources branch via worktree..."
+
+          set -e
+          WORKTREE_DIR="/tmp/build-resources-worktree"
+
           # Store generated files in temp location
           mkdir -p /tmp/generated-resources
           cp -r content/curated_resources /tmp/generated-resources/
-          cp content/contributors/tenzing.md /tmp/generated-resources/
+          cp content/contributors/tenzing.md /tmp/generated-resources/ || true
+          cp scripts/forrt_contribs/contributors_cache.csv /tmp/generated-resources/ || true
+          cp scripts/forrt_contribs/community_map_cache.json /tmp/generated-resources/community_map_cache.json || true
+          cp data/community_map.json /tmp/generated-resources/community_map.json || true
+          cp data/ga_data.json /tmp/generated-resources/ga_data.json || true
+          cp data/featured_resources.json /tmp/generated-resources/featured_resources.json || true
+          cp data/pub_cards.json /tmp/generated-resources/pub_cards.json || true
+          cp data/scholar_citations.json /tmp/generated-resources/scholar_citations.json || true
+          cp data/get_involved_projects.json /tmp/generated-resources/get_involved_projects.json || true
+          cp data/open_research_games.json /tmp/generated-resources/open_research_games.json || true
+          cp data/lesson_activities.json /tmp/generated-resources/lesson_activities.json || true
+          cp data/citation_oa.json /tmp/generated-resources/citation_oa.json || true
+
+          # Copy FReD citation and Nowhere Lab map data if they exist
+          if [ -f static/data/fred_citation.txt ]; then
+            mkdir -p /tmp/generated-resources/static/data
+            cp static/data/fred_citation.txt /tmp/generated-resources/static/data/fred_citation.txt
+          fi
+          if [ -f static/data/nowherelab_members.json ]; then
+            mkdir -p /tmp/generated-resources/static/data
+            cp static/data/nowherelab_members.json /tmp/generated-resources/static/data/nowherelab_members.json
+          fi
           
-          # Only copy glossary if it was regenerated
+          # Copy additional generated files
+          mkdir -p /tmp/generated-resources/contributor-analysis
+          cp -r content/contributor-analysis/* /tmp/generated-resources/contributor-analysis/ || true
+          
+          mkdir -p /tmp/generated-resources/publications
+          cp content/publications/citation_chart.webp /tmp/generated-resources/publications/ || true
+
+          mkdir -p /tmp/generated-resources/partials
+          cp static/partials/network-graph.html /tmp/generated-resources/partials/ || true
+          
+          if [ -f data/summaries.json ]; then
+            cp data/summaries.json /tmp/generated-resources/summaries.json
+          fi
+
+          if [ -f data/newsletters.json ]; then
+            cp data/newsletters.json /tmp/generated-resources/newsletters.json
+          fi
+          if [ -d static/newsletters ]; then
+            mkdir -p /tmp/generated-resources/static
+            cp -r static/newsletters /tmp/generated-resources/static/
+          fi
+
           if [ "${{ github.event.inputs.regenerate_glossary }}" = "true" ]; then
-            echo "✓ Glossary regeneration enabled, including glossary files"
             cp -r content/glossary /tmp/generated-resources/
-          else
-            echo "ℹ️ Glossary regeneration skipped (use workflow_dispatch with regenerate_glossary=true to update)"
           fi
-          
-          # Fetch build-resources branch (create if doesn't exist)
-          git fetch origin build-resources || echo "build-resources branch doesn't exist yet"
-          
-          if git rev-parse --verify origin/build-resources >/dev/null 2>&1; then
-            echo "✓ build-resources branch exists, checking it out"
-            git checkout build-resources
-            git pull origin build-resources
+
+          # Prepare worktree for build-resources
+          git fetch origin
+          rm -rf "$WORKTREE_DIR"
+
+          if git ls-remote --exit-code origin build-resources >/dev/null 2>&1; then
+            echo "✓ build-resources branch exists, creating/updating worktree"
+            git worktree add -B build-resources "$WORKTREE_DIR" origin/build-resources
           else
-            echo "✓ Creating new build-resources branch from current branch"
-            git checkout -b build-resources
+            echo "✓ build-resources does not exist, creating from main"
+            git worktree add -b build-resources "$WORKTREE_DIR" origin/main
           fi
-          
+
+          # Apply updates inside the worktree
+          pushd "$WORKTREE_DIR"
+
+          # Ensure target directories exist
+          mkdir -p content/curated_resources content/contributors data content/contributor-analysis content/publications static/data
+
           # Remove old generated resource files (but keep _index.md)
           find content/curated_resources -type f ! -name '_index.md' -delete 2>/dev/null || true
           
+          # We also want to clean up old contributor analysis files to avoid stale data
+          rm -rf content/contributor-analysis/* 2>/dev/null || true
+
           # Copy newly generated files
-          cp -r /tmp/generated-resources/curated_resources/* content/curated_resources/
-          cp /tmp/generated-resources/tenzing.md content/contributors/
-          
+          cp -r /tmp/generated-resources/curated_resources/* content/curated_resources/ || true
+          if [ -f /tmp/generated-resources/tenzing.md ]; then
+            cp /tmp/generated-resources/tenzing.md content/contributors/
+          fi
+          if [ -f /tmp/generated-resources/ga_data.json ]; then
+            cp /tmp/generated-resources/ga_data.json data/ga_data.json
+          fi
+          if [ -f /tmp/generated-resources/static/data/fred_citation.txt ]; then
+            cp /tmp/generated-resources/static/data/fred_citation.txt static/data/fred_citation.txt
+          fi
+          if [ -f /tmp/generated-resources/static/data/nowherelab_members.json ]; then
+            cp /tmp/generated-resources/static/data/nowherelab_members.json static/data/nowherelab_members.json
+          fi
+          # Remove retired stale static games JSON (#1151); the portal now builds from data/open_research_games.json.
+          git rm -f --ignore-unmatch static/data/open_research_games.json || {
+            rm -f static/data/open_research_games.json
+            git add -A -- static/data/open_research_games.json
+          }
+          if [ -f /tmp/generated-resources/summaries.json ]; then
+            cp /tmp/generated-resources/summaries.json data/summaries.json
+          fi
+          if [ -f /tmp/generated-resources/newsletters.json ]; then
+            cp /tmp/generated-resources/newsletters.json data/newsletters.json
+          fi
+          # Add to the archive without deleting: earlier copies must survive.
+          if [ -d /tmp/generated-resources/static/newsletters ]; then
+            mkdir -p static/newsletters
+            cp -r /tmp/generated-resources/static/newsletters/. static/newsletters/
+          fi
+          if [ -f /tmp/generated-resources/featured_resources.json ]; then
+            cp /tmp/generated-resources/featured_resources.json data/featured_resources.json
+          fi
+          if [ -f /tmp/generated-resources/pub_cards.json ]; then
+            cp /tmp/generated-resources/pub_cards.json data/pub_cards.json
+          fi
+          if [ -f /tmp/generated-resources/scholar_citations.json ]; then
+            cp /tmp/generated-resources/scholar_citations.json data/scholar_citations.json
+          fi
+          if [ -f /tmp/generated-resources/get_involved_projects.json ]; then
+            cp /tmp/generated-resources/get_involved_projects.json data/get_involved_projects.json
+          fi
+          if [ -f /tmp/generated-resources/open_research_games.json ]; then
+            cp /tmp/generated-resources/open_research_games.json data/open_research_games.json
+          fi
+          if [ -f /tmp/generated-resources/lesson_activities.json ]; then
+            cp /tmp/generated-resources/lesson_activities.json data/lesson_activities.json
+          fi
+          if [ -f /tmp/generated-resources/citation_oa.json ]; then
+            cp /tmp/generated-resources/citation_oa.json data/citation_oa.json
+          fi
+          if [ -f /tmp/generated-resources/community_map.json ]; then
+            cp /tmp/generated-resources/community_map.json data/community_map.json
+          fi
+          if [ -f /tmp/generated-resources/contributors_cache.csv ]; then
+            mkdir -p scripts/forrt_contribs
+            cp /tmp/generated-resources/contributors_cache.csv scripts/forrt_contribs/
+          fi
+          if [ -f /tmp/generated-resources/community_map_cache.json ]; then
+            mkdir -p scripts/forrt_contribs
+            cp /tmp/generated-resources/community_map_cache.json scripts/forrt_contribs/
+          fi
+
+          # Copy contributor analysis and citation chart
+          cp -r /tmp/generated-resources/contributor-analysis/* content/contributor-analysis/ || true
+          mkdir -p static/partials
+          cp /tmp/generated-resources/partials/network-graph.html static/partials/ || true
+          if [ -f /tmp/generated-resources/publications/citation_chart.webp ]; then
+            cp /tmp/generated-resources/publications/citation_chart.webp content/publications/
+          fi
+
           # Copy glossary files only if regenerated (preserving directory structure)
-          if [ "${{ github.event.inputs.regenerate_glossary }}" = "true" ]; then
-            echo "✓ Updating glossary files in build-resources"
-            # Remove old glossary files (but keep _index.md files)
+          if [ "${{ github.event.inputs.regenerate_glossary }}" = "true" ] && [ -d /tmp/generated-resources/glossary ]; then
+            echo "✓ Updating glossary files in build-resources worktree"
+            mkdir -p content/glossary
             find content/glossary -type f ! -name '_index.md' ! -name '_create_glossaries.py' -delete 2>/dev/null || true
             rsync -av --exclude='_index.md' --exclude='_create_glossaries.py' /tmp/generated-resources/glossary/ content/glossary/
           fi
-          
-          # Check if there are any changes to commit
-          if git diff --quiet && git diff --cached --quiet; then
+
+          # Check if there are any changes to commit (new untracked files count)
+          if [ -z "$(git status --porcelain)" ]; then
             echo "ℹ️ No changes to commit"
           else
             echo "✓ Changes detected, committing..."
             
-            # Add files based on what was regenerated
-            git add content/curated_resources/ content/contributors/tenzing.md
+            # Add all potential files
+            git add content/curated_resources/ 2>/dev/null || true
+            git add content/contributors/tenzing.md 2>/dev/null || true
+            git add scripts/forrt_contribs/contributors_cache.csv 2>/dev/null || true
+            git add scripts/forrt_contribs/community_map_cache.json 2>/dev/null || true
+            git add data/community_map.json 2>/dev/null || true
+            git add data/ga_data.json 2>/dev/null || true
+            git add data/featured_resources.json 2>/dev/null || true
+            git add data/pub_cards.json 2>/dev/null || true
+            git add data/scholar_citations.json 2>/dev/null || true
+            git add data/get_involved_projects.json 2>/dev/null || true
+            git add data/open_research_games.json 2>/dev/null || true
+            git add data/lesson_activities.json 2>/dev/null || true
+            git add data/citation_oa.json 2>/dev/null || true
+            git add static/data/fred_citation.txt 2>/dev/null || true
+            git add static/data/nowherelab_members.json 2>/dev/null || true
+            git add data/summaries.json 2>/dev/null || true
+            git add data/newsletters.json static/newsletters/ 2>/dev/null || true
+            git add content/contributor-analysis/ 2>/dev/null || true
+            git add static/partials/network-graph.html 2>/dev/null || true
+            git add content/publications/citation_chart.webp 2>/dev/null || true
+            
             if [ "${{ github.event.inputs.regenerate_glossary }}" = "true" ]; then
-              git add content/glossary/
-              git commit -m "Update generated resources and glossary - $(date -u +'%Y-%m-%d %H:%M:%S UTC')" || echo "Nothing to commit"
-            else
-              git commit -m "Update generated resources - $(date -u +'%Y-%m-%d %H:%M:%S UTC')" || echo "Nothing to commit"
+              git add content/glossary/ 2>/dev/null || true
             fi
             
-            # Push to build-resources branch with retry logic
+            git commit -m "Update generated resources and data - $(date -u +'%Y-%m-%d %H:%M:%S UTC')" || echo "Nothing to commit"
+
+            # Push to build-resources with retry logic
             MAX_RETRIES=3
             RETRY_COUNT=0
             while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do
-              if git push origin build-resources --force-with-lease; then
+              # Using force-with-lease to be safer, but effectively force pushing since we are overwriting
+              if git push -u origin build-resources --force-with-lease; then
                 echo "✅ Successfully pushed to build-resources branch"
                 break
               else
@@ -389,7 +861,7 @@ jobs:
                 if [ $RETRY_COUNT -lt $MAX_RETRIES ]; then
                   echo "⚠️ Push failed, retrying ($RETRY_COUNT/$MAX_RETRIES)..."
                   sleep 2
-                  git pull origin build-resources --rebase
+                  git pull --rebase || true
                 else
                   echo "❌ Push failed after $MAX_RETRIES attempts"
                   exit 1
@@ -397,25 +869,160 @@ jobs:
               fi
             done
           fi
-          
-          # Switch back to original branch
-          git checkout "$ORIGINAL_BRANCH"
+
+          popd
+
+          # Clean up worktree
+          git worktree remove "$WORKTREE_DIR" --force || true
         env:
           GITHUB_TOKEN: ${{ secrets.FORRT_PAT }}
 
-      #====================
-      # Trigger Deployment
-      #====================
+      #================
+      # Trigger Deploy
+      #================
       #========================================
       # Trigger the deploy workflow to publish updated data
       #========================================
       - name: Trigger deployment
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && inputs.skip_deploy != true
         run: |
           echo "🚀 Triggering deployment workflow..."
-          gh api repos/${{ github.repository }}/dispatches \
-            -f event_type=data-update \
-            -F client_payload[data_update]=true
+          curl -s -X POST \
+            -H "Authorization: Bearer ${{ secrets.FORRT_PAT }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/dispatches" \
+            -d '{"event_type": "data-update"}'
           echo "✅ Deployment triggered successfully"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      #====================
+      # Failure Reporting
+      #====================
+      #========================================
+      # Check all step outcomes and create issues for any failures
+      #========================================
+      - name: Report workflow step failures
+        if: always()  # Always run this step to catch any failures
+        continue-on-error: true  # Don't fail the workflow if issue creation fails
+        run: |
+          echo "🔍 Checking workflow step outcomes..."
+          
+          # Create workflow run URL
+          WORKFLOW_RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          
+          # Track if any failures occurred
+          FAILURES_FOUND=false
+          
+          # Check each critical step outcome
+          # Note: We check steps that are critical for data processing
+          # For conditional steps, we check both the condition AND the outcome
+          # to avoid reporting failures for skipped steps
+          
+          # Contributor Analysis (only if it was supposed to run)
+          if [ "${{ steps.monthly-run.outputs.is_monthly }}" == "true" ] && [ "${{ steps.contributor-analysis.outcome }}" == "failure" ]; then
+            echo "❌ Contributor Analysis failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Contributor Analysis" "The contributor analysis step failed during execution." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Contributor Analysis"
+          fi
+          
+          # Tenzing Script
+          if [ "${{ steps.tenzing-script.outcome }}" == "failure" ]; then
+            echo "❌ Tenzing Script failed"
+            FAILURES_FOUND=true
+            # Don't create a duplicate issue since tenzing has its own issue creation
+            echo "ℹ️ Tenzing has its own issue creation mechanism"
+          fi
+          
+          # Curated Resources
+          if [ "${{ steps.curated-resources.outcome }}" == "failure" ]; then
+            echo "❌ Curated Resources script failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Curated Resources Processing" "The curated resources processing step failed during execution." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Curated Resources"
+          fi
+          
+          # Newsletter archive (the script warns instead of failing on API outages,
+          # so a failure here is a bug in the script)
+          if [ "${{ steps.newsletters.outcome }}" == "failure" ]; then
+            echo "❌ Newsletter archive sync failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Newsletter Archive" "The newsletter archive sync step (scripts/sync_newsletters.py) failed during execution." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Newsletter Archive"
+          fi
+
+          # Tenzing Output Validation
+          if [ "${{ steps.tenzing-output.outcome }}" == "failure" ]; then
+            echo "❌ Tenzing output validation failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Tenzing Output Validation" "The tenzing.md file validation failed. The file may not have been created or moved correctly." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Tenzing Output"
+          fi
+          
+          # Curated Resources Validation
+          if [ "${{ steps.validate-resources.outcome }}" == "failure" ]; then
+            echo "❌ Curated resources validation failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Curated Resources Validation" "The curated resources validation failed. Some files may be invalid or missing." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Resources Validation"
+          fi
+          
+          # Glossary Generation (only if it was supposed to run)
+          if [ "${{ github.event.inputs.regenerate_glossary }}" == "true" ] && [ "${{ steps.glossary-generation.outcome }}" == "failure" ]; then
+            echo "❌ Glossary generation failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Glossary Generation" "The glossary generation step failed during execution." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Glossary Generation"
+          fi
+          
+          # Google Analytics Data
+          if [ "${{ steps.ga-data.outcome }}" == "failure" ]; then
+            echo "❌ GA Data download failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Google Analytics Data Download" "The Google Analytics data download step failed. This may be due to authentication issues or API problems." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for GA Data"
+          fi
+          
+          # FReD Citation
+          if [ "${{ steps.fred-citation.outcome }}" == "failure" ]; then
+            echo "❌ FReD citation update failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "FReD Citation Update" "The FReD citation update step failed during execution." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for FReD Citation"
+          fi
+          
+          # Get Involved data
+          if [ "${{ steps.get-involved.outcome }}" == "failure" ]; then
+            echo "❌ Get Involved data build failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Get Involved Data Build" "The Get Involved projects list build step failed. Check that the published Google Sheet (FORRT — Get Involved Projects) is still shared with anyone-with-link." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Get Involved"
+          fi
+
+          # Open Research Games Portal data
+          if [ "${{ steps.games-portal.outcome }}" == "failure" ]; then
+            echo "❌ Games Portal data build failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Games Portal Data Build" "The Open Research Games Portal data build (scripts/build_games_portal.py) failed. Check that the games sheet is still published to the web as CSV and keeps its column names." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Games Portal"
+          fi
+
+          # Nowhere Lab map data
+          if [ "${{ steps.nowherelab-map.outcome }}" == "failure" ]; then
+            echo "❌ Nowhere Lab map data build failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Nowhere Lab Map Data Build" "The Nowhere Lab map data build (scripts/build_nowherelab_map.py) failed. Check that the Nowhere Lab members Google Sheet is still shared with anyone-with-link and has country, integer count, latitude and longitude columns." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Nowhere Lab Map"
+          fi
+
+          # Lesson Plans activity cards data
+          if [ "${{ steps.lesson-activities.outcome }}" == "failure" ]; then
+            echo "❌ Lesson Activities data build failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Lesson Activities Data Build" "The Lesson Plans activity cards data build (scripts/build_lesson_activities.py) failed. Check that the Reviewed activities tab of the Table of Activities sheet is still readable as CSV and keeps its column names." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Lesson Activities"
+          fi
+
+          # Google Scholar
+          if [ "${{ steps.google-scholar.outcome }}" == "failure" ]; then
+            echo "❌ Google Scholar script failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Google Scholar Citation Tracking" "The Google Scholar citation tracking step (scripts/gs-cite/google_scholar.py) failed, so the site keeps the previous citation numbers. The step log gives SerpAPI's error: 'Your account has run out of searches' means the SerpAPI plan's searches are used up, and 'Invalid API key' means the SERPAPI secret needs replacing." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Google Scholar"
+          fi
+          
+          if [ "$FAILURES_FOUND" == "false" ]; then
+            echo "✅ All critical workflow steps completed successfully!"
+          else
+            echo "⚠️ Some workflow steps failed - issues have been created"
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

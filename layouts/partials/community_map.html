@@ -1,0 +1,121 @@
+{{/* The community map: an SVG world map beside its ranked list of cities, time-zone hubs or countries.
+     Drawn by assets/js/community-map.js from the local countries.geojson; without JavaScript, or if the shapes
+     fail to load, the ranked list (or compact disclosure) stays visible. Styles: assets/css/map.css, which
+     assets.html loads on /community-map/ and this partial links anywhere else.
+     Input: dict with:
+       - `page`: the page it sits on
+       - `dataset`: "contributors" (default, data/community_map.json), "slack" (assets/data/community_map_slack.csv),
+         or "nowherelab" (static/data/nowherelab_members.json, compact card with a country disclosure)
+       - `level`: heading level of its panels (default 2)
+       - `omit_js`: true to skip repeating the script tag when rendered more than once on a page */}}
+{{ $dataset := .dataset | default "contributors" }}
+{{ $isSlack := eq $dataset "slack" }}
+{{ $isNowhere := eq $dataset "nowherelab" }}
+{{ $data := dict }}
+{{ if $isNowhere }}
+  {{ $data = partialCached "nowherelab_map_data.html" "nowherelab_map" }}
+{{ else if $isSlack }}
+  {{ $data = partialCached "community_map_slack_data.html" "community_map_slack" }}
+{{ else }}
+  {{ $data = partialCached "community_map_data.html" "community_map" }}
+{{ end }}
+{{ $cities := $data.cities }}
+{{ $h := printf "h%d" (int (.level | default 2)) }}
+{{ $bins := cond $isSlack (slice 1 5 20 50 200) (slice 1 2 5 10 20) }}
+{{ $mapTitle := cond $isNowhere "Members by country" (cond $isSlack "Slack members by time zone" "Contributors by city") }}
+{{ $mapAria := cond $isNowhere "Map of Nowhere Lab members by country" (cond $isSlack "Map of Slack members by time-zone hub" "Map of contributors by city") }}
+{{ $listTitle := cond $isSlack "Top time-zone hubs" "Top cities" }}
+{{ $listAria := cond $isSlack "Time-zone hubs by Slack members" "Cities by contributors" }}
+{{ $colLabel := cond (or $isSlack $isNowhere) "Members" "Contributors" }}
+{{ $unitSingular := cond (or $isSlack $isNowhere) "member" "contributor" }}
+{{ $unitPlural := cond (or $isSlack $isNowhere) "members" "contributors" }}
+{{ $placeNoun := cond $isNowhere "countries" (cond $isSlack "time-zone hubs" "cities") }}
+{{ $allNoun := cond $isNowhere "countries" (cond $isSlack "hubs" "cities") }}
+{{ $svgLabel := cond $isNowhere (printf "World map of Nowhere Lab members across %d countries. Each hexagon is a country; the list below gives the same figures." (len $cities)) "" }}
+{{ if not (and .page (eq .page.Path "/community-map")) }}
+  {{ $css := resources.Get "css/map.css" | minify | fingerprint "md5" }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+{{ if $cities }}
+{{ $max := (index $cities 0).count }}
+<div class="cmap{{ if $isNowhere }} cmap-compact cmap-hex{{ end }}"
+  data-geo="{{ "countries.geojson" | relURL }}"
+  data-bins="{{ $bins | jsonify }}"
+  data-unit-singular="{{ $unitSingular }}"
+  data-unit-plural="{{ $unitPlural }}"
+  data-place-noun="{{ $placeNoun }}"{{ with $svgLabel }}
+  data-svg-label="{{ . }}"{{ end }}{{ if $isNowhere }}
+  data-bounds="{{ $data.bounds | jsonify }}"{{ end }}>
+  <script>document.currentScript.parentElement.classList.add('cmap-js')</script>
+  <div class="cmap-row">
+    <section class="cmap-panel cmap-map-panel"{{ if not $isNowhere }} data-needs-js{{ end }} aria-label="{{ $mapAria }}">
+      <div class="cmap-panel-head">
+        {{ printf "<%s>%s</%s>" $h $mapTitle $h | safeHTML }}
+        <div class="cmap-zoom"{{ if $isNowhere }} data-needs-js{{ end }} role="group" aria-label="Zoom the map">
+          <button type="button" class="cmap-in" aria-label="Zoom in" aria-disabled="false"><span aria-hidden="true">+</span></button>
+          <button type="button" class="cmap-out" aria-label="Zoom out" aria-disabled="true"><span aria-hidden="true">&minus;</span></button>
+          <button type="button" class="cmap-reset" aria-label="Reset: show the whole {{ if $data.bounds }}map{{ else }}world{{ end }}" aria-disabled="true">Reset</button>
+        </div>
+      </div>
+      <div class="cmap-map"{{ if $isNowhere }} data-needs-js{{ end }} data-zoom="1"></div>
+      <div class="cmap-legend"{{ if $isNowhere }} data-needs-js{{ end }}>
+        <p>{{ $colLabel }}</p>
+        <ul>
+          {{ if $isNowhere }}{{ range slice 1 8 20 }}<li><span class="cmap-hexkey" data-count="{{ . }}" aria-hidden="true"></span>{{ . }}</li>{{ end }}{{ else }}
+          {{ range $i, $low := $bins }}
+          <li><span class="cmap-swatch cmap-step-{{ add $i 1 }}" aria-hidden="true"></span>{{ $low }}
+            {{- if lt (add $i 1) (len $bins) }}
+              {{- $high := sub (index $bins (add $i 1)) 1 -}}
+              {{- if gt $high $low }}–{{ $high }}{{ end -}}
+            {{ else }}+{{ end }}</li>
+          {{ end }}{{ end }}
+        </ul>
+      </div>
+      {{ if $isNowhere }}
+      <p class="cmap-note">{{ lang.FormatNumberCustom 0 $data.members }} {{ cond (eq $data.members 1) "member" "members" }} in {{ len $cities }} {{ cond (eq (len $cities) 1) "country" "countries" }} who shared their location.</p>
+      <div class="cmap-places cmap-places-compact">
+        <details class="cmap-all">
+          <summary>Show all {{ len $cities }} {{ $allNoun }}</summary>
+          <ol class="cmap-all-list" tabindex="0" aria-label="All {{ len $cities }} {{ $allNoun }} by {{ $unitPlural }}">
+            {{ range $i, $c := $cities }}<li><span class="cmap-rank">{{ add $i 1 }}</span><span class="cmap-name" data-city="{{ $i }}">{{ $c.city }}</span><span class="cmap-num">{{ lang.FormatNumberCustom 0 $c.count }}</span></li>{{ end }}
+          </ol>
+        </details>
+      </div>
+      {{ else }}
+      <p class="cmap-note cmap-note-mouse">Select a circle to see its location. Drag to move a zoomed map; double-click, or scroll with Ctrl held, to zoom in.</p>
+      <p class="cmap-note cmap-note-touch">Tap a circle to see its location. Pinch to zoom, and drag to move a zoomed map.</p>
+      {{ end }}
+    </section>
+    {{ if not $isNowhere }}
+    <section class="cmap-panel cmap-places" aria-label="{{ $listAria }}">
+      <div class="cmap-panel-head">{{ printf "<%s>%s</%s>" $h $listTitle $h | safeHTML }}<span class="cmap-col-label" aria-hidden="true">{{ $colLabel }}</span></div>
+      <ol class="cmap-ranked">
+        {{ range $i, $c := first 10 $cities }}
+        <li><span class="cmap-rank">{{ add $i 1 }}</span><span class="cmap-name" data-city="{{ $i }}">{{ $c.city }}{{ with $c.country }}<span class="cmap-country">, {{ . }}</span>{{ end }}</span><span class="cmap-num">{{ lang.FormatNumberCustom 0 $c.count }}</span><span class="cmap-bar" style="--w:{{ div (mul $c.count 100.0) $max | math.Round }}%"></span></li>
+        {{ end }}
+      </ol>
+      {{ if $isSlack }}
+      <p class="cmap-note">Slack groups members by IANA time-zone city, so hubs such as Amsterdam and London cover wider regions.</p>
+      {{ else }}
+        {{ with $data.country_only_total }}
+      <p class="cmap-note">{{ lang.FormatNumberCustom 0 . }} more {{ cond (eq . 1) "contributor lists" "contributors list" }} only a country.</p>
+        {{ end }}
+      {{ end }}
+      {{ if gt (len $cities) 10 }}
+      <details class="cmap-all">
+        <summary>Show all {{ len $cities }} {{ $allNoun }}</summary>
+        <ol class="cmap-all-list" tabindex="0" aria-label="All {{ len $cities }} {{ $allNoun }} by {{ $unitPlural }}">
+          {{ range $i, $c := $cities }}<li><span class="cmap-rank">{{ add $i 1 }}</span><span class="cmap-name" data-city="{{ $i }}">{{ $c.city }}{{ with $c.country }}<span class="cmap-country">, {{ . }}</span>{{ end }}</span><span class="cmap-num">{{ lang.FormatNumberCustom 0 $c.count }}</span></li>{{ end }}
+        </ol>
+      </details>
+      {{ end }}
+    </section>
+    {{ end }}
+  </div>
+  <script type="application/json" class="cmap-data">{{ $cities | jsonify | safeJS }}</script>
+</div>
+{{ if not .omit_js }}
+{{ $js := resources.Get "js/community-map.js" | js.Build (dict "minify" true "format" "iife" "target" "es2019") | fingerprint "md5" }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}
+{{ end }}

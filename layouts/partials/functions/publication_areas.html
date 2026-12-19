@@ -1,0 +1,9 @@
+{{/* The research areas of /publications/, in the order the filter shows them: each FORRT area's name, which is also
+     its focus_area value in data/publications.yaml (content/publications/README), and its colour (DESIGN.md §6).
+     Used by shortcodes/publication_filters.html and shortcodes/publication_list.html. */}}
+{{ return slice
+  (dict "name" "Metascience & Research" "area" "res")
+  (dict "name" "Social Justice & DEIA" "area" "jus")
+  (dict "name" "Community & Sustainability" "area" "com")
+  (dict "name" "Education & Pedagogy" "area" "edu")
+}}

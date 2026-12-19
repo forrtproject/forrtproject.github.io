@@ -1,28 +1,25 @@
 {
     "type": "glossary",
+    "en_title": "Validity",
     "title": "Validity",
+    "sort_key": "validity",
     "definition": "Validity refers to the application of statistical principles to arrive at well-founded —i.e., likely corresponding accurately to the real world— concepts, conclusions or measurement. In psychometrics, validity refers to the extent to which something measures what it intends to or claims to measure. Under this generic term, there are different types of validity (e.g., internal validity, construct validity, face validity, criterion validity, diagnostic validity, discriminant validity, concurrent validity, convergent validity, predictive validity, external validity).",
     "related_terms": [
-        "Causality",
         "Construct validity",
         "Content validity",
         "Criterion validity",
-        "External validity",
+        "External Validity",
         "Face validity",
-        "Internal validity",
-        "Measurement",
+        "Internal Validity",
         "Questionable Measurement Practices (QMP)",
-        "Psychometry",
         "Reliability",
         "Statistical power",
-        "Statistical validity",
-        "Test"
+        "Statistical validity"
     ],
     "references": [
-        "Campbell (1957); Boorsboom et al. (2004); Kelley (1927)"
-    ],
-    "alt_related_terms": [
-        null
+        "Campbell, D. T. (1957). Factors relevant to the validity of experiments in social settings. <i>Psychological Bulletin</i>, <i>54</i>(4), 297–312. https://doi.org/10.1037/h0040950",
+        "Kelley, T. L. (1927). <i>Interpretation of educational measurements</i>. Macmillan.",
+        "Borsboom, D., Mellenbergh, G. J., & van Heerden, J. (2004). The Concept of Validity. <i>Psychological Review</i>, <i>111</i>(4), 1061–1071. https://doi.org/10.1037/0033-295X.111.4.1061"
     ],
     "drafted_by": [
         "Tamara Kalandadze; Madeleine Pownall; Flávio Azevedo"
@@ -35,8 +32,12 @@
         "Adam Parker",
         "Charlotte R. Pennington"
     ],
+    "alt_related_terms": [
+        null
+    ],
     "language": "english",
     "aliases": [
         "/glossary/validity"
-    ]
+    ],
+    "lastmod": "2026-12-08"
 }

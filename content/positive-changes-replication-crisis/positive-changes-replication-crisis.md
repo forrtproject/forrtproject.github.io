@@ -53,8 +53,7 @@ subtitle = "Structural, Procedural, and Community Changes in Psychological Scien
 
 <br>
 
-
-## Overview
+# Overview
 ---------------------
 
 This page is dedicated to exploring and showcasing the significant and positive changes that have emerged in the field of psychological science in response to the replication crisis. Our paper, *"[The replication crisis has led to positive structural, procedural, and community changes](https://www.nature.com/articles/s44271-023-00003-2),"* serves as the foundation for this discussion.
@@ -70,15 +69,14 @@ We authored this paper to shed light on the constructive outcomes resulting from
 
 <br>
 
-
-## Educational Toolkit
+# Educational Toolkit
 ---------------------
 
 Our educational toolkit is designed to support educators, researchers, and students in understanding and educating about the replication crisis and recent advancements. The toolkit consists of five key components:
 
 * **Summary of the Paper:** 
      * **Description:** An accessible summary that highlights the key positive changes in research practices, methodologies, and community engagement resulting from the replication crisis.
-     * **Link to Summary:** [See below]().
+     * **Link to Summary:** [See below](#summary-of-the-paper--argument).
 
 <br>
 
@@ -106,19 +104,7 @@ Our educational toolkit is designed to support educators, researchers, and stude
 
 <br>
 
-<center>
-
-<div style="width:900px">
-
-![Vizualization - AI generated](Viz_FORRT.webp)
-
-</div>
-
-</center>
-
-<br>
-
-### Summary of the paper & argument
+## Summary of the paper & argument
 ------- 
 
 **Positive Changes Detailed:** 
@@ -134,20 +120,20 @@ Our educational toolkit is designed to support educators, researchers, and stude
 * **Prediction Markets:** These have been developed to assess the credibility of research findings, involving both experts and laypeople in predicting the replicability of studies. 
 * **Statistical Assessment Tools:** Tools like p-curve and Z-curve are now used to detect biases in the literature. Additionally, tests like GRIM and SPRITE help identify inconsistencies in individual studies. 
 * **Multiverse Analysis:** This approach involves testing hypotheses using various analytical methods to ensure the robustness of findings, reducing the influence of researchers' degrees of freedom. 
-* **Cummulative Science:** Adoption of best practices for conducting systematic reviews and meta-analyses, including the use of guidelines like PRISMA (Preferred Reporting Items for Systematic Reviews and Meta-Analyses) to enhance transparency and reproducibility. This involves thorough documentation of methodological choices and comprehensive reporting of findings to minimize bias and improve the reliability of conclusions drawn from multiple studies.
+* **Cumulative Science:** Adoption of best practices for conducting systematic reviews and meta-analyses, including the use of guidelines like PRISMA (Preferred Reporting Items for Systematic Reviews and Meta-Analyses) to enhance transparency and reproducibility. This involves thorough documentation of methodological choices and comprehensive reporting of findings to minimize bias and improve the reliability of conclusions drawn from multiple studies.
 
 
 3. **Community Changes:** 
 * **Big Team Science:** Collaborative efforts involving large teams of researchers from multiple institutions and countries have become more common. This approach enhances the diversity and generalizability of findings. 
 * **Adversarial Collaborations:** Researchers with differing viewpoints collaborate to critically evaluate each other's work, helping to identify and correct biases before publication. 
 * **Open Science Communities:** Formation of communities and networks dedicated to open science, such as ReproducibiliTea journal clubs and the RIOT Science Club (and FORRT :wink:). These communities facilitate the sharing of best practices, resources, and support for implementing open science principles. They provide platforms for discussion, training, and collaboration, fostering a culture of openness and transparency within the scientific community. 
-* **Public Engagement and Outreach:** Increased efforts to engage with the public and other stakeholders about the importance of replicable and transparent research. This includes public lectures, workshops, and the use of social media to disseminate knowledge about open science practices. By involving the broader community, these initiatives aim to build trust and understanding between scientists and the public, highlighting the value of robust and reliable research findings.”
+* **Public Engagement and Outreach:** Increased efforts to engage with the public and other stakeholders about the importance of replicable and transparent research. This includes public lectures, workshops, and the use of social media to disseminate knowledge about open science practices. By involving the broader community, these initiatives aim to build trust and understanding between scientists and the public, highlighting the value of robust and reliable research findings.
 
 <br>
 
 <center>
 
-<div style="width:900px">
+<div style="max-width:900px">
 
 ![Modes of Change - FORRT's Reframing of the Replication Crisis for Psychological Science](modes-of-change.webp)
 
@@ -166,14 +152,7 @@ Our educational toolkit is designed to support educators, researchers, and stude
 
 <br>
 
-
-
-
-
-
 ## Contact Us
 ---------- 
 
 For more information, please contact us: info@forrt.org.
-
-

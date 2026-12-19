@@ -1,0 +1,24 @@
+{{- define "main" -}}
+{{/* A taxonomy's index, currently /categories/ (the news categories). Keeps its numbered pages,
+     as older links know them (decision D17). */}}
+{{ $_ := .Paginate .Data.Pages }}
+{{ $kind := lower .Type }}
+<div class="wrap">
+  <div class="article-layout article-layout-wide">
+    <article class="reading">
+      <header class="article-head taxonomy-head">
+        {{ partial "crumbs" (dict "page" .) }}
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.subtitle }}<p class="standfirst">{{ . | markdownify | emojify }}</p>{{ end }}
+        {{ if eq $kind "categories" }}<p class="standfirst">Categories in <a href="{{ relref . "/post" }}">news and announcements</a>.</p>{{ end }}
+      </header>
+      {{ with .Content }}<div class="article-style">{{ partial "content" . }}</div>{{ end }}
+      {{ if eq $kind "categories" }}
+        {{ partial "category_index.html" . }}
+      {{ else }}
+        <div class="list-items">{{ range .Data.Terms.ByCount }}{{ partial "list_item" .Page }}{{ end }}</div>
+      {{ end }}
+    </article>
+  </div>
+</div>
+{{- end -}}

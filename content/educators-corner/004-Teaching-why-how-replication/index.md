@@ -2,8 +2,8 @@
 # Documentation: https://sourcethemes.com/academic/docs/managing-content/
 
 title: "Teaching the why and how of replication studies"
-subtitle: "Emphasizing the often neglected issues of the importance of choosing good replication targets and resource constraints in doing good sample size planning, and the use of simulation studies in sample size planning."
-summary: "Patrick S. Forscher  walks us through his workshop on how and hy to conduct replication studies. He shares all his materials so you can become learn and teach these concepts."
+subtitle: "A two-day workshop on why and how to run replication studies, with all the materials."
+summary: "Patrick S. Forscher walks us through his workshop on how and why to conduct replication studies. He shares all his materials so you can learn and teach these concepts."
 authors: ['Patrick Forscher']
 tags: []
 categories: []
@@ -59,7 +59,7 @@ This module is framed around a schematic version of how empirical psychological 
 
 In the schematic, you generate a hypothesis from theory, design a study to test the hypothesis, collect data based on the study design, analyze the data to test the hypothesis, interpret the results, publish the data, and begin the cycle anew. By using this process to compare discrepancies between your hypothesis and the data, you can identify flaws in your theoretical assumptions, which allows you to revise the theories and improve them.
 
-However, a variety of events made psychologists aware that something about this cycle wasn’t working. First was the observation that only about 8% of the results published in psychology journals are negative ([Fanelli, 2010](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0010068)) – yet these negative results are necessary to identify flaws in theoretical assumptions. Second was the publication of a paper by the well-respected social psychologist Daryl Bem, who, in 2011, published a somewhat unusual paper in the world’s top journal for social psychology, the _Journal of Personality and Social Psychology_ ([Bem, 2011](https://psycnet.apa.org/record/2011-01894-001)). This paper used methods that met or exceeded the standards of rigor that were typical for the time, but advanced a claim that was patently absurd: that college students (and, by extension, everyday people) could be influenced by future events. 
+However, a variety of events made psychologists aware that something about this cycle wasn’t working. First was the observation that only about 8% of the results published in psychology journals are negative ([Fanelli, 2010](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0010068)) – yet these negative results are necessary to identify flaws in theoretical assumptions. Second was the publication of a paper by the well-respected social psychologist Daryl Bem, who, in 2011, published a somewhat unusual paper in the world’s top journal for social psychology, the _Journal of Personality and Social Psychology_ ([Bem, 2011](https://doi.org/10.1037/a0021524)). This paper used methods that met or exceeded the standards of rigor that were typical for the time, but advanced a claim that was patently absurd: that college students (and, by extension, everyday people) could be influenced by future events. 
 
 ![Daryl's Bem "Feeling the Future"](fig3.webp "Daryl's Bem Feeling the Future")
 
@@ -91,7 +91,7 @@ In contrast, distant replications (where you vary some aspect of the method) are
 
 I also use this exercise to highlight the importance of minimizing sampling error and fully documenting procedures; both sampling error and undocumented differences in procedure (“hidden moderators”) provide possible explanations for why replication results differ from original results. This highlights a somewhat hidden side benefit of replications: they force you to very carefully document a particular procedure.
 
-To illustrate how to document the procedure behind a replication study, I introduce the students to the “replication recipe” ([Brandt et al., 2014](https://www.sciencedirect.com/science/article/pii/S0022103113001819)). The replication recipe provides a structured set of questions to guide the process of creating a method section for a replication study. As [an exercise](https://osf.io/j3pna/), I ask students to fill out the first section of the replication recipe with an article that I assign (I pre-selected two articles that are short and have a relatively simple research design). After the exercise, we discuss the process of using the replication recipe and identify issues that came up – including the poor reporting standards of most (but not all) psychology articles.
+To illustrate how to document the procedure behind a replication study, I introduce the students to the “replication recipe” {{< cite "BrandtEtAl2014" >}}. The replication recipe provides a structured set of questions to guide the process of creating a method section for a replication study. As [an exercise](https://osf.io/j3pna/), I ask students to fill out the first section of the replication recipe with an article that I assign (I pre-selected two articles that are short and have a relatively simple research design). After the exercise, we discuss the process of using the replication recipe and identify issues that came up – including the poor reporting standards of most (but not all) psychology articles.
 
 In the last part of this module, we discuss a way to choose replication targets. I teach a somewhat informal version of a framework developed by [Isager and colleagues (2020)](https://osf.io/preprints/metaarxiv/2gurz/). As [an exercise](https://osf.io/zjwcg/), the students use the framework to rate the value, uncertainty, and cost of doing the replication study that I assigned them. 
 
@@ -116,12 +116,12 @@ A hidden goal of this module is to demonstrate how under-resourced most past res
 
 ![SESOI smallest-effect-size-of-interest workflow](fig8.webp "SESOI smallest-effect-size-of-interest workflow")
 
-As another example, when I illustrate the smallest-effect-size-of-interest workflow, I assume that the target effect is part of an interaction. Interactions require about [16 times](https://statmodeling.stat.columbia.edu/2018/03/15/need-16-times-sample-size-estimate-interaction-estimate-main-effect/) the sample size to detect than main effects, a fact that is illustrated vividly in the simulation-based power curve from this part of the module.
+As another example, when I illustrate the smallest-effect-size-of-interest workflow, I assume that the target effect is part of an interaction. Interactions require about [16 times](https://statmodeling.stat.columbia.edu/2018/03/15/need16/) the sample size to detect than main effects, a fact that is illustrated vividly in the simulation-based power curve from this part of the module.
 
 ![Notes](fig9.webp "Notes")
 
 
-One last issue that comes out of the simulations is the number of assumptions that one must make in the process of doing a simulation study. This includes both statistical assumptions, such as the size of the standard deviation of the outcome measure, and non-statistical assumptions, such as the length of time it takes for a typical participate in the study (a fact that is necessary to accurately estimate the number of participants who can participate in a lab-based study, for example). I argue that pilot studies are useful for developing good values for these assumptions. Pilot studies are _not_ useful for directly estimating the value of the target effect size itself ([Albers & Lakens, 2018](https://www.sciencedirect.com/science/article/pii/S002210311630230X?casa_token=OETt_Sm5VFEAAAAA:-9rK8QScds9e0A1siznusvdtvl0-yC2WpBVWe7ztdGkZ8eVILbyqWMC5WmcsAxHWp6X7X7voPeA)); in any case it is better to power to a smallest effect size of interest than the expected effect size.
+One last issue that comes out of the simulations is the number of assumptions that one must make in the process of doing a simulation study. This includes both statistical assumptions, such as the size of the standard deviation of the outcome measure, and non-statistical assumptions, such as the length of time it takes for a typical participate in the study (a fact that is necessary to accurately estimate the number of participants who can participate in a lab-based study, for example). I argue that pilot studies are useful for developing good values for these assumptions. Pilot studies are _not_ useful for directly estimating the value of the target effect size itself ([Albers & Lakens, 2018](https://doi.org/10.1016/j.jesp.2017.09.004)); in any case it is better to power to a smallest effect size of interest than the expected effect size.
 
 ![Workflow 2](fig10.webp "Workflow 2")
 
@@ -130,7 +130,7 @@ One last issue that comes out of the simulations is the number of assumptions th
 
 _Learning goals: To preregister something, create an OSF project & put the replication recipe in the registry. There’s evidence this helps make research more credible_
 
-The bulk of this module is focused around completing a pre-registration for the article assigned to the students in the previous modules. Because the workshop participants have already completed the first part of the replication recipe ([Brandt et al., 2014](https://www.sciencedirect.com/science/article/pii/S0022103113001819)) for this article, they are already familiar with the article’s purpose and materials. For the first part of this module, the students complete the remainder of the replication recipe (or at least, as much as they can) as part of [the last exercise](https://osf.io/w35fp/) of the workshop.
+The bulk of this module is focused around completing a pre-registration for the article assigned to the students in the previous modules. Because the workshop participants have already completed the first part of the replication recipe {{< cite "BrandtEtAl2014" >}} for this article, they are already familiar with the article’s purpose and materials. For the first part of this module, the students complete the remainder of the replication recipe (or at least, as much as they can) as part of [the last exercise](https://osf.io/w35fp/) of the workshop.
 
 The replication recipe in hand, the students can complete a replication recipe-based preregistration on the Open Science Framework ([OSF](https://osf.io)). I walk the students through this process and introduce them to the basics of uploading materials on an OSF page. But the students already completed hard parts of preregistration as part of the previous exercises. 
 
@@ -151,3 +151,5 @@ I also briefly cover Registered Reports, which circumvent publication bias throu
 Replications have played a critical, though I think sometimes misunderstood, role in spurring the credibility revolution: they are one way of investigating the credibility of a particular research finding. The primary way they do this, I think, is by serving as a tool to highlight previously unknown pieces of information, either during the process of documenting the procedure (so it can be successfully executed) or via the results themselves. This role deserves to be underscored in teaching materials. I also think replications can be a useful venue to highlight other parts of the research process, such as decisions about what to research and resource planning. The structure of my finished workshop reflects this general outlook.
 
 If you find my materials useful, please use them! The materials are freely available in [this repository](https://osf.io/m9bzh/). Let’s use our teaching to pass the lessons of the credibility revolution on to the next generation of behavioral scientists.
+
+{{< references >}}

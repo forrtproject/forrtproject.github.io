@@ -13,7 +13,7 @@
 #   Latest themes (may require updating): https://sourcethemes.com/academic/themes/
 #   Browse built-in themes in `themes/academic/data/themes/`
 #   Browse user installed themes in `data/themes/`
-theme = "forrt"
+theme = "doors"
 logo = "FORRT.svg"
 # Enable users to switch between day and night mode?
 day_night = false
@@ -22,11 +22,11 @@ day_night = false
 #   Latest font sets (may require updating): https://sourcethemes.com/academic/themes/
 #   Browse built-in font sets in `themes/academic/data/fonts/`
 #   Browse user installed font sets in `data/fonts/`
-font = "forrt"
+font = "doors"
 
 # Choose a font size.
 # Sizes: XS (extra small), S (small), M (medium), L (large - DEFAULT), XL (extra large)
-font_size = "L"
+font_size = "M"
 
 ############################
 ## Basic Info
@@ -47,16 +47,41 @@ local_business_type = ""
 # Enter an organization or project name. Defaults to the site title from `config.toml`.
 org_name = "Framework for Open and Reproducible Research Training"
 
+# Short site name, used as the `<title>` suffix on every non-home page and as
+# `alternateName` in the Organization structured data. Keep it short: search
+# engines truncate titles at roughly 60 characters, so spelling out `org_name`
+# on every page pushes the page's own title out of the visible result.
+short_title = "FORRT"
+
 # Description for social sharing and search engines. If undefined, superuser role is used in place.
 description = "Integrating open and reproducible science into higher education"
+
+# Official FORRT profiles elsewhere, emitted as `sameAs` in the Organization
+# structured data so search engines can tie this site to them as one entity.
+# Keep in sync with `layouts/shortcodes/social-media.html`.
+social_profiles = [
+  "https://bsky.app/profile/forrt.bsky.social",
+  "https://mastodon.social/@FORRT",
+  "https://linkedin.com/company/forrt",
+  "https://github.com/forrtproject",
+  "https://osf.io/forrt",
+  "https://youtube.com/@forrtproject9995",
+  "https://instagram.com/forrtproject",
+  "https://facebook.com/forrtproject",
+]
 
 ############################
 ## Site Features
 ############################
 
-# Enable source code highlighting? true/false
+# Show "Recommended" tab with community-endorsed resources on cluster pages
+enable_featured_resources = false
+
+# Force Highlight.js onto every page? true/false
+#   With false, it loads only on pages whose Markdown content contains a code block,
+#   plus any page with `highlight: true` in its front matter.
 # Documentation: https://sourcethemes.com/academic/docs/writing-markdown-latex/#highlighting-options
-highlight = true
+highlight = false
 highlight_languages = ["r"]  # Add support for highlighting additional languages
 # highlight_style = "github"  # For supported styles, see https://cdnjs.com/libraries/highlight.js/
 
@@ -64,9 +89,10 @@ highlight_languages = ["r"]  # Add support for highlighting additional languages
 #   If false, you can enable math on a per page basis as needed.
 math = false
 
-# Enable diagram rendering? true/false
-#   If false, you can enable diagrams on a per page basis as needed.
-diagram = true
+# Force Mermaid onto every page? true/false
+#   With false, it loads only on pages whose Markdown content contains a mermaid code
+#   block, plus any page with `diagram: true` in its front matter.
+diagram = false
 
 # Privacy pack
 #   Show a cookie consent message to visitors
@@ -75,7 +101,7 @@ privacy_pack = true
 
 # Enable visitors to edit pages?
 #   `repo` defines the repository URL. `editable` defines which page types can be edited.
-edit_page = {repo_url = "https://github.com/forrtproject/forrt", content_dir = "", repo_branch = "master", editable = {docs = true, page = true, post = true, authors = true, curated_resources = true}}
+edit_page = {repo_url = "https://github.com/forrtproject/forrt", content_dir = "", repo_branch = "main", editable = {docs = true, page = true, post = true, authors = true, curated_resources = true}}
 gh_repo = "https://github.com/forrtproject/forrt"
 
 # Show related content at the bottom of pages?
@@ -125,10 +151,13 @@ show_related = {docs = true, page = true, post = true, project = true, publicati
 ############################
 
 # Default image for social sharing and search engines. Place image in `static/` folder and specify 'img/[image name]' here.
-sharing_image = "img/FORRT_banner.svg"
-
-# Twitter username (without @). Used when a visitor shares your site on Twitter.
-twitter = "FORRTproject"
+# Use a 1200x630 PNG or JPG: X and LinkedIn do not render WebP previews.
+# Previews often crop to the centre square, so keep the logo there (scripts/render_share_images.py).
+sharing_image = "img/forrt-share-logo.png"
+# Alt text for the sharing image (accessibility and og:image:alt). Defaults to site title if unset.
+sharing_image_alt = "The FORRT logo: a black tower above the word FORRT"
+# Alt text for the brick trays that pages without an image of their own share (site_head.html).
+sharing_tray_alt = "The FORRT logo on a tray of studded bricks"
 
 ############################
 ## Regional Settings
@@ -173,6 +202,18 @@ link_authors = true
 # Load JS plugins
 #   E.g. To load `/assets/js/custom.js`, set `plugins_js = ["custom"]`.
 plugins_js  = []
+
+# JUST-OS chatbot.
+# Set `active = false` to display an "offline" state on the floating widget
+# and the standalone /just-os-chatbot page (e.g. while the backend is down)
+# instead of attempting to connect to the API.
+# Flip `active` back to true when the JUST-OS backend is healthy again.
+# `short_message` is shown in the floating-icon hover bubble.
+# `offline_message` is shown on the standalone /just-os-chatbot/ page.
+[justos_chatbot]
+  active = true
+  short_message = "Chatbot offline — we hope to bring it back soon"
+  offline_message = "We hope to bring it back soon — please check again later."
 
 # Avatars.
 # An avatar is an image that appears next to a user's name.
@@ -271,9 +312,18 @@ plugins_js  = []
   #   1: Google Maps
   #   2: OpenStreetMap (Mapnik)
   #   3: OpenStreetMap (Mapbox)
-  engine = 2
+  engine = 0
   api_key = ""
   zoom = 15
+
+############################
+## Content Management System
+############################
+[cms]
+  # Loads the Netlify Identity widget on the home page, as a render-blocking
+  # script. Keep this off: the site has no CMS admin panel, and the templates
+  # treat a missing value as `true`.
+  netlify_cms = false
 
 ############################
 ## Marketing
@@ -281,3 +331,30 @@ plugins_js  = []
 [marketing]
   google_analytics = "G-2BTFVS6SPM"
   google_tag_manager = "G-2BTFVS6SPM"
+
+############################
+## Doors redesign
+############################
+[doors]
+  # FORRT's own host, without scheme. A link to any other host is marked as leaving the site (booklet_contents).
+  host = "forrt.org"
+  # The 3D castle on the home page. Set to false to show only the still image.
+  castle = true
+  # Pages whose tables, maps, cards or lists need the full width: their paragraphs stay at reading width.
+  wide_pages = ["/about/get-involved", "/about/visitors", "/replication-hub/large-scale-replication-projects", "/citation-politics/toolkit", "/publications", "/about/partnerships", "/contributors", "/about/community", "/about/teams", "/cv", "/about/booklet", "/just-os-chatbot", "/community-map", "/lesson-plans", "/ai-metascience", "/syllabus", "/neurodiversity-lessonbank", "/nowherelab", "/summaries", "/awards", "/testimonials"]
+  # Direct actions under a tool page's title (layouts/partials/page_actions.html); the first is the main one.
+  [[doors.page_actions]]
+    path = "/awop"
+    links = [{label = "Open the AWoP web app", url = "/awop_app/"}, {label = "Read the paper", url = "https://doi.org/10.31222/osf.io/af4nk_v2"}]
+  [[doors.page_actions]]
+    path = "/citation-politics"
+    links = [{label = "Open the toolkit", url = "/citation-politics/toolkit/"}, {label = "Read the paper", url = "https://doi.org/10.31222/osf.io/qjecy_v2"}]
+  [[doors.page_actions]]
+    path = "/replication-hub/flora"
+    links = [{label = "Explore FLoRA", url = "https://forrt.org/flora-explorer/"}, {label = "Look up a study", url = "https://forrt.org/flora-replication-atlas/"}, {label = "Submit a replication", url = "/replication-hub/submit/"}]
+  [[doors.page_actions]]
+    path = "/replication-hub/fred"
+    links = [{label = "Get the dataset on Zenodo", url = "https://doi.org/10.5281/zenodo.24461606"}, {label = "Open FReD Explorer", url = "/explorer/"}, {label = "Use the R package", url = "https://forrt.org/fred/index.html"}]
+  [[doors.page_actions]]
+    path = "/nowherelab"
+    links = [{label = "Join Nowhere Lab by email", url = "mailto:priyasilverstein@gmail.com"}, {label = "Open the Slack channel", url = "https://forrt.slack.com/archives/C0B0FKG3GH2"}]
