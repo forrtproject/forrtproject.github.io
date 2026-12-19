@@ -12,7 +12,7 @@ For students to become effective and responsible consumers of research evidence,
 
 As such, students require a more nuanced understanding of the different approaches to thinking about, doing, and sharing research. Firstly, students should hold critical reading and writing skills demonstrating an understanding of how our way of thinking about research and evidence has changed, recognising the core conceptual debates (e.g. the role of theory, how to evaluate quality) and the wider culture in which evidence is created. Second, students should have an understanding of the research process itself, the purpose and limits of practices that promote rigour and transparency (e.g. replications and registered reports), and experience negotiating the core principles (e.g. quality measurement). Third, students should have experience engaging with modern practices that maximise research transparency and constructive discussion (e.g. accessing open data/code/materials) and hold a critical appreciation for evidence communication and dissemination.
 
-For interested readers, the FORRT (Framework for Open and Reproducible Research Training) clusters provides an overview of some of the most common themes and features of the discussions in Open Scholarship. For more information, see the FORRT Clusters site linked in the “Further Resources” below.
+For interested readers, the FORRT (Framework for Open and Reproducible Research Training) clusters provide an overview of some of the most common themes and features of the discussions in Open Scholarship. For more information, see the FORRT Clusters site linked in the “Further Resources” below.
 
 ![Seven FORRT clusters and their topics, listed below](clusters-2023.webp)
 
@@ -116,9 +116,9 @@ Some topics may be more or less applicable to different disciplines, depending o
 ## Further Resources
 
 - [FORRT Glossary](/glossary/): Definitions of ~250 Open Scholarship Terms
-- [UKRN Primers](https://www.ukrn.org/primers/): Introductions to Data Sharing, Open Access, Open Code & Software, Preprints, Pre-registration and Registered Reports
-- [TOP Guidelines](https://www.cos.io/initiatives/top-guidelines): Transparency and Openness Promotion Guidelines for Data Citation, Data, Materials, and Code Transparency, Design and Analysis, Preregistration, and Replication
-- [APA Open Guide](https://apa-osm.github.io/open-guide/): Guidance from the American Psychological Association on Transparency and Openness Statements, Registered Reports, Preregistration, Open Materials, Open Data, Open Code, Citation, Authorship and Preprints
+- [UKRN Primers <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span>](https://www.ukrn.org/primers/): Introductions to Data Sharing, Open Access, Open Code & Software, Preprints, Pre-registration and Registered Reports
+- [TOP Guidelines <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span>](https://www.cos.io/initiatives/top-guidelines): Transparency and Openness Promotion Guidelines for Data Citation, Data, Materials, and Code Transparency, Design and Analysis, Preregistration, and Replication
+- [APA Open Guide <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span>](https://apa-osm.github.io/open-guide/): Guidance from the American Psychological Association on Transparency and Openness Statements, Registered Reports, Preregistration, Open Materials, Open Data, Open Code, Citation, Authorship and Preprints
 - [FORRT Clusters](/clusters/): Compiled resources on Reproducibility and replicability knowledge, Conceptual and statistical knowledge, Reproducible analyses, Preregistration, FAIR data and materials, Replication research, and Academic life and culture
 
 ## Contact us

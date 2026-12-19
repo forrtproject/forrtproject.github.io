@@ -23,11 +23,11 @@ Corresponding author: <azevedo@forrt.org>
   - Open Science Glossary ([https://forrt.org/glossary](/glossary/)), a consensus-based dictionary of terms relating to open scholarship.
   - Open Science Summaries ([https://forrt.org/summaries](/summaries/)) containing hundreds of bite-size summaries encapsulating the most important arguments and findings of this literature.
   - Open Science Lesson Plans ([https://forrt.org/lesson-plans](/lesson-plans/)) containing ~60 ready-to-run activities available to teaching faculty that are accompanied by teaching notes.
-  - Representing a diverse group of early-career researchers, educators, and students across specialisms, we advocate for greater recognition of pedagogical communities and encourage all Research Stakeholders to engage with these communities to enable long-term and sustainable change.
+- Representing a diverse group of early-career researchers, educators, and students across specialisms, we advocate for greater recognition of pedagogical communities and encourage all Research Stakeholders to engage with these communities to enable long-term and sustainable change.
 
 ## The authors
 
-The Framework of Open and Reproducible Research Training (FORRT) is a pedagogical community of more than 150 members from diverse disciplines and geographical locations building a pathway towards the integration of principled, open teaching and mentoring practices, whilst also generating a conversation about the ethics and social impact of higher-education pedagogy.
+The Framework for Open and Reproducible Research Training (FORRT) is a pedagogical community of more than 150 members from diverse disciplines and geographical locations building a pathway towards the integration of principled, open teaching and mentoring practices, whilst also generating a conversation about the ethics and social impact of higher-education pedagogy.
 
 ## Introduction
 
@@ -61,7 +61,7 @@ Further, pedagogical communities play an important role in offering a sense of c
 
 ## A roadmap towards creating open pedagogies for open scholarship practices
 
-The Framework of Open and Reproducible Research Training (FORRT) is one such pedagogical community aiming to build, together with educators and students, a pathway to the stepwise adoption of principled, open teaching and mentoring practices, whilst also generating a conversation about the ethics and social impact of higher-education pedagogy. It responds to calls for a wider interpretation of open scholarship as inclusive scholarship (e.g., 21-24) by involving those at all stages of learning. In this sense, FORRT’s mission seeks to empower teachers and their students, who may find it otherwise challenging, to not only develop strong competencies in this area but also incorporate open scholarship into their teaching and learning. Established in 2018, FORRT has already progressed 11 initiatives (14). Here, we focus on three initiatives that exemplify the role of the communities in co-creating pedagogical materials and in lowering the entry-level into open scholarship language and literature.
+The Framework for Open and Reproducible Research Training (FORRT) is one such pedagogical community aiming to build, together with educators and students, a pathway to the stepwise adoption of principled, open teaching and mentoring practices, whilst also generating a conversation about the ethics and social impact of higher-education pedagogy. It responds to calls for a wider interpretation of open scholarship as inclusive scholarship (e.g., 21-24) by involving those at all stages of learning. In this sense, FORRT’s mission seeks to empower teachers and their students, who may find it otherwise challenging, to not only develop strong competencies in this area but also incorporate open scholarship into their teaching and learning. Established in 2018, FORRT has already progressed 11 initiatives (14). Here, we focus on three initiatives that exemplify the role of the communities in co-creating pedagogical materials and in lowering the entry-level into open scholarship language and literature.
 
 ### Lesson Plans
 

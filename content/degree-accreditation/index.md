@@ -34,7 +34,7 @@ FORRT aims to reduce burden on instructors and institutions seeking to incorpora
 6. Replication research
 7. Research life and academia
 
-These clusters are then implemented into a self-assessment tool which (a) assess the extent to which open and reproducible research is integrated in the curricula in terms of both breadth (e.g., whether activities are opportunities versus requirements) and depth (e.g., whether activities promote knowledge, practice, or application); (b) can track ongoing implementation of open and reproducible research practices across modules, courses and programs, as well as across a broad range of educational content; and (c) provides personalized feedback with actionable suggestions and literature to foment change.
+These clusters are then implemented into a self-assessment tool which (a) assesses the extent to which open and reproducible research is integrated in the curricula in terms of both breadth (e.g., whether activities are opportunities versus requirements) and depth (e.g., whether activities promote knowledge, practice, or application); (b) can track ongoing implementation of open and reproducible research practices across modules, courses and programs, as well as across a broad range of educational content; and (c) provides personalized feedback with actionable suggestions and literature to foment change.
 
 **Educational NEXUS:** FORRT’s learning e-platform curates existing teaching materials and pedagogies to support instructors wishing to integrate this material into their own courses. Teachers and researchers are time-limited and overburdened; implementing curriculum changes is no trivial matter. FORRT reduces this burden with the provision of excellent teaching materials, including all of the pedagogical information teachers require to reuse and adapt the materials for their own classes. FORRT advocates the continuing implementation and improvement of research training. The platform is currently under development and we expect to release the first version in the next few months.
 
@@ -44,7 +44,7 @@ FORRT aligns with, and can be used to provide support for, educational strategic
 
 Enduring threats to these goals are substantial constraints on teachers’ and researchers’ time and the increasing rate of change across the landscape of research and pedagogy, particularly with regard to reproducibility and open science initiatives. Moreover, academia is in need of better incentives and recognition of quality teaching and mentoring. With FORRT, this threat can be mitigated, and the strength of the teaching community can be maximised.
 
-FORRT supports teachers by building a platform that (a) curate educational, research, and teaching materials and implemented successful pedagogies; (b) recognise outstanding contributions teachers make to improving research and pedagogy; and (c) advocate for a better science education system with structural support and healthy incentive and evaluation structures.
+FORRT supports teachers by building a platform that (a) curates educational, research, and teaching materials and implemented successful pedagogies; (b) recognises outstanding contributions teachers make to improving research and pedagogy; and (c) advocates for a better science education system with structural support and healthy incentive and evaluation structures.
 
 ## Recommendations / next steps
 
