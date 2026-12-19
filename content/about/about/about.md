@@ -57,11 +57,11 @@ classtitle = "text-center"
 
 FORRT, the ***F***ramework for ***O***pen and ***R***eproducible ***R***esearch ***T***raining, advances research transparency, reproducibility, rigor and ethics through pedagogical reform and meta-scientific research. 
 
-## Here's a 5-minute introduction to FORRT
+## What is FORRT?
 
-<br>
-
-{{< youtube XlL54egjSoA >}}
+{{< about_video >}}
+{{< youtube id="XlL54egjSoA" title="Play the introduction to FORRT" >}}
+{{< /about_video >}}
 
 <!-- The three next steps: beside the opening on wide screens, after the video on narrower ones (assets/css/sections.css). -->
 <aside class="callout callout-rail" aria-label="Next steps">
