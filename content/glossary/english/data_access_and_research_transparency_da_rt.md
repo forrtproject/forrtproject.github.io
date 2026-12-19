@@ -3,7 +3,7 @@
     "en_title": "Data Access and Research Transparency (DA-RT)",
     "title": "Data Access and Research Transparency (DA-RT)",
     "sort_key": "data access and research transparency (da-rt)",
-    "definition": "Data Access and Research Transparency ([DA-RT](https://web.archive.org/web/20261106200453/https://www.dartstatement.org/)) is an initiative promoting data access and research transparency across different methodological and epistemological traditions in the social sciences. It began in 2010 as an ad hoc committee of the American Political Science Association (APSA). Its activities contributed to the 2014 Journal Editors’ Transparency Statement (JETS), whose signatories committed to requiring access to cited data at publication, consistent data citation, transparent descriptions of analytical procedures, access to relevant analytical materials where possible, and corresponding updates to journal policies. JETS allows editors to grant exemptions for restricted data.",
+    "definition": "Data Access and Research Transparency (DA-RT) is an initiative promoting data access and research transparency across different methodological and epistemological traditions in the social sciences. It began in 2010 as an ad hoc committee of the American Political Science Association (APSA). Its activities contributed to the 2014 [Journal Editors’ Transparency Statement](https://doi.org/10.1017/psrm.2015.44) (JETS), whose signatories committed to requiring access to cited data at publication, consistent data citation, transparent descriptions of analytical procedures, access to relevant analytical materials where possible, and corresponding updates to journal policies. JETS allows editors to grant exemptions for restricted data.",
     "related_terms": [
         "Accessibility",
         "Data sharing",
@@ -31,5 +31,5 @@
         "/glossary/english/data_access_and_research_transparency_da_rt_",
         "/glossary/data_access_and_research_transparency_da_rt_"
     ],
-    "lastmod": "2026-12-16"
+    "lastmod": "2026-12-19"
 }
