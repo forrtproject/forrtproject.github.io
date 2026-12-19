@@ -73,7 +73,7 @@ OSF page | Supplementary files | https://osf.io/pfxqb/overview
 
 ## Video · Who goes first?
 
-Sara L. Middleton describes how her team decided authorship order and what they learnt about one another. They gave every category equal weight. The current app lets teams adjust the weights.
+Sara L. Middleton describes how her team decided authorship order and what they learnt about one another. Her team gave each category equal weight, which is also the default in the current app.
 
 {{< inline_video src="video/awop/authorship" title="Who goes first?" duration="1:21" >}}
 
