@@ -73,7 +73,7 @@ OSF page | Supplementary files | https://osf.io/pfxqb/overview
 
 ## Video · Who goes first?
 
-Sara L. Middleton describes how her team used the wheel to decide authorship order and what they learnt about one another.
+Sara L. Middleton describes how her team decided authorship order and what they learnt about one another. They gave every category equal weight. The current app lets teams adjust the weights.
 
 {{< inline_video src="video/awop/authorship" title="Who goes first?" duration="1:21" >}}
 
@@ -104,7 +104,7 @@ It’s intersectional in the sense that we look at many different types of socio
 
 **0:24 · Sara L. Middleton**
 
-*In this example, the team agreed to use the wheel. Early, mid and late career illustrate the three levels. The team gave each category equal weight and placed lower privilege scores earlier in the list.*
+*In this example, the team agreed to use the wheel. Early, mid and late career illustrate the three levels. The team gave each category equal weight and [placed authors with lower privilege scores earlier in the list](https://pureadmin.qub.ac.uk/ws/portalfiles/portal/374411225/Elsherif_et_al._Bridging_Neurodiversity_and_Open_Scholarship_Neurodiversity_Team_at_FORRT.pdf#page=87) (Elsherif et al., supplementary figure 2).*
 
 So we decided that all the authors would be joint authors, and then we used this wheel of privilege to determine the author list. So we used a scoring system where there’s more privilege as you go towards the centre. So there’s three levels, and then we summed our scores, and we also weighted each of the identity categories equally. And then we used those scores to then decide on the authorship order.
 
