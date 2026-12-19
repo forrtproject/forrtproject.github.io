@@ -96,7 +96,7 @@ FORRT is driven by a **large and diverse community of contributors** that shape 
 
 <section class="project-board" aria-labelledby="project-board-heading">
 <h2 id="project-board-heading">The 12 largest projects</h2>
-<p class="project-board-hint">By number of contributors. Choose one to see who worked on it, or search all 111 projects above.</p>
+<p class="project-board-hint">By number of contributors. Choose one to see who worked on it, or search all 110 projects above.</p>
 <ul class="project-tiles">
 <li><a href="?project=forrt-replication-databases-fred-and-flora#contributor-results" data-project="forrt-replication-databases-fred-and-flora"><span class="project-tile-many">231<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">FORRT Replication Databases (FReD and FLoRA)</span><span class="project-tile-bar" style="--share:1.000" aria-hidden="true"></span></a></li>
 <li><a href="?project=reversals-and-replications#contributor-results" data-project="reversals-and-replications"><span class="project-tile-many">120<span class="visually-hidden"> contributors to</span></span> <span class="project-tile-name">Reversals &amp; Replications</span><span class="project-tile-bar" style="--share:0.519" aria-hidden="true"></span></a></li>
@@ -516,15 +516,15 @@ FORRT is driven by a **large and diverse community of contributors** that shape 
 <li class="contributor-group" id="0000-0002-8614-9310">
   <h3 class="contributor-name"><a href="https://orcid.org/0000-0002-8614-9310">Sarah Ashcroft-Jones</a></h3>
   <ul class="contributions-list">
-    <li class="contribution" data-projects="fred-forrt-replication-database" data-roles="project-co-lead"><a href="https://forrt.org/replication-hub/#:~:text=FORRT%20Replication%20Database%20%28FReD%29">FReD (FORRT Replication Database)</a> <span class="contribution-roles">Project co-lead</span></li>
+    <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="project-co-lead"><a href="https://forrt.org/replication-hub/#:~:text=FORRT%20Replication%20Database%20%28FReD%29">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Project co-lead</span></li>
     <li class="contribution" data-projects="adopting-principled-education" data-roles="writing-review-and-editing"><a href="https://forrt.org/adopting/">Adopting Principled Education</a> <span class="contribution-roles">Writing – review &amp; editing</span></li>
     <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="conceptualization,data-curation,funding-acquisition,project-administration,resources,supervision,validation"><a href="https://forrt.org/flora">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Conceptualization, Data curation, Funding acquisition, Project administration, Resources, Supervision, Validation</span></li>
     <li class="contribution" data-projects="glossary" data-roles="writing-review-and-editing"><a href="https://forrt.org/glossary/">Glossary</a> <span class="contribution-roles">Writing – review &amp; editing</span></li>
+    <li class="contribution" data-projects="impact-on-students" data-roles="investigation,writing-original-draft"><a href="https://forrt.org/impact/">Impact on students</a> <span class="contribution-roles">Investigation, Writing – original draft</span></li>
   </ul>
   <details class="contributions-more">
-  <summary>+4 more projects</summary>
+  <summary>+3 more projects</summary>
   <ul class="contributions-list">
-    <li class="contribution" data-projects="impact-on-students" data-roles="investigation,writing-original-draft"><a href="https://forrt.org/impact/">Impact on students</a> <span class="contribution-roles">Investigation, Writing – original draft</span></li>
     <li class="contribution" data-projects="oscars-grant-application" data-roles="conceptualization,investigation,project-administration,resources,validation,writing-original-draft,writing-review-and-editing"><span class="contribution-project">OSCARS Grant Application</span> <span class="contribution-roles">Conceptualization, Investigation, Project administration, Resources, Validation, Writing – original draft, Writing – review &amp; editing</span></li>
     <li class="contribution" data-projects="open-educational-resources-chapter" data-roles="visualization,writing-review-and-editing"><a href="https://doi.org/10.35542/osf.io/sn693_v2">Open Educational Resources Chapter</a> <span class="contribution-roles">Visualization, Writing – review &amp; editing</span></li>
     <li class="contribution" data-projects="team-einstein-2025" data-roles="conceptualization,funding-acquisition,resources,writing-original-draft,writing-review-and-editing"><span class="contribution-project">Team Einstein 2025</span> <span class="contribution-roles">Conceptualization, Funding acquisition, Resources, Writing – original draft, Writing – review &amp; editing</span></li>
@@ -2126,22 +2126,22 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
 <li class="contributor-group" id="0000-0002-1331-6683">
   <h3 class="contributor-name"><a href="https://orcid.org/0000-0002-1331-6683">Helena Hartmann</a></h3>
   <ul class="contributions-list">
-    <li class="contribution" data-projects="fred-forrt-replication-database" data-roles="project-co-lead"><a href="https://forrt.org/replication-hub/#:~:text=FORRT%20Replication%20Database%20%28FReD%29">FReD (FORRT Replication Database)</a> <span class="contribution-roles">Project co-lead</span></li>
+    <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="project-co-lead"><a href="https://forrt.org/replication-hub/#:~:text=FORRT%20Replication%20Database%20%28FReD%29">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Project co-lead</span></li>
     <li class="contribution" data-projects="promoting-open-science-teaching-a-positive-inclusive-and-participatory-program-for-educators-post-edu" data-roles="project-co-lead"><span class="contribution-project">Promoting Open Science Teaching: A Positive, Inclusive and Participatory Program for
 Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</span></li>
     <li class="contribution" data-projects="team-ideas" data-roles="project-co-lead"><span class="contribution-project">Team Ideas</span> <span class="contribution-roles">Project co-lead</span></li>
     <li class="contribution" data-projects="team-outreach" data-roles="project-lead"><span class="contribution-project">Team Outreach</span> <span class="contribution-roles">Project lead</span></li>
+    <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="conceptualization,data-curation,funding-acquisition,investigation,methodology,project-administration,resources,supervision,writing-original-draft,writing-review-and-editing"><a href="https://forrt.org/flora">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Conceptualization, Data curation, Funding acquisition, Investigation, Methodology, Project administration, Resources, Supervision, Writing – original draft, Writing – review &amp; editing</span></li>
     <li class="contribution" data-projects="team-outreach" data-roles="conceptualization,investigation,resources,visualization"><span class="contribution-project">Team Outreach</span> <span class="contribution-roles">Conceptualization, Investigation, Resources, Visualization</span></li>
   </ul>
   <details class="contributions-more">
-  <summary>+23 more projects</summary>
+  <summary>+22 more projects</summary>
   <ul class="contributions-list">
     <li class="contribution" data-projects="team-replication-hub" data-roles="project-lead"><a href="https://forrt.org/replication-hub/">Team Replication Hub</a> <span class="contribution-roles">Project lead</span></li>
     <li class="contribution" data-projects="team-reversals-and-replication" data-roles="project-co-lead"><a href="https://forrt.org/reversals/">Team Reversals and Replication</a> <span class="contribution-roles">Project co-lead</span></li>
     <li class="contribution" data-projects="team-youth" data-roles="project-co-lead"><span class="contribution-project">Team Youth</span> <span class="contribution-roles">Project co-lead</span></li>
     <li class="contribution" data-projects="academic-wheel-of-privilege" data-roles="writing-review-and-editing"><a href="https://forrt.org/awop/">Academic Wheel of Privilege</a> <span class="contribution-roles">Writing – review &amp; editing</span></li>
     <li class="contribution" data-projects="forrt-germany-verein" data-roles="conceptualization,funding-acquisition,writing-original-draft"><a href="https://forrt.org/about/charity/">FORRT Germany Verein</a> <span class="contribution-roles">Conceptualization, Funding acquisition, Writing – original draft</span></li>
-    <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="conceptualization,data-curation,funding-acquisition,investigation,methodology,project-administration,resources,supervision,writing-original-draft,writing-review-and-editing"><a href="https://forrt.org/flora">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Conceptualization, Data curation, Funding acquisition, Investigation, Methodology, Project administration, Resources, Supervision, Writing – original draft, Writing – review &amp; editing</span></li>
     <li class="contribution" data-projects="forrt-s-clusters" data-roles="data-curation,investigation,writing-original-draft,writing-review-and-editing"><a href="https://forrt.org/clusters/">FORRT's Clusters</a> <span class="contribution-roles">Data curation, Investigation, Writing – original draft, Writing – review &amp; editing</span></li>
     <li class="contribution" data-projects="fred-r-package" data-roles="conceptualization"><a href="https://forrt.org/fred/">FReD R package</a> <span class="contribution-roles">Conceptualization</span></li>
     <li class="contribution" data-projects="getting-started-with-forrt" data-roles="writing-review-and-editing"><a href="https://docs.google.com/document/d/17ECRs6J8spO3CU6siheGL8weQ-TzdyAUpXIiIE8cUeI/edit?tab=t.0#heading=h.9uywlkccaw1">Getting Started with FORRT</a> <span class="contribution-roles">Writing – review &amp; editing</span></li>
@@ -4438,14 +4438,15 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
 <li class="contributor-group" id="0000-0002-6446-1901">
   <h3 class="contributor-name"><a href="https://orcid.org/0000-0002-6446-1901">Lukas Röseler</a></h3>
   <ul class="contributions-list">
+    <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="project-co-lead"><a href="https://forrt.org/replication-hub/#:~:text=FORRT%20Replication%20Database%20%28FReD%29">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Project co-lead</span></li>
     <li class="contribution" data-projects="forrt-robustness-lighthouse" data-roles="project-co-lead"><a href="https://forrt.org/replication-hub/#:~:text=FORRT%20Replication%20Database%20%28FReD%29">FORRT Robustness Lighthouse</a> <span class="contribution-roles">Project co-lead</span></li>
-    <li class="contribution" data-projects="fred-forrt-replication-database" data-roles="project-co-lead"><a href="https://forrt.org/replication-hub/#:~:text=FORRT%20Replication%20Database%20%28FReD%29">FReD (FORRT Replication Database)</a> <span class="contribution-roles">Project co-lead</span></li>
     <li class="contribution" data-projects="team-replication-hub" data-roles="project-co-lead"><a href="https://forrt.org/replication-hub/">Team Replication Hub</a> <span class="contribution-roles">Project co-lead</span></li>
     <li class="contribution" data-projects="adopting-principled-education" data-roles="writing-review-and-editing"><a href="https://forrt.org/adopting/">Adopting Principled Education</a> <span class="contribution-roles">Writing – review &amp; editing</span></li>
+    <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="conceptualization,data-curation,formal-analysis,funding-acquisition,investigation,methodology,project-administration,resources,software,supervision,validation,visualization,writing-original-draft,writing-review-and-editing"><a href="https://forrt.org/flora">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing – original draft, Writing – review &amp; editing</span></li>
     <li class="contribution" data-projects="forrt-robustness-lighthouse" data-roles="conceptualization"><span class="contribution-project">FORRT Robustness Lighthouse</span> <span class="contribution-roles">Conceptualization</span></li>
   </ul>
   <details class="contributions-more">
-  <summary>+21 more projects</summary>
+  <summary>+20 more projects</summary>
   <ul class="contributions-list">
     <li class="contribution" data-projects="flora-notify-preprint-alerts" data-roles="conceptualization,funding-acquisition,software,supervision,writing-review-and-editing"><span class="contribution-project">FLoRA - Notify preprint alerts</span> <span class="contribution-roles">Conceptualization, Funding acquisition, Software, Supervision, Writing – review &amp; editing</span></li>
     <li class="contribution" data-projects="flora-explorer" data-roles="conceptualization,funding-acquisition,project-administration,validation"><span class="contribution-project">FLoRA Explorer</span> <span class="contribution-roles">Conceptualization, Funding acquisition, Project administration, Validation</span></li>
@@ -4455,7 +4456,6 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
     <li class="contribution" data-projects="forrt-germany-verein" data-roles="conceptualization,funding-acquisition,project-administration,writing-original-draft"><a href="https://forrt.org/about/charity/">FORRT Germany Verein</a> <span class="contribution-roles">Conceptualization, Funding acquisition, Project administration, Writing – original draft</span></li>
     <li class="contribution" data-projects="forrt-lighthouse" data-roles="conceptualization"><a href="https://www.lighthouse.forrt.org/">FORRT Lighthouse</a> <span class="contribution-roles">Conceptualization</span></li>
     <li class="contribution" data-projects="forrt-open-research-extension-chromium" data-roles="conceptualization"><a href="https://chromewebstore.google.com/detail/forrt-ore-%E2%80%94-open-research/ffncppfcjjciahcjbpefhokklfcagodc?utm_source=item-share-cb">FORRT Open Research Extension (Chromium)</a> <span class="contribution-roles">Conceptualization</span></li>
-    <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="conceptualization,data-curation,formal-analysis,funding-acquisition,investigation,methodology,project-administration,resources,software,supervision,validation,visualization,writing-original-draft,writing-review-and-editing"><a href="https://forrt.org/flora">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing – original draft, Writing – review &amp; editing</span></li>
     <li class="contribution" data-projects="forrt-s-clusters" data-roles="writing-original-draft,writing-review-and-editing"><a href="https://forrt.org/clusters/">FORRT's Clusters</a> <span class="contribution-roles">Writing – original draft, Writing – review &amp; editing</span></li>
     <li class="contribution" data-projects="fred-r-package" data-roles="conceptualization,software"><a href="https://forrt.org/fred/">FReD R package</a> <span class="contribution-roles">Conceptualization, Software</span></li>
     <li class="contribution" data-projects="german-teaching-network-grant" data-roles="funding-acquisition,resources,software"><span class="contribution-project">German Teaching Network Grant</span> <span class="contribution-roles">Funding acquisition, Resources, Software</span></li>
@@ -5618,14 +5618,15 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
   <h3 class="contributor-name"><a href="https://orcid.org/0000-0003-2121-5177">Lukas Wallrich</a></h3>
   <ul class="contributions-list">
     <li class="contribution" data-projects="forrt" data-roles="community-manager"><span class="contribution-project">FORRT</span> <span class="contribution-roles">Community manager</span></li>
+    <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="project-co-lead"><a href="https://forrt.org/replication-hub/#:~:text=FORRT%20Replication%20Database%20%28FReD%29">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Project co-lead</span></li>
     <li class="contribution" data-projects="forrt-robustness-lighthouse" data-roles="project-co-lead"><span class="contribution-project">FORRT Robustness Lighthouse</span> <span class="contribution-roles">Project co-lead</span></li>
-    <li class="contribution" data-projects="fred-forrt-replication-database" data-roles="project-co-lead"><a href="https://forrt.org/replication-hub/#:~:text=FORRT%20Replication%20Database%20%28FReD%29">FReD (FORRT Replication Database)</a> <span class="contribution-roles">Project co-lead</span></li>
     <li class="contribution" data-projects="team-credit" data-roles="project-manager"><a href="https://forrt.org/contributors/">Team Credit</a> <span class="contribution-roles">Project manager</span></li>
+    <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="conceptualization,data-curation,funding-acquisition,investigation,methodology,project-administration,software,supervision,validation,visualization,writing-review-and-editing"><a href="https://forrt.org/flora">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Conceptualization, Data curation, Funding acquisition, Investigation, Methodology, Project administration, Software, Supervision, Validation, Visualization, Writing – review &amp; editing</span></li>
     <li class="contribution" data-projects="forrt-robustness-lighthouse" data-roles="conceptualization"><span class="contribution-project">FORRT Robustness Lighthouse</span> <span class="contribution-roles">Conceptualization</span></li>
     <li class="contribution" data-projects="team-credit" data-roles="conceptualization,data-curation,resources,visualization"><a href="https://forrt.org/contributors/">Team Credit</a> <span class="contribution-roles">Conceptualization, Data curation, Resources, Visualization</span></li>
   </ul>
   <details class="contributions-more">
-  <summary>+23 more projects</summary>
+  <summary>+22 more projects</summary>
   <ul class="contributions-list">
     <li class="contribution" data-projects="team-replication-hub" data-roles="project-co-lead"><a href="https://forrt.org/replication-hub/">Team Replication Hub</a> <span class="contribution-roles">Project co-lead</span></li>
     <li class="contribution" data-projects="team-website" data-roles="project-co-lead"><a href="https://forrt.org/">Team Website</a> <span class="contribution-roles">Project co-lead</span></li>
@@ -5636,7 +5637,6 @@ Educators (POST-Edu)</span> <span class="contribution-roles">Project co-lead</sp
     <li class="contribution" data-projects="forrt-germany-verein" data-roles="conceptualization,funding-acquisition,project-administration,writing-original-draft"><a href="https://forrt.org/about/charity/">FORRT Germany Verein</a> <span class="contribution-roles">Conceptualization, Funding acquisition, Project administration, Writing – original draft</span></li>
     <li class="contribution" data-projects="forrt-lighthouse" data-roles="conceptualization"><a href="https://www.lighthouse.forrt.org/">FORRT Lighthouse</a> <span class="contribution-roles">Conceptualization</span></li>
     <li class="contribution" data-projects="forrt-open-research-extension-chromium" data-roles="conceptualization"><a href="https://chromewebstore.google.com/detail/forrt-ore-%E2%80%94-open-research/ffncppfcjjciahcjbpefhokklfcagodc?utm_source=item-share-cb">FORRT Open Research Extension (Chromium)</a> <span class="contribution-roles">Conceptualization</span></li>
-    <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="conceptualization,data-curation,funding-acquisition,investigation,methodology,project-administration,software,supervision,validation,visualization,writing-review-and-editing"><a href="https://forrt.org/flora">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Conceptualization, Data curation, Funding acquisition, Investigation, Methodology, Project administration, Software, Supervision, Validation, Visualization, Writing – review &amp; editing</span></li>
     <li class="contribution" data-projects="fred-r-package" data-roles="conceptualization,software"><a href="https://forrt.org/fred/">FReD R package</a> <span class="contribution-roles">Conceptualization, Software</span></li>
     <li class="contribution" data-projects="german-teaching-network-grant" data-roles="resources,software"><span class="contribution-project">German Teaching Network Grant</span> <span class="contribution-roles">Resources, Software</span></li>
     <li class="contribution" data-projects="getting-started-with-forrt" data-roles="writing-review-and-editing"><a href="https://docs.google.com/document/d/17ECRs6J8spO3CU6siheGL8weQ-TzdyAUpXIiIE8cUeI/edit?tab=t.0#heading=h.9uywlkccaw1">Getting Started with FORRT</a> <span class="contribution-roles">Writing – review &amp; editing</span></li>
@@ -6222,10 +6222,6 @@ window.filterData = {
     {
       "value": "forrtifying-open-science-in-the-netherlands-grant",
       "label": "FORRTifying Open Science in The Netherlands: Grant"
-    },
-    {
-      "value": "fred-forrt-replication-database",
-      "label": "FReD (FORRT Replication Database)"
     },
     {
       "value": "fred-r-package",
