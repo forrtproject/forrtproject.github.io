@@ -215,6 +215,15 @@ plugins_js  = []
   short_message = "Chatbot offline — we hope to bring it back soon"
   offline_message = "We hope to bring it back soon — please check again later."
 
+# Website survey (/website-survey/). While `enabled` is true and `until` (inclusive) has not passed, every
+# page shows a small invitation above its content (layouts/partials/survey_invitation.html). The invitation
+# stores `key` in the visitor's browser only once they close it or submit the survey, and the key is removed
+# after `until`. A new survey needs a new key.
+[survey]
+  enabled = true
+  until = "2027-03-31"
+  key = "forrt_survey_2027"
+
 # Avatars.
 # An avatar is an image that appears next to a user's name.
 # An avatar can be uploaded as an image named `avatar` to each user's profile or fetched from Gravatar.com.
