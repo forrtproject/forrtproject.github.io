@@ -6,15 +6,21 @@
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="{{ "" | relLangURL }}">Home</a>
     {{ with .Parent }}{{ if not .IsHome }}
-    {{ $label := index (partialCached "menu_labels" . "menu-labels") (strings.Trim .Path "/") | default .LinkTitle }}
-    <span aria-hidden="true">/</span> <a href="{{ .RelPermalink | default (printf "/%s/" (strings.Trim .Path "/") | relLangURL) }}">{{ $label }}</a>
+    {{ $path := strings.Trim .Path "/" }}
+    {{ $label := index (partialCached "menu_labels" . "menu-labels") $path | default .LinkTitle }}
+    {{ $url := .RelPermalink | default (printf "/%s/" $path | relLangURL) }}
+    {{/* A section without a page of its own (About, whose address redirects to /about/us/) takes the name and address of
+         the main-menu entry inside it, as its other pages' trails do (crumbs.html). */}}
+    {{ if not .RelPermalink }}{{ range site.Menus.main }}{{ if hasPrefix (strings.Trim .URL "/") (printf "%s/" $path) }}{{ $label = .Name }}{{ $url = .URL | relLangURL }}{{ end }}{{ end }}{{ end }}
+    <span aria-hidden="true">/</span> <a href="{{ $url }}">{{ $label }}</a>
     {{ else }}
     {{/* A page at the top of the site takes its section from the main menu, or from crumb_parent, which may also name
          an entry of a submenu ("Lesson Plans"). */}}
     {{ $here := strings.TrimSuffix "/" $page.RelPermalink }}
     {{ $section := "" }}
     {{ range site.Menus.main }}{{ $top := . }}{{ range .Children }}{{ if and (not $section) (eq (strings.TrimSuffix "/" (.URL | relLangURL)) $here) }}{{ $section = $top }}{{ end }}{{ end }}{{ end }}
-    {{ if not $section }}{{ with $page.Params.crumb_parent }}{{ $name := . }}{{ range site.Menus.main }}{{ if eq .Name $name }}{{ $section = . }}{{ end }}{{ range .Children }}{{ if eq .Name $name }}{{ $section = . }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
+    {{/* A submenu's overview entry ("About FORRT") stands for its menu, so the trail names the menu ("About"). */}}
+    {{ if not $section }}{{ with $page.Params.crumb_parent }}{{ $name := . }}{{ range site.Menus.main }}{{ $top := . }}{{ if eq .Name $name }}{{ $section = . }}{{ end }}{{ range .Children }}{{ if eq .Name $name }}{{ $section = cond (eq .URL $top.URL) $top . }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
     {{ with $section }}<span aria-hidden="true">/</span> {{ if .URL }}<a href="{{ .URL | relLangURL }}">{{ .Name }}</a>{{ else }}{{ .Name }}{{ end }}{{ end }}
     {{ end }}{{ end }}
     {{/* The trail ends with the page itself, as on every other template (crumbs.html). */}}
