@@ -82,9 +82,13 @@ Videos use the `youtube-nocookie.com` player.
 
 **JUST-OS chatbot.** The chatbot contacts no other service until you send a message. Each message then goes, with a random ID for the chat and for that message, to our chat service at `bot.just-os.org`. This service runs at the University of Groningen in the Netherlands, writes its answers with a language model hosted there, and receives your IP address and standard request data. We use your messages to answer you, which is our legitimate interest in helping people find open science resources (Art. 6(1)(f) GDPR). Please do not include personal details in your messages.
 
-Your browser keeps your conversations in its local storage so that you can return to them. They stay on your device, and you can delete each one from the chat's **History** list.
+Your browser keeps your conversations in its local storage so that you can return to them. You can delete each local copy from the chat's **History** list.
 
-If you rate an answer, your question, the answer, your rating and any comment are stored in a Google Sheet. We also record in that sheet, with the random message ID but without your question or the answer, whether you copied text from an answer, sent another question within 30 seconds or left within 10 seconds. We use this to improve the chatbot, which is our legitimate interest (Art. 6(1)(f) GDPR). Google receives your IP address and standard request data for these requests, and stores this data and may process it in the USA, as described under Analytics.
+If you rate an answer, we store the random message ID, your question, the answer, your rating and any comment in a Google Sheet. After a negative rating, a partially typed comment can also be sent if you leave the page before submitting it.
+
+The chatbot can also record whether you copy text from an answer, ask a follow-up question within 30 seconds or leave the page within 10 seconds. If you copy text before rating an answer, the record of that action can accompany your rating. Separate reports of these actions go to the same sheet with the message ID, without the question or answer.
+
+We use this feedback to improve the chatbot, which is our legitimate interest (Art. 6(1)(f) GDPR). Google receives your IP address and standard request data and may process the data in the USA, as described under Analytics.
 
 **Email.** If you email us, we use your message and address to reply (Art. 6(1)(f) GDPR). Google Mail hosts our email. We keep messages for as long as we need them to deal with your request.
 
