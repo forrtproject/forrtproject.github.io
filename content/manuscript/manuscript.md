@@ -81,16 +81,6 @@ FORRT is an evolving, community-driven framework comprised of educators from mul
 
 <br>
 
-## Manuscript
-
-{{< expand "Read FORRT's manuscript (.pdf)" >}}
-
-{{< embed name="forrt_v1.pdf" height=1000 >}}
-
-{{< /expand >}}
-
-<br>
-
 ## Contribute
 
 {{< expand "Contribute to FORRT's manuscript (Google docs)" >}}
