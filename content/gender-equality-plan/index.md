@@ -11,7 +11,7 @@ FORRT publicly commits to advancing gender equality as part of its broader commi
 
 ## 1. Public Document
 
-This Gender Equality Plan has been approved by FORRT’s e.V. and is publicly available at: [https://forrt.org/about/charity/gep](/about/charity/gep/). It outlines FORRT’s e.V. commitment to advancing gender equality in all its activities and organizational structures.
+FORRT Germany e.V. has approved this Gender Equality Plan. It is publicly available at [https://forrt.org/about/charity/gep](/about/charity/gep/). The plan outlines the association’s commitment to advancing gender equality in all its activities and organizational structures.
 
 ## 2. Dedicated Resources
 
@@ -21,11 +21,11 @@ Dr. Leticia Rettore Micheli has been appointed as the Gender Equality Officer. S
 - Monitoring compliance with Horizon Europe requirements,
 - Coordinating community input and feedback.
 
-We allocate time during regular FORRT e.V. meetings and events to review gender inclusion efforts.
+We allocate time during regular meetings and events of FORRT Germany e.V. to review gender inclusion efforts.
 
 ## 3. Data Collection and Monitoring
 
-FORRT e.V. will collect and review the following data annually:
+FORRT Germany e.V. will collect and review the following data annually:
 
 - Gender composition of leadership roles
 - Gender participation in events and community calls
@@ -53,5 +53,5 @@ These actions align with FORRT’s wider values of equity and social justice, re
 
 ## Signatories and Roles
 
-- **Approved by:** Dr. Flavio Azevedo, FORRT’s e.V. Board Representative (<info@forrt.org>).
+- **Approved by:** Dr. Flavio Azevedo, Board Representative of FORRT Germany e.V. (<info@forrt.org>).
 - **GEP Contact Person:** Dr. Leticia Rettore Micheli (<l.rettore.micheli@fsw.leidenuniv.nl>).
