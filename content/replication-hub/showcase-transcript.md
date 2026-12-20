@@ -3,13 +3,13 @@ title: "Replication Hub showcase transcript"
 description: "Read how researchers track, explore, conduct and publish replications, with descriptions of the tools shown in the video."
 ---
 
-[Watch the showcase on the Replication Hub]({{< relref "/replication-hub" >}}). Each speaker’s name links to the original recording. Italics describe what appears on screen.
+[Watch the showcase on the Replication Hub]({{< relref "/replication-hub" >}}). Each speaker’s name links to the original recording. Each passage begins with a description of what appears on screen.
 
 ## The Replication Hub
 
 **0:00 · [Lukas Röseler](https://www.youtube.com/watch?v=XAYDlLsc2LI&t=88s)**
 
-*Soft bossa nova accompanies the title and ten portraits. The music fades as Lukas introduces the four areas.*
+*Soft bossa nova accompanies the title and ten portraits. The music fades as Röseler introduces the four areas.*
 
 The FORRT Replication Hub is a collection of projects that all have one mission. And that mission is to support replications.
 
@@ -49,7 +49,7 @@ I’m going to show you an article of power posing, basically.
 
 **0:54 · [Keegan Vaz](https://www.youtube.com/watch?v=sywBTu_CIrY&t=63s)**
 
-*The Atlas lists studies and outcomes beneath the original paper.*
+*In this Atlas recording, Power Posing by Carney and colleagues (2010) has three replications and no reproductions. The Atlas codes Garrison and colleagues (2016) and Ronay and colleagues (2016) as failed, and Ranehill and colleagues (2015) as mixed.*
 
 And here we would, we would get to see all the replications, their outcome, the outcome codes, et cetera, et cetera. And basically if they have any reproductions, that also shows up here.
 
