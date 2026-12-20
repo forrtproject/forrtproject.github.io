@@ -1,159 +1,123 @@
 {
   "regions": [
     {
-      "country": "Singapore",
-      "users": 880
-    },
-    {
       "country": "Seychelles",
       "users": 501
     },
     {
-      "country": "United States of America",
-      "users": 276
-    },
-    {
       "country": "United Kingdom",
-      "users": 130
-    },
-    {
-      "country": "China",
-      "users": 127
-    },
-    {
-      "country": "Germany",
       "users": 86
     },
     {
-      "country": "T\u00fcrkiye",
-      "users": 56
+      "country": "United States of America",
+      "users": 71
+    },
+    {
+      "country": "Germany",
+      "users": 34
+    },
+    {
+      "country": "China",
+      "users": 24
     },
     {
       "country": "Netherlands",
-      "users": 51
+      "users": 23
     },
     {
       "country": "India",
-      "users": 28
-    },
-    {
-      "country": "(not set)",
-      "users": 27
-    },
-    {
-      "country": "Canada",
-      "users": 26
-    },
-    {
-      "country": "Japan",
-      "users": 20
-    },
-    {
-      "country": "France",
-      "users": 17
-    },
-    {
-      "country": "Spain",
-      "users": 17
-    },
-    {
-      "country": "Ireland",
-      "users": 16
-    },
-    {
-      "country": "Brazil",
       "users": 15
     },
     {
-      "country": "Italy",
+      "country": "Australia",
       "users": 14
     },
     {
-      "country": "Australia",
+      "country": "T\u00fcrkiye",
+      "users": 13
+    },
+    {
+      "country": "Spain",
       "users": 12
     },
     {
-      "country": "Belgium",
-      "users": 12
+      "country": "Brazil",
+      "users": 11
     },
     {
-      "country": "Sweden",
-      "users": 12
-    },
-    {
-      "country": "Algeria",
-      "users": 10
-    },
-    {
-      "country": "Hong Kong",
-      "users": 10
-    },
-    {
-      "country": "Indonesia",
-      "users": 9
-    },
-    {
-      "country": "Portugal",
-      "users": 9
-    },
-    {
-      "country": "South Korea",
-      "users": 9
-    },
-    {
-      "country": "Saudi Arabia",
-      "users": 8
-    },
-    {
-      "country": "Israel",
-      "users": 7
-    },
-    {
-      "country": "Mexico",
-      "users": 7
-    },
-    {
-      "country": "Pakistan",
-      "users": 7
-    },
-    {
-      "country": "Switzerland",
-      "users": 7
-    },
-    {
-      "country": "Austria",
-      "users": 6
-    },
-    {
-      "country": "Iraq",
-      "users": 6
-    },
-    {
-      "country": "Malaysia",
-      "users": 6
-    },
-    {
-      "country": "Taiwan",
-      "users": 6
-    },
-    {
-      "country": "Philippines",
-      "users": 5
-    },
-    {
-      "country": "Poland",
-      "users": 5
+      "country": "Canada",
+      "users": 11
     },
     {
       "country": "Russia",
+      "users": 10
+    },
+    {
+      "country": "Japan",
+      "users": 9
+    },
+    {
+      "country": "Ireland",
+      "users": 8
+    },
+    {
+      "country": "Switzerland",
+      "users": 8
+    },
+    {
+      "country": "Belgium",
+      "users": 7
+    },
+    {
+      "country": "France",
+      "users": 7
+    },
+    {
+      "country": "Indonesia",
+      "users": 7
+    },
+    {
+      "country": "Italy",
+      "users": 7
+    },
+    {
+      "country": "Israel",
+      "users": 6
+    },
+    {
+      "country": "Bulgaria",
       "users": 5
     },
     {
-      "country": "Bangladesh",
-      "users": 4
+      "country": "Finland",
+      "users": 5
     },
     {
-      "country": "Czechia",
+      "country": "Iraq",
+      "users": 5
+    },
+    {
+      "country": "Malaysia",
+      "users": 5
+    },
+    {
+      "country": "Mexico",
+      "users": 5
+    },
+    {
+      "country": "Saudi Arabia",
+      "users": 5
+    },
+    {
+      "country": "South Korea",
+      "users": 5
+    },
+    {
+      "country": "Taiwan",
+      "users": 5
+    },
+    {
+      "country": "Austria",
       "users": 4
     },
     {
@@ -161,71 +125,31 @@
       "users": 4
     },
     {
-      "country": "Hungary",
+      "country": "Portugal",
       "users": 4
     },
     {
-      "country": "New Zealand",
-      "users": 4
-    },
-    {
-      "country": "Nigeria",
-      "users": 4
-    },
-    {
-      "country": "Norway",
-      "users": 4
-    },
-    {
-      "country": "Peru",
-      "users": 4
-    },
-    {
-      "country": "Vietnam",
-      "users": 4
-    },
-    {
-      "country": "Albania",
+      "country": "Dominican Republic",
       "users": 3
     },
     {
-      "country": "Argentina",
+      "country": "Poland",
       "users": 3
     },
     {
-      "country": "Ecuador",
+      "country": "Romania",
       "users": 3
     },
     {
-      "country": "Iran",
-      "users": 3
-    },
-    {
-      "country": "Macao",
-      "users": 3
-    },
-    {
-      "country": "South Africa",
-      "users": 3
-    },
-    {
-      "country": "United Arab Emirates",
-      "users": 3
+      "country": "Algeria",
+      "users": 2
     },
     {
       "country": "Chile",
       "users": 2
     },
     {
-      "country": "Colombia",
-      "users": 2
-    },
-    {
-      "country": "Cyprus",
-      "users": 2
-    },
-    {
-      "country": "Denmark",
+      "country": "Ecuador",
       "users": 2
     },
     {
@@ -237,7 +161,7 @@
       "users": 2
     },
     {
-      "country": "Finland",
+      "country": "Hong Kong",
       "users": 2
     },
     {
@@ -245,23 +169,39 @@
       "users": 2
     },
     {
-      "country": "Kazakhstan",
-      "users": 2
-    },
-    {
       "country": "Kenya",
       "users": 2
     },
     {
-      "country": "Libya",
+      "country": "Norway",
       "users": 2
     },
     {
-      "country": "Qatar",
+      "country": "Singapore",
       "users": 2
     },
     {
-      "country": "Angola",
+      "country": "South Africa",
+      "users": 2
+    },
+    {
+      "country": "Sweden",
+      "users": 2
+    },
+    {
+      "country": "Syria",
+      "users": 2
+    },
+    {
+      "country": "Ukraine",
+      "users": 2
+    },
+    {
+      "country": "Vietnam",
+      "users": 2
+    },
+    {
+      "country": "Argentina",
       "users": 1
     },
     {
@@ -269,11 +209,19 @@
       "users": 1
     },
     {
-      "country": "Bahrain",
+      "country": "Bangladesh",
       "users": 1
     },
     {
-      "country": "Cambodia",
+      "country": "Botswana",
+      "users": 1
+    },
+    {
+      "country": "Cayman Islands",
+      "users": 1
+    },
+    {
+      "country": "Colombia",
       "users": 1
     },
     {
@@ -281,7 +229,15 @@
       "users": 1
     },
     {
-      "country": "Kuwait",
+      "country": "Hungary",
+      "users": 1
+    },
+    {
+      "country": "Iran",
+      "users": 1
+    },
+    {
+      "country": "Kazakhstan",
       "users": 1
     },
     {
@@ -289,39 +245,23 @@
       "users": 1
     },
     {
-      "country": "Luxembourg",
-      "users": 1
-    },
-    {
-      "country": "Malawi",
-      "users": 1
-    },
-    {
       "country": "Morocco",
       "users": 1
     },
     {
-      "country": "Oman",
+      "country": "New Zealand",
       "users": 1
     },
     {
-      "country": "Palestine",
+      "country": "Nigeria",
       "users": 1
     },
     {
-      "country": "Panama",
+      "country": "Pakistan",
       "users": 1
     },
     {
-      "country": "Romania",
-      "users": 1
-    },
-    {
-      "country": "Rwanda",
-      "users": 1
-    },
-    {
-      "country": "Serbia",
+      "country": "Philippines",
       "users": 1
     },
     {
@@ -329,27 +269,7 @@
       "users": 1
     },
     {
-      "country": "Slovenia",
-      "users": 1
-    },
-    {
-      "country": "Somalia",
-      "users": 1
-    },
-    {
-      "country": "Sudan",
-      "users": 1
-    },
-    {
-      "country": "Syria",
-      "users": 1
-    },
-    {
       "country": "Thailand",
-      "users": 1
-    },
-    {
-      "country": "Trinidad & Tobago",
       "users": 1
     },
     {
@@ -357,7 +277,7 @@
       "users": 1
     },
     {
-      "country": "Ukraine",
+      "country": "United Arab Emirates",
       "users": 1
     },
     {
@@ -365,50 +285,50 @@
       "users": 1
     },
     {
-      "country": "Venezuela",
+      "country": "Vatican City",
       "users": 1
     }
   ],
   "top_pages": [
     {
       "page": "/",
-      "views": 1311
-    },
-    {
-      "page": "/resources/",
-      "views": 100
-    },
-    {
-      "page": "/tags/",
-      "views": 76
+      "views": 1208
     },
     {
       "page": "/awop/",
-      "views": 73
+      "views": 115
+    },
+    {
+      "page": "/contributors/",
+      "views": 85
     },
     {
       "page": "/about/get-involved/",
-      "views": 72
+      "views": 69
     },
     {
       "page": "/glossary/english/",
-      "views": 66
-    },
-    {
-      "page": "/games/",
-      "views": 61
-    },
-    {
-      "page": "/ai-metascience/",
-      "views": 60
+      "views": 48
     },
     {
       "page": "/clusters/",
-      "views": 58
+      "views": 43
+    },
+    {
+      "page": "/replication-hub/",
+      "views": 40
+    },
+    {
+      "page": "/replication-hub/flora/",
+      "views": 35
     },
     {
       "page": "/about/us/",
-      "views": 54
+      "views": 25
+    },
+    {
+      "page": "/ai-metascience/",
+      "views": 21
     }
   ],
   "daily_visitors": [
@@ -417,68 +337,52 @@
       "users": 520
     },
     {
-      "date": "2026-11-03",
-      "users": 489
-    },
-    {
-      "date": "2026-11-02",
-      "users": 463
-    },
-    {
-      "date": "2026-11-01",
-      "users": 380
-    },
-    {
-      "date": "2026-11-04",
-      "users": 275
-    },
-    {
-      "date": "2026-11-10",
-      "users": 39
-    },
-    {
       "date": "2026-11-24",
       "users": 31
     },
     {
-      "date": "2026-11-07",
+      "date": "2026-12-03",
+      "users": 31
+    },
+    {
+      "date": "2026-12-17",
+      "users": 30
+    },
+    {
+      "date": "2026-12-01",
       "users": 29
     },
     {
-      "date": "2026-11-11",
-      "users": 29
+      "date": "2026-12-14",
+      "users": 28
     },
     {
       "date": "2026-11-20",
       "users": 27
     },
     {
-      "date": "2026-11-12",
+      "date": "2026-12-08",
       "users": 26
     },
     {
-      "date": "2026-11-19",
+      "date": "2026-12-11",
+      "users": 26
+    },
+    {
+      "date": "2026-12-09",
+      "users": 25
+    },
+    {
+      "date": "2026-12-02",
       "users": 23
     },
     {
-      "date": "2026-11-16",
-      "users": 22
+      "date": "2026-12-13",
+      "users": 23
     },
     {
       "date": "2026-11-25",
       "users": 22
-    },
-    {
-      "date": "2026-11-05",
-      "users": 21
-    },
-    {
-      "date": "2026-11-18",
-      "users": 21
-    },
-    {
-      "date": "2026-11-06",
-      "users": 20
     },
     {
       "date": "2026-11-23",
@@ -489,393 +393,401 @@
       "users": 19
     },
     {
-      "date": "2026-11-14",
-      "users": 18
+      "date": "2026-11-30",
+      "users": 19
     },
     {
       "date": "2026-11-22",
       "users": 17
     },
     {
-      "date": "2026-11-09",
+      "date": "2026-12-04",
+      "users": 17
+    },
+    {
+      "date": "2026-12-16",
+      "users": 17
+    },
+    {
+      "date": "2026-12-07",
       "users": 16
     },
     {
-      "date": "2026-11-17",
+      "date": "2026-12-18",
       "users": 16
     },
     {
-      "date": "2026-11-30",
-      "users": 16
-    },
-    {
-      "date": "2026-11-13",
+      "date": "2026-12-10",
       "users": 14
     },
     {
-      "date": "2026-11-15",
+      "date": "2026-12-15",
       "users": 14
-    },
-    {
-      "date": "2026-11-08",
-      "users": 13
     },
     {
       "date": "2026-11-28",
       "users": 12
     },
     {
+      "date": "2026-12-06",
+      "users": 11
+    },
+    {
+      "date": "2026-12-05",
+      "users": 9
+    },
+    {
       "date": "2026-11-27",
       "users": 8
     },
     {
+      "date": "2026-12-19",
+      "users": 8
+    },
+    {
       "date": "2026-11-21",
+      "users": 5
+    },
+    {
+      "date": "2026-12-12",
       "users": 5
     }
   ],
   "regions_yearly": [
     {
       "country": "Singapore",
-      "users": 68594
+      "users": 66325
     },
     {
       "country": "China",
-      "users": 25713
+      "users": 20317
     },
     {
       "country": "United States of America",
-      "users": 15973
+      "users": 15400
     },
     {
       "country": "United Kingdom",
-      "users": 4389
+      "users": 4122
     },
     {
       "country": "Germany",
-      "users": 4210
+      "users": 3920
     },
     {
       "country": "Netherlands",
-      "users": 2943
+      "users": 2811
     },
     {
       "country": "Brazil",
-      "users": 1674
+      "users": 1620
     },
     {
       "country": "Vietnam",
-      "users": 1619
+      "users": 1606
     },
     {
       "country": "Ireland",
-      "users": 1550
+      "users": 1477
     },
     {
       "country": "(not set)",
-      "users": 1519
+      "users": 1444
     },
     {
       "country": "India",
-      "users": 1439
+      "users": 1388
     },
     {
       "country": "Canada",
-      "users": 1411
+      "users": 1363
     },
     {
       "country": "T\u00fcrkiye",
-      "users": 1024
+      "users": 1014
     },
     {
       "country": "France",
-      "users": 974
+      "users": 929
     },
     {
       "country": "Australia",
-      "users": 809
+      "users": 797
     },
     {
       "country": "Poland",
-      "users": 754
+      "users": 741
     },
     {
       "country": "Hong Kong",
-      "users": 722
+      "users": 715
     },
     {
       "country": "Japan",
-      "users": 699
+      "users": 684
     },
     {
       "country": "Indonesia",
-      "users": 673
+      "users": 641
     },
     {
       "country": "Switzerland",
-      "users": 658
+      "users": 618
     },
     {
       "country": "Argentina",
-      "users": 579
-    },
-    {
-      "country": "Iraq",
-      "users": 559
-    },
-    {
-      "country": "Saudi Arabia",
-      "users": 548
-    },
-    {
-      "country": "Philippines",
       "users": 547
     },
     {
-      "country": "Pakistan",
-      "users": 529
+      "country": "Philippines",
+      "users": 535
     },
     {
-      "country": "Italy",
-      "users": 511
+      "country": "Iraq",
+      "users": 525
+    },
+    {
+      "country": "Pakistan",
+      "users": 519
     },
     {
       "country": "Seychelles",
       "users": 501
     },
     {
+      "country": "Italy",
+      "users": 493
+    },
+    {
+      "country": "Saudi Arabia",
+      "users": 493
+    },
+    {
       "country": "Bangladesh",
-      "users": 489
+      "users": 478
     },
     {
       "country": "Sweden",
-      "users": 461
-    },
-    {
-      "country": "Algeria",
-      "users": 449
+      "users": 430
     },
     {
       "country": "Spain",
-      "users": 442
-    },
-    {
-      "country": "Egypt",
-      "users": 431
+      "users": 429
     },
     {
       "country": "Malaysia",
-      "users": 420
+      "users": 414
     },
     {
       "country": "Mexico",
-      "users": 415
+      "users": 406
     },
     {
       "country": "Russia",
-      "users": 404
+      "users": 400
+    },
+    {
+      "country": "Algeria",
+      "users": 399
     },
     {
       "country": "Colombia",
-      "users": 395
+      "users": 380
+    },
+    {
+      "country": "Egypt",
+      "users": 372
     },
     {
       "country": "South Africa",
-      "users": 381
+      "users": 372
     },
     {
       "country": "Austria",
-      "users": 369
-    },
-    {
-      "country": "United Arab Emirates",
-      "users": 324
+      "users": 347
     },
     {
       "country": "Ukraine",
-      "users": 321
+      "users": 314
+    },
+    {
+      "country": "United Arab Emirates",
+      "users": 309
     },
     {
       "country": "Morocco",
-      "users": 315
+      "users": 298
     },
     {
       "country": "South Korea",
-      "users": 279
+      "users": 276
     },
     {
       "country": "Belgium",
-      "users": 275
-    },
-    {
-      "country": "Venezuela",
-      "users": 258
+      "users": 261
     },
     {
       "country": "Ecuador",
-      "users": 257
+      "users": 256
+    },
+    {
+      "country": "Venezuela",
+      "users": 252
     },
     {
       "country": "Norway",
-      "users": 251
+      "users": 241
     },
     {
       "country": "Israel",
-      "users": 232
+      "users": 223
     },
     {
       "country": "Chile",
-      "users": 214
+      "users": 203
     },
     {
       "country": "Nigeria",
-      "users": 198
-    },
-    {
-      "country": "Jordan",
-      "users": 194
+      "users": 187
     },
     {
       "country": "Portugal",
-      "users": 184
+      "users": 183
     },
     {
       "country": "Taiwan",
+      "users": 179
+    },
+    {
+      "country": "Jordan",
       "users": 178
     },
     {
       "country": "Kenya",
-      "users": 170
+      "users": 163
     },
     {
       "country": "Peru",
-      "users": 156
+      "users": 151
     },
     {
       "country": "Nepal",
-      "users": 153
-    },
-    {
-      "country": "Tunisia",
-      "users": 150
-    },
-    {
-      "country": "Denmark",
       "users": 149
     },
     {
-      "country": "Uzbekistan",
+      "country": "Tunisia",
       "users": 148
     },
     {
+      "country": "Uzbekistan",
+      "users": 147
+    },
+    {
       "country": "New Zealand",
-      "users": 145
+      "users": 141
+    },
+    {
+      "country": "Denmark",
+      "users": 139
     },
     {
       "country": "Finland",
-      "users": 142
+      "users": 138
     },
     {
       "country": "Greece",
-      "users": 134
+      "users": 132
     },
     {
       "country": "Czechia",
-      "users": 131
+      "users": 127
     },
     {
       "country": "Thailand",
-      "users": 121
+      "users": 119
     },
     {
       "country": "Croatia",
-      "users": 120
-    },
-    {
-      "country": "Syria",
-      "users": 117
+      "users": 116
     },
     {
       "country": "Iran",
-      "users": 112
+      "users": 111
     },
     {
-      "country": "Oman",
+      "country": "Syria",
       "users": 110
     },
     {
+      "country": "Oman",
+      "users": 100
+    },
+    {
       "country": "Romania",
-      "users": 105
+      "users": 100
     },
     {
       "country": "Kazakhstan",
-      "users": 87
-    },
-    {
-      "country": "Palestine",
-      "users": 87
+      "users": 86
     },
     {
       "country": "Azerbaijan",
-      "users": 82
+      "users": 81
     },
     {
-      "country": "Serbia",
-      "users": 78
+      "country": "Palestine",
+      "users": 80
     },
     {
       "country": "Ethiopia",
-      "users": 74
+      "users": 73
     },
     {
       "country": "Hungary",
-      "users": 74
+      "users": 70
+    },
+    {
+      "country": "Serbia",
+      "users": 70
     },
     {
       "country": "Qatar",
-      "users": 74
-    },
-    {
-      "country": "Uruguay",
-      "users": 62
-    },
-    {
-      "country": "Paraguay",
-      "users": 57
-    },
-    {
-      "country": "Bolivia",
-      "users": 56
-    },
-    {
-      "country": "Bahrain",
-      "users": 55
+      "users": 65
     },
     {
       "country": "Bulgaria",
-      "users": 55
+      "users": 59
     },
     {
-      "country": "Libya",
-      "users": 55
+      "country": "Uruguay",
+      "users": 59
     },
     {
-      "country": "Lebanon",
-      "users": 53
+      "country": "Paraguay",
+      "users": 56
+    },
+    {
+      "country": "Bolivia",
+      "users": 55
     },
     {
       "country": "Panama",
       "users": 53
     },
     {
-      "country": "Kuwait",
+      "country": "Libya",
       "users": 51
     },
     {
-      "country": "Sudan",
-      "users": 47
+      "country": "Kuwait",
+      "users": 48
     },
     {
-      "country": "Cambodia",
+      "country": "Lebanon",
+      "users": 48
+    },
+    {
+      "country": "Bahrain",
       "users": 46
     },
     {
@@ -883,15 +795,19 @@
       "users": 44
     },
     {
-      "country": "Senegal",
+      "country": "Sudan",
       "users": 44
+    },
+    {
+      "country": "Cambodia",
+      "users": 43
+    },
+    {
+      "country": "Senegal",
+      "users": 42
     },
     {
       "country": "Slovenia",
-      "users": 44
-    },
-    {
-      "country": "Georgia",
       "users": 41
     },
     {
@@ -899,23 +815,19 @@
       "users": 40
     },
     {
+      "country": "Georgia",
+      "users": 39
+    },
+    {
       "country": "Jamaica",
       "users": 35
     },
     {
       "country": "Costa Rica",
-      "users": 34
-    },
-    {
-      "country": "Armenia",
-      "users": 33
+      "users": 31
     },
     {
       "country": "Lithuania",
-      "users": 33
-    },
-    {
-      "country": "Moldova",
       "users": 31
     },
     {
@@ -923,7 +835,11 @@
       "users": 31
     },
     {
-      "country": "Ghana",
+      "country": "Armenia",
+      "users": 30
+    },
+    {
+      "country": "Moldova",
       "users": 30
     },
     {
@@ -932,11 +848,11 @@
     },
     {
       "country": "Myanmar (Burma)",
-      "users": 28
+      "users": 26
     },
     {
       "country": "C\u00f4te d\u2019Ivoire",
-      "users": 26
+      "users": 25
     },
     {
       "country": "Congo - Brazzaville",
@@ -947,11 +863,11 @@
       "users": 24
     },
     {
-      "country": "Belarus",
-      "users": 23
+      "country": "Ghana",
+      "users": 24
     },
     {
-      "country": "Kyrgyzstan",
+      "country": "Belarus",
       "users": 23
     },
     {
@@ -967,11 +883,7 @@
       "users": 22
     },
     {
-      "country": "Honduras",
-      "users": 22
-    },
-    {
-      "country": "Puerto Rico",
+      "country": "Kyrgyzstan",
       "users": 22
     },
     {
@@ -979,16 +891,20 @@
       "users": 22
     },
     {
-      "country": "Angola",
+      "country": "Honduras",
       "users": 21
     },
     {
-      "country": "Luxembourg",
+      "country": "Puerto Rico",
+      "users": 21
+    },
+    {
+      "country": "Angola",
       "users": 20
     },
     {
-      "country": "Kosovo",
-      "users": 18
+      "country": "Luxembourg",
+      "users": 19
     },
     {
       "country": "Macao",
@@ -1003,23 +919,15 @@
       "users": 17
     },
     {
-      "country": "Yemen",
-      "users": 17
+      "country": "Kosovo",
+      "users": 16
     },
     {
-      "country": "Iceland",
+      "country": "Yemen",
       "users": 15
     },
     {
-      "country": "Laos",
-      "users": 14
-    },
-    {
       "country": "Brunei",
-      "users": 13
-    },
-    {
-      "country": "North Macedonia",
       "users": 13
     },
     {
@@ -1035,16 +943,24 @@
       "users": 12
     },
     {
+      "country": "Iceland",
+      "users": 12
+    },
+    {
+      "country": "Laos",
+      "users": 12
+    },
+    {
       "country": "Nicaragua",
       "users": 12
     },
     {
-      "country": "Gabon",
-      "users": 10
+      "country": "North Macedonia",
+      "users": 11
     },
     {
-      "country": "Trinidad & Tobago",
-      "users": 10
+      "country": "Gabon",
+      "users": 9
     },
     {
       "country": "Mongolia",
@@ -1052,6 +968,10 @@
     },
     {
       "country": "Montenegro",
+      "users": 9
+    },
+    {
+      "country": "Trinidad & Tobago",
       "users": 9
     },
     {
@@ -1067,11 +987,11 @@
       "users": 8
     },
     {
-      "country": "Rwanda",
-      "users": 8
+      "country": "Barbados",
+      "users": 7
     },
     {
-      "country": "Barbados",
+      "country": "Botswana",
       "users": 7
     },
     {
@@ -1079,12 +999,8 @@
       "users": 7
     },
     {
-      "country": "Zambia",
+      "country": "Rwanda",
       "users": 7
-    },
-    {
-      "country": "Botswana",
-      "users": 6
     },
     {
       "country": "Burkina Faso",
@@ -1099,7 +1015,7 @@
       "users": 6
     },
     {
-      "country": "Somalia",
+      "country": "Zambia",
       "users": 6
     },
     {
@@ -1119,11 +1035,7 @@
       "users": 4
     },
     {
-      "country": "Tajikistan",
-      "users": 4
-    },
-    {
-      "country": "Timor-Leste",
+      "country": "Somalia",
       "users": 4
     },
     {
@@ -1131,7 +1043,7 @@
       "users": 4
     },
     {
-      "country": "Benin",
+      "country": "Cayman Islands",
       "users": 3
     },
     {
@@ -1159,6 +1071,14 @@
       "users": 3
     },
     {
+      "country": "Tajikistan",
+      "users": 3
+    },
+    {
+      "country": "Timor-Leste",
+      "users": 3
+    },
+    {
       "country": "U.S. Virgin Islands",
       "users": 3
     },
@@ -1167,15 +1087,11 @@
       "users": 2
     },
     {
-      "country": "Burundi",
+      "country": "Benin",
       "users": 2
     },
     {
       "country": "Cape Verde",
-      "users": 2
-    },
-    {
-      "country": "Cayman Islands",
       "users": 2
     },
     {
@@ -1196,10 +1112,6 @@
     },
     {
       "country": "Isle of Man",
-      "users": 2
-    },
-    {
-      "country": "Liberia",
       "users": 2
     },
     {
@@ -1243,7 +1155,7 @@
       "users": 1
     },
     {
-      "country": "Cuba",
+      "country": "Burundi",
       "users": 1
     },
     {
@@ -1267,6 +1179,10 @@
       "users": 1
     },
     {
+      "country": "Liberia",
+      "users": 1
+    },
+    {
       "country": "Niger",
       "users": 1
     },
@@ -1283,10 +1199,6 @@
       "users": 1
     },
     {
-      "country": "South Sudan",
-      "users": 1
-    },
-    {
       "country": "St. Kitts & Nevis",
       "users": 1
     },
@@ -1297,58 +1209,58 @@
     {
       "country": "Vanuatu",
       "users": 1
+    },
+    {
+      "country": "Vatican City",
+      "users": 1
     }
   ],
   "top_pages_yearly": [
     {
       "page": "/",
-      "views": 17945
+      "views": 17212
     },
     {
       "page": "/resources/",
-      "views": 7609
+      "views": 7545
     },
     {
       "page": "/tags/",
       "views": 4254
     },
     {
-      "page": "/awop/",
-      "views": 3670
+      "page": "/ai-metascience/",
+      "views": 3678
     },
     {
-      "page": "/ai-metascience/",
-      "views": 3667
+      "page": "/awop/",
+      "views": 3551
     },
     {
       "page": "/glossary/english/",
-      "views": 2869
+      "views": 2843
     },
     {
       "page": "/replication-hub/",
-      "views": 2832
-    },
-    {
-      "page": "/games/",
-      "views": 2785
+      "views": 2715
     },
     {
       "page": "/reversals/",
-      "views": 2761
+      "views": 2548
+    },
+    {
+      "page": "/games/",
+      "views": 2507
     },
     {
       "page": "/about/get-involved/",
-      "views": 2303
+      "views": 2254
     }
   ],
   "daily_visitors_yearly": [
     {
       "date": "2026-08-10",
       "users": 4356
-    },
-    {
-      "date": "2025-12-14",
-      "users": 3687
     },
     {
       "date": "2026-05-08",
@@ -1495,10 +1407,6 @@
       "users": 593
     },
     {
-      "date": "2025-12-15",
-      "users": 590
-    },
-    {
       "date": "2026-01-30",
       "users": 588
     },
@@ -1609,10 +1517,6 @@
     {
       "date": "2026-09-30",
       "users": 526
-    },
-    {
-      "date": "2025-12-13",
-      "users": 520
     },
     {
       "date": "2026-11-26",
@@ -1883,10 +1787,6 @@
       "users": 420
     },
     {
-      "date": "2025-12-16",
-      "users": 419
-    },
-    {
       "date": "2026-03-06",
       "users": 419
     },
@@ -2075,10 +1975,6 @@
       "users": 368
     },
     {
-      "date": "2025-12-12",
-      "users": 366
-    },
-    {
       "date": "2026-08-16",
       "users": 365
     },
@@ -2151,10 +2047,6 @@
       "users": 349
     },
     {
-      "date": "2025-12-01",
-      "users": 348
-    },
-    {
       "date": "2026-05-25",
       "users": 346
     },
@@ -2221,10 +2113,6 @@
     {
       "date": "2026-09-26",
       "users": 332
-    },
-    {
-      "date": "2025-12-11",
-      "users": 331
     },
     {
       "date": "2026-03-13",
@@ -2443,10 +2331,6 @@
       "users": 273
     },
     {
-      "date": "2025-12-10",
-      "users": 270
-    },
-    {
       "date": "2026-07-24",
       "users": 269
     },
@@ -2523,20 +2407,12 @@
       "users": 246
     },
     {
-      "date": "2025-12-05",
-      "users": 245
-    },
-    {
       "date": "2026-07-19",
       "users": 243
     },
     {
       "date": "2026-10-17",
       "users": 243
-    },
-    {
-      "date": "2025-12-02",
-      "users": 240
     },
     {
       "date": "2026-04-18",
@@ -2563,20 +2439,12 @@
       "users": 224
     },
     {
-      "date": "2025-12-09",
-      "users": 223
-    },
-    {
       "date": "2026-01-09",
       "users": 222
     },
     {
       "date": "2026-09-06",
       "users": 221
-    },
-    {
-      "date": "2025-12-04",
-      "users": 220
     },
     {
       "date": "2026-01-04",
@@ -2591,20 +2459,8 @@
       "users": 214
     },
     {
-      "date": "2025-12-17",
-      "users": 212
-    },
-    {
       "date": "2026-07-26",
       "users": 211
-    },
-    {
-      "date": "2025-12-03",
-      "users": 209
-    },
-    {
-      "date": "2025-12-08",
-      "users": 207
     },
     {
       "date": "2026-01-18",
@@ -2643,16 +2499,8 @@
       "users": 178
     },
     {
-      "date": "2025-12-18",
-      "users": 177
-    },
-    {
       "date": "2025-12-22",
       "users": 177
-    },
-    {
-      "date": "2025-12-19",
-      "users": 164
     },
     {
       "date": "2026-01-11",
@@ -2687,16 +2535,8 @@
       "users": 137
     },
     {
-      "date": "2025-12-06",
-      "users": 133
-    },
-    {
       "date": "2025-12-24",
       "users": 128
-    },
-    {
-      "date": "2025-12-07",
-      "users": 127
     },
     {
       "date": "2025-12-21",
@@ -2711,12 +2551,28 @@
       "users": 31
     },
     {
+      "date": "2026-12-03",
+      "users": 31
+    },
+    {
+      "date": "2026-12-17",
+      "users": 30
+    },
+    {
       "date": "2026-11-07",
       "users": 29
     },
     {
       "date": "2026-11-11",
       "users": 29
+    },
+    {
+      "date": "2026-12-01",
+      "users": 29
+    },
+    {
+      "date": "2026-12-14",
+      "users": 28
     },
     {
       "date": "2026-11-20",
@@ -2727,7 +2583,27 @@
       "users": 26
     },
     {
+      "date": "2026-12-08",
+      "users": 26
+    },
+    {
+      "date": "2026-12-11",
+      "users": 26
+    },
+    {
+      "date": "2026-12-09",
+      "users": 25
+    },
+    {
       "date": "2026-11-19",
+      "users": 23
+    },
+    {
+      "date": "2026-12-02",
+      "users": 23
+    },
+    {
+      "date": "2026-12-13",
       "users": 23
     },
     {
@@ -2759,11 +2635,23 @@
       "users": 19
     },
     {
+      "date": "2026-11-30",
+      "users": 19
+    },
+    {
       "date": "2026-11-14",
       "users": 18
     },
     {
       "date": "2026-11-22",
+      "users": 17
+    },
+    {
+      "date": "2026-12-04",
+      "users": 17
+    },
+    {
+      "date": "2026-12-16",
       "users": 17
     },
     {
@@ -2775,7 +2663,11 @@
       "users": 16
     },
     {
-      "date": "2026-11-30",
+      "date": "2026-12-07",
+      "users": 16
+    },
+    {
+      "date": "2026-12-18",
       "users": 16
     },
     {
@@ -2787,6 +2679,14 @@
       "users": 14
     },
     {
+      "date": "2026-12-10",
+      "users": 14
+    },
+    {
+      "date": "2026-12-15",
+      "users": 14
+    },
+    {
       "date": "2026-11-08",
       "users": 13
     },
@@ -2795,11 +2695,27 @@
       "users": 12
     },
     {
+      "date": "2026-12-06",
+      "users": 11
+    },
+    {
+      "date": "2026-12-05",
+      "users": 9
+    },
+    {
       "date": "2026-11-27",
       "users": 8
     },
     {
+      "date": "2026-12-19",
+      "users": 8
+    },
+    {
       "date": "2026-11-21",
+      "users": 5
+    },
+    {
+      "date": "2026-12-12",
       "users": 5
     }
   ]

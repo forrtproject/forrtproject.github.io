@@ -3,7 +3,7 @@
     "title": "Curate Science",
     "link_to_resource": "https://curatescience.org/app/",
     "creators": [
-        ""
+        "Curate Science"
     ],
     "material_type": [
         "Data Set"
@@ -44,5 +44,5 @@
     "in-clusters": false,
     "pdf name": "",
     "apa reference": "",
-    "lastmod": "2020-01-01"
+    "lastmod": "2026-12-20"
 }
