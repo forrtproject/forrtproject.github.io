@@ -58,225 +58,203 @@ to see all the replications,
 their outcome, the outcome
 codes, et cetera, et cetera.
 
-00:00:54.840 --> 00:00:58.839
+00:00:54.840 --> 00:00:58.879
 And basically if they have any
 reproductions, that also shows up here.
 
-00:00:58.840 --> 00:01:00.639
-[Rohan] You just need to go to Tools,
+00:00:58.880 --> 00:01:01.519
+[Rohan] Replication Checker plugin for Zotero.
 
-00:01:00.640 --> 00:01:03.439
+00:01:01.520 --> 00:01:03.279
+You just need to go to Tools,
+
+00:01:03.280 --> 00:01:06.079
 and there you can find the
 Check Current Library button,
 
-00:01:03.440 --> 00:01:07.159
+00:01:06.080 --> 00:01:09.799
 which would then scan your entire
 library and you’ll get your replications.
 
-00:01:07.160 --> 00:01:08.919
+00:01:09.800 --> 00:01:11.559
 When you do this,
 
-00:01:08.920 --> 00:01:11.959
+00:01:11.560 --> 00:01:14.599
 a FLoRA Replications folder will be generated.
 
-00:01:11.960 --> 00:01:13.719
-[Sophie] The effect size comparison,
+00:01:14.600 --> 00:01:16.479
+[Sophie] And this is the FReD Explorer,
 
-00:01:13.720 --> 00:01:16.239
+00:01:16.480 --> 00:01:19.479
+and the basis for this is the FReD database.
+
+00:01:19.480 --> 00:01:21.119
+The effect size comparison,
+
+00:01:21.120 --> 00:01:23.639
 where we have the original effect size
 
-00:01:16.240 --> 00:01:18.199
+00:01:23.640 --> 00:01:25.599
 against the replication effect size
 
-00:01:18.200 --> 00:01:21.439
+00:01:25.600 --> 00:01:28.839
 for each of the effects that
 are in the database currently.
 
-00:01:21.440 --> 00:01:22.759
+00:01:28.840 --> 00:01:30.159
 Each dot represents one.
 
-00:01:22.760 --> 00:01:28.359
+00:01:30.160 --> 00:01:35.759
 Here you can have a small description
 of the effect and both effect sizes.
 
-00:01:28.360 --> 00:01:31.919
-[Lukas Wallrich] How important is it
-for this finding to be replicated?
+00:01:35.760 --> 00:01:38.599
+[Lukas Wallrich] Why would
+you want to replicate?
 
-00:01:31.920 --> 00:01:34.719
+00:01:38.600 --> 00:01:42.159
+How important is it for this
+finding to be replicated?
+
+00:01:42.160 --> 00:01:44.959
 Why do I care to replicate this study?
 
-00:01:34.720 --> 00:01:37.359
+00:01:44.960 --> 00:01:47.599
 And then obviously replications can be hard.
 
-00:01:37.360 --> 00:01:39.759
+00:01:47.600 --> 00:01:49.999
 So feasibility is another aspect.
 
-00:01:39.760 --> 00:01:42.919
+00:01:50.000 --> 00:01:53.159
 And then finally,
 has someone replicated already?
 
-00:01:42.920 --> 00:01:45.199
+00:01:53.160 --> 00:01:55.439
 Obviously a single replication isn’t enough
 
-00:01:45.200 --> 00:01:47.439
+00:01:55.440 --> 00:01:57.679
 to conclusively answer a question,
 
-00:01:47.440 --> 00:01:50.559
+00:01:57.680 --> 00:02:00.799
 but replications should
 then at least be cumulative.
 
-00:01:50.560 --> 00:01:53.639
+00:02:00.800 --> 00:02:03.879
 [Priya] I used the exact same sample size
 
-00:01:53.640 --> 00:01:55.679
+00:02:03.880 --> 00:02:05.919
 as the original study in my replication,
 
-00:01:55.680 --> 00:01:58.679
+00:02:05.920 --> 00:02:08.919
 because I thought that
 felt more “replication-y”
 
-00:01:58.680 --> 00:02:00.319
+00:02:08.920 --> 00:02:10.559
 because it was exactly the same.
 
-00:02:00.320 --> 00:02:02.199
+00:02:10.560 --> 00:02:12.439
 So you can see the logic there,
 
-00:02:02.200 --> 00:02:05.239
+00:02:12.440 --> 00:02:15.759
 but we obviously know now that
-there’s other, better ways
+there’s other, better ways.
 
-00:02:05.240 --> 00:02:08.559
-of deciding your sample
-size for a replication study
-
-00:02:08.560 --> 00:02:10.039
-to make it more informative.
-
-00:02:10.040 --> 00:02:13.959
+00:02:15.760 --> 00:02:19.679
 So what’s actually in the handbook?
 What can you use it for?
 
-00:02:13.960 --> 00:02:17.279
+00:02:19.680 --> 00:02:22.999
 So we have these kind of standard chapters
 
-00:02:17.280 --> 00:02:20.159
+00:02:23.000 --> 00:02:25.879
 that are basically a manual on
 how to conduct a replication,
 
-00:02:20.160 --> 00:02:23.759
+00:02:25.880 --> 00:02:29.479
 that take you through understanding
 different types of replication,
 
-00:02:23.760 --> 00:02:26.799
+00:02:29.480 --> 00:02:32.519
 to choosing your target study,
 planning your replication,
 
-00:02:26.800 --> 00:02:30.839
+00:02:32.520 --> 00:02:36.559
 executing the study and
 discussing the results.
 
-00:02:30.840 --> 00:02:32.719
+00:02:36.560 --> 00:02:38.439
 And then we also have this section
 
-00:02:32.720 --> 00:02:35.239
+00:02:38.440 --> 00:02:40.959
 on communicating and
 publishing your replications.
 
-00:02:35.240 --> 00:02:38.319
-[Jordan] We are different
-from other replication efforts
-
-00:02:38.320 --> 00:02:40.319
-because our focus is on students
-
-00:02:40.320 --> 00:02:43.159
-and their learning and their
-professional development.
-
-00:02:43.160 --> 00:02:45.719
-The nice thing for me is
-that there’s this sweet spot
-
-00:02:45.720 --> 00:02:47.279
-where the students are learning,
-
-00:02:47.280 --> 00:02:49.199
-but there’s also an impact on the field.
-
-00:02:49.200 --> 00:02:50.879
+00:02:40.960 --> 00:02:42.639
 [Elen] Replication Research.
 
-00:02:50.880 --> 00:02:54.319
+00:02:42.640 --> 00:02:46.079
 It’s diamond open access,
 so it’s free to read, free to publish,
 
-00:02:54.320 --> 00:02:58.079
+00:02:46.080 --> 00:02:49.839
 and most importantly,
 it’s community-owned and led.
 
-00:02:58.080 --> 00:03:02.559
+00:02:49.840 --> 00:02:54.319
 And it also offers mentorship
 
-00:03:02.560 --> 00:03:05.439
+00:02:54.320 --> 00:02:57.199
 so that less experienced researchers,
 
-00:03:05.440 --> 00:03:08.879
+00:02:57.200 --> 00:03:00.639
 or maybe experienced researchers
 but less experienced in replication,
 
-00:03:08.880 --> 00:03:13.959
+00:03:00.640 --> 00:03:05.719
 can come and get advice to
 conduct their replication.
 
-00:03:13.960 --> 00:03:16.799
+00:03:05.720 --> 00:03:08.559
 [Lukas Röseler] So in the
 introduction, you need to justify
 
-00:03:16.800 --> 00:03:18.799
+00:03:08.560 --> 00:03:10.559
 why did you do what you did?
 
-00:03:18.800 --> 00:03:21.719
+00:03:10.560 --> 00:03:13.479
 In the methods section, there’s a comparison.
 
-00:03:21.720 --> 00:03:24.279
+00:03:13.480 --> 00:03:16.039
 What did you do different?
 How did you deviate?
 
-00:03:24.280 --> 00:03:27.319
-[Nicolas] So the idea of
-the journal is to publish
-
-00:03:27.320 --> 00:03:31.439
-only replication in computational science.
-
-00:03:31.440 --> 00:03:35.359
+00:03:16.040 --> 00:03:19.959
 [Lukas Röseler] I think being
 replicated feels a bit weird.
 
-00:03:35.360 --> 00:03:37.639
+00:03:19.960 --> 00:03:22.239
 I also think it shouldn’t feel like this.
 
-00:03:37.640 --> 00:03:41.799
+00:03:22.240 --> 00:03:26.399
 Ideally, in a few years or a decade,
 
-00:03:41.800 --> 00:03:45.239
+00:03:26.400 --> 00:03:29.839
 it won’t feel like this anymore,
 but it would feel flattering.
 
-00:03:45.240 --> 00:03:47.919
+00:03:29.840 --> 00:03:32.519
 So you learn somebody has
 replicated your research,
 
-00:03:47.920 --> 00:03:49.639
+00:03:32.520 --> 00:03:34.239
 and then you are happy about it,
 
-00:03:49.640 --> 00:03:52.359
+00:03:34.240 --> 00:03:36.959
 because apparently your
 research is so important
 
-00:03:52.360 --> 00:03:55.119
+00:03:36.960 --> 00:03:39.719
 that others take the time to replicate them.
 
-00:03:55.120 --> 00:03:59.519
+00:03:39.720 --> 00:03:44.119
 [Bossa nova]
