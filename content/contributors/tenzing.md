@@ -700,6 +700,7 @@ FORRT is driven by a **large and diverse community of contributors** that shape 
   <h3 class="contributor-name"><a href="https://orcid.org/0009-0004-2083-5467">Hamidreza Behbood</a></h3>
   <ul class="contributions-list">
     <li class="contribution" data-projects="forrt-replication-databases-fred-and-flora" data-roles="data-curation,investigation,methodology,project-administration,resources,software"><a href="https://forrt.org/flora">FORRT Replication Databases (FReD and FLoRA)</a> <span class="contribution-roles">Data curation, Investigation, Methodology, Project administration, Resources, Software</span></li>
+    <li class="contribution" data-projects="rep-wikidata" data-roles="conceptualization,investigation,software,validation"><span class="contribution-project">Rep Wikidata</span> <span class="contribution-roles">Conceptualization, Investigation, Software, Validation</span></li>
   </ul>
 </li>
 
