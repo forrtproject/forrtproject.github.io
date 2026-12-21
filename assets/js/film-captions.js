@@ -13,8 +13,11 @@ export function captionButton(video) {
   }
   video.textTracks.addEventListener('change', sync);
   button.addEventListener('click', () => {
+    const top = button.getBoundingClientRect().top;
     track.mode = track.mode === 'showing' ? 'disabled' : 'showing';
     sync();
+    // Captions make the player taller. Below an inline player, keep the button under the pointer.
+    if (!button.closest('dialog')) window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
   });
   sync();
   return button;
