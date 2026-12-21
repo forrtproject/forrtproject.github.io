@@ -21,13 +21,13 @@ And the four areas that you can see here, Track, Explore, Conduct and Disseminat
 
 ## Track
 
-**0:18 · [Luke (FLoRA onboarding)](https://www.youtube.com/watch?v=ULnHHjpYF0E&t=91s)**
+**0:18 · [Lukas Röseler](https://www.youtube.com/watch?v=ULnHHjpYF0E&t=91s)**
 
 *FLoRA stands for FORRT Library of Reproduction and Replication Attempts. A row pairs Study A with a replication of A.*
 
 The basic structure of the FLoRA database is that one row is one pair of an original and a replication study.
 
-**0:26 · [Luke (FLoRA onboarding)](https://www.youtube.com/watch?v=ULnHHjpYF0E&t=319s)**
+**0:26 · [Lukas Röseler](https://www.youtube.com/watch?v=ULnHHjpYF0E&t=319s)**
 
 *On the Replication Hub, the Track card highlights the link to submit a replication at forrt.org/replication-hub/submit/.*
 
