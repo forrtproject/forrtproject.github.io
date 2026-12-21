@@ -1,0 +1,2 @@
+{{- $host := strings.TrimPrefix "www." (urls.Parse .).Host -}}
+{{- return and $host (ne $host site.Params.doors.host) -}}

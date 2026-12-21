@@ -55,7 +55,7 @@
 
                 {{/* The title is the way to the work: its DOI, else its page, else a copy of it (DESIGN.md §5). */}}
                 {{ $main := or .links.doi .links.url .links.postprint .links.pdf .links.project }}
-                <h3 class="pub-title">{{ with $main }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .title | markdownify }}{{ with $main }}</a>{{ end }}</h3>
+                <h3 class="pub-title">{{ with $main }}<a href="{{ . }}"{{ if partial "functions/is_external" . }} target="_blank" rel="noopener"{{ end }}>{{ end }}{{ .title | markdownify }}{{ with $main }}</a>{{ end }}</h3>
 
                 <div class="pub-authors">
                     {{ .authors | markdownify }}
@@ -93,7 +93,7 @@
                     </div>
                     {{ with $links }}
                     <ul class="pub-links">
-                        {{ range . }}<li><a href="{{ .href }}" target="_blank" rel="noopener">{{ .label }}</a></li>{{ end }}
+                        {{ range . }}<li><a href="{{ .href }}"{{ if partial "functions/is_external" .href }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a></li>{{ end }}
                     </ul>
                     {{ end }}
                     {{/* Altmetric's scores show on the card, at the row's end; a version with no mentions shows no badge
