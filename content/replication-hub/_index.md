@@ -84,7 +84,7 @@ cards:
       - url: "https://www.youtube.com/watch?v=h_3hTJJAeD0"
         format: "Video"
         label: "How to find a replication target"
-        note: "Lukas Wallrich discusses which findings to replicate before building on them (17 min 30 sec)."
+        note: "In this 17-minute YouTube talk, Lukas Wallrich weighs the value of a replication, your motivation, feasibility and previous attempts."
       - url: "https://osf.io/brxtd/"
         format: "Templates"
         note: "Manuscript templates for reproduction and replication studies."

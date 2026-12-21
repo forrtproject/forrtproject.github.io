@@ -67,37 +67,49 @@ The effect size comparison, where we have the original effect size against the r
 
 ## Conduct
 
-**1:28 · [Lukas Wallrich](https://www.youtube.com/watch?v=h_3hTJJAeD0&t=375s)**
+**1:28 · [Lukas Wallrich](https://www.youtube.com/watch?v=h_3hTJJAeD0&t=28s)**
 
-*Lukas Wallrich asks how to choose a study.*
+*Lukas Wallrich introduces four questions for choosing a study. The first is about the value of knowing whether a finding holds.*
 
-Why would you want to replicate?
+How important is it for this finding to be replicated?
 
-**1:31 · [Lukas Wallrich](https://www.youtube.com/watch?v=h_3hTJJAeD0&t=379s)**
+**1:31 · [Lukas Wallrich](https://www.youtube.com/watch?v=h_3hTJJAeD0&t=36s)**
 
-*An arrow leads from replicating a finding to building on it.*
+*The second question asks why this study matters to you.*
 
-One common idea is to replicate foundational research before you try building on it.
+Why do I care to replicate this study?
 
-**1:36 · [Priya Silverstein](https://www.youtube.com/watch?v=DszLJzMe_q8&t=45s)**
+**1:34 · [Lukas Wallrich](https://www.youtube.com/watch?v=h_3hTJJAeD0&t=46s)**
+
+*The third asks whether the replication is feasible.*
+
+And then obviously replications can be hard. So feasibility is another aspect.
+
+**1:39 · [Lukas Wallrich](https://www.youtube.com/watch?v=h_3hTJJAeD0&t=52s)**
+
+*The fourth asks what previous replications have found.*
+
+And then finally, has someone replicated already? Obviously a single replication isn’t enough to conclusively answer a question, but replications should then at least be cumulative.
+
+**1:50 · [Priya Silverstein](https://www.youtube.com/watch?v=DszLJzMe_q8&t=45s)**
 
 *Two grids of dots illustrate equal sample sizes. The phrase “more replication-y” appears, followed by a question about sample size.*
 
 I used the exact same sample size as the original study in my replication, because I thought that felt more “replication-y” because it was exactly the same. So you can see the logic there, but we obviously know now that there’s other, better ways of deciding your sample size for a replication study to make it more informative.
 
-**1:56 · [Priya Silverstein](https://www.youtube.com/watch?v=DszLJzMe_q8&t=251s)**
+**2:10 · [Priya Silverstein](https://www.youtube.com/watch?v=DszLJzMe_q8&t=251s)**
 
 *Silverstein’s slide traces the handbook from replication types and study selection to planning, conducting and reporting.*
 
 So what’s actually in the handbook? What can you use it for? So we have these kind of standard chapters that are basically a manual on how to conduct a replication, that take you through understanding different types of replication, to choosing your target study, planning your replication, executing the study and discussing the results. And then we also have this section on communicating and publishing your replications.
 
-**2:21 · [Jordan Wagge](https://www.youtube.com/watch?v=IYFjjii4x6w&t=147s)**
+**2:35 · [Jordan Wagge](https://www.youtube.com/watch?v=IYFjjii4x6w&t=147s)**
 
 *Jordan Wagge introduces CREP, the Collaborative Replications and Education Project.*
 
 We are different from other replication efforts because our focus is on students and their learning and their professional development.
 
-**2:29 · [Jordan Wagge](https://www.youtube.com/watch?v=IYFjjii4x6w&t=172s)**
+**2:43 · [Jordan Wagge](https://www.youtube.com/watch?v=IYFjjii4x6w&t=172s)**
 
 *Students learn and contribute to research.*
 
@@ -105,31 +117,31 @@ The nice thing for me is that there’s this sweet spot where the students are l
 
 ## Disseminate
 
-**2:35 · [Lukas Röseler](https://www.youtube.com/watch?v=2OsZCGSejiQ&t=129s)**
-
-*The introduction asks “Why this study?” The methods section asks “What did you change?”*
-
-So in the introduction, you need to justify why did you do what you did? In the methods section, there’s a comparison. What did you do different? How did you deviate?
-
-**2:45 · [Elen Le Foll](https://www.youtube.com/watch?v=nN51kH_Vspg&t=35s)**
+**2:49 · [Elen Le Foll](https://www.youtube.com/watch?v=nN51kH_Vspg&t=35s)**
 
 *Elen Le Foll introduces the journal Replication Research.*
 
 Replication Research.
 
-**2:47 · [Elen Le Foll](https://www.youtube.com/watch?v=nN51kH_Vspg&t=45s)**
+**2:50 · [Elen Le Foll](https://www.youtube.com/watch?v=nN51kH_Vspg&t=45s)**
 
 *Readers and authors pay no fees, and the community leads the journal.*
 
 It’s diamond open access, so it’s free to read, free to publish, and most importantly, it’s community-owned and led.
 
-**2:54 · [Elen Le Foll](https://www.youtube.com/watch?v=nN51kH_Vspg&t=61s)**
+**2:58 · [Elen Le Foll](https://www.youtube.com/watch?v=nN51kH_Vspg&t=61s)**
 
 *Researchers planning their first replication can seek a mentor at the journal.*
 
 And it also offers mentorship so that less experienced researchers, or maybe experienced researchers but less experienced in replication, can come and get advice to conduct their replication.
 
-**3:10 · [Nicolas P. Rougier](https://www.youtube.com/watch?v=wp8ShyZrttA&t=13s)**
+**3:14 · [Lukas Röseler](https://www.youtube.com/watch?v=2OsZCGSejiQ&t=129s)**
+
+*The introduction asks “Why this study?” The methods section asks “What did you change?”*
+
+So in the introduction, you need to justify why did you do what you did? In the methods section, there’s a comparison. What did you do different? How did you deviate?
+
+**3:24 · [Nicolas P. Rougier](https://www.youtube.com/watch?v=wp8ShyZrttA&t=13s)**
 
 *ReScience C publishes replications in computational science. The Replication Journal Federation is at forrt.org/rjf/.*
 
@@ -137,19 +149,19 @@ So the idea of the journal is to publish only replication in computational scien
 
 ## A change of perspective
 
-**3:17 · [Lukas Röseler](https://www.youtube.com/watch?v=ne16sElOECg&t=22s)**
+**3:31 · [Lukas Röseler](https://www.youtube.com/watch?v=ne16sElOECg&t=22s)**
 
 *Röseler returns to consider how authors feel about their work being replicated.*
 
 I think being replicated feels a bit weird. I also think it shouldn’t feel like this.
 
-**3:23 · [Lukas Röseler](https://www.youtube.com/watch?v=ne16sElOECg&t=79s)**
+**3:37 · [Lukas Röseler](https://www.youtube.com/watch?v=ne16sElOECg&t=79s)**
 
 *The words change from feeling weird to feeling flattered. The final line reads “Someone took the time to test your finding.”*
 
 Ideally, in a few years or a decade, it won’t feel like this anymore, but it would feel flattering. So you learn somebody has replicated your research, and then you are happy about it, because apparently your research is so important that others take the time to replicate them.
 
-**3:41 · Closing card**
+**3:55 · Closing card**
 
 *The music returns over the nine portraits and forrt.org/replication-hub/.*
 
