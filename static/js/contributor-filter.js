@@ -9,6 +9,10 @@
     const initialHashAtLoad = window.location.hash || '';
 
     const ORCID_RE = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/;
+    // Former project values that old links still use, mapped to the project's current value.
+    const PROJECT_ALIASES = new Map([
+        ['fred-forrt-replication-database', 'forrt-replication-databases-fred-and-flora']
+    ]);
     const LINK_ICON_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1-1a3 3 0 014.25 4.25l-1 1M9 11.5l-1 1a3 3 0 01-4.25-4.25l1-1"/></svg>';
 
     function normalizeOrcid(raw) {
@@ -65,7 +69,11 @@
     // Parse URL parameters and ORCID hash fragments (supports ?role=a, ?role=a,b, ?role=a&role=b, ?name=, ?author=, ?orcid=, and #<orcid>).
     function getURLParams(fallbackHash) {
         const params = new URLSearchParams(window.location.search);
-        const rawProject = params.get('project');
+        let project = normalize(params.get('project'));
+        // Older snapshots still list the co-leads under the original project.
+        if (PROJECT_ALIASES.has(project) && !window.filterData?.projects?.some(item => item?.value === project)) {
+            project = PROJECT_ALIASES.get(project);
+        }
         const roleValues = [];
         params.getAll('role').forEach(entry => {
             entry.split(',').forEach(part => {
@@ -86,7 +94,7 @@
         const hashOrcid = normalizeOrcid(rawHash);
         const orcid = queryOrcid || hashOrcid;
         return {
-            project: rawProject ? normalize(rawProject) : '',
+            project,
             roles: roleValues,
             name: rawName ? rawName.trim() : '',
             exactName,
