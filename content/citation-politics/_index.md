@@ -45,6 +45,9 @@ You’ve read our manuscript and now you’re wondering how to get started? This
 
 {{< youtube HuQEmrME6uk >}}
 
+### Podcast
+Team co-lead Sarah Sauvé and her ReproducibiliTea Podcast co-hosts discuss citational politics in open science: who gets cited, self-citation and tools for checking citation diversity. [Listen on YouTube](https://www.youtube.com/watch?v=D8bUPjUYlOw) (2023, 62 minutes, with auto-generated captions).
+
 # Coming Up
 
 ---
