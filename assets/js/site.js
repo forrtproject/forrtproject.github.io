@@ -278,6 +278,27 @@ document.querySelectorAll('img.lazyload[data-src]').forEach((image) => {
   image.src = image.dataset.src;
 });
 
+// Keep local films off the network until requested. The link still opens the MP4 without JS.
+document.querySelectorAll('a[data-player]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const player = document.getElementById(link.dataset.player).content.querySelector('video').cloneNode(true);
+    const transcript = link.parentElement.querySelector('.hub-transcript').cloneNode(true);
+    transcript.target = '_blank';
+    transcript.rel = 'noopener';
+    transcript.setAttribute('aria-label', 'Read the transcript in a new tab');
+    const dialog = openMediaDialog({
+      actions: [transcript, captionButton(player)],
+      className: 'video-dialog', label: player.getAttribute('aria-label'), body: player, trigger: link,
+    });
+    if (!dialog) return;
+    event.preventDefault();
+    player.src = link.href;
+    dialog.addEventListener('close', () => player.pause(), { once: true });
+    player.play().catch(() => { /* The native controls remain available if playback is blocked. */ });
+  });
+});
+
 // A video's player replaces its poster when someone asks to play it. A poster shown small in a side column
 // (inside [data-video-dialog], narrower than 560 px, from 1240 px where side columns appear) plays in a dialog
 // at full size instead; closing the dialog stops the video and returns focus to the poster.

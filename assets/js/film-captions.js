@@ -11,7 +11,6 @@ export function captionButton(video) {
   strip.className = 'film-captions';
   function paint() {
     strip.textContent = Array.from(track.activeCues || [], cue => cue.text).join('\n');
-    strip.style.whiteSpace = 'pre-line';
   }
 
   function sync() {
