@@ -1,8 +1,8 @@
 **0:00 · FORRT narrator**<br>
-What is FORRT? FORRT is a community-driven organisation, designed by and envisioned for educators who wish to integrate open science principles into their teaching.<br>
+[Soft instrumental music] What is FORRT? FORRT is a community-driven organisation, designed by and envisioned for educators who wish to integrate open science principles into their teaching.<br>
 [On screen] FORRT stands for Framework for Open and Reproducible Research Training. “Open science” fades as “At FORRT, we say Open scholarship” appears.
 
-**0:11 · FORRT narrator**<br>
+**0:10 · FORRT narrator**<br>
 So why is FORRT important?
 
 **0:13 · FORRT narrator**<br>
@@ -35,7 +35,7 @@ These summaries aim to reduce some of the burden on educators looking to incorpo
 The last component on the website that can support educators in teaching open and reproducible science is the Educators’ Corner.<br>
 [On screen] The screen asks “What worked in your classroom?”
 
-**1:01 · FORRT narrator**<br>
+**1:00 · FORRT narrator**<br>
 This page aims to provide a platform for educators to share their stories, successes and hardships in teaching and mentoring. Educators can also share educational practices and initiatives that may be of interest to the open science community.<br>
 [On screen] The Educators’ Corner page shows a post titled “From Awareness to Action”.
 
@@ -47,8 +47,9 @@ To find out more about these, visit the Educational Nexus on FORRT’s website.<
 Anyone is welcome.
 
 **1:19 · Closing card**<br>
+[Music fades]<br>
 [On screen] The closing card invites viewers to get involved at forrt.org/about/get-involved/.
 
 **Source and credits**
 
-The narration comes from [Introduction to FORRT](https://www.youtube.com/watch?v=XlL54egjSoA) (FORRT, 2021). FORRT shortened and reordered the excerpts and added new graphics, website views and captions.
+The narration and music come from [Introduction to FORRT](https://www.youtube.com/watch?v=XlL54egjSoA) (FORRT, 2021). FORRT shortened and reordered the excerpts and added new graphics, website views and captions.
