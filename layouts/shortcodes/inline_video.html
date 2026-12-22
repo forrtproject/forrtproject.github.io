@@ -8,4 +8,4 @@
     <track kind="captions" src="{{ $base }}.vtt" srclang="en" label="English">
   </video>
 </template>
-<p class="video-note">{{ .Get "duration" }} · English captions<noscript> · <a href="{{ $base }}.vtt" download>Download WebVTT</a></noscript></p>
+<p class="video-note"><span>{{ .Get "duration" }} <span class="caption-label">· English captions</span></span><noscript> · <a href="{{ $base }}.vtt" download>Download WebVTT</a></noscript></p>
