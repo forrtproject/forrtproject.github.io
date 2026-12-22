@@ -18,7 +18,7 @@
 @media(max-width:760px){
   .hub-film{margin-top:16px}
   .video-dialog .film-captions{margin-top:-8px}
-  .video-dialog,.video-dialog:has(.film-captions){width:calc(100% - 16px);max-width:calc(100% - 16px)}
+  .video-dialog,.video-dialog:has(.film-captions){width:min(calc(100% - 16px),calc((100dvh - 224px)*16/9 + 32px));max-width:calc(100% - 16px)}
 }
 
 .heading-plate-plain{margin:0;justify-self:end;width:100%;max-width:400px}
