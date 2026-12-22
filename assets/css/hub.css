@@ -12,10 +12,13 @@
 .hub-film noscript a{display:flex;align-items:center;min-height:44px;margin-top:4px;text-decoration:underline;text-underline-offset:var(--u-offset)}
 .video-dialog .hub-transcript{margin:0;font-size:16px}
 .video-dialog video{border:1px solid var(--line);background:var(--ink)}
-.video-dialog:has(.film-captioned){width:min(960px,calc(100% - 32px),calc((100dvh - 130px)*1.18 + 32px))}
+.video-dialog:has(.film-captions){width:min(960px,calc(100% - 32px),calc((100dvh - 224px)*16/9 + 32px))}
+.video-dialog video:has(+ .film-captions){border-bottom-right-radius:0;border-bottom-left-radius:0}
+.video-dialog .film-captions{margin-top:-10px}
 @media(max-width:760px){
   .hub-film{margin-top:16px}
-  .video-dialog,.video-dialog:has(.film-captioned){width:calc(100% - 16px);max-width:calc(100% - 16px)}
+  .video-dialog .film-captions{margin-top:-8px}
+  .video-dialog,.video-dialog:has(.film-captions){width:calc(100% - 16px);max-width:calc(100% - 16px)}
 }
 
 .heading-plate-plain{margin:0;justify-self:end;width:100%;max-width:400px}
