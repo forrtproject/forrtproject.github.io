@@ -2,6 +2,7 @@
 {{- $base := "video/about/intro" | relURL -}}
 {{- $transcript := resources.Get "video/about/transcript.md" -}}
 {{- if and $transcript (fileExists "static/video/about/intro.mp4") (fileExists "static/img/video-thumbnails/XlL54egjSoA.webp") (fileExists "static/video/about/intro.vtt") -}}
+<div>
 <a class="video-poster about-film" href="{{ $base }}.mp4" data-inline-video aria-label="Play the introduction to FORRT (1:22)">
   <img src="{{ "img/video-thumbnails/XlL54egjSoA.webp" | relURL }}" width="1280" height="720" alt="">
   <span class="video-play" aria-hidden="true"><i class="fas fa-play"></i></span>
@@ -11,11 +12,12 @@
     <track kind="captions" src="{{ $base }}.vtt" srclang="en" label="English">
   </video>
 </template>
-<p class="video-note">1:22 · English captions<noscript> · <a href="{{ $base }}.vtt" download>Download WebVTT</a></noscript></p>
-<details class="spoiler">
-  <summary>Read the transcript and credits</summary>
+<p class="video-note"><span>1:22 <span class="caption-label">· English captions</span></span><noscript> · <a href="{{ $base }}.vtt" download>Download WebVTT</a></noscript></p>
+<details class="spoiler film-transcript">
+  <summary>Transcript</summary>
   <div class="spoiler-body">{{ $transcript.Content | markdownify }}</div>
 </details>
+</div>
 {{- else -}}
   {{ .Inner }}
 {{- end -}}
