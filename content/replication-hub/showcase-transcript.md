@@ -1,9 +1,9 @@
 ---
-title: "Replication Hub showcase transcript"
+title: "A short tour of the Replication Hub · Transcript"
 description: "Read how researchers track, explore, conduct and publish replications, with descriptions of the tools shown in the video."
 ---
 
-[Watch the showcase on the Replication Hub]({{< relref "/replication-hub" >}}). Each speaker’s name links to the original recording. Each passage begins with a description of what appears on screen.
+[Watch a short tour of the Replication Hub]({{< relref "/replication-hub" >}}). Each speaker’s name links to the original recording. Each passage begins with a description of what appears on screen.
 
 ## The Replication Hub
 
