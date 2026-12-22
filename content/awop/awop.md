@@ -77,7 +77,7 @@ Sara L. Middleton describes how her team decided authorship order and what they 
 
 {{< inline_video src="video/awop/authorship" title="Who goes first?" duration="1:21" >}}
 
-{{< spoiler text="Transcript" class="film-transcript" >}}
+{{< spoiler text="Transcript and credits" class="film-transcript" >}}
 **0:00 · Sara L. Middleton**
 
 *Sara L. Middleton asks how to decide authorship order when contributions are hard to compare.*
