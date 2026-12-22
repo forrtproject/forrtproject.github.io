@@ -327,11 +327,11 @@ main:lang(ar) .article-layout .article-style,main:lang(ar) .article-layout .arti
 /* Let the transcript open across the full reading column below the controls. */
 .article-layout .article-style .video-note:has(+ .film-transcript){display:flex;align-items:center;gap:10px;float:inline-start;min-height:44px;margin:0 12px 0 0}
 .article-layout .article-style .film-transcript{margin:0 0 18px;background:none}
-.article-layout .article-style .film-transcript>summary{width:fit-content;margin-inline-start:auto;padding:0;line-height:44px;color:var(--soft);font-size:15px;font-weight:500;cursor:pointer}
+.article-layout .article-style .film-transcript>summary{display:flow-root list-item;width:max-content;max-width:100%;margin-inline-start:auto;padding:0;line-height:44px;color:var(--soft);font-size:15px;font-weight:500;cursor:pointer}
 .article-layout .article-style .film-transcript>summary:is(:hover,:focus-visible){color:var(--link);text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .article-layout .article-style .film-transcript>.spoiler-body{clear:both;padding:var(--box-pad);background:var(--surface);border-radius:var(--r-small)}
-@media(max-width:415px){.video-note:has(.film-cc) .caption-label{display:none}}
-@media(max-width:360px){.video-note:has(+ .film-transcript) .caption-label{display:none}}
+@media(max-width:26em){.video-note:has(.film-cc) .caption-label{display:none}}
+@media(max-width:22.5em){.video-note:has(+ .film-transcript) .caption-label{display:none}}
 @media(scripting:none){.article-layout .article-style .video-note:has(+ .film-transcript){float:none;flex-wrap:wrap}}
 
 .video-note,.article-layout .article-style .video-note{margin:0 0 18px;color:var(--soft);font-size:16px;line-height:1.4}
