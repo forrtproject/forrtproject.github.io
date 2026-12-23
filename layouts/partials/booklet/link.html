@@ -1,0 +1,12 @@
+{{- $newTab := not (strings.HasPrefix .url "#") -}}
+{{- $host := strings.TrimPrefix "www." (urls.Parse .url).Host -}}
+{{- $away := and $host (ne $host site.Params.doors.host) -}}
+<a href="{{ .url }}"{{ with .class }} class="{{ . }}"{{ end }}{{ with .title }} title="{{ . }}"{{ end }}{{ if $newTab }} target="_blank" rel="noopener"{{ end }}>
+  {{- with .image }}
+    <img loading="lazy" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.alt }}">
+  {{- end }}
+  <span class="book-label">{{ .label }}</span>
+  {{- if $newTab }}
+    <span class="fas fa-external-link-alt" aria-hidden="true"></span>
+    <span class="visually-hidden"> ({{ if $away }}another website, {{ end }}opens in a new tab)</span>
+  {{- end -}}</a>

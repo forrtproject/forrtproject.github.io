@@ -1,5 +1,5 @@
 {{- /* Markdown links, opening other sites in new tabs; a link to forrt.org itself (site.Params.doors.host, with or
-       without www.) stays in the tab, as in booklet_contents. Overrides the theme's hook, whose comment line left a
+       without www.) stays in the tab. Overrides the theme's hook, whose comment line left a
        line break before every link: rendered as a space, it split "(" from a link that follows it. */ -}}
 {{- $away := partial "functions/is_external" .Destination -}}
 <a href="{{ .Destination | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}{{ if $away }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
