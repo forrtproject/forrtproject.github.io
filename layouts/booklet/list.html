@@ -103,7 +103,7 @@
           {{ else }}<a class="previous" href="#cover"><span aria-hidden="true">←</span> Cover</a>
           <a class="previous" href="#contents"><span aria-hidden="true">←</span> Contents</a>{{ end }}
         </div>
-        <span class="position">{{ add $i 1 }} of {{ len $spreads }}</span>
+        <span class="position">Page {{ add $i 1 }}</span>
         {{ with index $spreads (add $i 1) }}<a class="forward" href="#{{ .id }}">Next <span aria-hidden="true">→</span></a>{{ end }}
       </nav>
     </div>
