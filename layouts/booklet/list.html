@@ -1,0 +1,115 @@
+{{- /* The booklet at /booklet/ (content/about/booklet/_index.md, type: booklet). Its code lives in booklet folders:
+       layouts/booklet/ (this page and its Markdown link hook), layouts/partials/booklet/ (links and stylesheet),
+       assets/css/booklet/ and assets/js/booklet/. assets.html loads the stylesheet through one line. */ -}}
+{{ define "main" }}
+{{ $spreads := .Params.spreads }}
+{{ $feathers := .Resources.GetMatch "feathers.webp" }}
+<div class="booklet" style="--feathers:url('{{ $feathers.RelPermalink }}')">
+  <nav class="book-tools" aria-label="Booklet tools">
+    {{ partial "booklet/link.html" (dict "url" ("" | relLangURL) "label" "forrt.org") }}
+    {{ partial "booklet/link.html" (dict "url" .Params.pdf "class" "book-pdf" "label" "2025 print version (PDF)") }}
+    <button type="button" hidden aria-label="Full screen" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg><span>Full screen</span></button>
+  </nav>
+  <h1 class="visually-hidden">{{ .Title }}</h1>
+  <div class="binding">
+    <div class="spread opening">
+      <div class="leaves" id="cover" tabindex="-1">
+        <div class="sheets">
+          <div class="paper front">
+            {{ with resources.Get "images/logo-row.webp" }}<img class="imprint" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="FORRT">{{ end }}
+            <h2>{{ .Params.cover_title }}</h2>
+            <div class="scene">
+              {{ range slice "castle-still" "area-education-bricks" "area-community-bricks" }}
+                {{ with resources.Get (printf "images/%s.webp" .) }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">{{ end }}
+              {{ end }}
+            </div>
+            <p>{{ .Params.organisation }}<br>{{ .Params.since }}</p>
+          </div>
+          <nav class="book-index" id="contents" tabindex="-1" aria-labelledby="inside">
+            <h2 id="inside">{{ .Title }}</h2>
+            <p>{{ .Params.intro }}</p>
+            {{ range $i, $s := $spreads }}
+              {{ if not .contents }}{{ continue }}{{ end }}
+              <a href="#{{ .id }}" class="entry{{ with .area }} paper-{{ . }}{{ end }}">
+                {{ if .area }}
+                  {{ with resources.Get (printf "images/area-%s-bricks.webp" .id) }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">{{ end }}
+                {{ end }}
+                <span>{{ .title }}{{ with .preview }}<small>{{ . }}</small>{{ end }}</span>
+                <span class="ordinal">{{ add $i 1 }}</span>
+              </a>
+            {{ end }}
+          </nav>
+        </div>
+      </div>
+      <nav class="book-nav" aria-label="Open the booklet">
+        <a class="show-cover" href="#cover"><span aria-hidden="true">←</span> Cover</a>
+        {{- /* On phones the contents follow the cover on their own page, so reading starts there. */}}
+        <a class="forward show-index" href="#contents">Start reading <span aria-hidden="true">→</span></a>
+        <a class="forward" href="#{{ (index $spreads 0).id }}">Start reading <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+
+    {{ range $i, $spread := $spreads }}
+    <div class="spread{{ with .area }} paper-{{ . }}{{ end }}">
+      <section class="leaves" id="{{ .id }}" tabindex="-1" aria-labelledby="{{ .id }}-title">
+        <div class="sheets">
+          <div class="paper{{ if .left }} long-copy{{ end }}">
+            {{ if .diagram }}
+              {{ $source := $ }}
+              {{ with .page }}{{ $source = site.GetPage . }}{{ end }}
+              {{ $figure := $source.Resources.GetMatch .diagram }}
+              {{ $thumb := $figure.Fit "820x640 webp" }}
+              {{ partial "booklet/link.html" (dict "url" $figure.RelPermalink "class" "book-figure"
+                  "image" $thumb "alt" .alt "label" "View full-size diagram") }}
+            {{ else if ne .art "none" }}
+              {{ $art := .art | default "castle-still" }}
+              {{ if and .area (not .art) }}
+                {{ $area := index (dict "edu" "education" "res" "research" "jus" "justice" "com" "community") .area }}
+                {{ $art = printf "area-%s-bricks" $area }}
+              {{ end }}
+              {{ $img := resources.Get (printf "images/%s.webp" $art) }}
+              {{ with .cover }}{{ $img = $.Resources.GetMatch . }}{{ end }}
+              <img class="model" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="">
+            {{ end }}
+            <h2 id="{{ .id }}-title">{{ .title }}</h2>
+            <p>{{ .lead }}</p>
+            {{ if .cover }}
+              <a class="book-download" href="{{ $.Params.pdf }}" download><span class="book-label">Download the 2025 PDF</span><span aria-hidden="true">↓</span></a>
+            {{ end }}
+            {{ with .left }}{{ $.RenderString (dict "display" "block") . }}{{ end }}
+          </div>
+          <div class="projects">
+            {{ range .sections }}
+              <div>
+                {{ with .title }}<h3>{{ . }}</h3>{{ end }}
+                {{ $.RenderString (dict "display" "block") .text }}
+                {{ with .links }}
+                  <div class="book-links">
+                    {{ range . }}
+                      {{ partial "booklet/link.html" (dict "url" .url "label" .title) }}
+                    {{ end }}
+                  </div>
+                {{ end }}
+              </div>
+            {{ end }}
+            {{ partial "booklet/link.html" (dict "url" .url "label" .action "class" "book-action") }}
+          </div>
+        </div>
+      </section>
+      <nav class="book-nav" aria-label="{{ .title }} navigation">
+        <div class="back">
+          {{ if $i }}{{ with index $spreads (sub $i 1) }}<a class="previous" href="#{{ .id }}"><span aria-hidden="true">←</span> Previous</a>{{ end }}
+          <a href="#contents">Contents</a>
+          {{ else }}<a class="previous" href="#cover"><span aria-hidden="true">←</span> Cover</a>
+          <a class="previous" href="#contents"><span aria-hidden="true">←</span> Contents</a>{{ end }}
+        </div>
+        <span class="position">{{ add $i 1 }} of {{ len $spreads }}</span>
+        {{ with index $spreads (add $i 1) }}<a class="forward" href="#{{ .id }}">Next <span aria-hidden="true">→</span></a>{{ end }}
+      </nav>
+    </div>
+    {{ end }}
+  </div>
+</div>
+{{ $js := resources.Get "js/booklet/booklet.js" | js.Build (dict "targetPath" "js/booklet.js" "minify" true "target" "es2019") | fingerprint "md5" }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}
