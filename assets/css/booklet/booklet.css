@@ -230,14 +230,23 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   .book-nav{justify-content:space-between;padding-top:8px}
   /* Keep the controls level when the page counter appears. */
   .opening .book-nav{padding-top:32px}
+  .opening .book-nav .forward{margin-left:auto}
   .spread:not(.opening) .book-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-content:center}
   .book-nav .previous{justify-self:start}
   .book-nav .forward{justify-self:end}
   .book-nav .back{display:contents}
   .book-nav .position,.book-nav .forward{margin-left:0}
   .book-nav .position{order:-1;grid-column:1/-1;text-align:center;font-size:15px;line-height:1.3333}
-  .book-nav .show-index,.opening:has(#contents:target) .show-cover{display:inline-flex}
-  .opening:has(#contents:target) .show-index{display:none}
+  .book-nav .forward{grid-column:3}
+  #about+.book-nav a[href="#cover"]{display:none}
+  /* Reading starts with the contents, then page 1. Without :has(), the
+     contents already sit below the cover. */
+  .opening:not(:has(#contents:target)) .show-index,.opening:has(#contents:target) .show-cover{display:inline-flex}
+  .opening:not(:has(#contents:target)) .forward:not(.show-index){display:none}
+  /* Show both faces while the cover turns to or from the contents. */
+  .opening.flipping .leaves{position:relative;overflow:hidden}
+  .opening.flipping #cover .sheets>*{display:flex!important}
+  .opening.flipping #cover .sheets>.outgoing{position:absolute;inset:0 0 auto;z-index:2}
   .spread.turning{z-index:3}
   .sheets{display:contents}
   section.leaves{background:white;display:flex;flex-direction:column}

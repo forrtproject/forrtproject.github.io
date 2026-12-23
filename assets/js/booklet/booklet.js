@@ -22,8 +22,8 @@ trackPage(open.querySelector('.leaves'));
 book.addEventListener('scroll', markOverflow, { capture: true, passive: true });
 
 function turn(forward) {
-  const link = current().querySelector(forward ? '.forward' : '.previous, .show-cover');
-  if (link?.offsetWidth) link.click();
+  const links = current().querySelectorAll(forward ? '.forward' : '.previous, .show-cover');
+  [...links].find(link => link.offsetWidth)?.click();
 }
 
 document.addEventListener('keydown', event => {
@@ -73,14 +73,23 @@ function changePage() {
   if (!CSS.supports('selector(:has(*))')) return;
   // WebKit can scroll the whole document when revisiting a scrolled sheet.
   if (target && book.getBoundingClientRect().top < -1) book.scrollIntoView({ block: 'start' });
-  if (old === open || calm.matches || !book.animate) return;
-  const forward = spreads.indexOf(open) > spreads.indexOf(old);
-  old.inert = true;
-  old.classList.add('turning');
-  if (fromIndex) old.classList.add('from-index');
+  if (calm.matches || !book.animate) return;
+  // On phones the cover and contents are two pages of the same spread.
+  const toIndex = location.hash === '#contents';
+  const flip = old === open;
+  if (flip && (!single.matches || fromIndex === toIndex)) return;
+  const forward = flip ? toIndex : spreads.indexOf(open) > spreads.indexOf(old);
+  const previous = old.querySelector(!flip ? '.leaves' : toIndex ? '.front' : '.book-index');
+  if (flip) {
+    old.classList.add('flipping');
+    previous.classList.add('outgoing');
+  } else {
+    old.inert = true;
+    old.classList.add('turning');
+    if (fromIndex) old.classList.add('from-index');
+  }
 
   // Keep the old sheet over the destination until it has turned away.
-  const previous = old.querySelector('.leaves');
   const edge = angle => ({
     transform: `perspective(9800px) rotateY(${angle}deg)`,
     filter: angle ? 'brightness(.84)' : 'brightness(1)',
@@ -104,7 +113,8 @@ function changePage() {
     last.onfinish = null;
     out.cancel();
     into?.cancel();
-    old.classList.remove('turning', 'from-index');
+    old.classList.remove('turning', 'from-index', 'flipping');
+    previous.classList.remove('outgoing');
     old.inert = false;
     markOverflow();
     finishTurn = null;

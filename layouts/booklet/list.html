@@ -42,8 +42,9 @@
         </div>
       </div>
       <nav class="book-nav" aria-label="Open the booklet">
-        <a class="show-index" href="#contents">Contents</a>
-        <a class="show-cover" href="#cover">Cover</a>
+        <a class="show-cover" href="#cover"><span aria-hidden="true">←</span> Cover</a>
+        {{- /* On phones the contents follow the cover on their own page, so reading starts there. */}}
+        <a class="forward show-index" href="#contents">Start reading <span aria-hidden="true">→</span></a>
         <a class="forward" href="#{{ (index $spreads 0).id }}">Start reading <span aria-hidden="true">→</span></a>
       </nav>
     </div>
@@ -98,8 +99,9 @@
       <nav class="book-nav" aria-label="{{ .title }} navigation">
         <div class="back">
           {{ if $i }}{{ with index $spreads (sub $i 1) }}<a class="previous" href="#{{ .id }}"><span aria-hidden="true">←</span> Previous</a>{{ end }}
-          {{ else }}<a class="previous" href="#cover"><span aria-hidden="true">←</span> Cover</a>{{ end }}
           <a href="#contents">Contents</a>
+          {{ else }}<a class="previous" href="#cover"><span aria-hidden="true">←</span> Cover</a>
+          <a class="previous" href="#contents"><span aria-hidden="true">←</span> Contents</a>{{ end }}
         </div>
         <span class="position">{{ add $i 1 }} of {{ len $spreads }}</span>
         {{ with index $spreads (add $i 1) }}<a class="forward" href="#{{ .id }}">Next <span aria-hidden="true">→</span></a>{{ end }}
