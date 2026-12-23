@@ -318,6 +318,21 @@ document.addEventListener('click', (event) => {
   frame.focus();
 });
 
+// Local video posters link to the film when JavaScript is unavailable.
+document.querySelectorAll('a[data-inline-video]').forEach((poster) => {
+  poster.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const player = poster.nextElementSibling.content.querySelector('video');
+    event.preventDefault();
+    const note = poster.nextElementSibling.nextElementSibling;
+    note.prepend(captionButton(player));
+    poster.replaceWith(player);
+    player.src = poster.href;
+    player.focus({ preventScroll: true });
+    player.play().catch(() => { /* The native controls remain available if playback is blocked. */ });
+  });
+});
+
 // A link to a heading inside a closed section opens the section.
 function openTarget() {
   let id = location.hash.slice(1);
