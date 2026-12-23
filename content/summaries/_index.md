@@ -63,17 +63,7 @@ We made a distinction between Open and reproducible science summaries and Divers
 <summary>Why make these summaries?</summary>
 <div class="spoiler-body">
 
-FORRT’s summaries are a community-curated resource that aims to satisfy three of [FORRT’s Goals](/about/mission/): 
-*   Support scholars in their efforts to learn and stay up-to-date on best practices regarding open and reproducible research;
-*   Facilitating conversations about the ethics and social impact of teaching substantive topics with due regard to scientific openness, epistemic uncertainty and the {{< term "Credibility revolution" "credibility revolution" >}};
-*   Foster social justice through the democratization of scientific educational resources and its pedagogies.
-
-and four of [FORRT’s Mission](/about/mission/):
-
-*   Dismantling hierarchies surrounding research, teaching, and service;
-*   Building community among educators and various non-academic communities working to improve scientific communication and literacy across academia and the general public;
-*   Building capacity for advocacy; and
-*   Advocacy for the creation and maintenance of educational resources.
+FORRT’s summaries are a community-curated resource that serves [FORRT’s goals and advocacy](/about/mission/): helping scholars keep up with open and reproducible research, discussing the ethics of teaching it in light of the {{< term "Credibility revolution" "credibility revolution" >}}, and fostering social justice by making educational resources freely available.
 
 Our community will continue to curate and expand on these summaries.
 
