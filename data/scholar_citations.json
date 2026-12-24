@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-23",
-  "total_citations": 1090,
+  "updated": "2026-12-24",
+  "total_citations": 1089,
   "h_index": 13,
   "i10_index": 15,
   "years": [
@@ -10,7 +10,7 @@
     },
     {
       "year": 2023,
-      "citations": 140
+      "citations": 138
     },
     {
       "year": 2024,
@@ -18,11 +18,11 @@
     },
     {
       "year": 2025,
-      "citations": 322
+      "citations": 323
     },
     {
       "year": 2026,
-      "citations": 340
+      "citations": 341
     }
   ]
 }

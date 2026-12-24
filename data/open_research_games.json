@@ -4310,6 +4310,102 @@
    "testimonials": [
     "No"
    ]
+  },
+  {
+   "id": "GID_068",
+   "anchor": "gid-068",
+   "title": "Guess the Replication",
+   "url": "https://lukasroeseler.github.io/GuessTheReplication/",
+   "clusters": [
+    {
+     "number": 1,
+     "name": "Replication Crisis and Credibility Revolution"
+    },
+    {
+     "number": 2,
+     "name": "Conceptual and Statistical Knowledge"
+    },
+    {
+     "number": 8,
+     "name": "Replication and Meta-Research"
+    },
+    {
+     "number": 9,
+     "name": "Academic Structures and Institutions"
+    }
+   ],
+   "topics": [
+    "Replication",
+    "Statistical Knowledge",
+    "Meta-Research"
+   ],
+   "gameplay_style": [
+    "Competitive",
+    "Solo"
+   ],
+   "tone": [
+    "Balanced"
+   ],
+   "delivery_format": [
+    "Online"
+   ],
+   "game_type": [
+    "Serious Game",
+    "Prediction game"
+   ],
+   "language": [
+    "English"
+   ],
+   "creators": [
+    "Lukas Röseler & Jessica Röseler"
+   ],
+   "description": [
+    "Research is about truth and truth should be findable by everyone. One way to do this is to test again what others have claimed, that is, to replicate. In social science research, replications are often neglected, which is why we created this game: Our aim is for you to learn about replications in a fun and educational way."
+   ],
+   "access_additional": [
+    "https://zenodo.org/records/19854040"
+   ],
+   "number_of_players": [
+    "1"
+   ],
+   "target_audience": [
+    "Researchers, students, practitioners, teachers"
+   ],
+   "last_updated": [
+    "2026"
+   ],
+   "licence": [
+    "CC-BY 4.0"
+   ],
+   "topic_area": [
+    "Replication, Statistical Knowledge, Meta-Research"
+   ],
+   "learning_objectives": [
+    "Learning about research that has been replicated and understanding the need to conduct individual replication studies"
+   ],
+   "formal_evaluation": [
+    "In progress, see osf.io/ku8xm for updates"
+   ],
+   "suggested_audience": [],
+   "prior_knowledge": [
+    "Players should be able to read and understand abstracts of research articles"
+   ],
+   "playtime": [
+    "15 minutes"
+   ],
+   "scalability": [
+    "Can be played in groups (everybody plays for themselves) but also in a team (e.g., a class)"
+   ],
+   "teaching_integration": [
+    "Teachers can use our CC0-licensed slides whenever they would like to address the topic of replications: https://zenodo.org/records/19854040"
+   ],
+   "context_specific_elements": [],
+   "preparation": [
+    "No preparation needed"
+   ],
+   "testimonials": [
+    "\"This was fun!\", \"not pleased to report that I did slightly worse than chance\", \"Amazing but very hard! ... This is fun and useful.\" (People on Bluesky, see https://bsky.app/profile/aufdroeseler.bsky.social/post/3mmbjyzhw2s25)"
+   ]
   }
  ]
 }
