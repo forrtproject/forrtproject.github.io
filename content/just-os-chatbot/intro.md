@@ -21,23 +21,23 @@ subtitle = ""
  css_class = ""
 +++
 
-The **JUST-OS** (Judicious User-friendly Support Tool for Open Science) chatbot is an initiative by researchers at the University of Groningen and [FORRT](https://forrt.org/) that aims to develop an AI-based chatbot to help researchers navigate Open Science resources more easily.
-
-Researchers generally support Open Science practices but often struggle navigating the vast landscape of available resources. JUST-OS aims to provide user-friendly, tailored, and efficient guidance to help researchers find relevant Open Science resources.
-
-<br>
+Ask **JUST-OS** about open science research, teaching materials or FORRT projects. Check the sources before relying on an answer.
 
 {{< just_os_chat >}}
 
-<br>
+[How JUST-OS uses your data](/privacy/#just-os) · [Report a problem on GitHub](https://github.com/forrtproject/just-os-chatbot/issues). GitHub issues are public. Please leave out transcripts and personal details.
 
-Try the JUST-OS Chatbot. For any issues or suggestions, please submit feedback by opening an issue on GitHub [click here](https://github.com/forrtproject/forrtproject.github.io/issues).
+### About JUST-OS
+
+Researchers at the University of Groningen and FORRT started JUST-OS (Judicious User-friendly Support Tool for Open Science) to help people find open science resources. It searches a library of research and FORRT pages and uses Gemma 4 via OpenRouter to write answers.
 
 ### Acknowledgements
 
-JUST-OS writes its answers with [OpenScholar](https://huggingface.co/OpenSciLM/Llama-3.1_OpenScholar-8B) (Llama-3.1_OpenScholar-8B), an open language model built to synthesise the scientific literature with citations. OpenScholar was developed by Akari Asai and colleagues at the University of Washington and the Allen Institute for AI (Ai2). We thank them for releasing the model and its code openly. The model is hosted on the University of Groningen's LLM service.
+An earlier version used [OpenScholar](https://huggingface.co/OpenSciLM/Llama-3.1_OpenScholar-8B), hosted by the University of Groningen. We thank Akari Asai and colleagues at the University of Washington and the Allen Institute for AI (Ai2) for releasing the model and its code openly.
 
-If you use or write about JUST-OS, please also cite OpenScholar:
+### How to cite OpenScholar
+
+If you use or write about the OpenScholar version of JUST-OS, please also cite the original paper.
 
 {{< citation-card key="Asai2026OpenScholar" />}}
 

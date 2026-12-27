@@ -10,8 +10,8 @@
 {{ end }}
 
 {{ if $active }}
-<script src="{{ "js/just-os-chat.js" | relURL }}" defer></script>
-<div id="just-os-fullpage" class="just-os-fullpage" style="
+<script src="{{ "js/just-os-chat.js" | relURL }}?v={{ readFile "static/js/just-os-chat.js" | sha256 | truncate 12 "" }}" defer></script>
+<div id="just-os-fullpage" data-api="{{ site.Params.justos_chatbot.endpoint }}" class="just-os-fullpage" style="
   width: 100%;
   max-width: 1200px;
   height: 75vh;
