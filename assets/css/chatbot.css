@@ -301,7 +301,7 @@
   display: flex;
   gap: 7px;
   align-items: center;
-  margin-top: 6px;
+  min-height: 44px;
   cursor: pointer;
   font-weight: 600;
 }
@@ -313,9 +313,11 @@
 }
 
 .just-os-clear {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--link);
   text-decoration: underline;
-  margin-top: 8px;
   background: transparent;
   border: none;
   cursor: pointer;
