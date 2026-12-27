@@ -416,30 +416,6 @@ spreads:
     action: See the current partnerships
     url: /about/partnerships/
 
-  - id: credits
-    title: Booklet credits
-    contents: true
-    cover: cover.webp
-    lead: This web edition follows the 2025 print booklet. The editions differ in layout, links and project information.
-    sections:
-      - title: Created by
-        text: "[Iris Smal on ORCID](https://orcid.org/0000-0003-4511-9008) (University of Amsterdam)"
-      - title: Writing, editing and review
-        text: "[Flavio Azevedo on ORCID](https://orcid.org/0000-0001-9000-8513) (Utrecht University)"
-      - title: Writing
-        text: Sofie Smal
-      - title: Review
-        text: |
-          [Sarah Sauve on ORCID](https://orcid.org/0000-0003-1194-0113) (University of Lincoln)
-
-          [Lukas Röseler on ORCID](https://orcid.org/0000-0002-6446-1901) (University of Münster)
-
-          [John Shaw on ORCID](https://orcid.org/0000-0003-3190-6772) (Edge Hill University)
-
-          [Sara Middleton on ORCID](https://orcid.org/0000-0001-5307-8029) (Utrecht University)
-    action: Send feedback on the booklet
-    url: /feedback/#form-feedback
-
   - id: publications
     title: Publications
     contents: true
@@ -464,4 +440,28 @@ spreads:
             url: /submit/
     action: Find a project or join Slack
     url: /about/get-involved/
+
+  - id: credits
+    title: Booklet credits
+    contents: true
+    cover: cover.webp
+    lead: This web edition follows the 2025 print booklet. The editions differ in layout, links and project information.
+    sections:
+      - title: Created by
+        text: "[Iris Smal on ORCID](https://orcid.org/0000-0003-4511-9008) (University of Amsterdam)"
+      - title: Writing, editing and review
+        text: "[Flavio Azevedo on ORCID](https://orcid.org/0000-0001-9000-8513) (Utrecht University)"
+      - title: Writing
+        text: Sofie Smal
+      - title: Review
+        text: |
+          [Sarah Sauve on ORCID](https://orcid.org/0000-0003-1194-0113) (University of Lincoln)
+
+          [Lukas Röseler on ORCID](https://orcid.org/0000-0002-6446-1901) (University of Münster)
+
+          [John Shaw on ORCID](https://orcid.org/0000-0003-3190-6772) (Edge Hill University)
+
+          [Sara Middleton on ORCID](https://orcid.org/0000-0001-5307-8029) (Utrecht University)
+    action: Send feedback on the booklet
+    url: /feedback/#form-feedback
 ---
