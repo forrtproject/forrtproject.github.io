@@ -21,7 +21,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .book-tools button{border:0;background:none;padding:0;justify-content:center;min-width:44px}
 .book-tools button[aria-pressed=true]{text-decoration:underline}
 .book-tools a:is(:hover,:focus-visible) .book-label,.book-tools button:is(:hover,:focus-visible),.entry:is(:hover,:focus-visible)>span:first-of-type,
-.projects a:is(:hover,:focus-visible):not(.book-action) .book-label,.book-figure:is(:hover,:focus-visible) .book-label,.book-download:is(:hover,:focus-visible) .book-label{text-decoration:underline var(--u-thick-hover);text-underline-offset:var(--u-offset)}
+.sheets a:is(:hover,:focus-visible):not(.book-action) .book-label{text-decoration:underline var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .book-tools :focus-visible,.book-nav :focus-visible{outline-color:white}
 .book-nav a span{font-size:22px;line-height:1}
 .book-nav{gap:12px;padding-top:8px}
@@ -35,6 +35,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   .spread:not(.opening) .book-nav{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
   .book-nav .back{display:flex;gap:12px}
   #about+.book-nav a[href="#contents"]{display:none}
+  #lessons .model{height:clamp(84px,12svh,160px)}
 }
 
 /* Fragment links are the reader. Without :has(), show every spread in order. */
@@ -116,7 +117,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .book-links{display:flex;gap:0 22px;flex-wrap:wrap;margin:6px 0}
 .book-links a{color:var(--tone,var(--link));font-weight:600;font-size:17px}
 .booklet .fa-external-link-alt{font-size:.8em;flex:none}
-.projects .fa-external-link-alt{margin-inline-start:6px}
+.sheets .fa-external-link-alt{margin-inline-start:6px}
 .projects>div+div{margin-top:16px}
 .leaves ul{list-style:disc;margin:0 0 16px;padding-left:1.2em;line-height:1.4}
 .leaves li+li{margin-top:8px}
@@ -127,7 +128,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 .long-copy p{font-size:18px;line-height:1.45;max-width:none}
 .book-figure{display:block;margin-bottom:18px;color:var(--tone,var(--link));font-size:16px}
 .book-figure img{display:block;width:100%;height:clamp(210px,32svh,330px);object-fit:contain}
-.book-figure .book-label,.book-download .book-label{display:inline-block;padding:10px 0;text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
+.book-figure .book-label,.book-download .book-label{display:inline-block;padding:10px 0}
 .book-download{grid-column:1/-1;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:17px}
 #fair-care strong{display:block;color:var(--tone)}
 #partners ul{margin:14px 0 0;font-size:17px}
@@ -143,7 +144,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
 #credits .projects>div:last-of-type{padding-bottom:10px}
 .projects .book-action .fa-external-link-alt{display:inline}
 .projects .book-action:hover{color:white;background:var(--ink)}
-.projects a:not(.book-action) .book-label{text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
+.sheets a:not(.book-action) .book-label{text-decoration:underline var(--u-thick) var(--u-rest-color);text-underline-offset:var(--u-offset)}
 
 /* Fit the type and illustrations to the book's available space, including
    on first visits when the consent banner occupies part of the screen. */
@@ -257,7 +258,7 @@ body:has(.cc-window:not(.cc-invisible)) #cover .front{gap:14px}
   .paper .model{height:94px;margin:0}
   .book-figure{grid-column:1/-1;margin:0 auto}
   .book-figure img{height:200px}
-  .paper:not(:has(.model)) h2,.paper ul{grid-column:1/-1}
+  .paper:not(:has(.model)) h2,.paper ul,.paper .book-links{grid-column:1/-1}
   #partners ul{margin:0}
   .paper.long-copy{align-items:center}
   .leaves h2{font-size:clamp(26px,7vw,38px);hyphens:auto}
