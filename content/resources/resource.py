@@ -163,14 +163,14 @@ def wrangle_data(df):
                             df.columns[df.columns.str.contains(pat = 'clusters')][0]: 'FORRT_clusters',
                             df.columns[df.columns.str.contains(pat = 'user tags')][0]: 'tags'},
               inplace = True)
-    df.fillna('', inplace=True)
-    df['link_to_resource'] = df['link_to_resource'].astype(str).str.strip()
     # The form asks for the resource's own DOI in a separate question. The sheet's
     # "DOI" column only repeats a DOI found in the link, so the submitted one wins.
     # Dropping the extra column also keeps every page's lastmod unchanged.
     for column in [c for c in df.columns if c.startswith('resource doi')]:
-        submitted = df.pop(column).astype(str).str.extract(r'(10\..*)', expand=False).str.strip()
+        submitted = df.pop(column).astype(str).str.extract(r'(10\.\d{4,9}/\S+)', expand=False).str.rstrip('.,;')
         df['doi'] = submitted.fillna(df['doi'])
+    df.fillna('', inplace=True)
+    df['link_to_resource'] = df['link_to_resource'].astype(str).str.strip()
 
 
 # Titles and abstracts pasted from publisher pages can carry HTML entities such as
