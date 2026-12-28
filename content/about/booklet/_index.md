@@ -7,12 +7,12 @@ summary: An illustrated introduction to FORRT’s work in open research, educati
 cover_title: Integrating open science into education & research
 organisation: Framework for Open and Reproducible Research Training
 since: Since 2018
-intro: In this booklet, we’ll introduce you to FORRT and some of our resources and projects. But we hope this is more of an invitation to get involved and become part of our community.
+intro: Explore FORRT’s projects and resources, and find out how to join our community.
 pdf: /files/FORRT_Booklet(A5).pdf
 
-# Each spread follows a numbered page in the 2025 booklet. Keep ids stable
-# for shared links. "contents" marks chapter openings on the index.
-# "lead" and optional Markdown "left" go on the illustrated page.
+# The web edition adds spreads to the 2025 booklet. Keep ids stable for
+# shared links. "contents" marks chapter openings on the index.
+# "lead", optional Markdown "left" and "left_links" go on the illustrated page.
 # The facing page holds the sections and links. Diagrams replace the illustration.
 spreads:
   - id: about
@@ -39,19 +39,9 @@ spreads:
     title: Education & Pedagogy
     area: edu
     contents: true
-    preview: Resources, games and JUST-OS
+    preview: Resources, clusters and games
     lead: Open scholarship has transformed research practices, but new terminology can be overwhelming. Unfamiliar vocabulary creates barriers for newcomers and vague definitions confuse experienced researchers alike.
     sections:
-      - title: FORRT’s Curated Resources
-        text: |
-          FORRT’s curated resources database now hosts over 1,400 open science materials organized according to the framework of FORRT’s clusters.
-
-          You can suggest missing resources for the database.
-        links:
-          - title: Browse resources
-            url: /resources/
-          - title: Explore the clusters
-            url: /clusters/
       - title: FORRT’s Glossary
         text: |
           This crowdsourced initiative brings together over 110 contributors who have defined more than 250 terms using clear, jargon-free language and relevant references.
@@ -62,8 +52,30 @@ spreads:
         links:
           - title: Open the glossary
             url: /glossary/
-    action: Suggest a resource or glossary edit
+    action: Suggest a glossary edit
     url: /submit/
+
+  - id: resources
+    title: Curated Resources
+    area: edu
+    lead: Looking for a classroom activity or planning a whole course? FORRT’s directory brings together over 1,400 open scholarship resources for teaching and learning.
+    left: |
+      You can filter by type of material, level and cluster. For example, choose “Syllabus” to see how other educators have put a course together.
+    left_links:
+      - title: Browse resources
+        url: /resources/
+      - title: Suggest a resource
+        url: /submit/
+    sections:
+      - title: FORRT’s Clusters
+        text: |
+          FORRT groups open scholarship topics into 11 clusters. Each cluster breaks a broad topic into smaller questions you can explore with your students.
+
+          For example, the Pre-analysis Planning cluster covers preregistration. What should researchers decide before they see the data? What can they do if they need to change their plan?
+
+          Each cluster includes references for further reading. Look for the teaching materials alongside individual topics.
+    action: Explore the clusters
+    url: /clusters/
 
   - id: lessons
     title: FORRT’s Lesson Plans
@@ -75,6 +87,9 @@ spreads:
       Each lesson plan and activity is sorted by theme, learning outcome, and delivery method, so educators can quickly find what works best for them.
 
       You can give feedback on the lesson plans or suggest your own ideas for the Table of Activities.
+    left_links:
+      - title: Find a lesson plan
+        url: /lesson-plans/
     sections:
       - title: Open Research Games Portal
         text: |
@@ -84,8 +99,6 @@ spreads:
 
           You can share your own game, suggest games you’ve discovered, or add information and reviews to existing entries.
         links:
-          - title: Find a lesson plan
-            url: /lesson-plans/
           - title: Explore the games
             url: /open-research-games-portal/
     action: Suggest a game or lesson activity
@@ -402,6 +415,31 @@ spreads:
           - FORRT membership in the UNESCO Global Open Science Partnership
     action: See the current partnerships
     url: /about/partnerships/
+
+  - id: publications
+    title: Publications
+    contents: true
+    preview: Get involved
+    art: area-community-bricks
+    lead: What happens when students learn about open science? You can read FORRT’s review of the evidence alongside other work by our community.
+    left: |
+      Filter by research area or type of work to find articles, teaching materials, policy briefs, data and code.
+    left_links:
+      - title: Browse FORRT’s publications
+        url: /publications/
+    sections:
+      - title: Get involved
+        text: |
+          Have you tried one of our lesson plans? Tell us what worked for your students and what you changed. You can also suggest a resource you use in your teaching.
+
+          If you’d like to work with others, browse the projects looking for collaborators. Contact the person listed for a project that interests you. You’re also welcome to join the conversation on Slack.
+        links:
+          - title: Share feedback
+            url: /feedback/#form-feedback
+          - title: Suggest a resource
+            url: /submit/
+    action: Find a project or join Slack
+    url: /about/get-involved/
 
   - id: credits
     title: Booklet credits
