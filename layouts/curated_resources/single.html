@@ -93,6 +93,11 @@
         <dl class="resource-facts">
           {{/* A language other than English alone is already named beside the button ("In German"). */}}
           {{ range $details }}{{ if and .values (not (and $inLang (le (len $langs) 3) (eq .label "Language"))) }}<div><dt>{{ cond (gt (len .values) 1) .labels .label }}</dt><dd>{{ delimit .values ", " }}</dd></div>{{ end }}{{ end }}
+          {{/* The DOI from the sheet, with a link fragment, an encoded slash or a bioRxiv version number removed. */}}
+          {{ with findRE `10\.\d{4,9}/[^\s?#]+` (replaceRE `%2[Ff]` "/" (string (.Params.doi | default ""))) 1 }}
+            {{ $doi := replaceRE `^(10\.1101/.+)v\d+$` "$1" (strings.TrimRight ".,;" (index . 0)) }}
+            <div><dt>DOI</dt><dd><a href="https://doi.org/{{ $doi }}">{{ $doi }}</a></dd></div>
+          {{ end }}
           {{ if not .Lastmod.IsZero }}<div><dt>Last updated</dt><dd>{{ .Lastmod.Format "2 January 2006" }}</dd></div>{{ end }}
         </dl>
       </div>
