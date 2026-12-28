@@ -77,19 +77,14 @@
               <a class="book-download" href="{{ $.Params.pdf }}" download><span class="book-label">Download the 2025 PDF</span><span aria-hidden="true">↓</span></a>
             {{ end }}
             {{ with .left }}{{ $.RenderString (dict "display" "block") . }}{{ end }}
+            {{ with .left_links }}{{ template "booklet-links" . }}{{ end }}
           </div>
           <div class="projects">
             {{ range .sections }}
               <div>
                 {{ with .title }}<h3>{{ . }}</h3>{{ end }}
                 {{ $.RenderString (dict "display" "block") .text }}
-                {{ with .links }}
-                  <div class="book-links">
-                    {{ range . }}
-                      {{ partial "booklet/link.html" (dict "url" .url "label" .title) }}
-                    {{ end }}
-                  </div>
-                {{ end }}
+                {{ with .links }}{{ template "booklet-links" . }}{{ end }}
               </div>
             {{ end }}
             {{ partial "booklet/link.html" (dict "url" .url "label" .action "class" "book-action") }}
@@ -112,4 +107,12 @@
 </div>
 {{ $js := resources.Get "js/booklet/booklet.js" | js.Build (dict "targetPath" "js/booklet.js" "minify" true "target" "es2019") | fingerprint "md5" }}
 <script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}
+
+{{ define "booklet-links" }}
+  <div class="book-links">
+    {{ range . }}
+      {{ partial "booklet/link.html" (dict "url" .url "label" .title) }}
+    {{ end }}
+  </div>
 {{ end }}
