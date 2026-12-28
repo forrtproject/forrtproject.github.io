@@ -9,7 +9,7 @@ active = true  # Activate this widget? true/false
 weight = 20  # Order that this section will appear.
 
 title = "Stay updated"
-subtitle = "Subscribe to our newsletter from FORRT to get the latest news about our initiatives."
+subtitle = "News, events and opportunities from FORRT, in your inbox."
 
 [design]
   # Choose how many columns the section has. Valid values: 1 or 2.

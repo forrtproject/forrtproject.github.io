@@ -53,6 +53,6 @@ classtitle = ""
 
 +++
 
-FORRT is a community of researchers and educators who develop, share and teach open scholarship, and who work to make science more rigorous, more transparent and more just. Most of its work happens in teams and projects that coordinate on [Slack](https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ).
+FORRT is a community of researchers and educators who develop, share and teach open scholarship, and who work to make science more rigorous, more transparent and more just.
 
 To see what FORRT does, browse the [publications](/publications/). Its aims are on [Mission & advocacy](/about/mission/) and [Principles](/about/principles/), and the people behind it on [Teams](/about/teams/) and [Steering Committee](/about/steering-committee/).

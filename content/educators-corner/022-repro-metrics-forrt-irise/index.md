@@ -2,7 +2,7 @@
 # Documentation: https://sourcethemes.com/academic/docs/managing-content/
 
 title: "Quantifying reproducibility: Lessons from an iRISE-FORRT collaborative project"
-subtitle: "The iRISE (improving Reproducibility In SciencE) consortium conducted a scoping review to identify reproducibility metrics. FORRT joined the effort. This piece summarises the lessons learned from this collaborative project."
+subtitle: "Lessons from a scoping review of reproducibility metrics"
 summary: "The iRISE (improving Reproducibility In SciencE) consortium conducted a scoping review to identify reproducibility metrics. FORRT joined the effort. This piece summarises the lessons learned from this collaborative project."
 authors: ['Rachel Heyard']
 tags: []
@@ -16,7 +16,7 @@ draft: false
 # To use, add an image named `featured.webp/png` to your page's folder.
 # Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: "Logo of the improving Reproducibility In SciencE consortium"
+  alt_text: "Logo of the improving Reproducibility In SciencE consortium"
   focal_point: "Center"
   preview_only: false
 

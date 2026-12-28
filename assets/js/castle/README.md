@@ -10,7 +10,7 @@ The animated brick tower in the home page's arched door. Hugo bundles it with `j
 | `bake-castle-piles.js` | Offline physics bake for those poses. Never part of the site's bundle |
 | `illustrations-render.js`, `education-render.js`, `illustrations-harness.html` | Offline renderers for the research and community area plates (`illustrations-render.js`) and the education plate (`education-render.js`); `scripts/render_area_illustrations.py` renders them. Never part of the site's bundle |
 | `../castle.js` | Loads the bundle after paint and owns playback: pause, hover, tap, off-screen suspension. Also opens the tower game, see `../tower/README.md` |
-| `../motion.js` | The pause state the castle shares with the home page's quotes, remembered between visits |
+| `../motion.js` | The castle's and the quotes' separate pause states, each remembered between visits |
 
 **Behaviour.** The still image paints first. The bundle loads after that, and not at all under reduced motion, Save-Data or no WebGL, so the home page works if the castle does not. The tower builds once, turns every 120 seconds and takes a colour wave after each change. Hovering dismantles it. The pause button and "Build it yourself" appear on hover, on keyboard focus and after a tap.
 

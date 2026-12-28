@@ -6,7 +6,7 @@
     "definition": "Eine technische Hürde, die den Zugang zu Informationen nur für Personen ermöglicht, die \\- entweder persönlich oder über eine Organisation \\- eine bestimmte Gebühr oder ein Abonnement bezahlt haben.",
     "related_terms": [
         "Accessibility",
-        "Open Access"
+        "Open access"
     ],
     "references": [
         "Day, S., Rennie, S., Luo, D., & Tucker, J. D. (2020). Open to the public: Paywalls and the public rationale for open access medical research publishing. <i>Research Involvement and Engagement</i>, <i>6</i>(1), 8. https://doi.org/10.1186/s40900-020-0182-y",
@@ -32,5 +32,5 @@
         "Susanne Vogel",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

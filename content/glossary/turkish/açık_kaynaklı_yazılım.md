@@ -5,8 +5,7 @@
     "sort_key": "aczizk kaynakliz yazizlizm [open source software]",
     "definition": "Kaynak kodunun, başkalarının yazılımı kullanmasına, değiştirmesine ve yazılımı herhangi bir kişiye ve herhangi bir amaçla dağıtmasına izin veren bir lisans altında yayımlandığı bir bilgisayar yazılımı türüdür. Açık kaynak sadece açık erişimden ibaret değildir; açık kaynaklı yazılımların dağıtım koşulları 10 özel kritere uygun olmalıdır (bkz: Open Source Initiative, n.d.).",
     "related_terms": [
-        "Github",
-        "Open Access",
+        "Open access",
         "Open Code",
         "Open Data",
         "Open Licenses",
@@ -37,5 +36,5 @@
     "translation_reviewed_by": [
         "Nihan Selin Soylu-Konak"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

@@ -45,8 +45,8 @@ export function openMediaDialog({ className = '', label = '', body, actions = []
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });
-  // Keep Tab cycling between the dialog's own controls when there is no nested iframe (such as YouTube).
-  if (!body.matches('iframe') && !body.querySelector('iframe')) {
+  // Keep Tab cycling between the dialog's own controls unless the browser handles controls inside an iframe or video.
+  if (!body.matches('iframe, video[controls]') && !body.querySelector('iframe, video[controls]')) {
     dialog.addEventListener('keydown', (event) => {
       if (event.key !== 'Tab') return;
       const stops = [...dialog.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')]

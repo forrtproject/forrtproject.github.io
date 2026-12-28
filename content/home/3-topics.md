@@ -3,7 +3,7 @@ section = "topics"
 headless = true
 weight = 30
 
-heading = "Teaching resources by topic"
+heading = "Resources by topic"
 # %s is the number of curated resources, counted at build time.
 note = "A curated collection of %s open scholarship resources."
 

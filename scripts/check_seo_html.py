@@ -6,8 +6,8 @@ Run: python3 scripts/check_seo_html.py public
 Each hard check is one module in scripts/seo_checks/: its docstring says what it
 checks (the first line is its summary title) and its `check(site)` returns the
 failures, either a list of pages or {label: [items]}. The build fails (exit 1) if
-any check returns a failure. To add a check, add a module there and its tests as
-scripts/tests/test_seo_<module>.py; no other file needs to change.
+any check returns a failure. Reserve new checks for site-wide invariants or
+recurring silent failures.
 
 Report-only sections (never fail): pages with no <h1>, the site-wide share of
 images that carry both width and height, pages whose og:image is not a PNG or

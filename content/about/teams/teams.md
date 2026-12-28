@@ -379,4 +379,4 @@ subtitle = "---"
 
 +++
 
-Teams serve three key purposes: (a) advancing the adoption of open and reproducible science tenets in higher-education via the training of educators in their capacity as teachers and mentors; (b) increasing community engagement within our internal and external communities and resource gathering; (c) providing community members with hands-on experiences of the challenges and rewards of peer-to-peer collaboration in the context of busy professional lives. Below you find our teams.
+Teams train educators in open and reproducible science, build FORRT's community and resources, and give members hands-on experience of collaborating with peers.

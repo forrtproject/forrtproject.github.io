@@ -22,7 +22,7 @@ subtitle = ""
 +++
 
 <div class="awards-head">
-<p class="awards-intro">Thanks to our amazing community, FORRT has become an <strong>award-winning</strong> grassroots interdisciplinary international organization integrating open and reproducible research training into higher education.</p>
+<p class="awards-intro">Awards and recognition FORRT has received, thanks to its community.</p>
 <nav class="awards-jump" aria-label="Jump to awards by year">
 <a href="#awards-2026"><span class="awards-pip awards-b1" aria-hidden="true"></span>2026</a>
 <a href="#awards-2025"><span class="awards-pip awards-b2" aria-hidden="true"></span>2025</a>
@@ -42,7 +42,7 @@ subtitle = ""
 <blockquote><p>“FORRT has made an excellent contribution to the Dutch and international open science community.”</p></blockquote>
 <figcaption>— Leo Waaijers Open Science Award jury</figcaption>
 </figure>
-<p class="awards-hero-text"><strong>The Leo Waaijers Open Science Award</strong> aims to recognise and reward outstanding contributions to open science in the Netherlands by highlighting these achievements. The award seeks to inspire others to apply and promote open science, stimulate innovation and strengthen the open science movement.</p>
+<p class="awards-hero-text">The award recognises outstanding contributions to open science in the Netherlands.</p>
 <p class="awards-actions"><a href="https://www.openscience.nl/en/news/forrt-awarded-with-the-leo-waaijers-open-science-award-2026" class="btn btn-primary" target="_blank" rel="noopener">Read the announcement <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></p>
 </div>
 
@@ -73,7 +73,7 @@ subtitle = ""
 <h3>Mission Award — Educational resources on the replication crisis</h3>
 </div>
 <div class="award-text">
-<p>In 2025, FORRT received the <strong><a href="/positive-changes-replication-crisis/">Mission Award for Educational resources on the replication crisis</a></strong> from the Society for the Improvement of Psychological Science.</p>
+<p>FORRT received the <strong><a href="/positive-changes-replication-crisis/">Mission Award for Educational resources on the replication crisis</a></strong> from the Society for the Improvement of Psychological Science.</p>
 <p class="award-links"><a href="https://improvingpsych.org/mission/awards/#:~:text=SEMA3-,June%202025,Educational%20resources%20on%20the%20replication%20crisis,-June%202025" target="_blank" rel="noopener">Announcement <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></p>
 </div>
 </article>
@@ -83,7 +83,7 @@ subtitle = ""
 <h3>Commendation Award — Pownall et al. (2023)</h3>
 </div>
 <div class="award-text">
-<p>In 2025, FORRT received a <strong>Commendation Award for <a href="https://doi.org/10.1098/rsos.221255" target="_blank" rel="noopener">Pownall et al. (2023): Teaching open and reproducible scholarship: a critical review of the evidence base for current pedagogical methods and their outcomes</a></strong> from the Society for the Improvement of Psychological Science.</p>
+<p>FORRT received a <strong>Commendation Award for <a href="https://doi.org/10.1098/rsos.221255" target="_blank" rel="noopener">Pownall et al. (2023): Teaching open and reproducible scholarship: a critical review of the evidence base for current pedagogical methods and their outcomes</a></strong> from the Society for the Improvement of Psychological Science.</p>
 <p class="award-links"><a href="https://improvingpsych.org/mission/awards/" target="_blank" rel="noopener">Announcement <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></p>
 </div>
 </article>
@@ -92,7 +92,7 @@ subtitle = ""
 <h3>Commendation Award — Open Science in the Developing World</h3>
 </div>
 <div class="award-text">
-<p>In 2025, FORRT received a <strong>Commendation Award for <a href="/os-developing-world/">Open Science in the Developing World: A Collection of Practical Guides for Researchers in Developing Countries</a></strong> from the Society for the Improvement of Psychological Science.</p>
+<p>FORRT received a <strong>Commendation Award for <a href="/os-developing-world/">Open Science in the Developing World: A Collection of Practical Guides for Researchers in Developing Countries</a></strong> from the Society for the Improvement of Psychological Science.</p>
 <p class="award-links"><a href="https://doi.org/10.1177/25152459251357565" target="_blank" rel="noopener">Published article <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a> <a href="https://improvingpsych.org/mission/awards/" target="_blank" rel="noopener">Announcement <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></p>
 </div>
 </article>
@@ -101,7 +101,7 @@ subtitle = ""
 <h3>Commendation Award — International Initiatives Systematic Mapping Review</h3>
 </div>
 <div class="award-text">
-<p>In 2025, FORRT received a <strong>Commendation Award for <a href="https://doi.org/10.1098/rsos.241726" target="_blank" rel="noopener">International Initiatives to Enhance Awareness and Uptake of Open Research in Psychology: A Systematic Mapping Review</a></strong> from the Society for the Improvement of Psychological Science.</p>
+<p>FORRT received a <strong>Commendation Award for <a href="https://doi.org/10.1098/rsos.241726" target="_blank" rel="noopener">International Initiatives to Enhance Awareness and Uptake of Open Research in Psychology: A Systematic Mapping Review</a></strong> from the Society for the Improvement of Psychological Science.</p>
 <p class="award-links"><a href="https://improvingpsych.org/mission/awards/" target="_blank" rel="noopener">Announcement <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></p>
 </div>
 </article>
@@ -110,7 +110,7 @@ subtitle = ""
 <h3>Commendation Award — FORRT Credit Project</h3>
 </div>
 <div class="award-text">
-<p>In 2025, FORRT received a <strong><a href="/contributors/">Commendation Award for FORRT Credit Project</a></strong> from the Society for the Improvement of Psychological Science.</p>
+<p>FORRT received a <strong><a href="/contributors/">Commendation Award for FORRT Credit Project</a></strong> from the Society for the Improvement of Psychological Science.</p>
 <p class="award-links"><a href="https://improvingpsych.org/mission/awards/" target="_blank" rel="noopener">Announcement <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></p>
 </div>
 </article>
@@ -130,7 +130,7 @@ subtitle = ""
 <h3>Dorothy Bishop Prize</h3>
 </div>
 <div class="award-text">
-<p>In 2023, FORRT was awarded the <strong><a href="https://www.ukrn.org/2023/03/21/db-prize-winners-mar2023/" target="_blank" rel="noopener">Dorothy Bishop Prize</a></strong> from the UK Reproducibility Network, for its work towards integrating open science principles into higher education and advancing research transparency, reproducibility, rigor, and ethics through pedagogical reform.</p>
+<p>FORRT was awarded the <strong><a href="https://www.ukrn.org/2023/03/21/db-prize-winners-mar2023/" target="_blank" rel="noopener">Dorothy Bishop Prize</a></strong> from the UK Reproducibility Network, for its work towards integrating open science principles into higher education and advancing research transparency, reproducibility, rigor, and ethics through pedagogical reform.</p>
 </div>
 </div>
 </article>
@@ -142,7 +142,7 @@ subtitle = ""
 <h3>Early Career Award finalist</h3>
 </div>
 <div class="award-text">
-<p>In 2023, FORRT was a <strong>finalist</strong> for the <strong><a href="https://award.einsteinfoundation.de/award-winners-finalists/recipients-2023/early-career-researcher-award-2023-finalists" target="_blank" rel="noopener">Early Career Award</a></strong> for Promoting Quality in Research from the Einstein Foundation for its <a href="/replication-hub/">Replication Hub</a> initiative.</p>
+<p>FORRT was a <strong>finalist</strong> for the <strong><a href="https://award.einsteinfoundation.de/award-winners-finalists/recipients-2023/early-career-researcher-award-2023-finalists" target="_blank" rel="noopener">Early Career Award</a></strong> for Promoting Quality in Research from the Einstein Foundation for its <a href="/replication-hub/">Replication Hub</a> initiative.</p>
 </div>
 </div>
 </article>
@@ -154,7 +154,7 @@ subtitle = ""
 <h3>OSC Award — Open Educational Resources</h3>
 </div>
 <div class="award-text">
-<p>In 2023, FORRT received an <strong><a href="https://osc-international.com/osc-amsterdam/looking-back-oscawards/" target="_blank" rel="noopener">OSC Award</a></strong> in the Open Educational Resources / Open Education / Open Online Courses category from Open Science Community Amsterdam, receiving €200. This was for our paper, <a href="https://doi.org/10.1186/s13104-022-05944-1" target="_blank" rel="noopener">The role of pedagogical communities</a>.</p>
+<p>FORRT received an <strong><a href="https://osc-international.com/osc-amsterdam/looking-back-oscawards/" target="_blank" rel="noopener">OSC Award</a></strong> in the Open Educational Resources / Open Education / Open Online Courses category from Open Science Community Amsterdam, receiving €200. This was for our paper, <a href="https://doi.org/10.1186/s13104-022-05944-1" target="_blank" rel="noopener">The role of pedagogical communities</a>.</p>
 <p class="award-links"><a href="https://youtu.be/7wYW7xpqbUY" target="_blank" rel="noopener">Watch our successful pitch on YouTube <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></p>
 </div>
 </div>
@@ -167,7 +167,7 @@ subtitle = ""
 <h3>Mission Award</h3>
 </div>
 <div class="award-text">
-<p>In 2023, FORRT received the <strong>Mission Award</strong> from the Society for the Improvement of Psychological Science for its overall initiatives.</p>
+<p>FORRT received the <strong>Mission Award</strong> from the Society for the Improvement of Psychological Science for its overall initiatives.</p>
 <p class="award-links"><a href="https://improvingpsych.org/mission/awards/" target="_blank" rel="noopener">Announcement by SIPS <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></p>
 </div>
 </div>
@@ -180,7 +180,7 @@ subtitle = ""
 <h3>Community Champion</h3>
 </div>
 <div class="award-text">
-<p>In 2023, FORRT was named a <strong><a href="https://web.archive.org/web/20250922093443/https://www.jisc.ac.uk/news/all/jisc-announces-2023-community-champions" target="_blank" rel="noopener">Community Champion for UK education and research communities</a></strong> by JISC.</p>
+<p>FORRT was named a <strong><a href="https://web.archive.org/web/20250922093443/https://www.jisc.ac.uk/news/all/jisc-announces-2023-community-champions" target="_blank" rel="noopener">Community Champion for UK education and research communities</a></strong> by JISC.</p>
 </div>
 </div>
 </article>
@@ -192,7 +192,7 @@ subtitle = ""
 <h3>Commendation Award — Replications &amp; Reversals</h3>
 </div>
 <div class="award-text">
-<p>In 2023, FORRT received a <strong>Commendation award</strong> from the Society for the Improvement of Psychological Science for its <a href="/reversals/">Replications &amp; Reversals</a> project.</p>
+<p>FORRT received a <strong>Commendation award</strong> from the Society for the Improvement of Psychological Science for its <a href="/reversals/">Replications &amp; Reversals</a> project.</p>
 <p class="award-links"><a href="https://improvingpsych.org/2023/08/22/sips-2023-awards-announced/" target="_blank" rel="noopener">Announcement by SIPS <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></p>
 </div>
 </div>
@@ -211,7 +211,7 @@ subtitle = ""
 <h3>Open Scholarship Prize (1st Place)</h3>
 </div>
 <div class="award-text">
-<p>In 2022, FORRT received an <strong>Open Scholarship Prize (1st Place)</strong> award from the Atlantic Technological University and the Open Science Community Galway for its several initiatives aiming to help researchers integrate Open Science into their educational pipeline, receiving €200/£189.</p>
+<p>FORRT received an <strong>Open Scholarship Prize (1st Place)</strong> award from the Atlantic Technological University and the Open Science Community Galway for its several initiatives aiming to help researchers integrate Open Science into their educational pipeline, receiving €200/£189.</p>
 </div>
 </div>
 </article>
@@ -223,7 +223,7 @@ subtitle = ""
 <h3>Grants-In-Aid — Neurodiversity initiative</h3>
 </div>
 <div class="award-text">
-<p>In 2022, FORRT received a <strong>Grants-In-Aid to Reduce Barriers to Improving Psychological Science</strong> from the Society for the Improvement of Psychological Science for the FORRT's Neurodiversity initiative, receiving $1250.</p>
+<p>FORRT received a <strong>Grants-In-Aid to Reduce Barriers to Improving Psychological Science</strong> from the Society for the Improvement of Psychological Science for the FORRT's Neurodiversity initiative, receiving $1250.</p>
 </div>
 </div>
 </article>
@@ -235,7 +235,7 @@ subtitle = ""
 <h3>Open Scholarship Conference award</h3>
 </div>
 <div class="award-text">
-<p>In 2022, FORRT received an <strong>Open Scholarship Conference award</strong> from the Association for Learning Technology for its initiatives, receiving €200/£189. This was linked to our presentation at the OER22 Conference.</p>
+<p>FORRT received an <strong>Open Scholarship Conference award</strong> from the Association for Learning Technology for its initiatives, receiving €200/£189. This was linked to our presentation at the OER22 Conference.</p>
 </div>
 </div>
 </article>
@@ -247,7 +247,7 @@ subtitle = ""
 <h3>Commendation — Summaries of Open Science</h3>
 </div>
 <div class="award-text">
-<p>In 2022, FORRT received a <strong><a href="https://improvingpsych.org/mission/awards/" target="_blank" rel="noopener">Commendation</a></strong> from the Society for the Improvement of Psychological Science for its <a href="/summaries/">Summaries of Open Science</a> project.</p>
+<p>FORRT received a <strong><a href="https://improvingpsych.org/mission/awards/" target="_blank" rel="noopener">Commendation</a></strong> from the Society for the Improvement of Psychological Science for its <a href="/summaries/">Summaries of Open Science</a> project.</p>
 </div>
 </div>
 </article>
@@ -265,7 +265,7 @@ subtitle = ""
 <h3>HiddenREF Commendation</h3>
 </div>
 <div class="award-text">
-<p>In 2021, FORRT has received a <strong>Commendation</strong> from the <a href="https://hidden-ref.org/" target="_blank" rel="noopener">HiddenREF</a> for its initiatives advancing training materials and resources on open and reproducible science.</p>
+<p>FORRT has received a <strong>Commendation</strong> from the <a href="https://hidden-ref.org/" target="_blank" rel="noopener">HiddenREF</a> for its initiatives advancing training materials and resources on open and reproducible science.</p>
 <p class="award-links"><a href="https://youtu.be/btjRNG0NANg?t=1070" target="_blank" rel="noopener">Watch a recording of the award ceremony on YouTube <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></p>
 </div>
 </div>
@@ -278,7 +278,7 @@ subtitle = ""
 <h3>Open Scholarship Award (2nd Place)</h3>
 </div>
 <div class="award-text">
-<p>In 2021, FORRT has received an <strong>Open Scholarship Award (2nd Place)</strong> from the <a href="https://web.archive.org/web/20221127083915/https://osc-galway.ie/competition/" target="_blank" rel="noopener">Open Scholarship Community Galway</a> for its overall initiatives.</p>
+<p>FORRT has received an <strong>Open Scholarship Award (2nd Place)</strong> from the <a href="https://web.archive.org/web/20221127083915/https://osc-galway.ie/competition/" target="_blank" rel="noopener">Open Scholarship Community Galway</a> for its overall initiatives.</p>
 </div>
 </div>
 </article>
@@ -296,7 +296,7 @@ subtitle = ""
 <h3>Commendation — Introducing FORRT</h3>
 </div>
 <div class="award-text">
-<p>In 2020, FORRT has received a <strong>Commendation</strong> from the <a href="https://improvingpsych.org/mission/awards/" target="_blank" rel="noopener">Society for the Improvement of Psychological Science</a> for its manuscript <a href="https://osf.io/bnh7p/" target="_blank" rel="noopener">“Introducing a Framework for Open and Reproducible Research Training (FORRT)”</a>.</p>
+<p>FORRT has received a <strong>Commendation</strong> from the <a href="https://improvingpsych.org/mission/awards/" target="_blank" rel="noopener">Society for the Improvement of Psychological Science</a> for its manuscript <a href="https://osf.io/bnh7p/" target="_blank" rel="noopener">“Introducing a Framework for Open and Reproducible Research Training (FORRT)”</a>.</p>
 </div>
 </div>
 </article>
@@ -306,7 +306,6 @@ subtitle = ""
 <div class="awards-impact">
 <div class="awards-year-label"><h2 id="impact-and-achievements" class="awards-impact-title">Impact and achievements</h2></div>
 <div class="awards-impact-body">
-<p class="awards-impact-intro">Our work is sharing open scholarship with a wide audience. Our highlights include...</p>
 <ul class="awards-impact-list">
 <li><strong>Four</strong> of our projects are featured in UNESCO's <a href="https://www.unesco.org/en/open-science/list?hub=686" target="_blank" rel="noopener">Open Science Capacity Building Index</a>.</li>
 <li>FORRT projects have been discussed in podcasts in <strong>four</strong> different languages: English, Polish, Finnish and Dutch.</li>

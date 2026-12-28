@@ -5,7 +5,7 @@
     "sort_key": "aczizk bilim platformu (osf; open science framework)",
     "definition": "Araştırmacıların araştırma projelerini düzenlemeleri, paylaşmaları ve iş birliğini teşvik etmeleri için kullanılan ücretsiz ve açık kaynaklı bir platformdur. Genellikle araştırma kodları, verileri ve materyalleri, ön-baskılar ve ön-kayıtlar için açık bir depo olarak kullanılırken, daha verimli bir çalışma süreci yönetimini de sağlar. Center for Open Science tarafından oluşturulmuş ve sürdürülmektedir.",
     "related_terms": [
-        "Archive",
+        "Repository",
         "Center for Open Science (COS)",
         "Open Code",
         "Open Data",
@@ -37,5 +37,5 @@
     "aliases": [
         "/glossary/turkish/acık_bilim_platformu_osf_open_science_framework_"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

@@ -6,6 +6,7 @@ name: Check Content Rules
 # Purpose: Validates PR content policies in one lightweight runner (advisory warnings):
 #   1. WebP image policy (flags PNG/JPG/JPEG files and local references)
 #   2. Canonical DOI links (flags newly added publisher URLs with embedded DOIs)
+#   3. Generated files (flags edits to files a generator rewrites, naming its source)
 # Triggers: PR opened, synchronized, or reopened
 
 on:
@@ -35,10 +36,12 @@ jobs:
 
       - name: Run content rules check
         id: content_rules
+        # --head is the PR's own head, not the merge preview (HEAD), which also
+        # carries main commits newer than base.sha (#1405)
         run: |
           python3 scripts/check_content_rules.py \
             --base "${{ github.event.pull_request.base.sha }}" \
-            --head HEAD
+            --head "${{ github.event.pull_request.head.sha }}"
 
       # Same-repo PRs: the token can write, so post/update the result as a PR comment.
       - name: Find Comment

@@ -5,10 +5,7 @@
     "sort_key": "akademischer einfluss [academic impact]",
     "definition": "Den Einfluss, den ein Forschungsergebnis (z. B. ein publizierter Artikel) auf unser Verstehen von wissenschaftliche Theorien, Methoden und Anwendungen hat, und wie weit es dieses Verstehen vorantreibt, sowohl innerhalb von Disziplinen als auch disziplinübergreifend. Einfluss kann auch den Grad meinen, zu dem ein Forschungsergebnis oder ein Forschungsprogramm Veränderungen außerhalb der Wissenschaft beeinflusst, z. B. soziale oder wirtschaftliche Auswirkung (cf. Economic and Social Research Council, n.d.).",
     "related_terms": [
-        "Beneficiaries",
-        "DORA",
-        "Reach",
-        "REF"
+        "DORA"
     ],
     "references": [
         "Economic and Social Research Council. (n.d.). <i>Defining impact</i>. UK Research and Innovation. https://www.ukri.org/councils/esrc/impact-toolkit-for-economic-and-social-sciences/defining-impact/"
@@ -34,5 +31,5 @@
         "Helena Hartmann",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

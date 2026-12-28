@@ -3,7 +3,7 @@
 
 title: "Addressing the grand challenges facing psychological science"
 subtitle: "Insights from intersectionality and open science."
-summary: ""
+summary: "Annalisa Myer takes the four grand challenges that APS members named for psychological science and suggests what each of us can do about them, drawing on intersectionality and open science."
 authors: ['Annalisa Myer', 'FORRT']
 tags: []
 categories: []

@@ -1,0 +1,25 @@
+/* The website survey: its invitation above each page (layouts/partials/survey_invitation.html) and the parts of its
+   form that gform.css does not cover (layouts/shortcodes/site_survey.html). */
+.survey-invite{font-family:var(--text);color:var(--ink)}
+.survey-invite[hidden]{display:none}
+.survey-invite-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-block:4px 8px;padding:10px 16px 10px 20px;background:var(--surface);border-radius:var(--r-large)}
+.survey-invite-text{flex:1 1 320px;max-width:none;margin:0;font-size:16px;line-height:1.45}
+.survey-invite-actions{display:flex;flex-wrap:wrap;gap:10px}
+.survey-invite-go,.survey-invite-close{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font:700 15px/1.2 var(--text);white-space:nowrap;cursor:pointer}
+.survey-invite-go{background:var(--link);color:#fff;text-decoration:none}
+.survey-invite-go:hover{background:var(--ink);color:#fff}
+.survey-invite-close{background:transparent;border:1.5px solid var(--soft);color:var(--ink)}
+.survey-invite-close:hover{border-color:var(--ink);background:#fff}
+.survey-invite :is(.survey-invite-go,.survey-invite-close):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:760px){
+  .survey-invite-inner{padding:10px 14px 12px}
+  .survey-invite-actions{flex:1 1 100%}
+}
+
+/* The ease scale: its five points in one row, or one under the other on a phone. */
+form.gform.gform .survey-scale{display:flex;flex-wrap:wrap;gap:0 22px}
+@media(max-width:760px){form.gform.gform .survey-scale{display:block}}
+/* The follow-up to question 2 waits for "Partly" or "No". */
+form.gform.gform .gform-question[hidden]{display:none}
+/* The honeypot field stays out of sight. */
+.survey-hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

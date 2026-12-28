@@ -1,5 +1,6 @@
 ---
 title: Newsletter archive
+summary: "Every issue of the FORRT newsletter since April 2022."
 # Issues sent before September 2025 (Mailchimp). Later issues come from
 # data/newsletters.json, which data processing generates.
 newsletters:

@@ -7,8 +7,7 @@
     "related_terms": [
         "Garden of forking paths",
         "Robustness (analyses)",
-        "Specification curve analysis",
-        "Vibration of effects"
+        "Specification Curve Analysis"
     ],
     "references": [
         "Del Giudice, M., & Gangestad, S. W. (2021). A traveler’s guide to the multiverse: Promises, pitfalls, and a framework for the evaluation of analytic decisions. <i>Advances in Methods and Practices in Psychological Science</i>, <i>4</i>(1), 2515245920954925. https://doi.org/10.1177/2515245920954925",
@@ -34,5 +33,5 @@
     "translation_reviewed_by": [
         "Merve Öztürk"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

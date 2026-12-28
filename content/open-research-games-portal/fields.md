@@ -1,12 +1,8 @@
 ---
 title: fields
 ---
-This guide explains what information you'll find for each game in the Portal.
-
 **Basic information**
 
-- **Title**: the official name of the game.
-- **Creators**: the individuals or organizations who developed the game.
 - **Description**: an overview of the game's content and purpose, typically using the official description provided by the creators.
 - **Where to get it**: where to find or purchase the game, including links to open-source versions when available.
 - **Last updated**: the year the game was most recently updated (helps assess whether content might be outdated).
@@ -20,7 +16,6 @@ This guide explains what information you'll find for each game in the Portal.
 - **Gameplay style**: the social structure of play: cooperative/collaborative, competitive, solo, or team-based competition. Games may feature multiple styles.
 - **Tone and learning intensity**: the game's pedagogical approach and atmosphere. Lighthearted/Playful games are fun-focused, good for engagement and icebreakers; Balanced games mix fun and learning; Learning-intensive games focus deeply on concepts and understanding.
 - **Number of players**: the recommended or official player range.
-- **Playtime**: typical duration needed to play the game.
 - **Topic areas**: open research topics covered by the game, such as Research Integrity, Open Data, Open Access, Pre-registration, Open Code, Open Peer Review, Big Team Science, Open Educational Resources, Open Methods, Open Hardware, Replication, Statistical Knowledge, Meta-Research, Qualitative Research, General Open Research, Open Software, Recognition and Rewards, Citizen Science, and others. The topic filter offers these; other topics that people added are found by the search.
 - **FORRT clusters**: alignment with the 11 clusters of [FORRT's educational framework](/clusters/).
 - **Learning objectives**: what players are expected to learn or reflect on after playing (e.g., understanding pre-registration, recognizing questionable research practices, or grasping open research principles).

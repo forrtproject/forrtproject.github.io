@@ -1,0 +1,4 @@
+{{- /* The booklet's own stylesheet, published as css/doors-booklet.css. Called from assets.html in place of the
+       screen bundles, so no other page's styles load on the booklet and the booklet's load nowhere else. */ -}}
+{{ $css := slice (resources.Get "css/booklet/booklet.css") | resources.Concat "css/doors-booklet.css" | minify | fingerprint "md5" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">

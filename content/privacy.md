@@ -1,5 +1,6 @@
 ---
 title: Privacy policy
+summary: "What personal data forrt.org collects, why, and what rights you have."
 date: 2026-11-03
 lastmod: 2026-12-02
 ---

@@ -12,51 +12,7 @@
     <a href="{{ "" | relLangURL }}" class="brand" aria-label="FORRT home"><img src="{{ $logo.RelPermalink }}" width="{{ $logo.Width }}" height="{{ $logo.Height }}" alt="FORRT"></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav">Menu</button>
     <nav class="primary" id="primaryNav" aria-label="Main navigation">
-      {{ range site.Menus.main }}
-        {{ if .HasChildren }}
-          {{ $id := printf "menu-%s" .Identifier }}
-          {{ $leads := slice }}
-          {{ $groups := slice }}
-          {{ $ungrouped := false }}
-          {{ range .Children }}
-            {{ if .Params.lead }}
-              {{ $leads = $leads | append . }}
-            {{ else }}
-              {{ with .Params.group }}
-                {{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}
-              {{ else }}
-                {{ $ungrouped = true }}
-              {{ end }}
-            {{ end }}
-          {{ end }}
-          {{ if $ungrouped }}{{ $groups = $groups | append "More" }}{{ end }}
-          <button class="nav-button" type="button" aria-expanded="false" aria-controls="{{ $id }}">{{ .Name }}</button>
-          <div class="mega" id="{{ $id }}" hidden>
-            {{ with $leads }}
-              <div class="mega-top">
-                {{ range . }}{{ partial "menu_link" (dict "entry" . "page" $page) }}{{ end }}
-              </div>
-            {{ end }}
-            {{/* At most three columns on desktop: four groups sit two by two, so headings line up in rows. */}}
-            <div class="mega-inner" data-groups="{{ len $groups }}" style="--mega-columns:{{ if eq (len $groups) 4 }}2{{ else }}{{ len $groups }}{{ end }}">
-              {{ $children := .Children }}
-              {{ range $groups }}
-                {{ $group := . }}
-                <div>
-                  <p class="mega-title">{{ $group }}</p>
-                  {{ range $children }}
-                    {{ if and (not .Params.lead) (eq (.Params.group | default "More") $group) }}
-                      {{ partial "menu_link" (dict "entry" . "page" $page) }}
-                    {{ end }}
-                  {{ end }}
-                </div>
-              {{ end }}
-            </div>
-          </div>
-        {{ else }}
-          {{ partial "menu_link" (dict "entry" . "page" $page) }}
-        {{ end }}
-      {{ end }}
+      {{ partialCached "site_menu_main" . (partial "functions/menu_cache_key" .) }}
       {{ $justosIcon := (resources.Get "images/just-os-icon.webp").Resize "116x webp" }}
       {{ $justosActive := true }}
       {{ if isset site.Params "justos_chatbot" }}

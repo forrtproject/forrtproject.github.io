@@ -1,5 +1,6 @@
 ---
 type: citation_politics
+title: "Citation Politics Toolkit"
 heading_title: "Citation Politics Toolkit"
 url: "/citation-politics/toolkit/"
 # Meta description: the page body is a shortcode whose HTML would otherwise

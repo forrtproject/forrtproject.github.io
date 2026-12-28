@@ -49,7 +49,7 @@ This describes the available (empirical) evidence of the impact and importance o
 
 <figure class="nx-figure">
 <a href="impacts-map.webp"><img src="impacts-map.webp" width="2294" height="1214" alt="Map marking locations of FORRT contributors and collaborators across North America, Europe, Asia, and Oceania" fetchpriority="high"></a>
-<figcaption>The manuscript was an international effort! Contributors were located across multiple continents (North America, Europe, Asia, and Oceania). <a href="impacts-map.webp">Open full-size map</a></figcaption>
+<figcaption>Contributors’ locations. <a href="impacts-map.webp">Open full-size map</a></figcaption>
 </figure>
 </div>
 
@@ -84,8 +84,6 @@ Assesses evidence on outcomes such as students’ trust in science and confidenc
 
 **We find** there are significant benefits (but also challenges) of teaching open and reproducible scholarship. The review identifies a positive impact of teaching open science on students' understanding and appreciation of scientific research practices. However, it also notes challenges in implementing these practices, such as the need for more resources and training for educators—a hole the FORRT community is trying to fill. The findings also suggest that while there is enthusiasm for the integration of open and reproducible science principles in teaching and mentoring, there are significant gaps in practical application and support within educational settings. This underlines the need for more structured approaches to incorporate open and reproducible practices in teaching. We stress the importance of enhancing pedagogical research methods to support the teaching of open and reproducible scholarship.
 
-**For teachers and educators**, the significance of the article lies in its emphasis on the role of open scholarship in developing critical scientific skills and attitudes. It argues that incorporating open scholarship practices in education fosters a culture of transparency, rigor, and inclusivity in scientific research. This approach not only benefits the scientific community but also prepares students to become more competent and ethical researchers. The article underscores the transformative potential of open scholarship in education, highlighting its role in shaping future researchers and advancing the field of science.
-
 ## Motivation
 
 The scientific community has taken steps to reflect a widespread awareness of, and call for, improved practices ushering in the “credibility revolution,” including higher standards of evidence, preregistration, direct replication, transparency, and openness. The accelerating adoption of open science practices has been perhaps the most significant change in how social scientists work in the last decade.
@@ -104,7 +102,7 @@ To review and synthesize the evidence that investigates whether embedding open a
 
 ## How to cite {#how-to-cite-heading}
 
-Our manuscript has been **published**! Cite as:
+Cite as:
 
 <div class="nx-cite-box csl-bib-body">
 

@@ -7,7 +7,7 @@
     "related_terms": [
         "Center for Open Science (COS)",
         "Open Educational Resources (OERs)",
-        "Open scholarship",
+        "Open Scholarship",
         "Open Science"
     ],
     "references": [
@@ -31,5 +31,5 @@
     "translation_reviewed_by": [
         "Helena Hartmann"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

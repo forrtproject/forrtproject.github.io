@@ -5,14 +5,7 @@
     "sort_key": "digital object identifier [doi (digital object identifier)]",
     "definition": "Digital Object Identifiers (DOI) sind alphanumerische Zeichenfolgen, die jeder beliebigen Einheit zugewiesen werden können, z. B. Veröffentlichungen (einschließlich Preprints), Materialien, Datensätze und Spielfilme \\- die Verwendung von DOIs ist nicht nur auf wissenschaftliches oder akademisches Material beschränkt. Es gibt viele verschiedene DOI-Registrierungsstellen, die DOIs betreiben, aber die beiden, auf die Forschende am ehesten stoßen, sind [Crossref](https://www.crossref.org/) und [DataCite](https://datacite.org/).",
     "related_terms": [
-        "arXiv",
-        "BibTeX",
-        "Crossref",
-        "DataCite",
-        "ISBN",
-        "ISO",
-        "ORCID",
-        "Permalink"
+        "ORCID (Open Researcher and Contributor ID)"
     ],
     "references": [
         "Bilder, G. (2013). <i>DOIs unambiguously and persistently identify published, trustworthy, citable online scholarly literature. Right?</i> https://www.crossref.org/blog/dois-unambiguously-and-persistently-identify-published-trustworthy-citable-online-scholarly-literature-right/",
@@ -40,5 +33,5 @@
         "Susanne Vogel",
         "Jennifer Mattschey"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

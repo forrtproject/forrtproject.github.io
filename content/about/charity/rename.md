@@ -57,7 +57,7 @@ classtitle = "text-center"
 
 <br>
 
-FORRT Germany e.V. is a registered charity in Germany that is closely affiliated with FORRT. They administer some of our high-value funded work, such as [the collaboration with the Center for Open Science (COS)](https://www.cos.io/blog/cos-and-forrt-partner-to-increase-discoverability-and-usability-of-replication-evidence) to build out the [FORRT Replication Database](https://forrt.org/replication-hub/#:~:text=FORRT%20Replication%20Database%20(FReD)).
+FORRT Germany e.V., a registered charity, is closely affiliated with FORRT. They administer some of our funded work, such as [the collaboration with the Center for Open Science (COS)](https://www.cos.io/blog/cos-and-forrt-partner-to-increase-discoverability-and-usability-of-replication-evidence) to build out the [FORRT Replication Database](https://forrt.org/replication-hub/#:~:text=FORRT%20Replication%20Database%20(FReD)).
 
 ## Contact
 
@@ -80,6 +80,6 @@ Email: [verein@forrt.org](mailto:verein@forrt.org)
 
 ## Learn more
 
-For details on FORRT Germany e.V., you can check out their Satzung (constitution) in the [official German version](/files/Satzung_FORRT_Germany.pdf) or an [unofficial English translation](/files/Satzung_FORRT_Germany_translated.pdf). If you have any questions, or want to get involved, please [let us know](mailto:verein@forrt.org).
+For details on FORRT Germany e.V., you can check out their Satzung (constitution) in the [official German version](/about/charity/satzung/) or an [unofficial English translation](/about/charity/statutes/). If you have any questions, or want to get involved, please [let us know](mailto:verein@forrt.org).
 
-As part of FORRT's commitment to diversity, equity and inclusion, FORRT Germany e.V. has adopted a [Gender Equality Plan](forrt-gep.pdf).
+As part of FORRT's commitment to diversity, equity and inclusion, FORRT Germany e.V. has adopted a [Gender Equality Plan](/about/charity/gep/).

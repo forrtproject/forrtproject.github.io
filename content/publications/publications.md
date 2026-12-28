@@ -56,13 +56,6 @@ subtitle = "Peer-reviewed research, tools, data, teaching materials, and policy 
 
 <div class="pub-intro">
 
-
-<div class="pub-intro-text clamp-desc" data-clamp-name="FORRT's publications">
-
-This page showcases the diverse scholarly and public-facing outputs produced by FORRT and its community—including peer-reviewed publications, preprints, policy briefs, opinion pieces, interactive apps, datasets, and open-source tools. It reflects our ongoing efforts to contribute to scientific discourse, inform policy, and promote open, inclusive, and transparent research practices. Whether you're a researcher, educator, or policymaker, this hub provides access to FORRT’s evolving body of work. Dive in to discover, cite, or collaborate.
-
-</div>
-
 {{< citation_chart >}}
 
 {{< publication_filters >}}
@@ -99,10 +92,10 @@ This page showcases the diverse scholarly and public-facing outputs produced by 
 
 <div class="pub-section-group">
   <div class="section-heading" align="center">
-      <h1>Find More About Ongoing Projects</h1>
+      <h2>Find More About Ongoing Projects</h2>
       <hr>
       <div class="pub-section-description">
-          We are currently preparing additional manuscripts on a range of topics. To find out more about what we're working on and how you can contribute, visit our <a href="/about/get-involved">Get Involved page</a>.
+          Ongoing projects that welcome contributors are listed on the <a href="/about/get-involved">Get Involved page</a>.
       </div>
   </div>
 </div>

@@ -312,7 +312,7 @@ html:has(.tag-az){scroll-padding-top:84px}
 .news-page .announcement-card:is(:hover,:has(.ac-link:focus-visible)) .ac-panel-title strong{text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover);text-underline-offset:var(--u-offset)}
 .news-page .ac-issue .ac-body{padding-top:16px}
 .news-page .ac-issue .ac-summary{-webkit-line-clamp:5;line-clamp:5}
-/* Summaries end at a whole word: a long word moves to the next line rather than breaking. */
+/* A long word moves to the next line rather than breaking (summary-fit.js ends a clamped summary at a whole word). */
 .news-page .ac-summary{overflow-wrap:break-word}
 @media(max-width:760px){
   /* On a phone a panel is a band, not a 16:9 picture, so a run of picture-less posts is not a wall of colour. */

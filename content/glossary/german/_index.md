@@ -22,8 +22,6 @@ language: german
 en_title: "Glossary"
 ---
 
-{{< glossary_language_switcher current="german" >}}
-
 ### Einführung
 
 In den letzten zehn Jahren hat die Open-Science-Bewegung viele Forschungspraktiken eingeführt und modifiziert. Die Vielzahl dieser Initiativen kann überwältigend sein, und verständliche Einführungen zu diesen Themen sind wertvoll (z.B. Crüwell et al. 2019; Kathawalla, Silverstein & Syed, 2020). Ein gemeinsames Verständnis der Ziele dieser Initiativen erleichtert die Diskussion der Stärken und Schwächen jeder Praxis und hilft uns letztendlich, Forschung nachhaltig zu verbessern (Nosek & Bar-Anan, 2012).

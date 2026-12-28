@@ -6,7 +6,7 @@
     "definition": "Bilgiye yalnızca belirlenmiş bir ücret veya abonelik karşılığında, kişisel olarak ya da bir kuruluş aracılığıyla ödeme yapan bireylerin erişimine izin veren teknolojik bir engeldir.",
     "related_terms": [
         "Accessibility",
-        "Open Access"
+        "Open access"
     ],
     "references": [
         "Day, S., Rennie, S., Luo, D., & Tucker, J. D. (2020). Open to the public: Paywalls and the public rationale for open access medical research publishing. <i>Research Involvement and Engagement</i>, <i>6</i>(1), 8. https://doi.org/10.1186/s40900-020-0182-y",
@@ -34,5 +34,5 @@
     "aliases": [
         "/glossary/turkish/odeme_duvarı_paywall_"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

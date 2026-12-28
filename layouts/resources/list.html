@@ -81,15 +81,14 @@
       </div>
       <nav class="pager" id="clientPager" aria-label="Pages" hidden></nav>
       {{ partial "pager" $pager }}
+      {{/* The collection's history closes the list it describes, rather than sitting under "Missing a resource?". */}}
+      <details class="collection-about collection-history"><summary>How the collection grew</summary>{{ .Content }}</details>
     </div>
   </div>
 
   <section class="collection-note" id="form" aria-labelledby="collection-h">
     <h2 id="collection-h">Missing a resource?</h2>
     <p><a class="more" href="{{ .Params.form_url }}" rel="noopener">Suggest a resource through our form</a></p>
-  </section>
-  <section class="collection-history" aria-label="About the collection">
-    <details class="collection-about"><summary>How the collection grew</summary>{{ .Content }}</details>
   </section>
 </div>
 <template id="resCard">{{ partial "resource_card" (dict "title" "" "url" "" "desc" "" "types" slice "levels" slice "clusters" slice) }}</template>

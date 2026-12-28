@@ -2,7 +2,7 @@
 # Documentation: https://sourcethemes.com/academic/docs/managing-content/
 
 title: "LMU-FORRT Train-the-Trainer Program Press Release"
-subtitle: "LMU Open Science Center launches Train-the-Trainer program to advance open research practices in partnership with the Framework for Open and Reproducible Research Training (FORRT)"
+subtitle: "LMU's Open Science Center and FORRT train researchers to teach open research"
 summary: "LMU Open Science Center launches Train-the-Trainer program to advance open research practices in partnership with the Framework for Open and Reproducible Research Training (FORRT)"
 authors: ['Dr. Sarah von Grebmer zu Wolfsthurn', 'Malika Ihle']
 tags: []
@@ -16,7 +16,6 @@ draft: false
 # To use, add an image named `featured.webp/png` to your page's folder.
 # Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: "LMU-FORRT Train-the-Trainer Program Press Release"
   focal_point: "Center"
   preview_only: false
 

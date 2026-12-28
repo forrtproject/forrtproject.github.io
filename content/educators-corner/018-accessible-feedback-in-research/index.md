@@ -16,7 +16,6 @@ draft: false
 # To use, add an image named `featured.webp/png` to your page's folder.
 # Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: "Accessible Feedback in Research"
   focal_point: "Center"
   preview_only: false
 
@@ -60,7 +59,7 @@ As part of this initiative, we will be building a dedicated FORRT team to create
 
 We invite you to join us on this journey to help drive positive societal change by enhancing the feedback culture in research and empowering researchers worldwide.  Stay connected and look out for updates on the project through FORRT’s social media channels, newsletter, and other communications where we will be sharing opportunities to work with you.
 
-Want to get started? The easiest first step is to take part in our survey: [Online Survey Software | Qualtrics Survey Solutions](https://greenwichuniversity.eu.qualtrics.com/jfe/form/SV_9SwlPSLrgHg9dyu)
+Want to get started? The easiest first step is to [take part in our survey](https://greenwichuniversity.eu.qualtrics.com/jfe/form/SV_9SwlPSLrgHg9dyu).
 
 ### Contact information:
 

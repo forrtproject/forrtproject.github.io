@@ -17,9 +17,9 @@ Much of the site is generated from Google Sheets and Docs, and the generated fil
 
 ## Checks
 
-Run both against a build (`hugo -d <dir>`), as `deploy.yaml` does:
+Run both against a production build (`HUGO_ENV=production hugo --gc --minify --cleanDestinationDir -d <dir>`), as `deploy.yaml` does (minifying drops unneeded attribute quotes such as `class=crumbs`, so HTML checks must parse attributes or accept unquoted values):
 
-- `python3 scripts/check_seo_html.py <dir>`. When you fix a template, add a regression check as a new module in `scripts/seo_checks/` (a docstring and `check(site)`), with tests in `scripts/tests/test_seo_<module>.py`; the runner finds it, so no shared file changes.
+- `python3 scripts/check_seo_html.py <dir>` (modules in `scripts/seo_checks/`). Reserve new checks for site-wide invariants or recurring silent failures (e.g., invisible metadata, accessibility, daily generated data); verify one-off copy, styling and layout fixes directly in the build instead.
 - `python3 scripts/check_sitemap_lastmod.py <dir>/sitemap.xml [--compare-source]` (needs full Git history).
 
-Unit tests: `python3 -m unittest discover -s scripts/tests` and `python3 -m unittest discover -s scripts -p 'test_parse_disciplines_gdoc.py'`; `script-tests.yaml` runs both on every PR.
+Unit tests: `python3 -m unittest discover -s scripts/tests` (`script-tests.yaml` runs it on every PR). Add unit tests only for non-trivial parsing, matching or deploy logic where silent regressions are costly, keeping cases brief.

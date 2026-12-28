@@ -6,8 +6,7 @@
     "definition": "Zenodo是一个开放科学资料库，研究人员可在其中存放论文、报告、数据集、研究软件等各种与研究相关的数字资料。Zenodo为每份提交内容分配一个持久的 DOI（数字对象标识符），确保其可被引用。该平台由欧洲OpenAIRE开发，并由CERN运营。",
     "related_terms": [
         "DOI (digital object identifier)",
-        "figshare",
-        "Open data",
+        "Open Data",
         "Open Science Framework",
         "Preprint"
     ],
@@ -32,5 +31,5 @@
         "Xiujuan Wen",
         "Shuxian Jin"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

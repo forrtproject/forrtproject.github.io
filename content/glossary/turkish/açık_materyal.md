@@ -6,9 +6,8 @@
     "definition": "Yazarın, bir çalışmada kullanılan “anket maddeleri, uyaran materyallerini ve deney programları” gibi materyalleri kamuya açık şekilde paylaşmasıdır (Kidwell vd., 2016, s. 3). Dijital olarak paylaşılabilir materyaller, bunları herkese açık ve erişilebilir kılan açık erişimli depolara gönderilir. Lisanslamaya bağlı olarak, materyal diğer yazarlar tarafından kendi çalışmalarında yeniden kullanılabilir. Dijital olarak paylaşılamayan bileşenler (örn. biyolojik materyaller, ekipman) yeniden üretilebilirliğe izin verecek kadar ayrıntılı olarak tanımlanmalıdır.",
     "related_terms": [
         "Badges (Open Science)",
-        "Credibility of scientific claims",
         "FAIR principles",
-        "Open Access",
+        "Open access",
         "Open Code",
         "Open Data",
         "Reproducibility",
@@ -38,5 +37,5 @@
     "translation_reviewed_by": [
         "Merve Öztürk"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

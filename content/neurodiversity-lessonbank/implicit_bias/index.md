@@ -9,10 +9,14 @@ lesson_order: 1
 lesson_number: Lessons 1 and 2
 feedback_url: https://docs.google.com/document/d/1UJYUTK_zbcoJTt6DjRQVrjvnfa6quCnqfYCEV2HtcDM/edit?usp=sharing
 lesson_plans:
-  - label: Lesson plan, part 1 (PDF)
-    url: ../Lesson_Plans/implicit_bias_lesson_plan.pdf
-  - label: Lesson plan, part 2 (PDF)
-    url: ../Lesson_Plans/Implicit_Bias_part_2.pdf
+  - label: Lesson plan, part 1
+    url: "#lesson-plan-part-1"
+  - label: Lesson plan, part 1 (Word)
+    url: ../Lesson%20plans/implicit%20bias%20lesson%20plan.docx
+  - label: Lesson plan, part 2
+    url: "#lesson-plan-part-2"
+  - label: Lesson plan, part 2 (Word)
+    url: ../Lesson%20plans/Implicit%20Bias%20part%202.docx
 description: "Lesson on critical reading of deficit approaches to left-handedness and neurodivergence in scientific papers, participatory research, and ableist language."
 ---
 
@@ -142,7 +146,7 @@ Read the statements about the text below. Are they true or false? Select each st
 
 ## Participatory research
 
-Do you think anyone left-handed, non-white or female has been involved in the production of Lambroso's paper or the design of the researcher's studies?
+Do you think anyone left-handed, non-white or female has been involved in the production of Lombroso's paper or the design of the researcher's studies?
 
 Do you think this paper would be well-received today?
 
@@ -215,6 +219,14 @@ Now choose one of the two articles below and skim the abstract and intro. Discus
 
 Look at some examples of language taken from these and other articles published in the last 20 years in influential journals and discuss the language use. Can you identify the implicit bias? What does it suggest about the perception of different neurotypes held by the authors?
 
+<div class="lesson-excerpt">
+  <p>Abnormal time processing in ASD / red flags indicating possible autism spectrum disorder / may have speech peculiarities including ‘flat’, unmodulated speech, repetitiveness, use of stereotyped phrases/ detecting the risk of autism spectrum disorder /autism spectrum disorder is characterised by impaired social communication and interaction and by restrictive interests and behaviours</p>
+</div>
+
+<div class="lesson-excerpt">
+  <p>Autism is one of a group of neurodevelopmental disorders known as pervasive developmental disorders (PDD). These disorders are characterized by three core deficits: impaired communication, impaired reciprocal social interaction and restricted, repetitive and stereotyped patterns of behaviors or interests. The presentation of these impairments is variable in range and severity and often changes with the acquisition of other developmental skills.</p>
+</div>
+
 <div class="lesson-prompt-box">
   <p><strong>Instructions:</strong> Drag and drop the fields to match the language found in papers (orange pin) and the corresponding comment (blue pin). Once you find a pair, put the fields side by side. Once you complete the task, check by clicking the icon in the bottom right corner. For full screen view, click on the square in the top right corner.</p>
 </div>
@@ -249,3 +261,191 @@ Flavio Azevedo, Sara Middleton, Jenny Mai Phan, Steven Kapp, Amélie Gourdon-Kan
 Elsherif, M. M., Middleton, S. L., Phan, J. M., Azevedo, F., Iley, B. J., Grose-Hodge, M., … Dokovova, M. (2022, June 20). Bridging Neurodiversity and Open Scholarship: How Shared Values Can Guide Best Practices for Research Integrity, Social Justice, and Principled Education.
 
 </section>
+
+## Lesson plan, part 1 {#lesson-plan-part-1}
+
+<p class="plan-intro">Timings and instructor notes for teaching this lesson in class. The <a href="../Lesson%20plans/implicit%20bias%20lesson%20plan.docx">lesson plan (Word)</a> has the same plan to adapt.</p>
+
+<dl class="plan-facts">
+<div><dt>Name of the class</dt><dd>Detecting implicit bias in academic papers (part 1) – towards diversifying Open Scholarship</dd></div>
+<div><dt>Suitable context</dt><dd>Undergraduate/postgraduate- suitable to discuss open scholarship, participatory research and the language used to promote inequality within an open scholarship sphere.</dd></div>
+<div><dt>Total time</dt><dd>~ 1 hour</dd></div>
+<div><dt>Pre-requisites</dt><dd><p>The basic concept of Open Scholarship, especially in relation to inclusivity, participatory research, replicability and reproducibility, and its connection to Neurodiversity. Basic understanding of epistemology.</p>
+<p>Part 2 of the lesson can be found <a href="#lesson-plan-part-2">here</a>.</p></dd></div>
+<div><dt>Related resources</dt><dd><ul>
+<li><em><strong>Interactive materials to be used in class can be accessed <a href="https://msgrose-hodge.github.io/ND/implicitbias.html">here</a>.</strong></em></li>
+<li>Lombroso, C. (1903). Left-handedness and left-sidedness. <em>The North American Review</em>, <em>177</em>(562), 440-444. <a href="https://www.jstor.org/stable/25119452">https://www.jstor.org/stable/25119452</a></li>
+<li>Interactive task for Activity 1 based on the above article- <a href="https://msgrose-hodge.github.io/ND/h5p-standalone-1.3.x/demo/content-example-2.html">https://msgrose-hodge.github.io/ND/h5p-standalone-1.3.x/demo/content-example-2.html</a></li>
+</ul></dd></div>
+<div><dt>Learning outcomes</dt><dd><ol>
+<li>To discuss and recognise researchers’ implicit bias,</li>
+<li>To recognise its influence on the choice of research methods, results and conclusions</li>
+<li>To reflect on the influence it may have on public perceptions</li>
+<li>To introduce participatory research and discuss its place in open scholarship</li>
+</ol></dd></div>
+</dl>
+
+<table class="plan-table" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Time</th><th scope="col" role="columnheader">Activity</th><th scope="col" role="columnheader">Instructor notes</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th scope="row" role="rowheader">10 minutes</th>
+<td role="cell" data-label="Activity"><p><strong>Introduce the topic and raise interest.</strong></p>
+<p>Elicit students’ knowledge of left-handedness and neurodiversity and public perceptions relating to these using the following questions:</p>
+<p><em>Are you or do you know anyone who is left-handed? How were left-handed individuals often perceived in the past?</em></p>
+<p><em>What is neurodiversity? What does it mean to be neurodivergent?</em></p></td>
+<td role="cell" data-label="Instructor notes"><p>Monitor language used and if needed set rules on ableist language.</p>
+<p>Ask students how much they know about participatory research and open science.</p></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">10 minutes</th>
+<td role="cell" data-label="Activity"><p><strong>Critical Reading</strong></p>
+<p>Materials:</p>
+<ul>
+<li>Lombroso, C. (1903). Left-handedness and left-sidedness. <em>The North American Review</em>, <em>177</em>(562), 440-444. <a href="https://www.jstor.org/stable/25119452">https://www.jstor.org/stable/25119452</a></li>
+<li>Interactive task for Activity 1 based on the above article- <a href="https://msgrose-hodge.github.io/ND/h5p-standalone-1.3.x/demo/content-example-2.html">https://msgrose-hodge.github.io/ND/h5p-standalone-1.3.x/demo/content-example-2.html</a></li>
+</ul>
+<p>Ask students to skim the first 3 pages of the article and identify the author’s perceptions of the following groups of people:</p>
+<p><em>men / women / white people / people of other races / children / left-handed individuals / individuals suffering from mental health problems / individuals with criminal record?</em></p>
+<p>Early finishers can compare fragments they have highlighted in pairs.</p></td>
+<td role="cell" data-label="Instructor notes"><p>This activity focuses on reading skills and students practise critical reading (skimming, scanning and identifying bias)– do make sure they are not reading the whole article. Ask them to skim the first parts and look for passages / expressions that show the author’s attitude to the groups of people stated in the instruction.</p>
+<p>Ask them what they thought of the articles and the worldview presented in it.</p></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">15 mins</th>
+<td role="cell" data-label="Activity"><p><strong>Discussion</strong></p>
+<p>Instructions and questions for discussion:</p>
+<p><em>Looking at the article published in The North American Review in 1903, what can you say about the beliefs the author held about the following:</em></p>
+<p><em>men / women / white people / people of other races / children / left-handed individuals / individuals suffering from mental health problems / individuals with criminal record?</em></p>
+<p><em>Do you think any of the groups have been involved in the production of this paper?</em></p>
+<p><em>Do you think this paper would be well-received today?</em></p>
+<p><em>Can you identify language that would not be used today? Why would it not be used anymore? Political correctness or avoiding discriminatory framing? Do you think terminology matters? Why? / Why not?</em></p></td>
+<td role="cell" data-label="Instructor notes"><p>Discuss how the use of language frames our thoughts and entails implicit bias. Discuss objectivity and discrimination in science. Reflect on how populations have been excluded from science and how this affected the language and used to describe them. Discuss concepts such as “othering”, dehumanising and marginalisation.</p>
+<p>Allow space for reaction and if they are very negative, reflect on why this article provokes strong emotional reaction.</p>
+<p>Instructors should ask their students to consider implications of language culture and ask students to discuss the implications together. Bring in the Sapir-Whorf hypothesis to connect it to cognitive psychology. Discussion should be on more diverse, critical and inclusive voices within open scholarship, highlighting the ableist language used and its impact on public perceptions and the whole society.</p></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">10 minutes</th>
+<td role="cell" data-label="Activity"><p><strong>Participatory Research</strong></p>
+<p><a href="/glossary/english/participatory_research/">Definition</a></p>
+<p>Ask students the following questions:</p>
+<p>Do you think anyone left-handed, non-white or female has been involved in the production of Lombroso's paper or the design of the researcher's studies?</p>
+<p>What are the dangers of conducting research into communities, cultures, or groups of people that we do not identify with?</p>
+<p>Can you think of claims that have been made about different groups of people based on conclusions from studies that did not involve members of the researched communities in the design of the studies? Why are there so many instances of science pathologising minorities?</p>
+<p>How can focusing on participatory research contribute to social justice within the Open Scholarship framework?</p></td>
+<td role="cell" data-label="Instructor notes"><p>Introduce the idea of participatory research and guide students through the discussion questions.</p>
+<p>Discuss how participatory research contributes to epistemic diversity and minimises bias.</p>
+<p>Talk about the importance of including researched populations and their advocates in study designs.</p>
+<p>Talk about avoiding othering people.</p></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">10 minutes</th>
+<td role="cell" data-label="Activity"><p><strong>Post- reading discussion – extension focusing on deficit approaches, pathologising communities</strong></p>
+<p><em>In the 70s, Bakan and colleagues have published a number of highly influential articles that pathologised left handedness. Their claims, which were later revoked (e.g., Bishop, 1990), included that left handedness results from birth trauma and a minor brain damage.</em></p>
+<p><em>Below is part of an abstract to one of the papers (Bakan, 1971). Read it and underline parts where language that suggests pathology is used. Can you see any ableist language used in this abstract?</em></p>
+<p>“The frequency of left-handedness is greater in males and in twin births, both of which are also associated with greater birth and infant mortality and, in the case of males, a higher rate of spontaneous abortion. The pre-natal and peri-natal periods seem to be more stressful for these groups. Left-handedness is also associated with language disorders such as stuttering, dyslexia, and mental retardation, conditions where central nervous system pathology may be implicated<sup>1</sup>. This suggests that the incidence of left-handedness might be correlated with stressful pre-natal and birth conditions. Such difficulties are most characteristic of primiparous births (longer labour and more use of instruments) and births to older mothers. Thus high risk birth orders would be the first born and the late-born (defined here as fourth or later birth).”</p>
+<p>Bakan, P (1971) Handedness and Birth Order. <em>Nature</em> 229(195). <a href="https://doi.org/10.1038/229195a0">https://doi.org/10.1038/229195a0</a></p>
+<p>Questions:</p>
+<p><em>What effect, do you think, this had on the public perceptions of left handedness in the 70s and 80s? And what impact did it have on the population? And the progress of research in the area?</em></p>
+<p><em>Can you think of other areas where implicit bias / pathologising language (has) had a detrimental impact on? What groups of people might have been affected?</em></p></td>
+<td role="cell" data-label="Instructor notes"><p>When preparing to ask students remember to ask under-represented minorities may be less inclined to share their ideas so try to first invite students representing these populations: Neurodivergent Black, Indigenous and women of colour.</p>
+<p>Allowing some time to discuss these questions in small groups before starting a class discussion may also allow students representing these groups to feel more confident and therefore encourage their participation.</p></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">Check understanding and sum up conclusions: ~ 3 minutes</th>
+<td role="cell" data-label="Activity">Ask students for comments and reflections. Get them to summarise the main message of this lesson in a few words. How can this be applied to everyday life?</td>
+<td role="cell" data-label="Instructor notes"><p>Activity:</p>
+<p>How does ableist language help/hinder inclusion and diversity? What kind of activities would you do to promote inclusivity, social justice, accessibility, and diversity in open scholarship that encourages accessibility neurodivergent individuals?</p></td>
+</tr>
+</tbody>
+</table>
+
+## Lesson plan, part 2 {#lesson-plan-part-2}
+
+<p class="plan-intro">Timings and instructor notes for teaching this lesson in class. The <a href="../Lesson%20plans/Implicit%20Bias%20part%202.docx">lesson plan (Word)</a> has the same plan to adapt.</p>
+
+<dl class="plan-facts">
+<div><dt>Name of the class</dt><dd>Detecting implicit bias in academic papers (part 2) – towards diversifying Open Scholarship (continuation)</dd></div>
+<div><dt>Suitable context</dt><dd>Undergraduate/postgraduate- suitable to discuss open scholarship and the language used to promote inequality within an open scholarship sphere.</dd></div>
+<div><dt>Total time</dt><dd>~ 1 hour</dd></div>
+<div><dt>Pre-requisites</dt><dd>This lesson is a continuation of the “lesson bias” block. Before starting this lesson, students should first be introduced to <a href="https://docs.google.com/document/d/171ug-jzV1LCtTGaeFr9ZDJ3Ek-WWIF6k/edit">Implicit Bias in Academic Papers part 1</a>.</dd></div>
+<div><dt>Related resources</dt><dd><ul>
+<li><em><strong>Interactive materials to be used in class can be accessed <a href="https://msgrose-hodge.github.io/ND/implicitbias.html">here</a>.</strong></em></li>
+</ul>
+<p><em><strong>For skim reading:</strong></em></p>
+<ul>
+<li><em>Azevedo, F., Middleton, S., Mai Phan, J., Kapp, S. K., Gourdon-Kanhukamwe, A., Iley, B., Elsherif, M. M., &amp; Shaw, J. J. (2022). Navigating academia as neurodivergent researchers: promoting neurodiversity within open scholarship. Observer.</em></li>
+</ul>
+<p><em><strong>For jigsaw reading:</strong></em></p>
+<ul>
+<li><em><strong>Article 1</strong> - Zwaigenbaum, L., &amp; Penner, M. (2018). Autism spectrum disorder: advances in diagnosis and evaluation. BMJ: British Medical Journal, 361. <a href="https://www.jstor.org/stable/26959693">https://www.jstor.org/stable/26959693</a></em></li>
+<li><em><strong>Article 2</strong> -</em> Faras, H., Al Ateeqi, N., &amp; Tidmarsh, L. (2010). Autism spectrum disorders. <em>Annals of Saudi medicine</em>, <em>30</em>(4), 295–300. <a href="https://doi.org/10.4103/0256-4947.65261">https://doi.org/10.4103/0256-4947.65261</a></li>
+</ul></dd></div>
+<div><dt>Learning outcomes</dt><dd><ol>
+<li>To discuss and recognise researchers’ implicit bias,</li>
+<li>To familiarise students with the neurodiversity paradigm (raise awareness and focus on diversity and inclusivity)</li>
+<li>To discuss how ableist language may influence public perceptions</li>
+</ol></dd></div>
+</dl>
+
+<table class="plan-table" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Time</th><th scope="col" role="columnheader">Activity</th><th scope="col" role="columnheader">Instructor notes</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th scope="row" role="rowheader">5 minutes</th>
+<td role="cell" data-label="Activity">Introduction - ask students if they remember the main points covered in <a href="https://docs.google.com/document/d/171ug-jzV1LCtTGaeFr9ZDJ3Ek-WWIF6k/edit">part 1</a> of the lesson and whether they remember how left-handedness was portrayed in the article they read. What other groups of people were discriminated against in the article?</td>
+<td role="cell" data-label="Instructor notes"></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">15 minutes</th>
+<td role="cell" data-label="Activity"><p><strong>Neurodiversity paradigm - introduction</strong></p>
+<p><strong>Academic skills: skim reading, synthesising information from sources, source evaluation</strong></p>
+<p>Tell students they are going to look at examples of biassed / discriminatory language used in more current papers.</p>
+<p>Ask students look at two sources that focus on neurodiversity. They can be found <a href="https://msgrose-hodge.github.io/ND/implicitbias.html">here</a> (Activity 3) and below:</p>
+<p><a href="https://www.psychologicalscience.org/observer/gs-navigating-academia-as-neurodivergent-researchers"><em>Azevedo, F., Middleton, S., Mai Phan, J., Kapp, S. K., Gourdon-Kanhukamwe, A., Iley, B., Elsherif, M. M., &amp; Shaw, J. J. (2022). Navigating academia as neurodivergent researchers: promoting neurodiversity within open scholarship. Observer.</em></a></p>
+<p><a href="https://twitter.com/FORRTproject/status/1547570517137207296">FORRT neurodiversity tweet</a></p>
+<p>How is neurodiversity presented in these sources? What is neurodiversity / neurodivergence? – see more questions in the instructor notes</p>
+<p>Ask students whether these sources are reliable - ask them to research FORRT and decide what makes these sources reliable (collaboration of researchers / publications and outlets (peer reviewed) / formal institutional partnerships / awards / authors and their profiles etc.)</p>
+<p><a href="https://forrt.org/educators-corner/010-neurodiversity/">FORRT website</a></p>
+<p>Talk about online sources and discuss how to evaluate them (authorship / affiliation, accountability, relevance, currency etc.) If you think your students may benefit from this, introduce the CRAAP test.</p></td>
+<td role="cell" data-label="Instructor notes"><p>Ask students to work in pairs or individually and either discuss or reflect on their understanding of the paradigm. Help them notice that neurodiversity covers all human beings and is seen as non-pathological. Discuss human variation and notice how men and women were described in the first article. Point out that men were seen as the norm and women were compared to that norm with the focus on deficits. Note: this is an introduction to help students notice the analogy in the way neurotypicals and non-neurotypicals are seen.</p>
+<p>Tell students this paradigm is also referred to as Critical Neurodiversity Studies and ask students to draw analogies with Critical Gender / Race Studies.</p></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">20 minutes</th>
+<td role="cell" data-label="Activity"><p><strong>Neurodiversity – looking at examples of ableist language, noticing implicit bias and discrimination embedded in the language. Noticing the default deficit approach to neurodivergence.</strong></p>
+<p>Jigsaw reading</p>
+<p>Divide students in pairs. Student A skims article 1 and student B skims article 2. Emphasise that they have only 5-7 minutes and should focus on identifying the authors’ perceptions of Neurodiversity. How do they see neurodivergent folks?</p>
+<ul>
+<li><em><strong>Article 1</strong> - Zwaigenbaum, L., &amp; Penner, M. (2018). Autism spectrum disorder: advances in diagnosis and evaluation. BMJ: British Medical Journal, 361. <a href="https://www.jstor.org/stable/26959693">https://www.jstor.org/stable/26959693</a></em></li>
+<li><em><strong>Article 2</strong> -</em> Faras, H., Al Ateeqi, N., &amp; Tidmarsh, L. (2010). Autism spectrum disorders. <em>Annals of Saudi medicine</em>, <em>30</em>(4), 295–300. <a href="https://doi.org/10.4103/0256-4947.65261">https://doi.org/10.4103/0256-4947.65261</a></li>
+</ul>
+<p>Ask questions about the language and perceptions of the authors regarding ND (see questions on the handout)</p></td>
+<td role="cell" data-label="Instructor notes"><p>Monitor student reactions – it is very likely that some of your students are neurodivergent and may be triggered by these articles.</p>
+<p>Draw similarities between these articles and the one from 1903 discussed in Part 1 of the lesson.</p>
+<p>Talk about how the use of language deepens discrimination and influences the methods used by scientists + influences results.</p>
+<p>If time allows, discuss scientific objectivity / subjectivity</p></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">15 minutes</th>
+<td role="cell" data-label="Activity"><p><strong>Identifying biassed and discriminatory language in recent publications:</strong></p>
+<p>Interactive activity - <a href="https://msgrose-hodge.github.io/ND/implicitbias.html">Activity 5</a></p>
+<p>Ask students to match the fragments from recent publications on neurodiversity to the relevant analysis. Students can do the activity on their laptops / phones or it can be done on the main computer and projector.</p></td>
+<td role="cell" data-label="Instructor notes"><p>Talk about Sapir-Whorf hypothesis and introduce the term “minoritisation”.</p>
+<p>Ask students how traits can be described in a negative / positive way depending on the attitude. Ask students to come up with more examples.</p></td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">5 mins</th>
+<td role="cell" data-label="Activity"><p><strong>Introduce extension reading:</strong></p>
+<p>Refer students to the following paper:</p>
+<p><em>Bottema-Beutel, K., Kapp, S. K., Lester, J. N., Sasson, N. J., &amp; Hand, B. N. (2021). Avoiding Ableist Language: Suggestions for Autism Researchers. Autism in adulthood : challenges and management, 3(1), 18–29. <a href="https://doi.org/10.1089/aut.2020.0014">https://doi.org/10.1089/aut.2020.0014</a></em></p>
+<p>and ask them to compare the language presented in both columns. Ask for feedback.</p></td>
+<td role="cell" data-label="Instructor notes">How could the papers from jigsaw reading avoid biassed language?</td>
+</tr>
+<tr role="row">
+<th scope="row" role="rowheader">Final: ~ 3 minutes</th>
+<td role="cell" data-label="Activity">Ask students for comments and reflections. Get them to summarise the main message of this lesson in a few words. How can this be applied to everyday life?</td>
+<td role="cell" data-label="Instructor notes">How can we pay more attention to the language we use? How can we notice bias? How can early career researchers avoid reusing language that discriminates?</td>
+</tr>
+</tbody>
+</table>

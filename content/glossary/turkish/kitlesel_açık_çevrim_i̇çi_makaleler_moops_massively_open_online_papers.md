@@ -5,8 +5,7 @@
     "sort_key": "kitlesel aczizk czevrim i̇czi makaleler (moops; massively open online papers)",
     "definition": "Geleneksel ortak yazarlı makaleden farklı olarak, MOOP, önceden belirlenmiş bir katkıcı listesiyle sınırlı olmayan, açık katılımcı ve dinamik bir modeli izler.",
     "related_terms": [
-        "Citizen science",
-        "Collaboration",
+        "Citizen Science",
         "Crowdsourced Research",
         "Many authors",
         "Team science"
@@ -32,5 +31,5 @@
     "aliases": [
         "/glossary/turkish/kitlesel_acık_cevrim_ici_makaleler_moops_massively_open_online_papers_"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

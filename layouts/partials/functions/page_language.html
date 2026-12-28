@@ -25,7 +25,7 @@
      `language` param, but it records the language of the linked resource (and
      holds a list, e.g. `["English"]`), not the language this page is written
      in. */}}
-{{ $tag := site.Language.Locale | default "en-us" }}
+{{ $tag := .Params.page_language | default site.Language.Locale | default "en-us" }}
 {{ if eq .Type "glossary" }}
   {{ with .Params.language }}
     {{ if reflect.IsSlice . }}

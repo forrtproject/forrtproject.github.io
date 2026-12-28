@@ -54,13 +54,13 @@ subtitle = ""
 
 <div class="cv-top">
 <div class="cv-intro">
-<p>What we have accomplished at FORRT is only possible because of the work of so many scholars who dedicate their time and effort on a voluntary basis. We would like to help our members take credit for their work at FORRT. Team-science collaborations represent a new way to do science and often it is not clear (especially to ECRs) how to take credit for their contributions. With the CV provided below, we hope to give an example to FORRT’s members of how their contributions could be showcased in their personal CVs. The <a href="https://github.com/forrtproject/cv">LaTeX code <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a> is also open so that everyone can use it as a template for their own CVs as well.</p>
+<p>In team science it is often unclear, especially to early-career researchers, how to list contributions on a CV. This example shows how FORRT members can list their work at FORRT.</p>
 </div>
 <aside class="cv-use" aria-labelledby="use-the-template">
 <h2 id="use-the-template">Use the template</h2>
 <p class="cv-use-lead">Read the example, then adapt the LaTeX source for your own CV.</p>
 <ul class="action-cards">
-<li><a href="/files/FORRT_cv.pdf"><strong>Open the example CV</strong><span>PDF, five pages, to read or download</span></a></li>
+<li><a href="/cv/example/"><strong>Open the example CV</strong><span>From education to professional affiliations</span></a></li>
 </ul>
 <ul class="cv-use-more">
 <li><a href="https://github.com/forrtproject/cv">Copy the LaTeX template on GitHub <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden"> (another website)</span></a></li>
@@ -72,15 +72,15 @@ subtitle = ""
 <section class="cv-pages" aria-labelledby="inside-the-example-cv">
 <div class="cv-pages-head">
 <h2 id="inside-the-example-cv">Inside the example CV</h2>
-<p>Each page opens the PDF at that page.</p>
+<p>Each preview links to the corresponding section.</p>
 </div>
 <div class="cv-sheets-scroll">
 <ol class="cv-sheets">
-<li><a href="/files/FORRT_cv.pdf#page=1"><img src="/cv/cv-page-1.webp" width="720" height="932" alt="Page 1 of the example CV"><span class="cv-sheet-label" aria-hidden="true">Page 1</span><span class="cv-sheet-sections">Education, research interests, research and teaching experience</span></a></li>
-<li><a href="/files/FORRT_cv.pdf#page=2"><img src="/cv/cv-page-2.webp" width="720" height="932" alt="Page 2 of the example CV"><span class="cv-sheet-label" aria-hidden="true">Page 2</span><span class="cv-sheet-sections">Supervision, service, volunteer roles, other relevant experience</span></a></li>
-<li><a href="/files/FORRT_cv.pdf#page=3"><img src="/cv/cv-page-3.webp" width="720" height="932" alt="Page 3 of the example CV"><span class="cv-sheet-label" aria-hidden="true">Page 3</span><span class="cv-sheet-sections">Community engagement, publications with open science badges, preprints, acknowledged contributions</span></a></li>
-<li><a href="/files/FORRT_cv.pdf#page=4"><img src="/cv/cv-page-4.webp" width="720" height="932" alt="Page 4 of the example CV"><span class="cv-sheet-label" aria-hidden="true">Page 4</span><span class="cv-sheet-sections">More acknowledged contributions, conference presentations, non-traditional research outputs, grants, fellowships and awards</span></a></li>
-<li><a href="/files/FORRT_cv.pdf#page=5"><img src="/cv/cv-page-5.webp" width="720" height="932" alt="Page 5 of the example CV"><span class="cv-sheet-label" aria-hidden="true">Page 5</span><span class="cv-sheet-sections">Professional affiliations</span></a></li>
+<li><a href="/cv/example/#education"><img src="/cv/cv-page-1.webp" width="720" height="932" alt="Page 1 of the example CV"><span class="cv-sheet-label" aria-hidden="true">Page 1</span><span class="cv-sheet-sections">Education, research interests, research and teaching experience</span></a></li>
+<li><a href="/cv/example/#supervision"><img src="/cv/cv-page-2.webp" width="720" height="932" alt="Page 2 of the example CV"><span class="cv-sheet-label" aria-hidden="true">Page 2</span><span class="cv-sheet-sections">Supervision, service, volunteer roles, other relevant experience</span></a></li>
+<li><a href="/cv/example/#community-engagement"><img src="/cv/cv-page-3.webp" width="720" height="932" alt="Page 3 of the example CV"><span class="cv-sheet-label" aria-hidden="true">Page 3</span><span class="cv-sheet-sections">Community engagement, publications with open science badges, preprints, acknowledged contributions</span></a></li>
+<li><a href="/cv/example/#more-contributions"><img src="/cv/cv-page-4.webp" width="720" height="932" alt="Page 4 of the example CV"><span class="cv-sheet-label" aria-hidden="true">Page 4</span><span class="cv-sheet-sections">More acknowledged contributions, conference presentations, non-traditional research outputs, grants, fellowships and awards</span></a></li>
+<li><a href="/cv/example/#professional-affiliations"><img src="/cv/cv-page-5.webp" width="720" height="932" alt="Page 5 of the example CV"><span class="cv-sheet-label" aria-hidden="true">Page 5</span><span class="cv-sheet-sections">Professional affiliations</span></a></li>
 </ol>
 </div>
 </section>

@@ -35,13 +35,13 @@
         {{ end }}
       </div>
     </div>
-    <figure class="tower" data-motion-host>
+    <figure class="tower" data-motion-host="castle">
       <div class="castle-stage" aria-hidden="true">
         <img class="castle-fallback" src="{{ $still.RelPermalink }}" alt="" width="{{ $still.Width }}" height="{{ $still.Height }}" fetchpriority="high">
         <canvas id="castle-canvas"></canvas>
       </div>
       <figcaption class="motion-bar">
-        <button class="motion-toggle" type="button">Pause animations</button>
+        <button class="motion-toggle" type="button" data-what="castle animation">Pause castle animation</button>
         {{- if ne site.Params.doors.castle false }}
         <button class="tower-entry" type="button" aria-haspopup="dialog" data-game="{{ "js/tower/game.bundle.js" | relURL }}" hidden>Build it yourself</button>
         {{- end }}

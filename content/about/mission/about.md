@@ -50,7 +50,7 @@ See how FORRT puts this mission into practice across its [four strategic focus a
 
 {{< action_cards >}}
 FORRT's principles | Principled teaching and mentoring in higher education | /about/principles/
-Read the booklet | A 20-page guide to FORRT's four areas and vision | /booklet/
+Read the booklet | An illustrated guide to FORRT's four areas and vision | /booklet/
 Get involved | Join FORRT's Slack, find a project or get the newsletter | /about/get-involved/
 {{< /action_cards >}}
 

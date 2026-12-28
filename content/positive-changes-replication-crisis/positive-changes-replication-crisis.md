@@ -76,7 +76,7 @@ Our educational toolkit is designed to support educators, researchers, and stude
 
 * **Summary of the Paper:** 
      * **Description:** An accessible summary that highlights the key positive changes in research practices, methodologies, and community engagement resulting from the replication crisis.
-     * **Link to Summary:** [See below]().
+     * **Link to Summary:** [See below](#summary-of-the-paper--argument).
 
 <br>
 

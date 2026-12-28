@@ -53,8 +53,8 @@
   <div class="article-layout article-layout-resource">
     <article class="reading">
       <header class="article-head">
-        {{/* The trail stops at Teaching resources: the title follows straight after, and repeating a long one pushed the button below a phone's first screen. */}}
-        {{ $dirTitle := (site.GetPage "/resources").Params.heading | default "Teaching resources" }}
+        {{/* The trail stops at Curated Resources: the title follows straight after, and repeating a long one pushed the button below a phone's first screen. */}}
+        {{ $dirTitle := (site.GetPage "/resources").Params.heading | default "Curated Resources" }}
         <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "" | relLangURL }}">Home</a> <span aria-hidden="true">/</span> <a href="{{ relref . "/resources" }}">{{ $dirTitle }}</a></nav>
         <h1{{ if gt (strings.RuneCount .Title) 90 }} class="long-title"{{ end }}>{{ .Title }}</h1>
         {{ with .Params.subtitle }}<p class="standfirst">{{ . | markdownify | emojify }}</p>{{ end }}
@@ -93,7 +93,7 @@
         <dl class="resource-facts">
           {{/* A language other than English alone is already named beside the button ("In German"). */}}
           {{ range $details }}{{ if and .values (not (and $inLang (le (len $langs) 3) (eq .label "Language"))) }}<div><dt>{{ cond (gt (len .values) 1) .labels .label }}</dt><dd>{{ delimit .values ", " }}</dd></div>{{ end }}{{ end }}
-          <div><dt>Last updated</dt><dd>{{ .Lastmod.Format "2 January 2006" }}</dd></div>
+          {{ if not .Lastmod.IsZero }}<div><dt>Last updated</dt><dd>{{ .Lastmod.Format "2 January 2006" }}</dd></div>{{ end }}
         </dl>
       </div>
       <div class="article-style">

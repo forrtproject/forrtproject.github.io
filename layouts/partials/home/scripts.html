@@ -1,4 +1,4 @@
-{{/* The home page's one script: quotes and castle playback, sharing a pause state. The 3D bundle
+{{/* The home page's one script: quotes and castle playback, each with its own pause. The 3D bundle
      loads later, from castle.js, and only when `doors.castle` is on in params.toml. */}}
 {{ $home := resources.Get "js/home.js" | js.Build (dict "minify" true "format" "iife" "target" "es2019" "targetPath" "js/home.js") | fingerprint "md5" }}
 {{ $bundle := "" }}

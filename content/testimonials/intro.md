@@ -22,7 +22,7 @@ subtitle = ""
 +++
 
 <div class="stories-head">
-  <p class="stories-intro">FORRT is an inclusive community in Open Research built on care, equity, and collaboration—shaping the future of inclusive open scholarship, one story at a time. FORRT's mission is explicit about empowering early-career scholars, educators, and changemakers around the world. Our members have found mentorship, purpose, and belonging while contributing to a more inclusive and just vision of open scholarship. These stories remind us that behind every organization, infrastructure, educational material, or publication are people—people learning, growing, and reshaping the future of science, together. On this page, we share their journeys and first-hand reflections on growth, belonging, and transformation through FORRT.</p>
+  <p class="stories-intro">Members describe, in their own words, what taking part in FORRT has meant for them.</p>
   <aside class="stories-head-note" aria-label="Share your story">
     <p class="stories-head-note-title">Have a FORRT story?</p>
     <p>We love hearing how FORRT has supported your personal and professional growth. Email <a href="mailto:info@forrt.org">info@forrt.org</a> to share yours, or <a href="/about/get-involved/">join the community</a>.</p>

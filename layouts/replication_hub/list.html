@@ -8,6 +8,19 @@
       <div>
         <h1>{{ .Params.heading_title | default .Title }}</h1>
         <p class="lede">{{ .Params.lede }}</p>
+        <div class="hub-film">
+          <a class="hub-watch" href="{{ "video/replication-hub/showcase.mp4" | relURL }}" data-player="hub-player">
+            <img src="{{ "video/replication-hub/showcase.webp" | relURL }}" width="120" height="82" alt="">
+            <span><strong>Watch a short tour of the Hub</strong><br>3:44 · English captions</span>
+          </a>
+          <a class="hub-transcript" href="{{ relref . "/replication-hub/showcase-transcript" }}">Read the transcript</a>
+          <noscript><a href="{{ "video/replication-hub/showcase.vtt" | relURL }}" download>Download English captions (WebVTT)</a></noscript>
+        </div>
+        <template id="hub-player">
+          <video class="video-frame" controls playsinline preload="none" aria-label="A short tour of the Replication Hub">
+            <track kind="captions" src="{{ "video/replication-hub/showcase.vtt" | relURL }}" srclang="en" label="English">
+          </video>
+        </template>
       </div>
       {{/* The hub's own diagram of how its parts fit together (front matter `image`). */}}
       {{ with .Resources.GetMatch .Params.image }}

@@ -35,7 +35,7 @@ areas:
         text: "Worked examples of teaching and mentoring open and reproducible research."
         url: "/pedagogies/"
   - key: res
-    title: "Meta-Science & Research"
+    title: "Metascience & Research"
     image: area-research
     alt: "An open notebook whose two pages show the same bar chart built from bricks."
     links:

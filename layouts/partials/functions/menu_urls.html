@@ -1,0 +1,13 @@
+{{- /* Every URL the header and footer menus link to, as menu_link.html compares them (relLangURL, no trailing
+     slash). It must cover every level menu_link renders, or a page those menus link to would share the cached menus
+     of unlinked pages and lose its aria-current (see menu_cache_key.html). */ -}}
+{{- $urls := slice -}}
+{{- range slice site.Menus.main site.Menus.footer -}}
+  {{- range . -}}
+    {{- $urls = $urls | append (strings.TrimSuffix "/" (.URL | relLangURL)) -}}
+    {{- range .Children -}}
+      {{- $urls = $urls | append (strings.TrimSuffix "/" (.URL | relLangURL)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $urls -}}

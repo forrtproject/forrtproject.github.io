@@ -9,7 +9,7 @@ active = true  # Activate this widget? true/false
 weight = 10  # Order that this section will appear.
 
 title = "The Academic Wheel of Privilege (AWoP)"
-subtitle = "An equity-based tool for authorship order"
+subtitle = "An equity-based tool that helps research teams decide authorship order, especially when contributions are hard to compare"
 
 [design]
   # Choose how many columns the section has. Valid values: 1 or 2.
@@ -54,16 +54,16 @@ subtitle = "An equity-based tool for authorship order"
 ## Overview
 ---
 
-Who goes first? Authorship order in academia is not just a matter of protocol but a critical determinant of research impact and professional advancement. However, the decision-making process often overlooks justice and equity, leading to a skewed distribution of authorship that favors privileged individuals, thereby exacerbating credit disparities for marginalized researchers. In response, we introduce the Academic Wheel of Privilege (AWoP): a comprehensive toolkit anchored by an app and supplemented with educational materials designed to guide equitable authorship order decisions.
+Who goes first? Authorship order shapes research impact and careers, yet decisions about it often overlook equity and favor privileged researchers. The Academic Wheel of Privilege (AWoP) is a toolkit (an app plus educational materials) that helps teams decide authorship order equitably, especially where contributions are hard to compare or bias may play a part.
 
+{{< spoiler text="Why the AWoP?" >}}
 The AWoP transcends traditional frameworks by integrating accessibility, inclusivity, diversity, equity, and social justice. It is particularly beneficial in situations where contribution levels are difficult to assess or where systemic biases might influence decisions. Central to the AWoP’s mission is its capacity to promote critical discussions on academic privilege, intersectionality, and power dynamics, nurturing a research culture characterized by accountability and a collaborative spirit in research. By adopting this tool, the academic community can move towards a research ethos that recognizes and values diverse backgrounds and experiences.
 
 The Academic Wheel of Privilege aims to reform authorship practices and inspire a broader transformation towards fairness and inclusiveness in the academic landscape. We invite you to explore the AWoP toolkit and join us in promoting equity and justice in academia.
+{{< /spoiler >}}
 
 ## Toolkit 
 ---
-
-We provide a comprehensive suite of resources within the AWoP toolkit:
 
 {{< action_cards >}}
 Web App | Generate weighted indicators of privilege for your team | /awop_app/
@@ -71,9 +71,79 @@ Manuscript | The preprint describing the AWoP | https://doi.org/10.31222/osf.io/
 OSF page | Supplementary files | https://osf.io/pfxqb/overview
 {{< /action_cards >}}
 
-The App is a dynamic tool that allows users to generate customized weighted indicators of privilege across key socio-economic and cultural identity categories. It helps users actively identify and consider privilege in authorship decisions, facilitating equitable and transparent authorship order determination.
+## Video · Who goes first?
 
-### Supplemental materials
+Sara L. Middleton describes how her team decided authorship order and what they learnt about one another.
+
+{{< inline_video src="video/awop/authorship" title="Who goes first?" duration="1:21" >}}
+
+{{< spoiler text="Transcript and credits" class="film-transcript" >}}
+**0:00 · Sara L. Middleton**
+
+*Sara L. Middleton asks how to decide authorship order when contributions are hard to compare.*
+
+How do we organise the authorship order to make it sort of equitable?
+
+**0:06 · Sara L. Middleton**
+
+*The title appears beside the multicoloured wheel from FORRT’s web app. Each spoke represents one aspect of social position.*
+
+We co-created the Academic Wheel of Privilege.
+
+**0:09 · Sara L. Middleton**
+
+*The screen asks how privilege shapes authorship.*
+
+And I would summarise it as a holistic, equity-based authorship framework to examine social position in academia.
+
+**0:16 · Sara L. Middleton**
+
+*Two spokes are highlighted in the app. Funding ranges from little or none to an abundance. Caring duties range from a lot to none.*
+
+It’s intersectional in the sense that we look at many different types of sociocultural identities.
+
+**0:24 · Sara L. Middleton**
+
+*In this example, the team agreed to use the wheel. Early, mid and late career illustrate the three levels. The team gave each category equal weight and [placed authors with lower privilege scores earlier in the list](https://pureadmin.qub.ac.uk/ws/portalfiles/portal/374411225/Elsherif_et_al._Bridging_Neurodiversity_and_Open_Scholarship_Neurodiversity_Team_at_FORRT.pdf#page=87) (Elsherif et al., supplementary figure 2).*
+
+So we decided that all the authors would be joint authors, and then we used this wheel of privilege to determine the author list. So we used a scoring system where there’s more privilege as you go towards the centre. So there’s three levels, and then we summed our scores, and we also weighted each of the identity categories equally. And then we used those scores to then decide on the authorship order.
+
+**0:49 · Sara L. Middleton**
+
+*The screen asks what the team learned about itself.*
+
+And that was a really interesting, deep reflexive exercise for us.
+
+**0:53 · Sara L. Middleton**
+
+*A co-author’s comment from the presentation reads “I didn’t appreciate how much childhood experiences shaped how I show up in academia.”*
+
+Thinking about your sort of social position and what that means within yourself and also with the team that you work with.
+
+**1:01 · Sara L. Middleton**
+
+*The cursor moves inwards on the career stage spoke in the FORRT app at forrt.org/awop_app/. Early, mid and late career light up in turn.*
+
+And then we’ve developed this Shiny app, which makes it easier than just sort of looking at the figure and deciding.
+
+**1:07 · Sara L. Middleton**
+
+*The syllabus on equity, justice and accessibility is supplementary file S9 at osf.io/pfxqb/.*
+
+And we also have some educational materials through a syllabus to extend this learning on these topics.
+
+**1:15 · Closing card**
+
+*The closing card credits Sara L. Middleton and the Center for Open Science and points to forrt.org/awop/.*
+
+**Credits**
+
+Adapted from [Sara L. Middleton’s presentation](https://www.youtube.com/watch?v=pJ2m4OZKLVY&t=1923s) in *Big-Team Science Applied to Open Educational Resources and Metascience*, Center for Open Science, 17 July 2023 (CC BY). The excerpts were shortened, reordered, annotated and captioned.
+
+The [FORRT app](/awop_app/) was recorded in December 2026. Its footage was cropped, retimed and annotated under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+{{< /spoiler >}}
+
+## Supplemental materials
 
 All five are in the [OSF project](https://osf.io/pfxqb/overview).
 

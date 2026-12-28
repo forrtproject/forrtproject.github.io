@@ -13,7 +13,10 @@
   <nav class="term-list" aria-label="{{ .labels.list_of_terms }}">
     <ul>
       {{/* A term with other names carries them in data-term for the filter; the rest match on their text. */}}
-      {{ range partialCached "glossary_order" $pages $page.File.Dir (cond .defined_only "defined" "all") }}{{ $title := .Title }}<li{{ with .Params.also_known_as }} data-term="{{ delimit (slice $title | append .) " · " | plainify | replaceRE `[*\\]` "" | lower }}"{{ end }}><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ partial "term_title" (.Params.display_title | default .Title) }}</a></li>{{ end }}
+      {{- $variant := cond .defined_only "defined" "all" }}
+      {{- $items := partialCached "glossary_term_list" (dict "pages" $pages "dir" $page.File.Dir "variant" $variant) $page.File.Dir $variant }}
+      {{- $link := partial "glossary_term_link_open" $page }}
+      {{ replace $items $link (replace $link `">` `" aria-current="page">`) | safeHTML }}
     </ul>
   </nav>
 </section>

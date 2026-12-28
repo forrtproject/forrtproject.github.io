@@ -5,10 +5,7 @@
     "sort_key": "udl [universal design for learning (udl)]",
     "definition": "Ein Konzept zur Verbesserung des Lernens und zur Optimierung des Unterrichtens, das auf wissenschaftlichen Erkenntnissen darüber beruht, wie Menschen lernen. Es wird häufig als evidenzbasierter und wissenschaftlich fundierter Rahmen für die pädagogische Praxis angesehen, der aus drei Schlüsselprinzipien besteht: Engagement, Repräsentation sowie Aktion und Ausdruck. Darüber hinaus ist UDL in den Higher Education Opportunity Act von 2008 aufgenommen worden (Edyburn, 2010).",
     "related_terms": [
-        "Equal opportunities",
-        "Inclusivity",
-        "Pedagogy",
-        "Teaching practice"
+        "Inclusion"
     ],
     "references": [
         "Hitchcock, C., Meyer, A., Rose, D., & Jackson, R. (2002). Providing new access to the general curriculum: Universal design for learning. <i>Teaching Exceptional Children</i>, <i>35</i>(2), 8–17. https://www.proquest.com/scholarly-journals/providing-new-access-general-curriculum/docview/201139970/se-2?accountid=8630",
@@ -37,5 +34,5 @@
         "Susanne Vogel",
         "Joris Frese"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

@@ -16,7 +16,6 @@ draft: false
 # To use, add an image named `featured.webp/png` to your page's folder.
 # Focal points: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight.
 image:
-  caption: "Introducing Students to Open Science"
   focal_point: "Center"
   preview_only: false
 
@@ -29,8 +28,6 @@ projects: []
 ---
 
 <br>
-
-### Main Text
 
 The replication crisis has raised many questions for researchers, but it also poses unique challenges for those teaching about science and the scientific process.  We now know that many scientific studies cannot be accurately reproduced or their findings replicated, and this has raised concerns about the validity and reliability of scientific research, leading to calls for increased transparency and {{< term "Reproducibility" "reproducibility" >}} in scientific inquiry. 
 

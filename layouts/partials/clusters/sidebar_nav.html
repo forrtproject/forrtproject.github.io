@@ -65,7 +65,8 @@
           <li class="nav-item"{{ if $lp }} data-lp{{ end }}>
             <a href="{{ $subHref }}" class="nav-link sc-nav-link" data-cluster="{{ $cid }}" data-tab="{{ $scid }}-tab">
               <span class="cluster-nav-name"{{ if $isActive }} title="{{ $sc.name }}"{{ end }}>{{ $sc.name }}</span>
-              <span class="badge badge-pill">{{ if $lp }}<span class="lp-dot" role="img" title="{{ $lpLabel }}" aria-label="{{ $lpLabel }}"></span>{{ end }}{{ len $sc.publications }}</span>
+              {{/* No reference count: the sub-cluster's own row gives it, and changes with the filters. */}}
+              {{ if $lp }}<span class="badge badge-pill"><span class="lp-dot" role="img" title="{{ $lpLabel }}" aria-label="{{ $lpLabel }}"></span></span>{{ end }}
             </a>
           </li>
           {{ end }}

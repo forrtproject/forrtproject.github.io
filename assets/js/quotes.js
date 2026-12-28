@@ -1,5 +1,6 @@
-/* The home page's band of quotes, one at a time. It stops for the shared pause control, while a
-   pointer or keyboard focus is on it, and when nobody can see it. */
+/* The home page's band of quotes, one at a time. It stops for its own pause button, while keyboard
+   focus is on it, and when nobody can see it. Not on hover: a mouse resting over the quotes would
+   hold them without the visitor noticing. */
 import { isPaused, onMotionChange } from './motion.js';
 
 const INTERVAL = 6000;
@@ -15,7 +16,6 @@ if (quotes.length < 2 && button) {
 if (quotes.length > 1) {
   let current = 0;
   let timer = 0;
-  let pointerOver = false;
   let focusInside = false;
   let onScreen = true;
 
@@ -27,21 +27,9 @@ if (quotes.length > 1) {
   const sync = () => {
     clearInterval(timer);
     timer = 0;
-    if (!isPaused() && !pointerOver && !focusInside && onScreen && !document.hidden) timer = setInterval(next, INTERVAL);
+    if (!isPaused('quotes') && !focusInside && onScreen && !document.hidden) timer = setInterval(next, INTERVAL);
   };
 
-  host.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') {
-      pointerOver = true;
-      sync();
-    }
-  });
-  host.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'mouse') {
-      pointerOver = false;
-      sync();
-    }
-  });
   // A tap reveals the pause button, as it does on the castle.
   // On the click, because a button revealed at the touch would sit under the finger and take the tap.
   let lastPointer = 'mouse';
@@ -72,6 +60,6 @@ if (quotes.length > 1) {
     sync();
   }).observe(host);
   document.addEventListener('visibilitychange', sync);
-  onMotionChange(sync);
+  onMotionChange('quotes', sync);
   sync();
 }

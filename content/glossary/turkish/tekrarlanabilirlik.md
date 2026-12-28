@@ -6,7 +6,7 @@
     "definition": "Araştırma alanları arasında farklı şekillerde kullanılan, doğrudan ve kavramsal replikasyon, hesaplamalı yeniden üretilebilirlik, genellenebilirlik analizi ve sağlamlık analizleri gibi kavramları kapsayan şemsiye bir terimdir. Daha önce kullanılan bazı tanımlar şunlardır: farklı bir araştırma ekibinin, orijinal yazarın materyallerini kullanarak aynı sonuçlara ulaşması (Barba, 2018); yeni veri toplayarak yapılan bir çalışmanın aynı sonuca ulaşması (Claerbout ve Karrenbach, 1992); veya herhangi bir sonucun, önceki bir araştırmadan elde edilen bir iddiaya dair tanısal kanıt olarak değerlendirilebildiği çalışmalar (Nosek ve Errington, 2020).",
     "related_terms": [
         "Conceptual replication",
-        "Direct Replication",
+        "Direct replication",
         "Generalizability",
         "Reproducibility",
         "Reliability",
@@ -43,5 +43,5 @@
     "translation_reviewed_by": [
         "Neslihan Özhan"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

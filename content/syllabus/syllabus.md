@@ -70,7 +70,7 @@ Importantly, this syllabus is not intended to be a “one size fits all” appro
 
 ## List of open science syllabi {#list-of-open-science-syllabi}
 
-To further facilitate the creation, the updating, improvement, and maintenance of Open Science syllabi, we also curate a list of (possibly) useful other syllabi. To suggest a syllabus for this list, email us at [info@forrt.org](mailto:info@forrt.org).
+Other open science syllabi, for ideas and reuse. To suggest one, email [info@forrt.org](mailto:info@forrt.org).
 
 </div>
 

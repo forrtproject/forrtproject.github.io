@@ -3,7 +3,7 @@
 
 title: "Making lemonade out of remote teaching"
 subtitle: "Presenting Remote Student Exchange, a volunteer and non-profit initiative to match professors willing to offer spots in their classes with interested students from low and middle-income countries"
-summary: "Remote Student Exchange was then created as a volunteer and non-profit initiative to match professors willing to offer spots in their classes with interested students from low and middle-income countries. To facilitate the matching process, a website was launched.  It has been a great success so far. Two weeks after its launch, there were 1701 students and 88 professors registered and more than 30 courses offered in varied disciplines such as Economics, Business, Psychology, Political Science, Neuroscience, and many others."
+summary: "Remote Student Exchange matched professors offering spots in remote classes with students from low- and middle-income countries; this 2021 post explains how it worked."
 authors: ['Leticia Micheli']
 tags: []
 categories: []
@@ -28,8 +28,6 @@ image:
 projects: []
 ---
 
-
-## Making lemonade out of remote teaching
 
 2020 was a year of big changes for the whole world. For the academic community, it was not different. The need to rapidly switch from in-person to online teaching represented a big challenge for most educators. However, with new challenges come also new and big opportunities. Assistant Professor of Economics at Stockholm University, [Johannes Haushofer](https://haushofer.ne.su.se/), saw in remote teaching the opportunity to open classes to students from low and middle-income countries. 
 

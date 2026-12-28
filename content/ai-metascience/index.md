@@ -431,7 +431,7 @@ image:
 }
 </style>
 
-How is AI changing the way research is done, checked and understood? The **FORRT AI in Metascience Online Conference** spent three days on that question, with 35+ talks and workshops from people who are studying it or building with it. Most talks are now on the [FORRT YouTube channel](https://youtube.com/@forrtproject9995), one playlist per day.
+How is AI changing the way research is done, checked and understood? The **FORRT AI in Metascience Online Conference** spent three days on that question, with 35+ talks and workshops from people who are studying it or building with it. Most talks are now on the [FORRT YouTube channel](https://youtube.com/@forrtproject9995).
 
 <p class="am-actions"><span class="am-actions-label">Watch the recordings:</span> <a class="am-playlist" href="https://www.youtube.com/playlist?list=PLS3VdaYKcrew"><strong>Monday</strong><span>AI in the research pipeline</span></a> <a class="am-playlist" href="https://www.youtube.com/playlist?list=PLSItTTcc91ac"><strong>Tuesday</strong><span>Replications and reproductions</span></a> <a class="am-playlist" href="https://www.youtube.com/playlist?list=PLZYxy57rykQU"><strong>Wednesday</strong><span>Workshops and analyst variability</span></a></p>
 
@@ -444,7 +444,7 @@ How is AI changing the way research is done, checked and understood? The **FORRT
 
 ## Programme
 
-Pick a day to see its sessions and talks in the order they ran. **Click any talk to read its abstract**, and use **Watch** to open its recording. All times are CEST (UTC+2).
+**Click a talk to read its abstract.** All times are CEST (UTC+2).
 
 <nav class="am-switch" aria-label="Conference days">
 <a class="am-tab am-day-mon" href="#am-day-mon"><span class="am-tab-day">Mon 28 Sep</span><span class="am-tab-theme">AI in the research pipeline</span></a>
@@ -532,7 +532,7 @@ Pick a day to see its sessions and talks in the order they ran. **Click any talk
 </ul></div>
 <div class="am-prog-session">
 <h4><span class="am-prog-start">11:15</span>Reproducing the record</h4>
-<p class="am-prog-blurb">Replication and reproduction as work actually done, with agents in the loop and with the paperwork that makes a result reusable, followed out to whether anyone downstream notices.</p>
+<p class="am-prog-blurb">Replication and reproduction as work actually done, with agents in the loop and with the paperwork that makes a result reusable, and the question of whether anyone downstream notices.</p>
 <ul class="am-prog-talks">
 <li><button type="button" class="am-prog-item" data-talk="049ed9f6" data-session="Reproducing the record" data-day="Tuesday 29 September"><span class="am-prog-time">11:15</span><span class="am-prog-text"><span class="am-prog-title">Thirty agent-assisted replications, published as nanopublications: the honest debrief</span><span class="am-prog-who">Anne Fouilloux (Lifewatch ERIC, Spain), Jean Iaquinta (Vitenhub AS, Norway)</span></span><span class="am-prog-meta"><span class="am-prog-more" aria-hidden="true">Abstract</span></span></button><span class="am-prog-watch"><a href="https://youtu.be/1IjcBmXYilg" target="_blank" rel="noopener" aria-label="Watch: Thirty agent-assisted replications, published as nanopublications: the honest debrief">Watch</a></span></li>
 <li><button type="button" class="am-prog-item" data-talk="30acb82a" data-session="Reproducing the record" data-day="Tuesday 29 September"><span class="am-prog-time">11:35</span><span class="am-prog-text"><span class="am-prog-title">A local, open-weights pipeline for semi-automated replication checklists</span><span class="am-prog-who">Johannes Breuer (CAIS Bochum &amp; University of Duisburg-Essen), Mario Haim &amp; Philipp Knöpfle (LMU Munich), Xinyue Zhao (CAIS Bochum)</span></span><span class="am-prog-meta"><span class="am-prog-more" aria-hidden="true">Abstract</span></span></button><span class="am-prog-watch"><a href="https://youtu.be/daD3XnHdFU0" target="_blank" rel="noopener" aria-label="Watch: A local, open-weights pipeline for semi-automated replication checklists">Watch</a></span></li>
@@ -737,7 +737,7 @@ Pick a day to see its sessions and talks in the order they ran. **Click any talk
 
 ## Recordings
 
-The talks whose speakers agreed to publication are on the [FORRT YouTube channel](https://youtube.com/@forrtproject9995), with one playlist per day: [Monday](https://www.youtube.com/playlist?list=PLS3VdaYKcrew), [Tuesday](https://www.youtube.com/playlist?list=PLSItTTcc91ac) and [Wednesday](https://www.youtube.com/playlist?list=PLZYxy57rykQU). Talks without a **Watch** link in the programme were not recorded or are not public. For two of the Wednesday workshops, the playlist has a shorter version.
+Talks without a **Watch** link in the programme were not recorded or are not public. For two of the Wednesday workshops, the playlist has a shorter version.
 
 ## Code of conduct
 

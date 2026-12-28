@@ -6,7 +6,6 @@
     "definition": "Eine Form der Literaturübersicht und Evidenzsynthese. Ein systematisches Review umfasst in der Regel eine gründliche, wiederholbare (reproduzierbare) Suchstrategie mit Suchbegriffen und Datenbanken, um relevante Literatur zu einem bestimmten Thema oder einer Forschungsfrage zu finden. Systematische Reviewer:innen führen ein Screening der durch ihre Suche gefundenen Arbeiten durch, bis sie eine Reihe von Arbeiten herausgefiltert haben, die ihren vordefinierten Einschlusskriterien entsprechen. Diese Arbeiten können dann in einer schriftlichen Übersichtsarbeit zusammengefasst werden, die optional auch eine statistische Synthese in Form einer Meta-Analyse enthalten kann. Ein systematisches Review sollte einem standardisierten Satz von Leitlinien folgen, um sicherzustellen, dass Verzerrungen auf ein Minimum reduziert werden, z. B. PRISMA (Moher et al., 2009; Page et al., 2021), Cochrane Systematic Reviews (Higgins et al., 2019\\) oder NIRO-SR (Topor et al., 2021).",
     "related_terms": [
         "Meta-analysis",
-        "CONSORT",
         "Non-Intervention, Reproducible, and Open Systematic Reviews (NIRO-SR)",
         "PRISMA"
     ],
@@ -39,5 +38,5 @@
         "Susanne Vogel",
         "Joris Frese    ###"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

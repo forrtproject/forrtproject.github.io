@@ -77,11 +77,13 @@
 .game-details-body dd ul{margin:0;padding-inline-start:1.2em}
 .game-details-body dd li{margin:0 0 4px}
 
-/* The section under the list: lines under 80 characters, and the field guide's lists at the note's text size. */
-.games-note :is(p,li){max-width:31em}
+/* The disclosures that close the list, lined up with the rows' text, and the section after it: lines under 80
+   characters, and the field guide's lists at the disclosures' text size. */
+.games-about{margin-top:32px;padding-inline:12px}
+:is(.games-about,.games-note) :is(p,li){max-width:31em}
 .games-note a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
-.games-note .collection-about ul{margin:8px 0 12px;padding-inline-start:1.2em;font-size:16px;line-height:1.55}
-.games-note .collection-about li{margin:0 0 6px}
+.games-about .collection-about ul{margin:8px 0 12px;padding-inline-start:1.2em;font-size:16px;line-height:1.55}
+.games-about .collection-about li{margin:0 0 6px}
 
 @media(max-width:760px){
   /* On a phone the panel stays short, so the search is still in the first screen: one line a game. */
@@ -96,6 +98,7 @@
   .chips .chip{min-height:44px;align-items:center}
   .filter-drawer>summary{min-height:44px;align-items:center}
   .game{padding:14px 0 8px}
+  .games-about{padding-inline:0}
   .game-details>summary{min-height:44px}
   .game-details-body{padding:14px 16px 10px}
   .game-details-body dl>div{grid-template-columns:minmax(0,1fr)}

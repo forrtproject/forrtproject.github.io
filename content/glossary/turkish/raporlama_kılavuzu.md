@@ -5,10 +5,8 @@
     "sort_key": "raporlama kizlavuzu [reporting guideline]",
     "definition": "Raporlama kılavuzu, belirli bir araştırma türünün raporlanmasında yazarlara rehberlik etmek amacıyla açık bir yöntemle geliştirilmiş ‘kontrol listesi, akış diyagramı veya yapılandırılmış metin’dir (EQUATOR Network, t.y.). Raporlama kılavuzları, araştırma bulgularının doğru şekilde yorumlanabilmesi, değerlendirilebilmesi, sentezlenebilmesi ve replike edilebilmesi için gereken asgari rehberliği sağlar. Bu kılavuzların kullanımı, bilimsel dergiye veya yayınevine göre farklılık gösterebilir.",
     "related_terms": [
-        "CONSORT",
         "Non-Intervention, Reproducible, and Open Systematic Reviews (NIRO-SR)",
-        "PRISMA",
-        "STROBE"
+        "PRISMA"
     ],
     "references": [
         "Moher, D., Liberati, A., Tetzlaff, J., & Altman, D. (2009). Preferred Reporting Items for Systematic Reviews and Meta-Analyses: The PRISMA Statement. <i>PLoS Medicine</i>, <i>6</i>(7), e1000097. https://doi.org/10.1371/journal.pmed.1000097",
@@ -35,5 +33,5 @@
     "translation_reviewed_by": [
         "Neslihan Özhan"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

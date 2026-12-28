@@ -4,9 +4,7 @@
     "title": "Erken Kariyer Araştırmacıları (EKA) [Early career researchers (ECRs)]",
     "sort_key": "erken kariyer arasztizrmacizlariz (eka) [early career researchers (ecrs)]",
     "definition": "‘Erken kariyer araştırmacısı’ etiketi, ‘‘doktora eğitimlerinin son aşamasında olan öğrencilerden, doktora sonrası eğitimlerini tamamlamış ve bu tarihten itibaren 10 yıla kadar süre geçmiş kişilere kadar uzanan bir araştırmacı grubunu kapsar; bu nedenle bu gruba erken kariyer akademisyenleri de dahil edilebilir’’ (Eley vd., 2012, s. 3). Erken kariyer araştırmacısı tanımı; yaş, doktora sonrası geçen süre (kariyer araları ve izinlerin dahil edilip edilmemesi), akademik unvan veya alınan araştırma fonları gibi ölçütlere bağlı olarak farklı fon sağlayıcılar, akademik kurumlar ve ülkeler arasında değişkenlik gösterebilir.",
-    "related_terms": [
-        "Early Career Investigator"
-    ],
+    "related_terms": [],
     "references": [
         "Bazeley, P. (2003). Defining “Early Career” in Research. <i>Higher Education</i>, <i>45</i>, 257–279. https://doi.org/10.1023/A:1022698529612",
         "Eley, A. R. (2012). <i>Becoming a successful early career researcher</i>. Routledge. Retrieved from https://search.worldcat.org/title/934369360",
@@ -35,5 +33,5 @@
     "aliases": [
         "/glossary/turkish/erken_kariyer_arastırmacıları_eka_"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }

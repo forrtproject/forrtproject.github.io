@@ -26,14 +26,17 @@
         <h2>No game matches these filters.</h2>
         <p>Remove a filter or try a broader search term. If a game is missing, <a href="https://forms.gle/PXYBrRhXGiZyi8M99" rel="noopener">add it through the New Entries Form</a>.</p>
       </div>
+      {{/* The portal's description and the field guide close the list they describe, rather than sitting under "Add a game". */}}
+      <div class="games-about">
+        {{ with .Resources.GetMatch "about.md" }}<details class="collection-about"><summary>About the portal</summary>{{ .Content }}</details>{{ end }}
+        {{ with .Resources.GetMatch "fields.md" }}<details class="collection-about"><summary>What each field means</summary>{{ .Content }}</details>{{ end }}
+      </div>
     </div>
   </div>
 
   <section class="collection-note games-note" aria-labelledby="games-add">
     <h2 id="games-add">Add a game or tell us about one</h2>
     {{ with .Resources.GetMatch "add.md" }}{{ .Content }}{{ end }}
-    {{ with .Resources.GetMatch "about.md" }}<details class="collection-about"><summary>About the portal</summary>{{ .Content }}</details>{{ end }}
-    {{ with .Resources.GetMatch "fields.md" }}<details class="collection-about"><summary>What each field means</summary>{{ .Content }}</details>{{ end }}
   </section>
 </div>
 {{ end }}

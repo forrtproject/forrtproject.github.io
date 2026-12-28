@@ -5,14 +5,7 @@
     "sort_key": "doi (dijital nesne tanizmlayizcizsiz) [doi (digital object identifier)]",
     "definition": "Dijital Nesne Tanımlayıcıları (DOI; Digital Object Identifiers), yayınlar (ön-baskılar dahil), materyaller, veri setleri ve uzun metrajlı filmler gibi her türlü şeye atanabilen alfa-nümerik dizilerdir. DOI kullanımı yalnızca akademik veya bilimsel materyallerle sınırlı değildir. DOI’leri yöneten birçok farklı kayıt ajansı vardır ancak araştırmacıların en sık karşılaşabileceği iki ajans Crossref ve DataCite’tır.",
     "related_terms": [
-        "arXiv",
-        "BibTeX",
-        "Crossref",
-        "DataCite",
-        "ISBN",
-        "ISO",
-        "ORCID",
-        "Permalink"
+        "ORCID (Open Researcher and Contributor ID)"
     ],
     "references": [
         "Bilder, G. (2013). <i>DOIs unambiguously and persistently identify published, trustworthy, citable online scholarly literature. Right?</i> https://www.crossref.org/blog/dois-unambiguously-and-persistently-identify-published-trustworthy-citable-online-scholarly-literature-right/",
@@ -42,5 +35,5 @@
     "aliases": [
         "/glossary/turkish/doi_dijital_nesne_tanımlayıcısı_"
     ],
-    "lastmod": "2026-11-29"
+    "lastmod": "2026-12-08"
 }
