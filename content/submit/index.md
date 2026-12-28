@@ -17,4 +17,6 @@ A glossary suggestion | Use "Suggest an improvement" at the foot of any glossary
 Anything else | Feedback, ideas or corrections for the website | /feedback/
 {{< /action_cards >}}
 
+To suggest several teaching resources at once, [make a copy of our Google Sheet](https://docs.google.com/spreadsheets/d/1qFHa_yVxqKTlvWEUH3EVBQl1JBiWi_dt1sIHsdzqg0w/copy), fill it in and email the link to [info@forrt.org](mailto:info@forrt.org).
+
 To help with FORRT's projects rather than submit a single item, see [Get Involved](/about/get-involved/).

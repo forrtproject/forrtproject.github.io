@@ -36,7 +36,6 @@ Please follow the [FORRT Code of Conduct](https://forrt.org/coc/) in issues, rev
 
 Issues are the best place to raise a question, suggest an improvement, or propose a resource for inclusion (unless you can find the more specific submission form).
 
-- For several Curated Resources, [prepare one spreadsheet for curator review](scripts/curated_resources/README.md).
 - Have a quick look through the existing [Issues](https://github.com/forrtproject/forrtproject.github.io/issues) in case the same idea is already being discussed.
 - Otherwise, [open a new Issue](https://github.com/forrtproject/forrtproject.github.io/issues/new) and go for it — a question, a rough idea, or a fully worked-out proposal are all welcome. Share whatever context is helpful.
 
