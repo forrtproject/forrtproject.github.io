@@ -6,6 +6,9 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   {{- range .Pages }}
+  {{- /* Pages with `render: never` but `list: always` (content/about/_index.md) have no
+         URL, and an empty <loc> is an error in Search Console. */ -}}
+  {{- if not .Permalink }}{{ continue }}{{ end }}
   {{- if and (eq .Section "authors") .Params.name (not (partial "authors/is-substantive.html" .)) }}{{ continue }}{{ end }}
   <url>
     <loc>{{ .Permalink }}</loc>
