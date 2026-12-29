@@ -71,11 +71,9 @@ Manuscript | The preprint describing the AWoP | https://doi.org/10.31222/osf.io/
 OSF page | Supplementary files | https://osf.io/pfxqb/overview
 {{< /action_cards >}}
 
-## Video · Who goes first?
+## How one team used the wheel {#video--who-goes-first}
 
-Sara L. Middleton describes how her team decided authorship order and what they learnt about one another.
-
-{{< inline_video src="video/awop/authorship" title="Who goes first?" duration="1:21" >}}
+{{< inline_video src="video/awop/authorship" title="How one team used the wheel" duration="1:21" >}}
 
 {{< spoiler text="Transcript and credits" class="film-transcript" >}}
 **0:00 · Sara L. Middleton**
