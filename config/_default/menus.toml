@@ -530,6 +530,14 @@
     group = "Disseminate"
 
 [[main]]
+  name = "Replication Network Blog"
+  url = "replication-hub/blog/"
+  weight = 76
+  parent = "replications"
+  [main.params]
+    group = "Disseminate"
+
+[[main]]
   name = "Positive Changes from the Replication Crisis"
   url = "positive-changes-replication-crisis"
   weight = 77
