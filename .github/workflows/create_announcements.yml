@@ -63,7 +63,9 @@ jobs:
           fi
 
       - name: Setup r2u
-        uses: eddelbuettel/github-actions/r-ci@master
+        # Pinned: later versions check out the repository again, which makes the history shallow
+        # and deletes files written by earlier steps.
+        uses: eddelbuettel/github-actions/r-ci@44ec9062439e918f0a3004c165b992cb76032902 # 2026-10-14
 
       - name: Install R package dependencies
         # install.packages here runs through r2u/bspm, which fetches .debs via apt.
