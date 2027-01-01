@@ -2,10 +2,10 @@
 title: Privacy policy
 summary: "What personal data forrt.org collects, why, and what rights you have."
 date: 2026-11-03
-lastmod: 2026-12-02
+lastmod: 2026-12-19
 ---
 
-*Last updated: 2 December 2026*
+*Last updated: 19 December 2026*
 
 This policy explains what happens to personal data when you use forrt.org, why, and what rights you have.
 
@@ -22,6 +22,7 @@ We have not appointed a data protection officer.
 - Google Analytics runs only if you allow it.
 - Videos, calendars and teaching activities load only if you click to load them. Our forms are part of our pages or open on Google’s site, and those on our pages send your answers to Google only when you press Submit.
 - The newsletter form contacts EmailOctopus and Google reCAPTCHA only when you press **Subscribe**.
+- The JUST-OS chatbot sends what you type to a service at the University of Groningen, and only once you send a message.
 - Our host receives your IP address and other technical data each time you open a page, and so do the services listed below on the few pages that use them.
 
 ## When you visit a page
@@ -78,6 +79,16 @@ Videos use the `youtube-nocookie.com` player.
 <span id="newsletter"></span>**Newsletter.** The sign-up form is part of our pages and loads nothing from other services until you press **Subscribe**. Pressing it loads Google reCAPTCHA, which checks for spam: Google receives your IP address and browser data, may set cookies, and handles this data under its [privacy policy](https://policies.google.com/privacy). Your email address then goes to EmailOctopus (Three Hearts Digital Ltd, 86-90 Paul Street, London EC2A 4NE, UK), which stores it as our processor, under the data processing schedule in its terms, and we use it to send the newsletter. Its [sub-processors are listed here](https://emailoctopus.com/legal/subprocessors). The legal basis is your consent (Art. 6(1)(a) GDPR). You can unsubscribe through the link in every email, and we then remove you from the list. The European Commission has found that the UK provides adequate protection.
 
 <span id="forms"></span>**Forms and feedback.** Forms that are part of our pages load nothing from Google until you press **Submit**. Pressing it sends your answers to Google, which also receives your IP address and browser data. Our Google Forms and the feedback forms on glossary and other pages store what you enter, and any email address you choose to give, in Google Sheets. We hold this in our forrtproject@gmail.com account, and use it to act on your message or application. We keep it for as long as we need it for that purpose, and then delete it. The legal basis is our legitimate interest in improving our resources and running our programmes (Art. 6(1)(f) GDPR), or your consent where a form asks for it. Google stores this data and may process it in the USA, as described under Analytics.
+
+**JUST-OS chatbot.** The chatbot contacts no other service until you send a message. Each message then goes, with a random ID for the chat and for that message, to our chat service at `bot.just-os.org`. This service runs at the University of Groningen in the Netherlands, writes its answers with a language model hosted there, and receives your IP address and standard request data. We use your messages to answer you, which is our legitimate interest in helping people find open science resources (Art. 6(1)(f) GDPR). Please do not include personal details in your messages.
+
+Your browser keeps your conversations in its local storage so that you can return to them. You can delete each local copy from the chat's **History** list.
+
+If you rate an answer, we store the random message ID, your question, the answer, your rating and any comment in a Google Sheet. After a negative rating, a partially typed comment can also be sent if you leave the page before submitting it.
+
+The chatbot can also record whether you copy text from an answer, ask a follow-up question within 30 seconds or leave the page within 10 seconds. If you copy text before rating an answer, the record of that action can accompany your rating. Separate reports of these actions go to the same sheet with the message ID, without the question or answer.
+
+We use this feedback to improve the chatbot, which is our legitimate interest (Art. 6(1)(f) GDPR). Google receives your IP address and standard request data and may process the data in the USA, as described under Analytics.
 
 **Email.** If you email us, we use your message and address to reply (Art. 6(1)(f) GDPR). Google Mail hosts our email. We keep messages for as long as we need them to deal with your request.
 
