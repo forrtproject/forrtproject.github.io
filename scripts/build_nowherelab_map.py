@@ -48,12 +48,10 @@ def parse(text: str, coordinates: dict[str, tuple[float, float]]) -> list[dict]:
         if len(row) != 2:
             raise ValueError(f"row {i} does not have two columns (email, country)")
         email, country = row[0].strip().casefold(), row[1].strip()
-        if not country:  # both questions are optional
-            continue
-        if country not in coordinates:
+        if country and country not in coordinates:  # both questions are optional
             raise ValueError(f"row {i} has a country not listed in scripts/nowherelab_countries.csv")
         latest[email or i] = country
-    counts = Counter(latest.values())
+    counts = Counter(country for country in latest.values() if country)
     if not counts:
         raise ValueError("no member rows found")
     return [
