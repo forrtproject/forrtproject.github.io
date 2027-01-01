@@ -293,7 +293,7 @@ jobs:
         continue-on-error: true
         run: python3 scripts/build_nowherelab_map.py
         env:
-          NOWHERELAB_COUNTRIES_CSV_URL: ${{ secrets.NOWHERELAB_COUNTRIES_CSV_URL }}
+          NOWHERELAB_MEMBERS_CSV_URL: ${{ secrets.NOWHERELAB_MEMBERS_CSV_URL }}
 
       #========================================
       # Build the Lesson Plans activity cards from the protected reviewed tab
@@ -1004,7 +1004,7 @@ jobs:
           if [ "${{ steps.nowherelab-map.outcome }}" == "failure" ]; then
             echo "❌ Nowhere Lab map data build failed"
             FAILURES_FOUND=true
-            python3 scripts/create_workflow_failure_issue.py "Nowhere Lab Map Data Build" "The Nowhere Lab map data build (scripts/build_nowherelab_map.py) failed. The step log gives the reason. A row that is not a listed country means the form's country options or the sheet's columns changed: update scripts/nowherelab_countries.csv or the column in the NOWHERELAB_COUNTRIES_CSV_URL secret. An HTTP error means the sheet can no longer be read at that address." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Nowhere Lab Map"
+            python3 scripts/create_workflow_failure_issue.py "Nowhere Lab Map Data Build" "The Nowhere Lab map data build (scripts/build_nowherelab_map.py) failed. The step log gives the reason. A row that is not a listed country means the form's country options or the sheet's columns changed: update scripts/nowherelab_countries.csv or the columns in the NOWHERELAB_MEMBERS_CSV_URL secret. An HTTP error means the sheet can no longer be read at that address." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Nowhere Lab Map"
           fi
 
           # Lesson Plans activity cards data

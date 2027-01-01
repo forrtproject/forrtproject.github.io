@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Build static/data/nowherelab_members.json for the Nowhere Lab member map.
 
-Source: the responses to the Nowhere Lab members survey (a Google Form), one
-row per member. Only the country column is fetched: NOWHERELAB_COUNTRIES_CSV_URL
-holds the sheet's CSV export address limited to that column, and is a repository
-secret because the sheet is meant for members. The header row is skipped, so the
-question can be reworded freely.
+Source: the responses to the Nowhere Lab members survey (a Google Form). Only the
+email and country columns are fetched: NOWHERELAB_MEMBERS_CSV_URL holds the
+sheet's CSV export address limited to those two, and is a repository secret
+because the sheet is meant for members. Each email address counts once, in the
+country of its latest response; addresses are never written or printed. The
+header row is skipped, so the questions can be reworded freely.
 
 Each country is placed by scripts/nowherelab_countries.csv, which lists every
 option of the form's country question. If an option is added or renamed in the
@@ -16,7 +17,7 @@ layouts/partials/nowherelab_map_data.html for the SVG map on /nowherelab/.
 If the sheet cannot be fetched or fails validation, the existing JSON is kept.
 
 Usage:
-    NOWHERELAB_COUNTRIES_CSV_URL=... python3 scripts/build_nowherelab_map.py
+    NOWHERELAB_MEMBERS_CSV_URL=... python3 scripts/build_nowherelab_map.py
 """
 
 from collections import Counter
@@ -30,7 +31,7 @@ import urllib.request
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT_PATH = os.path.join(ROOT_DIR, "static", "data", "nowherelab_members.json")
 COUNTRIES_PATH = os.path.join(ROOT_DIR, "scripts", "nowherelab_countries.csv")
-URL_VARIABLE = "NOWHERELAB_COUNTRIES_CSV_URL"
+URL_VARIABLE = "NOWHERELAB_MEMBERS_CSV_URL"
 
 
 def load_coordinates() -> dict[str, tuple[float, float]]:
@@ -39,15 +40,20 @@ def load_coordinates() -> dict[str, tuple[float, float]]:
 
 
 def parse(text: str, coordinates: dict[str, tuple[float, float]]) -> list[dict]:
-    counts = Counter()
+    latest = {}  # email -> country; responses are in date order, so a later one replaces an earlier one
     for i, row in enumerate(csv.reader(io.StringIO(text)), start=1):
-        if i == 1 or not row or not row[0].strip():  # the question is optional
+        if i == 1 or not any(cell.strip() for cell in row):
             continue
-        country = row[0].strip()
-        if len(row) > 1 or country not in coordinates:
-            # Name the row only: this log is public, and a moved column could hold personal details.
-            raise ValueError(f"row {i} is not a single country listed in scripts/nowherelab_countries.csv")
-        counts[country] += 1
+        # Errors name the row only: this log is public and the row holds personal details.
+        if len(row) != 2:
+            raise ValueError(f"row {i} does not have two columns (email, country)")
+        email, country = row[0].strip().casefold(), row[1].strip()
+        if not country:  # both questions are optional
+            continue
+        if country not in coordinates:
+            raise ValueError(f"row {i} has a country not listed in scripts/nowherelab_countries.csv")
+        latest[email or i] = country
+    counts = Counter(latest.values())
     if not counts:
         raise ValueError("no member rows found")
     return [

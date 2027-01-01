@@ -61,7 +61,7 @@
  },
  {
   "country": "India",
-  "count": 25,
+  "count": 23,
   "lat": 22.5277,
   "lon": 78.7406
  },
@@ -91,7 +91,7 @@
  },
  {
   "country": "Nigeria",
-  "count": 18,
+  "count": 16,
   "lat": 9.5386,
   "lon": 7.6109
  },
@@ -139,7 +139,7 @@
  },
  {
   "country": "Türkiye",
-  "count": 5,
+  "count": 4,
   "lat": 38.9598,
   "lon": 34.925
  },
