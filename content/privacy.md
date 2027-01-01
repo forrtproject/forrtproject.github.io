@@ -2,10 +2,10 @@
 title: Privacy policy
 summary: "What personal data forrt.org collects, why, and what rights you have."
 date: 2026-11-03
-lastmod: 2026-12-02
+lastmod: 2026-12-27
 ---
 
-*Last updated: 2 December 2026*
+*Last updated: 27 December 2026*
 
 This policy explains what happens to personal data when you use forrt.org, why, and what rights you have.
 
@@ -22,6 +22,7 @@ We have not appointed a data protection officer.
 - Google Analytics runs only if you allow it.
 - Videos, calendars and teaching activities load only if you click to load them. Our forms are part of our pages or open on Google’s site, and those on our pages send your answers to Google only when you press Submit.
 - The newsletter form contacts EmailOctopus and Google reCAPTCHA only when you press **Subscribe**.
+- The [JUST-OS chatbot](#just-os) sends questions to our chat server and AI providers when you send a message. Saving chats in your browser is optional.
 - Our host receives your IP address and other technical data each time you open a page, and so do the services listed below on the few pages that use them.
 
 ## When you visit a page
@@ -80,6 +81,24 @@ Videos use the `youtube-nocookie.com` player.
 <span id="forms"></span>**Forms and feedback.** Forms that are part of our pages load nothing from Google until you press **Submit**. Pressing it sends your answers to Google, which also receives your IP address and browser data. Our Google Forms and the feedback forms on glossary and other pages store what you enter, and any email address you choose to give, in Google Sheets. We hold this in our forrtproject@gmail.com account, and use it to act on your message or application. We keep it for as long as we need it for that purpose, and then delete it. The legal basis is our legitimate interest in improving our resources and running our programmes (Art. 6(1)(f) GDPR), or your consent where a form asks for it. Google stores this data and may process it in the USA, as described under Analytics.
 
 **Email.** If you email us, we use your message and address to reply (Art. 6(1)(f) GDPR). Google Mail hosts our email. We keep messages for as long as we need them to deal with your request.
+
+## JUST-OS chatbot {#just-os}
+
+You can use [JUST-OS](/just-os-chatbot/) without an account. Opening the chat does not contact the chat server or AI providers. Please leave out personal details, information about research participants and confidential material.
+
+**When you send a message.** Your browser sends your question and a random conversation ID to `bot.just-os.org`, hosted by Contabo in Germany. The server also receives your IP address and standard connection details. We use these to answer questions, understand follow-ups and prevent abuse. Our legal basis is our legitimate interest in providing a reliable open science service (Art. 6(1)(f) GDPR). You can object under [your rights](#your-rights).
+
+**AI providers.** We use OpenRouter to check the topic, choose FORRT pages, rewrite follow-up questions and prepare answers. OpenRouter and the providers running the models may receive your question, relevant recent messages and extracts from publications or websites. We leave your IP address and conversation ID out of the prompts. Providers can process data outside the UK and European Economic Area, including in the USA.
+
+We require providers to exclude chat content from training and request zero data retention. OpenRouter records technical details such as model, cost and response time. Safety and legal exceptions can apply. See [OpenRouter’s privacy policy](https://openrouter.ai/privacy) and [retention rules](https://openrouter.ai/docs/guides/privacy/zdr). The widget sends no ratings, comments or chat activity to Google Sheets. The site's [analytics choice](#analytics) is separate.
+
+**Chat server.** For follow-ups we keep up to 20 recent messages and their references for up to one hour after the last saved exchange. We keep no permanent chat log. We use IP-based request counters for up to 24 hours. Operational logs can include the time, response status and message length.
+
+**Chat history in this browser.** If you tick **Save chats in this browser**, we remember your choice in local storage and keep up to 50 chats, including questions, answers, sources, dates and conversation IDs. This is optional and relies on your consent (Art. 6(1)(a) GDPR). Anyone using this browser profile can see saved chats, including any saved by an earlier version. We reopen the last active chat. New chats replace the oldest when the list is full.
+
+In **History**, delete a single chat or choose **Clear all chats** to keep saving future chats. You can also clear chats saved by an earlier version without turning on saving. Untick the box to withdraw consent and delete saved chats. Otherwise they remain until you delete them or clear site data. With saving off, new chats last only on the current page. Deleting a browser copy does not clear the server's temporary memory immediately. Reopening a chat does not restore expired server memory.
+
+For questions or requests, [contact us](#who-is-responsible). We usually cannot find a chat by your name or email address. Please do not send us a transcript.
 
 ## Your rights
 
