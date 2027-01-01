@@ -46,7 +46,7 @@ Cape Verde (Cabo Verde),16.0001,-24.0084
 Caribbean Netherlands,17.5619,-63.138
 Cayman Islands,19.7032,-79.9175
 Central African Republic,6.9812,21.6671
-Ceuta & Melilla,40.5393,-3.6372
+Ceuta & Melilla,35.5909,-4.1297
 Chad,15.1572,18.6622
 Chagos Archipelago,-6.6848,71.3833
 Chile,-36.895,-72.0852
@@ -57,7 +57,7 @@ Cocos (Keeling) Islands,-12.0728,96.8409
 Colombia,3.4005,-73.1713
 Comoros,-11.7522,43.3324
 Congo DRC,-2.9814,23.8223
-Congo Republic,6.273,-10.7456
+Congo Republic,-1.0,15.0
 Cook Islands,-19.997,-157.7859
 Costa Rica,10.0667,-84.0777
 Côte d’Ivoire,7.9897,-5.5679
@@ -79,7 +79,7 @@ Eritrea,15.9664,38.2164
 Estonia,58.7289,25.9995
 Eswatini,-26.5359,31.4907
 Ethiopia,8.0408,39.1253
-European Union,42.6796,23.3215
+European Union,49.843,9.902
 Falkland Islands (Islas Malvinas),-51.9493,-59.5384
 Faroe Islands,62.0449,-7.0323
 Fiji,-17.8394,177.9508
@@ -101,7 +101,7 @@ Grenada,12.1183,-61.6794
 Guadeloupe,16.2529,-61.5687
 Guatemala,14.9779,-90.4915
 Guernsey,49.4566,-2.5822
-Guinea,12.0851,-14.6387
+Guinea,11.0,-10.0
 Guinea-Bissau,12.0851,-14.6387
 Guyana,5.6533,-58.8079
 Haiti,19.2518,-72.2853
@@ -175,10 +175,10 @@ North Macedonia,41.5687,21.5462
 Northern Mariana Islands,15.1754,145.7379
 Norway,60.9005,8.7569
 Oman,22.1139,57.3435
-Outlying Oceania,15.725,-93.1708
+Outlying Oceania,0.0,-170.0
 Pakistan,30.4765,70.9322
 Palau,7.5113,134.5835
-Palestine,31.7621,-95.6308
+Palestine,31.9216,35.2033
 Palestinian Territories,31.9216,35.2033
 Panama,8.286,-81.0736
 Papua New Guinea,-5.7175,143.5148
@@ -196,7 +196,7 @@ Russia,63.6247,97.9312
 Rwanda,-1.9153,29.9241
 Samoa,-13.6238,-172.4285
 San Marino,43.9485,12.4603
-São Tomé & Príncipe,-11.7056,-63.8548
+São Tomé & Príncipe,0.1864,6.6131
 Sark,49.4283,-2.3599
 Saudi Arabia,23.281,45.2673
 Senegal,15.2165,-14.9223
@@ -219,7 +219,7 @@ St. Barthélemy,17.9036,-62.8115
 St. Helena,-15.9655,-5.7026
 St. Kitts & Nevis,17.2989,-62.7246
 St. Lucia,13.8918,-60.9773
-St. Martin,48.5683,6.754
+St. Martin,18.07,-63.05
 St. Pierre & Miquelon,46.7775,-56.1769
 St. Vincent & Grenadines,12.8333,-61.25
 Sudan,16.353,29.2793
@@ -243,7 +243,7 @@ Türkiye,38.9598,34.925
 Turkmenistan,39.8883,58.6953
 Turks & Caicos Islands,21.7217,-71.5528
 Tuvalu,-8.5207,179.1991
-U.S. Outlying Islands,22.2638,113.9604
+U.S. Outlying Islands,-0.3744,-159.9967
 U.S. Virgin Islands,17.7892,-64.7081
 Uganda,0.9068,32.445
 Ukraine,49.3218,32.2936
