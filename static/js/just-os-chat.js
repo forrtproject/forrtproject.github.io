@@ -5,13 +5,7 @@
 (function () {
   'use strict';
 
-  const API_URL = 'https://bot.just-os.org/chat';
-  // Feedback is collected by a Google Apps Script web app that appends each
-  // event as a row to a Google Sheet (no backend to maintain).
-  // Override window.FORRT_FEEDBACK_URL before this script loads to point elsewhere.
-  const FEEDBACK_URL = (typeof window.FORRT_FEEDBACK_URL !== 'undefined')
-    ? window.FORRT_FEEDBACK_URL
-    : 'https://script.google.com/macros/s/AKfycbz0fGz3iLkkUOuO_r4o8_f-oHzgBzFVbBALJsy92GFijddYCTZ_Zav4kin6hVDMN6O-/exec';
+  const SAVE_KEY = 'just-os-save-chats';
   const HISTORY_KEY = 'just-os-chat-history'; // localStorage: array of saved conversations
   const ACTIVE_KEY = 'just-os-chat-active';   // localStorage: id of the conversation last viewed
   const MAX_CHATS = 50;                        // cap stored conversations to avoid unbounded growth
@@ -20,32 +14,12 @@
   // Inline SVGs (stroke = currentColor, so they inherit the button's colour).
   const SVG_ATTRS = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   const COPY_ICON = '<svg viewBox="0 0 24 24" ' + SVG_ATTRS + '><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-  const INFO_ICON = '<svg viewBox="0 0 24 24" ' + SVG_ATTRS + '><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
-
   const state = {
     chatId: null,
-    messages: [], // { role: 'user'|'bot', content: string, turnId?: string }
+    messages: [], // { role: 'user'|'bot', content: string }
     streaming: false,
+    saved: false,
   };
-
-  // Accumulates implicit signals per turn before the explicit rating fires.
-  const _pendingSignals = {};
-
-  // The most recent live answer — the only turn that can emit fast_exit/followup
-  // signals, so a single page-exit or follow-up never duplicates across turns.
-  var _activeTurn = null;   // { turnId, ts, followupSent }
-  var _fastExitWired = false;
-
-  function _addSignal(turnId, signal) {
-    if (!_pendingSignals[turnId]) _pendingSignals[turnId] = {};
-    Object.assign(_pendingSignals[turnId], signal);
-  }
-
-  function _popSignals(turnId) {
-    var s = _pendingSignals[turnId] || {};
-    delete _pendingSignals[turnId];
-    return s;
-  }
 
   /* -------------------------------------------------- */
   /*  Helpers                                            */
@@ -75,7 +49,69 @@
   /*  Chat history (localStorage)                        */
   /* -------------------------------------------------- */
 
+  function saving() {
+    try { return localStorage.getItem(SAVE_KEY) === 'yes'; }
+    catch (_) { return false; }
+  }
+
+  function storageError() {
+    window.alert('Could not update chat history. Check your browser storage settings or clear site data.');
+  }
+
+  function clearChats(container, disable) {
+    const message = disable ? 'Turn off saving and delete all saved chats in this browser?'
+      : 'Delete all saved chats in this browser?';
+    if (!window.confirm(message)) return;
+    try {
+      localStorage.removeItem(HISTORY_KEY);
+      localStorage.removeItem(ACTIVE_KEY);
+      if (disable) localStorage.removeItem(SAVE_KEY);
+    } catch (_) { storageError(); return; }
+    if (state.saved || state.streaming) newChat();
+    else closeHistoryPanel(container);
+    updatePrivacy(container);
+  }
+
+  function updatePrivacy(container) {
+    const enabled = saving();
+    container.querySelectorAll('.just-os-save').forEach(function (box) { box.checked = enabled; });
+  }
+
+  function privacyControls(container, inHistory) {
+    const section = document.createElement('div');
+    section.className = 'just-os-privacy';
+    section.innerHTML = (inHistory
+      ? 'Anyone using this browser profile can read saved chats. Turning off saving deletes them. '
+      : 'OpenRouter and its AI providers process questions, recent messages and source extracts. Leave out personal details. AI can make mistakes. ') +
+      '<a href="/privacy/#just-os" target="_blank" rel="noopener">Chat privacy</a>' +
+      '<label><input class="just-os-save" type="checkbox"> Save chats in this browser</label>';
+    const box = section.querySelector('input');
+    box.checked = saving();
+    box.addEventListener('change', function () {
+      if (box.checked) {
+        try {
+          localStorage.setItem(SAVE_KEY, 'yes');
+          if (state.messages.length) saveState();
+        } catch (_) { storageError(); }
+      } else {
+        clearChats(container, true);
+      }
+      updatePrivacy(container);
+      if (inHistory) renderHistoryList(container);
+    });
+    if (inHistory) {
+      const clear = document.createElement('button');
+      clear.type = 'button';
+      clear.className = 'just-os-clear';
+      clear.textContent = 'Clear all chats';
+      clear.addEventListener('click', function () { clearChats(container, false); });
+      section.appendChild(clear);
+    }
+    return section;
+  }
+
   function loadHistory() {
+    if (!saving()) return [];
     try {
       const raw = localStorage.getItem(HISTORY_KEY);
       if (!raw) return [];
@@ -87,10 +123,12 @@
   function persistHistory(history) {
     try {
       localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
-    } catch (_) { /* quota exceeded – ignore */ }
+      return true;
+    } catch (_) { storageError(); return false; }
   }
 
   function setActiveId(id) {
+    if (!saving()) return;
     try { localStorage.setItem(ACTIVE_KEY, id); } catch (_) { /* ignore */ }
   }
 
@@ -103,12 +141,14 @@
 
   // Persist the current conversation into the history list (newest first).
   function saveState() {
+    if (!saving()) return;
     const hasUser = state.messages.some(function (m) { return m.role === 'user'; });
     if (!hasUser) return; // don't store empty / welcome-only conversations
 
     const history = loadHistory();
     const now = Date.now();
     const idx = history.findIndex(function (c) { return c.id === state.chatId; });
+    if (state.saved && idx < 0) return; // another tab deleted it before the storage event arrived
     const entry = {
       id: state.chatId,
       title: deriveTitle(state.messages),
@@ -122,16 +162,20 @@
     history.sort(function (a, b) { return b.updatedAt - a.updatedAt; });
     if (history.length > MAX_CHATS) history.length = MAX_CHATS;
 
-    persistHistory(history);
-    setActiveId(state.chatId);
+    if (persistHistory(history)) {
+      state.saved = true;
+      setActiveId(state.chatId);
+    }
   }
 
   function restoreState() {
+    if (!saving()) return false;
     try {
       const activeId = localStorage.getItem(ACTIVE_KEY);
       if (!activeId) return false;
       const chat = loadHistory().find(function (c) { return c.id === activeId; });
       if (chat) {
+        state.saved = true;
         state.chatId = chat.id;
         state.messages = chat.messages || [];
         return true;
@@ -193,14 +237,6 @@
       });
       wrapper.appendChild(copyBtn);
 
-      // Feedback bar + copy tracker — for any message with a turnId (incl. restored
-      // history). fast_exit/followup are wired once per live answer, not here, so
-      // re-rendering old turns can't re-arm them.
-      if (msg.turnId) {
-        trackCopy(bubble, msg.turnId);
-        wrapper.appendChild(buildFeedbackBar(wrapper, msg, answerText));
-      }
-
       return wrapper;
     }
 
@@ -259,14 +295,10 @@
     const messagesEl = getMessagesEl(container);
     if (!messagesEl) return;
 
-    // Implicit followup: this new question arrived soon after the last answer.
-    _maybeSendFollowup();
-
     // Ensure we have a chatId
     if (!state.chatId) state.chatId = generateId();
 
-    // Stable turn ID for this request — passed to the backend and the feedback widget.
-    const turnId = generateId().slice(0, 8);
+    const chatId = state.chatId;
 
     // Add user message
     const userMsg = { role: 'user', content: text.trim() };
@@ -283,13 +315,21 @@
     let botContent = '';
 
     try {
-      const resp = await fetch(API_URL, {
+      if (!container.dataset.api) throw new Error('Chat service unavailable');
+      const resp = await fetch(container.dataset.api, {
+        redirect: 'error',
+        referrerPolicy: 'no-referrer',
+        credentials: 'omit',
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text.trim(), chat_id: state.chatId, turn_id: turnId }),
+        body: JSON.stringify({ message: text.trim(), chat_id: chatId }),
       });
 
-      if (!resp.ok) throw new Error('API returned ' + resp.status);
+      if (!resp.ok) {
+        const err = new Error('API returned ' + resp.status);
+        err.status = resp.status;
+        throw err;
+      }
 
       const reader = resp.body.getReader();
       const decoder = new TextDecoder();
@@ -297,6 +337,10 @@
 
       while (true) {
         const { done, value } = await reader.read();
+        if (chatId !== state.chatId) {
+          await reader.cancel();
+          return;
+        }
         if (done) break;
 
         buffer += decoder.decode(value, { stream: true });
@@ -330,29 +374,32 @@
 
       hideTyping(container);
 
-      const botMsg = { role: 'bot', content: botContent, turnId: turnId, query: text.trim() };
+      const botMsg = { role: 'bot', content: botContent };
       state.messages.push(botMsg);
       messagesEl.appendChild(createMessageEl(botMsg, state.messages.length - 1));
       scrollToBottom(messagesEl);
       saveState();
 
-      // This is now the latest live answer — the only turn that emits implicit
-      // fast_exit/followup signals.
-      _activeTurn = { turnId: turnId, ts: Date.now(), followupSent: false };
-      _wireFastExit();
-
     } catch (err) {
+      if (chatId !== state.chatId) return;
       hideTyping(container);
 
-      const errorMsg = { role: 'bot', content: '<p class="just-os-error">Sorry, something went wrong. Please try again.</p>' };
+      const problem = {
+        413: 'Your question is too long. Please shorten it and try again.',
+        429: 'The chat has reached its request limit. Please try again later.',
+        503: 'The chat is temporarily unavailable. Please try again later.',
+      }[err.status] || 'Sorry, something went wrong. Please try again.';
+      const errorMsg = { role: 'bot', content: '<p class="just-os-error">' + problem + '</p>' };
       state.messages.push(errorMsg);
       messagesEl.appendChild(createMessageEl(errorMsg));
       scrollToBottom(messagesEl);
       saveState();
       console.error('JUST-OS chat error:', err);
     } finally {
-      state.streaming = false;
-      updateInputState(container);
+      if (chatId === state.chatId) {
+        state.streaming = false;
+        updateInputState(container);
+      }
     }
   }
 
@@ -407,12 +454,14 @@
   /* -------------------------------------------------- */
 
   function newChat() {
-    // The previous conversation is already persisted (saved after each turn),
-    // so starting a new chat simply leaves it in the history list.
+    // Never let a late reply from the previous chat enter this one.
     state.chatId = generateId();
     state.messages = [];
+    state.saved = false;
     state.streaming = false;
-    setActiveId(state.chatId);
+    if (saving()) {
+      try { localStorage.removeItem(ACTIVE_KEY); } catch (_) { storageError(); }
+    }
     renderAllMessages();
     const container = getContainer();
     if (container) {
@@ -420,13 +469,14 @@
       showWelcome(container);
       updateInputState(container);
       const input = getInputEl(container);
-      if (input) input.focus();
+      if (input) { input.value = ''; input.focus(); }
     }
   }
 
   function openChat(id) {
     const chat = loadHistory().find(function (c) { return c.id === id; });
     if (!chat) return;
+    state.saved = true;
     state.chatId = chat.id;
     state.messages = chat.messages || [];
     state.streaming = false;
@@ -437,12 +487,12 @@
       closeHistoryPanel(container);
       updateInputState(container);
       const input = getInputEl(container);
-      if (input) input.focus();
+      if (input) { input.value = ''; input.focus(); }
     }
   }
 
   function deleteChat(id) {
-    persistHistory(loadHistory().filter(function (c) { return c.id !== id; }));
+    if (!saving() || !persistHistory(loadHistory().filter(function (c) { return c.id !== id; }))) return;
     if (id === state.chatId) {
       newChat();
     } else {
@@ -475,6 +525,7 @@
     header.appendChild(back);
     header.appendChild(title);
     panel.appendChild(header);
+    panel.appendChild(privacyControls(container, true));
 
     const list = document.createElement('div');
     list.className = 'just-os-history-list';
@@ -490,10 +541,11 @@
     list.innerHTML = '';
 
     const history = loadHistory().sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
-    if (!history.length) {
+    if (!saving() || !history.length) {
       const empty = document.createElement('p');
       empty.className = 'just-os-history-empty';
-      empty.textContent = 'No saved conversations yet.';
+      empty.textContent = saving() ? 'No saved conversations yet.'
+        : 'Saving is off. Turn it on to keep this chat and see any chats previously saved here.';
       list.appendChild(empty);
       return;
     }
@@ -834,219 +886,6 @@
   }
 
   /* -------------------------------------------------- */
-  /*  Feedback (explicit + implicit signals)             */
-  /* -------------------------------------------------- */
-
-  // rho_exp : +1 | -1 | 0 (0 = implicit-only)
-  // signals : { copy?, followup?, fast_exit? }
-  // comment : optional free-text
-  // extra   : { query?, response? } — included when available
-  // Sent as text/plain so the request stays a CORS "simple request" (no
-  // preflight, which the Apps Script endpoint can't answer); the handler parses
-  // the JSON body and appends a row. no-cors + keepalive let the beacon survive
-  // page unload — we never read the response, so the opaque result is fine.
-  function sendFeedback(turnId, rho_exp, signals, comment, extra) {
-    extra = extra || {};
-    fetch(FEEDBACK_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        type:     'chat',
-        turn_id:  turnId,
-        rho_exp:  rho_exp,
-        signals:  signals || {},
-        comment:  comment || '',
-        query:    extra.query || '',
-        response: extra.response || '',
-        ts:       Date.now(),
-      }),
-      keepalive: true,
-    }).catch(function () { /* ignore network errors */ });
-  }
-
-  // Implicit signal: user copied text from this response (+0.5 weight server-side).
-  function trackCopy(msgEl, turnId) {
-    msgEl.addEventListener('copy', function () {
-      if (_pendingSignals[turnId] !== undefined) {
-        _addSignal(turnId, { copy: true });
-      } else {
-        sendFeedback(turnId, 0, { copy: true });
-      }
-    }, { once: true });
-  }
-
-  // Implicit signal: session ended within 10 s of the latest answer (-0.3 weight).
-  // One handler for the whole session — it reads _activeTurn at exit time, so only
-  // the most recent answer is counted and beforeunload+pagehide can't double-fire.
-  function _wireFastExit() {
-    if (_fastExitWired) return;
-    _fastExitWired = true;
-    var fired = false;
-    function flush() {
-      if (fired) return;
-      if (_activeTurn && Date.now() - _activeTurn.ts < 10000) {
-        fired = true;
-        sendFeedback(_activeTurn.turnId, 0, { fast_exit: true });
-      }
-    }
-    window.addEventListener('beforeunload', flush);
-    window.addEventListener('pagehide', flush);
-  }
-
-  // Implicit signal: user submitted another query within 30 s of the last answer
-  // (-0.5 weight). Fires at most once for that answer.
-  function _maybeSendFollowup() {
-    if (_activeTurn && !_activeTurn.followupSent && Date.now() - _activeTurn.ts < 30000) {
-      _activeTurn.followupSent = true;
-      sendFeedback(_activeTurn.turnId, 0, { followup: true });
-    }
-  }
-
-  // Comment box — slim single-line input, shown after a Bad rating.
-  // onSubmit(text) is called once, when the user sends (button or Enter).
-  // Returns the input element so the caller can read it on timeout/unload.
-  function showComment(msgEl, onSubmit) {
-    if (msgEl.querySelector('.comment-box')) return null;
-
-    var box = document.createElement('div');
-    box.className = 'comment-box';
-
-    var wrap = document.createElement('div');
-    wrap.className = 'comment-box-inner';
-
-    var input = document.createElement('input');
-    input.type = 'text';
-    input.maxLength = 500;
-    input.placeholder = 'What was wrong? (optional)';
-
-    var submit = document.createElement('button');
-    submit.className = 'comment-submit';
-    submit.textContent = 'Send';
-
-    function send() {
-      onSubmit(input.value.trim());
-      box.remove();
-    }
-    submit.addEventListener('click', send);
-    input.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); send(); }
-    });
-
-    wrap.appendChild(input);
-    wrap.appendChild(submit);
-    box.appendChild(wrap);
-    msgEl.appendChild(box);
-    input.focus();
-    return input;
-  }
-
-  function buildFeedbackBar(msgEl, msg, response) {
-    var turnId = msg.turnId;
-    var query = msg.query || '';
-
-    var bar = document.createElement('div');
-    bar.className = 'rating-bar';
-
-    // One rating per response: if this turn was already rated (in a prior visit,
-    // restored from history), show the locked confirmation and arm nothing —
-    // no buttons, no fresh signal bucket, no duplicate page-leave listeners.
-    if (msg.feedback) {
-      var done = document.createElement('span');
-      done.className = 'rating-thanks';
-      done.textContent = 'Thanks for your feedback!';
-      bar.appendChild(done);
-      return bar;
-    }
-
-    _pendingSignals[turnId] = {};
-
-    var good = document.createElement('button');
-    good.className = 'rating-btn';
-    good.title = 'Helpful';
-    good.setAttribute('aria-label', 'Mark as helpful');
-    good.innerHTML = '&#128077; Good';
-
-    var bad = document.createElement('button');
-    bad.className = 'rating-btn';
-    bad.title = 'Not helpful';
-    bad.setAttribute('aria-label', 'Mark as not helpful');
-    bad.innerHTML = '&#128078; Bad';
-
-    // What-is-collected disclosure — hover/focus the (i) for a plain-language note.
-    var infoText = 'Stores your rating, this question and answer, and any comment, '
-      + 'to improve the assistant. No personal data or chat history is collected.';
-    var info = document.createElement('span');
-    info.className = 'rating-info';
-    info.setAttribute('tabindex', '0');
-    info.setAttribute('role', 'button');
-    info.setAttribute('aria-label', infoText);
-    info.innerHTML = INFO_ICON;
-    var tip = document.createElement('span');
-    tip.className = 'rating-tip';
-    tip.textContent = infoText;
-    info.appendChild(tip);
-
-    function lockBar() {
-      good.disabled = true;
-      bad.disabled = true;
-    }
-
-    function showThanks() {
-      bar.innerHTML = '';
-      var thanks = document.createElement('span');
-      thanks.className = 'rating-thanks';
-      thanks.textContent = 'Thanks for your feedback!';
-      bar.appendChild(thanks);
-    }
-
-    good.addEventListener('click', function () {
-      lockBar();
-      msg.feedback = { rating: +1 };
-      saveState();
-      sendFeedback(turnId, +1, _popSignals(turnId), '', { query: query, response: response });
-      showThanks();
-    });
-
-    // Bad rating: confirm immediately, but send the row only ONCE. Sending a
-    // bare downvote up front would duplicate the row when a comment follows, so
-    // instead we send when the user submits a comment; failing that, we send the
-    // bare (or partially-typed) rating only when they actually leave the page.
-    // This captures every comment and never emits a premature first row.
-    bad.addEventListener('click', function () {
-      lockBar();
-      // Mark rated immediately so the turn shows "Thanks" (not buttons) if the
-      // page is revisited, even before the deferred row is sent.
-      msg.feedback = { rating: -1 };
-      saveState();
-      showThanks();
-
-      var sent = false;
-      function flush(comment) {
-        if (sent) return;
-        sent = true;
-        window.removeEventListener('beforeunload', onLeave);
-        window.removeEventListener('pagehide', onLeave);
-        if (comment) { msg.feedback.comment = comment; saveState(); }
-        sendFeedback(turnId, -1, _popSignals(turnId), comment || '',
-          { query: query, response: response });
-      }
-
-      var input = showComment(msgEl, function (text) { flush(text); });
-      function onLeave() { flush(input ? input.value.trim() : ''); }
-
-      window.addEventListener('beforeunload', onLeave);
-      window.addEventListener('pagehide', onLeave);
-    });
-
-    bar.appendChild(good);
-    bar.appendChild(bad);
-    bar.appendChild(info);
-
-    return bar;
-  }
-
-  /* -------------------------------------------------- */
   /*  Widget toggle functions (global)                   */
   /* -------------------------------------------------- */
 
@@ -1101,7 +940,7 @@
     }
     if (event.key !== 'Tab' || !(historyOpen || (chatOpen && win.offsetWidth >= window.innerWidth))) return;
     const scope = historyOpen ? history : win;
-    const stops = Array.from(scope.querySelectorAll('button,textarea,a[href]')).filter(function (el) {
+    const stops = Array.from(scope.querySelectorAll('button,input,textarea,a[href]')).filter(function (el) {
       return el.getClientRects().length > 0 && !el.disabled;
     });
     const first = stops[0];
@@ -1213,9 +1052,22 @@
     const container = getContainer();
     if (!container) return;
 
+    container.insertBefore(privacyControls(container, false), getMessagesEl(container));
     const restored = restoreState();
     if (!state.chatId) state.chatId = generateId();
 
+    // Do not re-save a deleted chat from another open tab or a restored browser page.
+    function syncHistory() {
+      updatePrivacy(container);
+      if (state.saved && (!saving() || !loadHistory().some(function (c) { return c.id === state.chatId; }))) {
+        newChat();
+      }
+      if (container.querySelector('.just-os-history-panel')) renderHistoryList(container);
+    }
+    window.addEventListener('storage', function (event) {
+      if (!event.key || event.key === SAVE_KEY || event.key === HISTORY_KEY) syncHistory();
+    });
+    window.addEventListener('pageshow', function (event) { if (event.persisted) syncHistory(); });
     bindInput(container);
     initResize();
 
@@ -1225,9 +1077,6 @@
       showWelcome(container);
     }
   }
-
-  // Save state before leaving
-  window.addEventListener('beforeunload', saveState);
 
   // Init on DOM ready
   if (document.readyState === 'loading') {
