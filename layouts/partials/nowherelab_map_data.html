@@ -1,5 +1,5 @@
 {{/* The Nowhere Lab member map's figures, read from static/data/nowherelab_members.json (generated daily by
-     scripts/build_nowherelab_map.py from the Nowhere Lab members Google Sheet). Returns a dict matching the shape
+     scripts/build_nowherelab_map.py from the Nowhere Lab members survey). Returns a dict matching the shape
      expected by layouts/partials/community_map.html: `cities` (one entry per country with `city`, `country`,
      `label`, `count`, `lat`, `lon` — largest first), `members`, `countries`, and `largest`. Call with partialCached. */}}
 {{ $path := "static/data/nowherelab_members.json" }}

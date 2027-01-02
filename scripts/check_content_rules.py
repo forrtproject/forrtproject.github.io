@@ -106,7 +106,7 @@ GENERATED_FILES = tuple((re.compile(pattern), source) for pattern, source in (
     (r"static/data/fred_citation\.txt",
      "the citation in the FReD-data repository (`scripts/update_fred_citation.py`)"),
     (r"static/data/nowherelab_members\.json",
-     "the Nowhere Lab members Google Sheet (`scripts/build_nowherelab_map.py`)"),
+     "the Nowhere Lab members survey (`scripts/build_nowherelab_map.py`)"),
     (r"assets/gforms/[^/]+\.json",
      "the live Google Form (`scripts/build_google_forms.py`)"),
     (r"assets/css/icons\.css",

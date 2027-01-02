@@ -280,7 +280,7 @@ jobs:
         run: python3 scripts/build_games_portal.py
 
       #========================================
-      # Build the Nowhere Lab member map data from its Google Sheet
+      # Build the Nowhere Lab member map data from the members survey's responses
       # Restores the previous static/data/nowherelab_members.json from build-resources first
       # so a sheet outage keeps the last published counts instead of rolling back to the seed.
       #========================================
@@ -294,6 +294,8 @@ jobs:
         id: nowherelab-map
         continue-on-error: true
         run: python3 scripts/build_nowherelab_map.py
+        env:
+          NOWHERELAB_MEMBERS_CSV_URL: ${{ secrets.NOWHERELAB_MEMBERS_CSV_URL }}
 
       #========================================
       # Build the Lesson Plans activity cards from the protected reviewed tab
@@ -1004,7 +1006,7 @@ jobs:
           if [ "${{ steps.nowherelab-map.outcome }}" == "failure" ]; then
             echo "❌ Nowhere Lab map data build failed"
             FAILURES_FOUND=true
-            python3 scripts/create_workflow_failure_issue.py "Nowhere Lab Map Data Build" "The Nowhere Lab map data build (scripts/build_nowherelab_map.py) failed. Check that the Nowhere Lab members Google Sheet is still shared with anyone-with-link and has country, integer count, latitude and longitude columns." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Nowhere Lab Map"
+            python3 scripts/create_workflow_failure_issue.py "Nowhere Lab Map Data Build" "The Nowhere Lab map data build (scripts/build_nowherelab_map.py) failed. The step log gives the reason. A row that is not a listed country means the form's country options or the sheet's columns changed: update scripts/nowherelab_countries.csv or the columns in the NOWHERELAB_MEMBERS_CSV_URL secret. An HTTP error means the sheet can no longer be read at that address." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Nowhere Lab Map"
           fi
 
           # Lesson Plans activity cards data
