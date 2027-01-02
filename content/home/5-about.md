@@ -11,7 +11,7 @@ quotes = [
   'From a culture of competition <span class="accent">to one of community.</span>',
   'Teaching and community building, <span class="accent">on equal footing with discovery.</span>',
 ]
-statement = "FORRT is a Framework for Open and Reproducible Research Training: an interdisciplinary community that integrates open and reproducible science into higher education, and puts teaching and community building on equal footing with discovery."
+statement = "FORRT is a Framework for Open and Reproducible Research Training: an interdisciplinary community that integrates open and reproducible science into higher education."
 statement_link = { label = "Read our mission", url = "about/mission/" }
 
 [forward]
