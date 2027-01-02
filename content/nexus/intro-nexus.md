@@ -55,7 +55,7 @@ subtitle = ""
 
 <br>
 
-FORRT's e-learning platform (or Nexus) is a hub for community-driven initiatives and resources. Teachers’ and researchers’ time constraints are substantial, posing a challenge to developing course materials and integrating new research practices in teaching. This challenge motivated FORRT to develop strategies and propose solutions to mitigate time constraints and help scholars implement open and principled education in their workflows. The focus of FORRT's Educational Nexus lies not on simply aggregating resources but on making sense of existing materials and ideas, giving them context and continuity, as well as filling in the gap where no connections exist. 
+FORRT's Educational Nexus brings together FORRT's teaching resources so that educators short of time can find, adapt and reuse them. Rather than only collecting resources, it makes sense of existing materials and ideas, gives them context and continuity, and fills the gaps where no connections exist.
 
 
 ## Elements of the Nexus include
@@ -75,6 +75,7 @@ FORRT's e-learning platform (or Nexus) is a hub for community-driven initiatives
 * [Lesson Plans](/lesson-plans/)
 * [Mapping Open Science Communities](/mapping-os)
 * [Pedagogies](/pedagogies)
+* [Replications & Reversals](/reversals)
 * [Social Justice Initiatives](/dei)
 * [Summaries](/summaries)
 * [Syllabi Collection](/syllabus)
@@ -85,10 +86,10 @@ FORRT's e-learning platform (or Nexus) is a hub for community-driven initiatives
 
 ### FORRT's Educational Nexus has five major goals: 
 
-* Provide educators a comprehensive but straightforward framework to teach and mentor open and reproducible science (i.e., [FORRT Clusters](/clusters)<!-- -->) as well as qualify and quantify the degree of open and reproducible research practices in their teaching and mentoring (i.e., [FORRT's Lesson Plans](/lesson-plans) where teachers can find ready-to-use pedagogical activities with OS content; [FORRT's Glossary](/glossary) where educators find consensus-based crowd-sourced definitions of Open Science terminology), and [FORRT's Reversals](/reversals), where educators can find a curated collection of replications and reversals across social sciences to galvanize adoption of replications as a pedagogical tool in the classroom.
-* Curate and enrich available open educational resources and build an easy-to-use, searchable and FAIR platform to facilitate the integration of open and reproducible science into educators' teaching and mentoring (i.e., [FORRT's Curated Resources](/resources).)
-* Offer a platform for educators of all stripes to share their stories, experiences, successes and hardships in teaching and mentoring (i.e., [FORRT's Educators' Corner](/educators-corner).)
-* Foster social justice through the opening and democratization of scientific-educational resources to those who otherwise would be educationally disenfranchised (i.e., [FORRT's Initiatives Towards Social Justice in Academia](/dei), [FORRT's Equity in Open Scholarship Initiative](/equityinos), [FORRT's Neurodiversity Resources](/neurodiversity), [FORRT's Open Science Summaries](/summaries), [FORRT's Glossary](/glossary), [FORRT's Reversals](/reversals), & [FORRT's Curated list of Resources](/resources).)
-* Equipping scholars with high quality pedagogical tools on open and reproducible research practices - instructors can then adapt successful and implemented pedagogies to help ease the transition and reduce the instructor’s burden (e.g., [FORRT's 8 ways to adopt principled teaching and mentoring practices](/adopting/), [FORRT's Glossary](/glossary), [FORRT's Lesson Plans](/lesson-plans), [FORRT's Open & Reproducible Science Syllabus](https://forrt.org/syllabus), and [FORRT's Pedagogies](/pedagogies/)).
+* Provide educators with a comprehensive but straightforward framework for teaching and mentoring open and reproducible science, and for gauging how far their teaching already reflects it.
+* Curate and enrich open educational resources on an easy-to-use, searchable and FAIR platform for teaching and mentoring.
+* Offer educators of all stripes a platform to share their experiences, successes and hardships in teaching and mentoring.
+* Foster social justice by opening scientific and educational resources to people who would otherwise be shut out of them.
+* Equip instructors with open and reproducible research pedagogies that have worked in practice, which they can adapt to ease their move to open research and reduce their workload.
 
 Ideas or criticism? Email [info@forrt.org](mailto:info@forrt.org), reach us via [Bluesky](https://bsky.app/profile/forrt.bsky.social), or [join our Slack community](https://join.slack.com/t/forrt/shared_invite/zt-alobr3z7-NOR0mTBfD1vKXn9qlOKqaQ).

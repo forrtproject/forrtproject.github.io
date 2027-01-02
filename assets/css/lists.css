@@ -286,6 +286,9 @@ html:has(.tag-az){scroll-padding-top:84px}
 .ec-intro{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px 48px;margin:4px 0 26px}
 .ec-intro .article-style{flex:1 1 360px;max-width:34em;margin:0;font-size:18px}
 .ec-intro .article-style>:last-child{margin-bottom:0}
+/* The invitation to write, as a note in education's colours (the testimonials' .stories-head-note, kept on phones). */
+.ec-intro .ec-note{padding:14px 18px;background:var(--edu-bg);border-radius:var(--r-large);border-inline-start:4px solid var(--edu)}
+.ec-intro .ec-note p{margin:0}
 /* The introduction sits outside .article-layout, so its links take the underline of text links here (WCAG 1.4.1). */
 .ec-intro .article-style a:not([class]){color:var(--link);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
 .ec-intro .article-style a:not([class]):is(:hover,:focus-visible){color:var(--ink);text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}

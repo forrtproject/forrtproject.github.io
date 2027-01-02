@@ -19,7 +19,7 @@ The following are examples of behaviour that will not be tolerated in any FORRT 
 
 **Where does the Code of Conduct apply?**
 
-The code of conduct applies to all FORRT spaces (e.g. Website and FORRT events), and in any situation where you are representing FORRT (e.g., online or in-person conferences, workshops, or events). By engaging with FORRT either via the Slack channel or by being a part of a project, you are agreeing to this code of conduct.
+The code of conduct applies to all FORRT spaces (e.g. Website and FORRT events), and in any situation where you are representing FORRT (e.g., online or in-person conferences, workshops, or events).
 
 
 **What are the consequences for violating the Code of Conduct?**
@@ -28,7 +28,7 @@ Consequences for violations of this code of conduct include, but are not limited
 
 **How do I report a Code of Conduct violation?**
 
-As stated in the code, participants may report any violations of the code to any member of the FORRT ethics committee. Alternatively, you can report a suspected code of conduct violation through this anonymous form: [Access link here.](https://forms.gle/nQ51x1c8a8nnfQ7a9)
+Participants may report any violations of the code to any member of the FORRT ethics committee. Alternatively, you can report a suspected code of conduct violation through this anonymous form: [Access link here.](https://forms.gle/nQ51x1c8a8nnfQ7a9)
 
 If you'd like to talk a concern through first, in confidence, before deciding whether to file a report, you can also reach out to FORRT's [Confidential Advisor or Ombuds](/about/confidential-advisor-ombuds/).
 

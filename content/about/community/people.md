@@ -59,7 +59,7 @@ FORRT is committed to building an inclusive, collaborative community where every
 
 We value diversity across age, culture, disability, ethnicity, gender identity and expression, language, national origin, neurodiversity, profession, race, religion, sexual orientation, socioeconomic background, technical ability, and other aspects of identity and experience. Discrimination, harassment, and exclusion have no place here.
 
-We also champion epistemological and methodological pluralism. Welcoming diverse approaches to knowledge strengthens Open Scholarship. It broadens the questions we ask, helps challenge assumptions, and contributes to more open, rigorous, inclusive, and equitable higher education.
+We also champion epistemological and methodological pluralism, which strengthens Open Scholarship. Different approaches to knowledge broaden the questions we ask and help us challenge our assumptions, making higher education more rigorous and more inclusive.
 
 We are comprised of 1,900+ Slack members, 600+ contributors across 100+ projects, 1,200+ newsletter subscribers, and 2,400+ followers on Bluesky (2,000+ on LinkedIn).
 For more information on the leadership of the community, please visit the [Steering Committee](/about/steering-committee/).

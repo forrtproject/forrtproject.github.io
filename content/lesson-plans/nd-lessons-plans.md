@@ -216,7 +216,7 @@ Suggest an activity in [FORRT's Table of Activities (Google Sheets)](https://doc
 
 Anyone can add to the Table of Activities, and contributors are credited.
 
-These resources were created as part of the Society for Improving Psychological Science (SIPS) hackathon at the 2021 Annual Conference, and we detail this collaborative process in the [article](https://doi.org/10.1037/stl0000307).
+The activities began at the Society for Improving Psychological Science (SIPS) hackathon at the 2021 Annual Conference ([article](https://doi.org/10.1037/stl0000307)).
 
 </div>
 </div>
@@ -227,15 +227,11 @@ These resources were created as part of the Society for Improving Psychological 
 
 <div class="lesson-plan-motivation">
 
-Developing educational resources is essential to facilitate engagement with, adherence to, and learning of research transparency, {{< term "Replicability" "replicability" >}}, openness, and {{< term "Reproducibility" "reproducibility" >}}. Despite the growing awareness of the benefits of training reproducible methods within undergraduate and postgraduate curricula, there remains a lack of systematic incorporation of open scholarship practices in taught courses across Higher Education. While many pedagogical resources are regularly developed for this purpose, they are not often openly and actively shared with the wider community. While the potential reasons for this are diverse, one reason may be the dearth of available ready-to-use educational resources. 
-
-To support instructors aiming to bridge that gap, FORRT's community built open educational resources that can be integrated into taught courses ‘out of the box’. As creating or changing course content can be onerous and time-consuming, we aimed to make evidence-based, high-quality lesson plans and activities available to teaching faculty, thus reducing the labour required to develop and implement open scholarship content.
-
-We compiled lesson plans and activities, and categorized them based on their theme, learning outcome, and method of delivery, which are made publicly available here.
+Creating or changing course content takes time, so FORRT's community built lesson plans and activities on research transparency, {{< term "Replicability" "replicability" >}}, openness and {{< term "Reproducibility" "reproducibility" >}} that instructors can use in taught courses ‘out of the box’, sorted by theme, learning outcome and method of delivery.
 
 <aside class="lesson-plan-article">
 
-Lastly, accompanying the Lesson Plans, FORRT’s team wrote a short manuscript entitled ["Embedding open and reproducible teaching into undergraduate training"](https://psyarxiv.com/fgv79) [(OA Postprint)](https://doi.org/10.31234/osf.io/fgv79) which was published in the APA's [Scholarship of Teaching and Learning in Psychology](https://doi.org/10.1037/stl0000307), where we describe and openly share a bank of teaching resources and lesson plans on the broad topics of open scholarship, open science, replication, and reproducibility that can be readily integrated into taught courses.
+FORRT’s team describes the lesson plans in ["Embedding open and reproducible teaching into undergraduate training"](https://psyarxiv.com/fgv79) [(OA Postprint)](https://doi.org/10.31234/osf.io/fgv79), published in the APA's [Scholarship of Teaching and Learning in Psychology](https://doi.org/10.1037/stl0000307).
 
 {{< expand "Read the article's abstract" >}}
 

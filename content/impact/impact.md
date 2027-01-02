@@ -82,7 +82,7 @@ Assesses evidence on outcomes such as students’ trust in science and confidenc
 
 ## Findings, significance, and impact for teaching and mentoring
 
-**We find** there are significant benefits (but also challenges) of teaching open and reproducible scholarship. The review identifies a positive impact of teaching open science on students' understanding and appreciation of scientific research practices. However, it also notes challenges in implementing these practices, such as the need for more resources and training for educators—a hole the FORRT community is trying to fill. The findings also suggest that while there is enthusiasm for the integration of open and reproducible science principles in teaching and mentoring, there are significant gaps in practical application and support within educational settings. This underlines the need for more structured approaches to incorporate open and reproducible practices in teaching. We stress the importance of enhancing pedagogical research methods to support the teaching of open and reproducible scholarship.
+**We find** that teaching open and reproducible scholarship has a positive impact on students' understanding and appreciation of research practices, but that educators need more resources and training to teach it, a gap the FORRT community is trying to fill. We call for more rigorous pedagogical research on how to teach these practices.
 
 ## Motivation
 
