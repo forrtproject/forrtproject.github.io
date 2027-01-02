@@ -26,7 +26,7 @@ The aim of the **FORRT Library of Reproduction and Replication Attempts (FLoRA)*
 
 ## Replications (different data)
 
-Replications are studies that intentionally repeat prior research to test whether the original findings hold. To be included in FLoRA, a study must:
+Replications are studies that intentionally repeat prior research with new data (an additional decade of data counts as new data) to test whether the original findings hold. To be included in FLoRA, a study must:
 
 - Self-identify as a replication (e.g., "replication of Author (Year)") before reporting results. The replication must be an aim, not just a result.
 - Identify specific target study/studies that it replicates
@@ -42,8 +42,6 @@ Reproductions are attempts to computationally verify whether reported results ca
 
 - Computational success: Were the original results obtained? (Computationally Successful, Computational Issues, Technical Failure, or Not Checked)
 - Robustness: Do results hold under reasonable alternative specifications? (Robust, Robustness Challenges, or Robustness Not Checked)
-
-**Key distinction**: If new data are collected or used (e.g., an additional decade of data), it is a replication. If the same data are re-analysed to verify the original results, it is a reproduction.
 
 ## Structure of FLoRA
 

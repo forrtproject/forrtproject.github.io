@@ -59,6 +59,10 @@ classtitle = "text-center"
 
 FORRT Germany e.V., a registered charity, is closely affiliated with FORRT. They administer some of our funded work, such as [the collaboration with the Center for Open Science (COS)](https://www.cos.io/blog/cos-and-forrt-partner-to-increase-discoverability-and-usability-of-replication-evidence) to build out the [FORRT Replication Database](https://forrt.org/replication-hub/#:~:text=FORRT%20Replication%20Database%20(FReD)).
 
+## Funding FORRT
+
+If you are considering supporting FORRT's activities with a grant or donation, please contact FORRT Germany e.V. at [verein@forrt.org](mailto:verein@forrt.org).
+
 ## Contact
 
 FORRT Germany e.V.\

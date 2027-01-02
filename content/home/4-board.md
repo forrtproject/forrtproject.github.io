@@ -26,7 +26,7 @@ take_part_heading = "Take part"
   text = "Help others find and use replication evidence."
   url = "replication-hub/submit/"
 [[take_part]]
-  label = "Support FORRT"
-  text = "FORRT Germany e.V. is a registered charity closely affiliated with FORRT."
-  url = "about/get-involved/"
+  label = "Fund FORRT"
+  text = "Grants and donations go through FORRT Germany e.V., the charity affiliated with FORRT."
+  url = "about/charity/#funding-forrt"
 +++

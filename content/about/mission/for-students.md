@@ -4,7 +4,7 @@ headless = true
 active = true
 weight = 30
 
-title = "FORRT for students"
+title = "FORRT for educators and students"
 subtitle = ""
 classtitle = ""
 
@@ -22,4 +22,6 @@ classtitle = ""
   css_class = ""
 +++
 
-With FORRT, educators in higher-education have increased opportunities to shape the minds and future of the consumers of science and the next generation of academics. Numerous scholars consider as a significant part of their responsibilities to contribute to the next generations’ edification and professional development – i.e., broadening their horizons, imparting expertise into the acquisition of knowledge independently, fostering the conditions to discover connections of seemingly unrelated phenomena, helping develop the tools and self-confidence necessary to challenge outdated dogma and its roots on current societal and educational institutions. FORRT will help educators in accomplishing these downstream goals. At its best, FORRT should be the answer to the question “what are the best conceivable educational practices in higher education and how to achieve it in light of the Credibility Revolution and the rise of Open Scholarship movement?” Unrelated, but equally important, FORRT hopes to contribute to the sustainability of the grassroots movement for the improvement of science and help foster social justice through the democratization of scientific educational resources and pedagogies.
+**For educators.** FORRT offers [lesson plans](/lesson-plans/) and a [syllabus](/syllabus/) that educators can adapt, and in [Pedagogies](/pedagogies/) educators describe how they teach open research. Educators can share their own experience in [Educators' Corner](/educators-corner/) or develop materials with [FORRT's teams](/about/teams/).
+
+**For students.** FORRT provides learning materials for independent study: a [glossary](/glossary/) of open-scholarship terms, [summaries](/summaries/) of the literature and [curated resources](/resources/). Students can also join [FORRT's projects](/about/get-involved/), a low-barrier way into big team science, with their contributions [credited by role](/contributors/).
