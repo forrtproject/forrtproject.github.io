@@ -885,6 +885,10 @@ jobs:
       # Trigger the deploy workflow to publish updated data
       #========================================
       - name: Trigger deployment
+        id: trigger-deployment
+        # Deploys only use artifacts from successful runs, so failing the run here
+        # would withhold its fresh data. The reporting step opens an issue instead.
+        continue-on-error: true
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && inputs.skip_deploy != true
         run: |
           echo "🚀 Triggering deployment workflow..."
@@ -1020,6 +1024,13 @@ jobs:
             python3 scripts/create_workflow_failure_issue.py "Google Scholar Citation Tracking" "The Google Scholar citation tracking step (scripts/gs-cite/google_scholar.py) failed, so the site keeps the previous citation numbers. The step log gives SerpAPI's error: 'Your account has run out of searches' means the SerpAPI plan's searches are used up, and 'Invalid API key' means the SERPAPI secret needs replacing." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Google Scholar"
           fi
           
+          # Deployment trigger
+          if [ "${{ steps.trigger-deployment.outcome }}" == "failure" ]; then
+            echo "❌ Deployment trigger failed"
+            FAILURES_FOUND=true
+            python3 scripts/create_workflow_failure_issue.py "Deployment Trigger" "The data was processed, but starting deploy.yaml failed, so forrt.org keeps its previous data until the next deploy. Run deploy.yaml manually on main to publish it. An HTTP 403 in the step log means the job's token lacks contents: write." "$WORKFLOW_RUN_URL" || echo "Failed to create issue for Deployment Trigger"
+          fi
+
           if [ "$FAILURES_FOUND" == "false" ]; then
             echo "✅ All critical workflow steps completed successfully!"
           else
