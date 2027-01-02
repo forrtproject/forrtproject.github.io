@@ -99,9 +99,8 @@ jobs:
       #========================================
       - name: Configure Git
         run: |
-          git config --global user.email "mudaherarich@gmail.com"
-          git config --global user.name "richarddushime"
-        # Configure Git with the identity that will be used for commits for the monthly run
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
 
       #========================================
       # Install Python 3.11 for running scripts
@@ -878,8 +877,6 @@ jobs:
 
           # Clean up worktree
           git worktree remove "$WORKTREE_DIR" --force || true
-        env:
-          GITHUB_TOKEN: ${{ secrets.FORRT_PAT }}
 
       #================
       # Trigger Deploy
@@ -891,8 +888,8 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && inputs.skip_deploy != true
         run: |
           echo "🚀 Triggering deployment workflow..."
-          curl -s -X POST \
-            -H "Authorization: Bearer ${{ secrets.FORRT_PAT }}" \
+          curl -sSf -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/dispatches" \
             -d '{"event_type": "data-update"}'

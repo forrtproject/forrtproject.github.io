@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-22.04
     permissions:
       contents: read
-      actions: read  # Needed for artifact access
+      actions: write  # Read artifacts; dispatch data-processing.yml when its artifact is missing
     env:
       HUGO_VERSION: "0.158.0"
       HUGO_EXTENDED: true
@@ -74,7 +74,7 @@ jobs:
         id: data-processing
         if: steps.download-artifact.outcome == 'failure'
         env:
-          GITHUB_TOKEN: ${{ secrets.FORRT_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
 
@@ -275,4 +275,8 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ${{ github.repository }}/forrt-website
           publish_branch: gh-pages
+          # Without these the action commits as whoever triggered the run, and GitHub
+          # counts gh-pages commits as that person's contributions.
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
           cname: forrt.org
