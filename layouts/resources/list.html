@@ -89,6 +89,7 @@
   <section class="collection-note" id="form" aria-labelledby="collection-h">
     <h2 id="collection-h">Missing a resource?</h2>
     <p><a class="more" href="{{ .Params.form_url }}" rel="noopener">Suggest a resource through our form</a></p>
+    <p>Have several to suggest? <a href="{{ .Params.template_url }}" rel="noopener">Make a copy of our Google Sheet</a>, fill it in and email the link to <a href="mailto:info@forrt.org">info@forrt.org</a>. A curator will review and add them.</p>
   </section>
 </div>
 <template id="resCard">{{ partial "resource_card" (dict "title" "" "url" "" "desc" "" "types" slice "levels" slice "clusters" slice) }}</template>

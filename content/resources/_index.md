@@ -9,6 +9,7 @@ outputs = ["HTML"]  # No feed: the section gained no RSS when it became a list p
 heading = "Curated Resources"
 lede = "%s open scholarship resources for teaching and learning."
 form_url = "https://docs.google.com/forms/d/e/1FAIpQLSfPceN5opEeauCBSvapoB-ADpH0IoT24XOLfQGaVEF0EJGFOA/viewform"
+template_url = "https://docs.google.com/spreadsheets/d/1qFHa_yVxqKTlvWEUH3EVBQl1JBiWi_dt1sIHsdzqg0w/copy"  # For several resources at once
 
 # Clusters come from `forrt_clusters_new`, comma-separated. A new one not named here still gets
 # a filter, under its own spelling, after these.

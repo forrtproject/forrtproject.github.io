@@ -55,6 +55,9 @@
 .collection-note{margin-top:64px;max-width:44em}
 .collection-note h2{font-size:clamp(28px,2.6vw,36px);margin:0 0 10px}
 .collection-note p{margin:0 0 12px}
+/* Links inside a sentence or beside plain facts keep the hairline of running text (DESIGN.md §5, WCAG 1.4.1). */
+:is(.collection-note a:not(.more),.resource-facts a){color:var(--link);text-decoration-line:underline;text-decoration-color:var(--u-rest-color);text-decoration-thickness:var(--u-thick);text-underline-offset:var(--u-offset);text-decoration-skip-ink:auto}
+:is(.collection-note a:not(.more),.resource-facts a):is(:hover,:focus-visible){text-decoration-color:currentColor;text-decoration-thickness:var(--u-thick-hover)}
 .collection-history{margin-top:32px;padding-inline:12px;max-width:44em}
 .collection-about p{font-size:16px;line-height:1.55;margin-top:16px}
 .collection-about a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
@@ -175,7 +178,7 @@
 .resource-facts{display:flex;flex-wrap:wrap;gap:2px 20px;margin:16px 0 0;padding:12px 0 0;border-top:1px solid rgb(0 0 0/.12);font-size:15px;line-height:1.4;color:var(--ink)}
 .resource-facts>div{display:flex;gap:6px}
 .resource-facts dt{font-weight:600}
-.resource-facts dd{margin:0}
+.resource-facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
 /* Previous and Next in the cluster: the side card on a desktop, after the entry on a phone. Each is its label over the
    linked title, read from the start of the line. */
 .article-layout .article-card.resource-nav{background:#fff;border:1.5px solid var(--line);font-size:16px;line-height:1.4}
