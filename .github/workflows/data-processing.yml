@@ -151,7 +151,9 @@ jobs:
       #========================================
       - name: Setup r2u
         if: steps.monthly-run.outputs.is_monthly == 'true'
-        uses: eddelbuettel/github-actions/r-ci@master
+        # Pinned: later versions check out the repository again, which makes the history shallow
+        # and deletes files written by earlier steps.
+        uses: eddelbuettel/github-actions/r-ci@44ec9062439e918f0a3004c165b992cb76032902 # 2026-10-14
 
       #========================================
       # Install Pandoc for rendering R Markdown documents
